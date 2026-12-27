@@ -4,6 +4,62 @@
     "status": "queued_in_review_list",
     "assets": [
       {
+        "name": "Qwen2.5 72B Instruct",
+        "type": "Model",
+        "summary": "Qwen2.5 72B is the latest series of Qwen large language models.",
+        "task": "AI Coding",
+        "license": "Proprietary",
+        "year": 2026,
+        "org": "Alibaba (Qwen)",
+        "size": "33k Context · Available via API",
+        "architecture": "Modern foundation model hosted on OpenRouter with native 33k Context support and structured output generation.",
+        "usage": "import OpenAI from \"openai\";\nconst openai = new OpenAI({\n  baseURL: \"https://openrouter.ai/api/v1\",\n  apiKey: process.env.OPENROUTER_API_KEY\n});\nconst response = await openai.chat.completions.create({\n  model: \"qwen/qwen-2.5-72b-instruct\",\n  messages: [{ role: \"user\", content: \"Hello!\" }]\n});",
+        "benchmarks": "Context Window: 33k Context, Available across global OpenRouter inference nodes.",
+        "limitations": "Requires OpenRouter API key and token credits.",
+        "popular": false,
+        "approved": false,
+        "submitted_by": "daily-pulse-bot",
+        "url": "https://openrouter.ai/qwen/qwen-2.5-72b-instruct",
+        "citations": [
+          {
+            "text": "Qwen2.5 72B Instruct on OpenRouter",
+            "url": "https://openrouter.ai/qwen/qwen-2.5-72b-instruct"
+          }
+        ],
+        "description": "Qwen2.5 72B is the latest series of Qwen large language models."
+      },
+      {
+        "name": "bing-chat-sydney",
+        "type": "Dataset",
+        "summary": "Bing Chat (\"Sydney\") Conversations (Nov 2022 – Mar 2024) This dataset contains 4,567 deduplicated conversations (24,475 messages; 12,717 turn rows; 11,210 complete input-output pairs) from Microsoft Bing Chat (\"Sydney\") and early Microsoft Copilot captured between November 2022 and March 2024, paired with 7,478 local source screenshots. Every record preserves verbatim user prompts and assistant replies, Unicode emojis, search queries, citation lists, follow-up suggestions… See the full description on the dataset page:.",
+        "task": "Computer Vision",
+        "license": "Open Data",
+        "year": 2026,
+        "org": "stdlogits",
+        "size": "10K<n<100K",
+        "architecture": "Parquet / Arrow structured tabular & tokenized dataset.",
+        "usage": "from datasets import load_dataset\n\ndataset = load_dataset(\"stdlogits/bing-chat-sydney\")",
+        "benchmarks": "Hugging Face Likes: 27, Downloads: 337",
+        "limitations": "Subject to licensing compliance and dataset-specific terms of use.",
+        "popular": false,
+        "approved": false,
+        "submitted_by": "daily-pulse-bot",
+        "url": "https://huggingface.co/datasets/stdlogits/bing-chat-sydney",
+        "citations": [
+          {
+            "text": "stdlogits/bing-chat-sydney on Hugging Face Datasets",
+            "url": "https://huggingface.co/datasets/stdlogits/bing-chat-sydney"
+          }
+        ],
+        "description": "Bing Chat (\"Sydney\") Conversations (Nov 2022 – Mar 2024) This dataset contains 4,567 deduplicated conversations (24,475 messages; 12,717 turn rows; 11,210 complete input-output pairs) from Microsoft Bing Chat (\"Sydney\") and early Microsoft Copilot captured between November 2022 and March 2024, paired with 7,478 local source screenshots. Every record preserves verbatim user prompts and assistant replies, Unicode emojis, search queries, citation lists, follow-up suggestions… See the full description on the dataset page:."
+      }
+    ]
+  },
+  {
+    "date": "2026-12-27",
+    "status": "queued_in_review_list",
+    "assets": [
+      {
         "name": "Llama 3.2 3B Instruct",
         "type": "Model",
         "summary": "Llama 3.2 3B is a 3-billion-parameter multilingual large language model, optimized for advanced natural language processing tasks like dialogue generation, reasoning, and summarization.",
@@ -22309,91 +22365,6 @@
         "popular": false,
         "approved": true,
         "description": "Open-weights Multimodal model developed by Hugging Face.",
-        "submitted_by": "daily-pulse-bot"
-      }
-    ]
-  },
-  {
-    "date": "2026-11-20",
-    "status": "approved",
-    "assets": [
-      {
-        "name": "Inkling",
-        "org": "Thinking Machines",
-        "type": "Model",
-        "task": "Research",
-        "license": "Open Weights",
-        "year": 2026,
-        "size": "1000k Context · Open Model",
-        "summary": "Frontier Research model by Thinking Machines benchmarked on Artificial Analysis with an Intelligence Index of 12.5 and a verified 1000k Context window.",
-        "architecture": "Open-weights frontier neural architecture developed by Thinking Machines, featuring native 1000k Context token window support and optimized reasoning chains.",
-        "usage": "Explore benchmarks and inference providers directly on Artificial Analysis: https://artificialanalysis.ai/models/inkling",
-        "benchmarks": "Context Window: 1000k Context, Intelligence Index: 12.5, Benchmarked on Artificial Analysis Leaderboard",
-        "limitations": "Requires multi-GPU tensor-parallel nodes or local quantization for high-throughput deployment.",
-        "url": "https://artificialanalysis.ai/models/inkling",
-        "citations": [
-          {
-            "url": "https://artificialanalysis.ai/models/inkling",
-            "text": "Inkling on Artificial Analysis Benchmark"
-          },
-          {
-            "url": "https://artificialanalysis.ai/models/inkling/providers",
-            "text": "Inkling Inference Providers"
-          }
-        ],
-        "popular": false,
-        "approved": true,
-        "description": "Frontier Research model by Thinking Machines benchmarked on Artificial Analysis with an Intelligence Index of 12.5 and a verified 1000k Context window.",
-        "submitted_by": "daily-pulse-bot"
-      },
-      {
-        "name": "Pixtral Large 2502",
-        "org": "Mistral AI",
-        "type": "Model",
-        "task": "Multimodal",
-        "license": "Proprietary",
-        "year": 2026,
-        "size": "128k Context · Available via API",
-        "summary": "Pixtral Large 2502 is the February 2025 version of Mistral AI's large multimodal model, following Pixtral Large 2411. It accep.",
-        "architecture": "Modern foundation model hosted on OpenRouter with native 128k Context support and structured output generation.",
-        "usage": "import OpenAI from \"openai\";\r\nconst openai = new OpenAI({\r\n  baseURL: \"https://openrouter.ai/api/v1\",\r\n  apiKey: process.env.OPENROUTER_API_KEY\r\n});\r\nconst response = await openai.chat.completions.create({\r\n  model: \"mistralai/pixtral-large-2502\",\r\n  messages: [{ role: \"user\", content: \"Hello!\" }]\r\n});",
-        "benchmarks": "Context Window: 128k Context, Available across global OpenRouter inference nodes.",
-        "limitations": "Requires OpenRouter API key and token credits.",
-        "url": "https://openrouter.ai/mistralai/pixtral-large-2502",
-        "citations": [
-          {
-            "url": "https://openrouter.ai/mistralai/pixtral-large-2502",
-            "text": "Mistral: Pixtral Large 2502 on OpenRouter"
-          }
-        ],
-        "popular": false,
-        "approved": true,
-        "description": "Pixtral Large 2502 is the February 2025 version of Mistral AI's large multimodal model, following Pixtral Large 2411. It accep.",
-        "submitted_by": "daily-pulse-bot"
-      },
-      {
-        "name": "DaisyRose-27B",
-        "org": "RadixArk",
-        "type": "Model",
-        "task": "Multimodal",
-        "license": "Apache-2.0",
-        "year": 2026,
-        "size": "27B params",
-        "summary": "DaisyRose 27B is an open-weight multimodal reasoning model from RadixArk, trained from Qwen3.8 27B using reinforcement learning only on lo.",
-        "architecture": "RadixArk image text to text architecture with community-tuned weights.",
-        "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\r\n\r\nmodel = AutoModelForCausalLM.from_pretrained(\"RadixArk/DaisyRose-27B\", device_map=\"auto\")\r\ntokenizer = AutoTokenizer.from_pretrained(\"RadixArk/DaisyRose-27B\")",
-        "benchmarks": "Context Window: 262k Context, Available across global OpenRouter inference nodes.",
-        "limitations": "Requires GPU VRAM or quantization for efficient local deployment.",
-        "url": "https://huggingface.co/RadixArk/DaisyRose-27B",
-        "citations": [
-          {
-            "url": "https://huggingface.co/RadixArk/DaisyRose-27B",
-            "text": "RadixArk/DaisyRose-27B on Hugging Face"
-          }
-        ],
-        "popular": false,
-        "approved": true,
-        "description": "DaisyRose 27B is an open-weight multimodal reasoning model from RadixArk, trained from Qwen3.8 27B using reinforcement learning only on lo.",
         "submitted_by": "daily-pulse-bot"
       }
     ]

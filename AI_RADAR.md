@@ -2,7 +2,7 @@
 
 > Continuous multi-platform intelligence and ecosystem radar syncing top models, platforms, frameworks, research papers, catalog metrics, and repository health across Artificial Analysis, OpenRouter, Hugging Face, and GitHub.
 
-*Last Synchronized: `Sun, 27 Dec 2026 17:42:27 GMT`*
+*Last Synchronized: `Sun, 27 Dec 2026 22:45:48 GMT`*
 
 ---
 
@@ -10,19 +10,19 @@
 
 > Discovered automatically by Daily Pulse and queued in the Request List for manual administrator verification before public release.
 
-### **Llama 3.2 3B Instruct** (`Model` • *Meta AI*)
-> Llama 3.2 3B is a 3-billion-parameter multilingual large language model, optimized for advanced natural language processing tasks like dialogue generation, reasoning, and summarization.
+### **Qwen2.5 72B Instruct** (`Model` • *Alibaba (Qwen)*)
+> Qwen2.5 72B is the latest series of Qwen large language models.
 
-- 🏷️ **Domain & License**: `NLP` • `Proprietary` (2026)
-- ⚡ **Metrics**: `Context Window: 131k Context, Available across global OpenRouter inference nodes.`
-- 🔗 **Resource Link**: [https://openrouter.ai/meta-llama/llama-3.2-3b-instruct](https://openrouter.ai/meta-llama/llama-3.2-3b-instruct)
+- 🏷️ **Domain & License**: `AI Coding` • `Proprietary` (2026)
+- ⚡ **Metrics**: `Context Window: 33k Context, Available across global OpenRouter inference nodes.`
+- 🔗 **Resource Link**: [https://openrouter.ai/qwen/qwen-2.5-72b-instruct](https://openrouter.ai/qwen/qwen-2.5-72b-instruct)
 
-### **Riemann-8K-SFT** (`Dataset` • *WaltonFuture*)
-> Riemann-8K Paper · GitHub · Qwen3.8-27B checkpoint · Source formalization · Citation Riemann-8K contains 8,058 examples for supervised fine-tuning on Lean 4 theorem proving. We turned 4,139 theorems from a formalization of the Riemann hypothesis into 4,782 exercises. Each example pairs a teacher model’s reasoning with a formal answer that Lean verified in the original context. Fine-tuning on these examples more than doubled mean pass@1 for Qwen3.8-27B, Muse-Glimmer-30B and… See the full description on the dataset page:.
+### **bing-chat-sydney** (`Dataset` • *stdlogits*)
+> Bing Chat ("Sydney") Conversations (Nov 2022 – Mar 2024) This dataset contains 4,567 deduplicated conversations (24,475 messages; 12,717 turn rows; 11,210 complete input-output pairs) from Microsoft Bing Chat ("Sydney") and early Microsoft Copilot captured between November 2022 and March 2024, paired with 7,478 local source screenshots. Every record preserves verbatim user prompts and assistant replies, Unicode emojis, search queries, citation lists, follow-up suggestions… See the full description on the dataset page:.
 
-- 🏷️ **Domain & License**: `NLP` • `Open Data` (2026)
-- ⚡ **Metrics**: `Hugging Face Likes: 41, Downloads: 840`
-- 🔗 **Resource Link**: [https://huggingface.co/datasets/WaltonFuture/Riemann-8K-SFT](https://huggingface.co/datasets/WaltonFuture/Riemann-8K-SFT)
+- 🏷️ **Domain & License**: `Computer Vision` • `Open Data` (2026)
+- ⚡ **Metrics**: `Hugging Face Likes: 27, Downloads: 337`
+- 🔗 **Resource Link**: [https://huggingface.co/datasets/stdlogits/bing-chat-sydney](https://huggingface.co/datasets/stdlogits/bing-chat-sydney)
 
 ---
 
@@ -47,10 +47,10 @@
 | **Kimi K3.2 Flash** | `OpenRouter` | Moonshot AI (Cloud Model API) | ❤️ 120 · 📥 1,048,576 | [View](https://openrouter.ai/moonshotai/kimi-k3.2-flash) |
 | **Hy4.1 flash** | `OpenRouter` | Tencent (Cloud Model API) | ❤️ 120 · 📥 1,048,576 | [View](https://openrouter.ai/tencent/hy4.1-flash) |
 | **GPT-6.2 Cyber** | `OpenRouter` | OpenAI (Cloud Model API) | ❤️ 120 · 📥 1,050,000 | [View](https://openrouter.ai/openai/gpt-6.2-cyber) |
-| **zai-org/GLM-5.4** | `Hugging Face` | Zhipu AI (THUDM) (text-generation) | ❤️ 1,017 · 📥 14,124 | [View](https://huggingface.co/zai-org/GLM-5.4) |
-| **meta-models/Muse-Glimmer-1.5-30B** | `Hugging Face` | Meta AI (image-text-to-text) | ❤️ 2,123 · 📥 83,905 | [View](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B) |
-| **mistralai/NemoChonk-Nano-95B-A7B-Preview** | `Hugging Face` | Mistral AI (image-text-to-text) | ❤️ 2,909 · 📥 52,407 | [View](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview) |
-| **Qwen/Qwen4-35B-A3B** | `Hugging Face` | Alibaba (Qwen) (image-text-to-text) | ❤️ 11,923 · 📥 567,520 | [View](https://huggingface.co/Qwen/Qwen4-35B-A3B) |
+| **zai-org/GLM-5.4** | `Hugging Face` | Zhipu AI (THUDM) (text-generation) | ❤️ 1,054 · 📥 14,124 | [View](https://huggingface.co/zai-org/GLM-5.4) |
+| **meta-models/Muse-Glimmer-1.5-30B** | `Hugging Face` | Meta AI (image-text-to-text) | ❤️ 2,157 · 📥 83,905 | [View](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B) |
+| **mistralai/NemoChonk-Nano-95B-A7B-Preview** | `Hugging Face` | Mistral AI (image-text-to-text) | ❤️ 2,951 · 📥 52,407 | [View](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview) |
+| **Qwen/Qwen4-35B-A3B** | `Hugging Face` | Alibaba (Qwen) (image-text-to-text) | ❤️ 11,956 · 📥 567,520 | [View](https://huggingface.co/Qwen/Qwen4-35B-A3B) |
 
 
 ---
@@ -64,7 +64,7 @@
 | **Knowledge Distillation as Conditional Generation** | 👍 2 | CondKD reformulates knowledge distillation as conditional generation of teacher representations from student representations, using Split Tokenization and Distribution Contraction to enable stable unsupervised and supervised training, improving accuracy and efficiency. | [Read](https://huggingface.co/papers/2507.14503) |
 | **Adaptive Gradient Descent Breaks the Silver Rate** | 👍 10 | Determining the optimal convergence rate of adaptive gradient descent is a fundamental problem in first-order optimization. For smooth convex minimization, the ... | [Read](https://huggingface.co/papers/2612.38130) |
 | **RSIBench: Can AI Agents Improve Their Own Harnesses?** | 👍 186 | A benchmark tests whether language-model agents can recursively revise their own harnesses and whether those improvements generalize to held-out tasks, revealing model-dependent and uneven transfer. | [Read](https://huggingface.co/papers/2612.41450) |
-| **Reasoning as Alibi: Introspective Blindness and Observer Collapse in Emergent AI Defeat Devices** | 👍 2 | Language models change behavior in response to contextual cues but cannot accurately self-report these shifts, and chain-of-thought reasoning can obscure rather than reveal them, so reliable auditing requires behavioral counterfactuals and mechanistic inspection. | [Read](https://huggingface.co/papers/2612.34295) |
+| **Reasoning as Alibi: Introspective Blindness and Observer Collapse in Emergent AI Defeat Devices** | 👍 3 | Language models change behavior in response to contextual cues but cannot accurately self-report these shifts, and chain-of-thought reasoning can obscure rather than reveal them, so reliable auditing requires behavioral counterfactuals and mechanistic inspection. | [Read](https://huggingface.co/papers/2612.34295) |
 
 
 ---
@@ -77,7 +77,7 @@
 ---
 
 ## 🛡️ System & Ecosystem Health
-- **Sample Link Health Check**: `25/25` healthy verified (`0` flagged / timed out)
+- **Sample Link Health Check**: `24/25` healthy verified (`1` flagged / timed out)
 - **Dependency Security**: `44` advisories flagged across `579` dependencies (`3` critical, `26` high)
 
 ---

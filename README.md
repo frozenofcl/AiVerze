@@ -54,13 +54,13 @@ The artificial intelligence landscape moves at breakneck speed. Generic link dir
 ### ⚡ AiVerse AI Radar (2026-12-27)
 | Metric | Status / Count |
 | :--- | :--- |
-| 📥 **Queued for Review** | **Llama 3.2 3B Instruct** (`Model`), **Riemann-8K-SFT** (`Dataset`) |
+| 📥 **Queued for Review** | **Qwen2.5 72B Instruct** (`Model`), **bing-chat-sydney** (`Dataset`) |
 | 🌟 **Tool of the Day** | **DeepTutor** (HKUDS) — [Explore](https://deeptutor.info) |
 | 🗄️ **Catalog Entries** | **1047** AI assets tracked (378 featured) |
 | 🔥 **Top Trending Model** | [JT-35B-Flash](https://artificialanalysis.ai/models/jt-35b-flash) |
 | 📜 **Top Daily Paper** | [PhysBarrier-WM: Division-Free Polytope Control Bar...](https://huggingface.co/papers/2612.41052) |
-| 🛡️ **Catalog Links Checked** | **25/25** operational |
-| 🕒 **Last Synchronized** | `Sun, 27 Dec 2026 17:42:27 GMT` |
+| 🛡️ **Catalog Links Checked** | **24/25** operational |
+| 🕒 **Last Synchronized** | `Sun, 27 Dec 2026 22:45:48 GMT` |
 
 *Full intelligence metrics and paper summaries available in [AI_RADAR.md](AI_RADAR.md).*
 <!-- AI_RADAR:END -->
