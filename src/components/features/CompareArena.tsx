@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import type { Entry, EntryRatingSummary } from "../../types";
 import { useAuth } from "../AuthContext";
-import { EcosystemLogo } from "../EcosystemLogo";
+import { EntryLogo } from "../EcosystemLogo";
 import { 
   Lock, 
   ArrowLeftRight, 
@@ -85,24 +85,24 @@ export const CompareArena: React.FC<CompareArenaProps> = ({
   return (
     <div
       id="arena"
-      className="relative rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#0c0d11] text-neutral-900 dark:text-neutral-100 transition-all scroll-mt-24 overflow-hidden shadow-xs"
+      className="relative rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#121212] text-neutral-900 dark:text-neutral-100 transition-all scroll-mt-24 overflow-hidden shadow-xs"
     >
       {/* ── Lock overlay if not logged in ── */}
       {!user && (
-        <div className="absolute inset-0 z-20 flex flex-col items-center justify-center p-6 text-center backdrop-blur-md bg-white/95 dark:bg-[#090a0e]/95 text-neutral-900 dark:text-white rounded-2xl transition-colors">
+        <div className="absolute inset-0 z-20 flex flex-col items-center justify-center p-6 text-center backdrop-blur-md bg-white/95 dark:bg-[#0a0a0a]/95 text-neutral-900 dark:text-white rounded-2xl transition-colors">
           <div className="w-12 h-12 rounded-2xl flex items-center justify-center mb-3.5 shadow-sm bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
             <Lock size={22} />
           </div>
           <h3 className="text-lg sm:text-xl font-bold mb-1.5 tracking-tight text-neutral-900 dark:text-white">
-            Model Comparison Arena
+            Model Compare models
           </h3>
           <p className="text-xs sm:text-sm mb-6 max-w-md leading-relaxed mx-auto text-neutral-600 dark:text-neutral-300">
-            Sign in to compare detailed architectures, benchmark scores, licensing terms, and operational trade-offs side-by-side.
+            Sign in to compare model features, test scores and licenses.
           </p>
           <div className="flex items-center gap-3">
             <button 
               onClick={() => openAuthModal("signin")}
-              className="px-5 py-2.5 rounded-xl text-xs font-semibold border border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#121319] text-neutral-800 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-white/[0.06] transition-colors cursor-pointer"
+              className="px-5 py-2.5 rounded-xl text-xs font-semibold border border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#191919] text-neutral-800 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-white/[0.06] transition-colors cursor-pointer"
             >
               Sign In
             </button>
@@ -144,7 +144,7 @@ export const CompareArena: React.FC<CompareArenaProps> = ({
               Side-by-Side Model Comparator
             </h3>
             <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
-              Compare architectural specifications, licensing compliance, and benchmark metrics across models
+              Compare model features, licenses and test scores side by side
             </p>
           </div>
 
@@ -162,7 +162,7 @@ export const CompareArena: React.FC<CompareArenaProps> = ({
                   setCompareToolA(targetA); 
                   setCompareToolB(targetB); 
                 }}
-                className="px-3 py-1 rounded-full text-xs font-medium border border-neutral-200 dark:border-white/[0.08] bg-neutral-50 dark:bg-[#121319] text-neutral-600 dark:text-neutral-300 hover:border-indigo-500/40 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors cursor-pointer shrink-0 whitespace-nowrap"
+                className="px-3 py-1 rounded-full text-xs font-medium border border-neutral-200 dark:border-white/[0.08] bg-neutral-50 dark:bg-[#191919] text-neutral-600 dark:text-neutral-300 hover:border-indigo-500/40 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors cursor-pointer shrink-0 whitespace-nowrap"
               >
                 {match.label}
               </button>
@@ -180,10 +180,10 @@ export const CompareArena: React.FC<CompareArenaProps> = ({
             <button
               type="button"
               onClick={() => { setOpenA(!openA); setOpenB(false); }}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#121319] text-xs font-semibold text-neutral-900 dark:text-white text-left focus:outline-none focus:border-indigo-500 flex items-center justify-between transition-colors shadow-xs cursor-pointer"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#191919] text-xs font-semibold text-neutral-900 dark:text-white text-left focus:outline-none focus:border-indigo-500 flex items-center justify-between transition-colors shadow-xs cursor-pointer"
             >
               <div className="flex items-center gap-2.5 truncate">
-                {entryA && <EcosystemLogo name={entryA.org || entryA.name} website={entryA.url} size={20} />}
+                {entryA && <EntryLogo entry={entryA} size={20} />}
                 <span className="truncate">{entryA?.name}</span>
                 <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-neutral-100 dark:bg-white/[0.06] text-neutral-500 dark:text-neutral-400">
                   {entryA?.type}
@@ -193,7 +193,7 @@ export const CompareArena: React.FC<CompareArenaProps> = ({
             </button>
 
             {openA && (
-              <div className="absolute left-0 right-0 top-full mt-1.5 p-2 rounded-xl border border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#0d0e12] shadow-2xl flex flex-col gap-1.5 max-h-72 z-40">
+              <div className="absolute left-0 right-0 top-full mt-1.5 p-2 rounded-xl border border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#121212] shadow-2xl flex flex-col gap-1.5 max-h-72 z-40">
                 <div className="relative">
                   <Search size={13} className="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400" />
                   <input
@@ -201,7 +201,7 @@ export const CompareArena: React.FC<CompareArenaProps> = ({
                     placeholder="Search model or framework..."
                     value={searchA}
                     onChange={(e) => setSearchA(e.target.value)}
-                    className="w-full pl-8 pr-3 py-1.5 rounded-lg border border-neutral-200 dark:border-white/[0.1] bg-neutral-50 dark:bg-[#121319] text-xs text-neutral-900 dark:text-white outline-none focus:border-indigo-500"
+                    className="w-full pl-8 pr-3 py-1.5 rounded-lg border border-neutral-200 dark:border-white/[0.1] bg-neutral-50 dark:bg-[#191919] text-xs text-neutral-900 dark:text-white outline-none focus:border-indigo-500"
                     autoFocus
                   />
                 </div>
@@ -223,7 +223,7 @@ export const CompareArena: React.FC<CompareArenaProps> = ({
                         }`}
                       >
                         <div className="flex items-center gap-2 truncate mr-2">
-                          <EcosystemLogo name={e.org || e.name} website={e.url} size={15} />
+                          <EntryLogo entry={e} size={18} />
                           <span className="truncate">{e.name}</span>
                         </div>
                         <span className="text-[9.5px] uppercase font-mono px-1.5 py-0.5 rounded bg-neutral-100 dark:bg-white/[0.06] text-neutral-500 dark:text-neutral-400 shrink-0">
@@ -244,7 +244,7 @@ export const CompareArena: React.FC<CompareArenaProps> = ({
                 setCompareToolA(compareToolB);
                 setCompareToolB(temp);
               }}
-              className="w-10 h-10 rounded-xl border border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#121319] hover:bg-indigo-50 dark:hover:bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center transition-colors shadow-xs cursor-pointer"
+              className="w-10 h-10 rounded-xl border border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#191919] hover:bg-indigo-50 dark:hover:bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center transition-colors shadow-xs cursor-pointer"
               title="Swap Models"
             >
               <ArrowLeftRight size={15} />
@@ -259,10 +259,10 @@ export const CompareArena: React.FC<CompareArenaProps> = ({
             <button
               type="button"
               onClick={() => { setOpenB(!openB); setOpenA(false); }}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#121319] text-xs font-semibold text-neutral-900 dark:text-white text-left focus:outline-none focus:border-indigo-500 flex items-center justify-between transition-colors shadow-xs cursor-pointer"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#191919] text-xs font-semibold text-neutral-900 dark:text-white text-left focus:outline-none focus:border-indigo-500 flex items-center justify-between transition-colors shadow-xs cursor-pointer"
             >
               <div className="flex items-center gap-2.5 truncate">
-                {entryB && <EcosystemLogo name={entryB.org || entryB.name} website={entryB.url} size={20} />}
+                {entryB && <EntryLogo entry={entryB} size={20} />}
                 <span className="truncate">{entryB?.name}</span>
                 <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-neutral-100 dark:bg-white/[0.06] text-neutral-500 dark:text-neutral-400">
                   {entryB?.type}
@@ -272,7 +272,7 @@ export const CompareArena: React.FC<CompareArenaProps> = ({
             </button>
 
             {openB && (
-              <div className="absolute left-0 right-0 top-full mt-1.5 p-2 rounded-xl border border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#0d0e12] shadow-2xl flex flex-col gap-1.5 max-h-72 z-40">
+              <div className="absolute left-0 right-0 top-full mt-1.5 p-2 rounded-xl border border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#121212] shadow-2xl flex flex-col gap-1.5 max-h-72 z-40">
                 <div className="relative">
                   <Search size={13} className="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400" />
                   <input
@@ -280,7 +280,7 @@ export const CompareArena: React.FC<CompareArenaProps> = ({
                     placeholder="Search model or framework..."
                     value={searchB}
                     onChange={(e) => setSearchB(e.target.value)}
-                    className="w-full pl-8 pr-3 py-1.5 rounded-lg border border-neutral-200 dark:border-white/[0.1] bg-neutral-50 dark:bg-[#121319] text-xs text-neutral-900 dark:text-white outline-none focus:border-indigo-500"
+                    className="w-full pl-8 pr-3 py-1.5 rounded-lg border border-neutral-200 dark:border-white/[0.1] bg-neutral-50 dark:bg-[#191919] text-xs text-neutral-900 dark:text-white outline-none focus:border-indigo-500"
                     autoFocus
                   />
                 </div>
@@ -302,7 +302,7 @@ export const CompareArena: React.FC<CompareArenaProps> = ({
                         }`}
                       >
                         <div className="flex items-center gap-2 truncate mr-2">
-                          <EcosystemLogo name={e.org || e.name} website={e.url} size={15} />
+                          <EntryLogo entry={e} size={18} />
                           <span className="truncate">{e.name}</span>
                         </div>
                         <span className="text-[9.5px] uppercase font-mono px-1.5 py-0.5 rounded bg-neutral-100 dark:bg-white/[0.06] text-neutral-500 dark:text-neutral-400 shrink-0">
@@ -320,9 +320,9 @@ export const CompareArena: React.FC<CompareArenaProps> = ({
         {entryA && entryB && (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6 text-left">
             {/* Card A */}
-            <div className="p-4 rounded-xl border border-neutral-200/80 dark:border-white/[0.08] bg-neutral-50/80 dark:bg-[#121319] flex items-center justify-between gap-4 transition-colors">
+            <div className="p-4 rounded-xl border border-neutral-200/80 dark:border-white/[0.08] bg-neutral-50/80 dark:bg-[#191919] flex items-center justify-between gap-4 transition-colors">
               <div className="flex items-center gap-3 min-w-0">
-                <EcosystemLogo name={entryA.org || entryA.name} website={entryA.url} size={36} />
+                <EntryLogo entry={entryA} size={36} />
                 <div className="min-w-0">
                   <h4 className="text-sm font-bold text-neutral-900 dark:text-white flex items-center gap-1.5 truncate">
                     <span className="truncate">{entryA.name}</span>
@@ -334,7 +334,7 @@ export const CompareArena: React.FC<CompareArenaProps> = ({
                 </div>
               </div>
               <div className="text-right shrink-0">
-                <span className="text-[10px] font-semibold px-2 py-0.5 rounded-md border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#0c0d11] text-neutral-600 dark:text-neutral-300 block mb-1 w-fit ml-auto">
+                <span className="text-[10px] font-semibold px-2 py-0.5 rounded-md border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#121212] text-neutral-600 dark:text-neutral-300 block mb-1 w-fit ml-auto">
                   {entryA.type}
                 </span>
                 {ratingA > 0 ? (
@@ -349,9 +349,9 @@ export const CompareArena: React.FC<CompareArenaProps> = ({
             </div>
 
             {/* Card B */}
-            <div className="p-4 rounded-xl border border-neutral-200/80 dark:border-white/[0.08] bg-neutral-50/80 dark:bg-[#121319] flex items-center justify-between gap-4 transition-colors">
+            <div className="p-4 rounded-xl border border-neutral-200/80 dark:border-white/[0.08] bg-neutral-50/80 dark:bg-[#191919] flex items-center justify-between gap-4 transition-colors">
               <div className="flex items-center gap-3 min-w-0">
-                <EcosystemLogo name={entryB.org || entryB.name} website={entryB.url} size={36} />
+                <EntryLogo entry={entryB} size={36} />
                 <div className="min-w-0">
                   <h4 className="text-sm font-bold text-neutral-900 dark:text-white flex items-center gap-1.5 truncate">
                     <span className="truncate">{entryB.name}</span>
@@ -363,7 +363,7 @@ export const CompareArena: React.FC<CompareArenaProps> = ({
                 </div>
               </div>
               <div className="text-right shrink-0">
-                <span className="text-[10px] font-semibold px-2 py-0.5 rounded-md border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#0c0d11] text-neutral-600 dark:text-neutral-300 block mb-1 w-fit ml-auto">
+                <span className="text-[10px] font-semibold px-2 py-0.5 rounded-md border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#121212] text-neutral-600 dark:text-neutral-300 block mb-1 w-fit ml-auto">
                   {entryB.type}
                 </span>
                 {ratingB > 0 ? (
@@ -381,7 +381,7 @@ export const CompareArena: React.FC<CompareArenaProps> = ({
 
         {/* Detailed Comparison Matrix */}
         {entryA && entryB && (
-          <div className="border border-neutral-200/80 dark:border-white/[0.08] rounded-2xl overflow-hidden shadow-xs bg-white dark:bg-[#0c0d11]">
+          <div className="border border-neutral-200/80 dark:border-white/[0.08] rounded-2xl overflow-hidden shadow-xs bg-white dark:bg-[#121212]">
             {[
               { label: "Developer Org", a: entryA.org, b: entryB.org },
               { label: "Stack Category", a: entryA.type, b: entryB.type, badge: true },
@@ -414,7 +414,7 @@ export const CompareArena: React.FC<CompareArenaProps> = ({
                   }`}
                 >
                   {/* Row Label */}
-                  <div className="p-3 md:pl-4 md:col-span-1 font-semibold border-b md:border-b-0 md:border-r border-neutral-200/70 dark:border-white/[0.06] flex items-center text-left text-[11px] bg-neutral-50 dark:bg-[#121319] text-neutral-500 dark:text-neutral-400">
+                  <div className="p-3 md:pl-4 md:col-span-1 font-semibold border-b md:border-b-0 md:border-r border-neutral-200/70 dark:border-white/[0.06] flex items-center text-left text-[11px] bg-neutral-50 dark:bg-[#191919] text-neutral-500 dark:text-neutral-400">
                     <span className="flex items-center gap-1.5">
                       {row.warning && <AlertTriangle size={12} className="text-amber-500 shrink-0" />}
                       {row.shield && <ShieldCheck size={12} className="text-indigo-600 dark:text-indigo-400 shrink-0" />}
@@ -448,7 +448,7 @@ export const CompareArena: React.FC<CompareArenaProps> = ({
                             {isCompetitorA ? entryA.name : entryB.name}:
                           </span>
                           {row.badge ? (
-                            <span className="text-[10px] font-semibold px-2 py-0.5 rounded-md border border-neutral-200/80 dark:border-white/[0.08] bg-neutral-50 dark:bg-[#121319] text-neutral-800 dark:text-neutral-200">
+                            <span className="text-[10px] font-semibold px-2 py-0.5 rounded-md border border-neutral-200/80 dark:border-white/[0.08] bg-neutral-50 dark:bg-[#191919] text-neutral-800 dark:text-neutral-200">
                               {val}
                             </span>
                           ) : (
@@ -472,7 +472,7 @@ export const CompareArena: React.FC<CompareArenaProps> = ({
             })}
 
             {/* Bottom Actions Row */}
-            <div className="grid grid-cols-1 md:grid-cols-5 border-t border-neutral-200/80 dark:border-white/[0.08] text-xs font-semibold text-center bg-neutral-50 dark:bg-[#121319]">
+            <div className="grid grid-cols-1 md:grid-cols-5 border-t border-neutral-200/80 dark:border-white/[0.08] text-xs font-semibold text-center bg-neutral-50 dark:bg-[#191919]">
               <div className="hidden md:block md:col-span-1 border-r border-neutral-200/80 dark:border-white/[0.08]" />
               <button
                 onClick={() => setSelected(entryA)}

@@ -1813,9 +1813,9 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
   ];
 
   return (
-    <div className="w-full min-h-[calc(100vh-4rem)] flex flex-col bg-neutral-50 dark:bg-[#050507] text-neutral-900 dark:text-neutral-100 text-left">
+    <div className="w-full min-h-[calc(100vh-4rem)] flex flex-col bg-neutral-50 dark:bg-[#0a0a0a] text-neutral-900 dark:text-neutral-100 text-left">
       {/* ── Top Command Header ─────────────────────────────────────────────── */}
-      <header className="sticky top-0 h-14 px-4 border-b border-neutral-200/80 dark:border-white/[0.08] bg-white/90 dark:bg-[#090a0e]/90 backdrop-blur-xl flex items-center justify-between gap-3 shrink-0 z-30">
+      <header className="sticky top-0 h-14 px-4 border-b border-neutral-200/80 dark:border-white/[0.08] bg-white/90 dark:bg-[#0a0a0a]/90 backdrop-blur-xl flex items-center justify-between gap-3 shrink-0 z-30">
         <div className="flex items-center gap-2.5 min-w-0">
           <button
             type="button"
@@ -1830,7 +1830,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
             type="button"
             onClick={onBackToHome}
             className="p-1.5 rounded-xl hover:bg-neutral-100 dark:hover:bg-white/[0.08] text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white transition-colors cursor-pointer"
-            title="Back to AiVerse"
+            title="Back to AiVerze"
           >
             <ArrowLeft size={16} />
           </button>
@@ -1840,7 +1840,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
               <ShieldCheck size={15} />
             </div>
             <span className="font-semibold text-sm tracking-tight text-neutral-900 dark:text-white truncate">
-              AiVerse Control Plane
+              AiVerze Control Plane
             </span>
             <span className="hidden sm:inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
@@ -1857,7 +1857,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
         >
           <span className="inline-flex items-center gap-2">
             <Command size={13} className="text-indigo-500" />
-            <span>Quick jump or run action...</span>
+            <span>Find a page or action…</span>
           </span>
           <kbd className="px-1.5 py-0.5 rounded bg-white dark:bg-white/10 border border-neutral-200 dark:border-white/10 font-mono text-[10px] text-neutral-500 dark:text-neutral-300">
             ⌘K
@@ -1891,7 +1891,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-500 shadow-xs cursor-pointer transition-colors"
           >
             <Plus size={14} className="stroke-[2.5px]" />
-            <span className="hidden sm:inline">Add Asset</span>
+            <span className="hidden sm:inline">Add resource</span>
           </button>
 
           <button
@@ -1911,7 +1911,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
             className="hidden lg:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-medium border border-neutral-200 dark:border-white/10 text-neutral-500 dark:text-neutral-400 hover:text-rose-600 dark:hover:text-rose-400 hover:border-rose-500/40 transition-colors cursor-pointer"
           >
             <Trash2 size={12} />
-            <span>Purge UID</span>
+            <span>Delete user by ID</span>
           </button>
         </div>
       </header>
@@ -1930,7 +1930,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
             sidebarOpen
               ? "fixed md:relative inset-y-0 left-0 w-64 z-40 md:z-10 shadow-2xl md:shadow-none"
               : "w-0 -translate-x-full overflow-hidden border-r-0"
-          } transition-all duration-200 border-r border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#090a0e] flex flex-col justify-between shrink-0 overflow-y-auto`}
+          } transition-all duration-200 border-r border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#0a0a0a] flex flex-col justify-between shrink-0 overflow-y-auto`}
         >
           <div className="py-4 px-3 space-y-5">
             {navGroups.map((group) => (

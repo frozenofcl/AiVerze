@@ -1,3 +1,4 @@
+import { EntryLogo } from "../EcosystemLogo";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowRight,
@@ -18,7 +19,7 @@ import {
 import { LEADERBOARD_MODELS, type LeaderboardModel } from "../../data/leaderboardData";
 import { getTopFrontierModels, loadRecentViewedNames, searchCatalogQuickMatches } from "../../lib/dashboard";
 import { groupEntriesByEcosystem, type EcosystemGroup } from "../../lib/ecosystems";
-import { TYPE_GLYPH, useTheme } from "../../lib/theme";
+import { useTheme } from "../../lib/theme";
 import type { Entry } from "../../types";
 import { LabLogo } from "../LabLogo";
 
@@ -119,9 +120,9 @@ export const DashboardCommandPalette: React.FC<DashboardCommandPaletteProps> = (
       {
         id: "act-compare",
         group: "actions",
-        title: "Launch Comparison Arena",
+        title: "Launch Compare models",
         subtitle: "Head-to-head specs, licenses & architecture comparison",
-        badge: "Arena",
+        badge: "Compare",
         icon: <Swords size={15} className="text-purple-500" />,
         onTrigger: () => {
           onClose();
@@ -131,7 +132,7 @@ export const DashboardCommandPalette: React.FC<DashboardCommandPaletteProps> = (
       {
         id: "act-wizard",
         group: "actions",
-        title: "Start AI Discovery Wizard",
+        title: "Start AI Tool finder",
         subtitle: "Get matched recommendations for your stack, goal & license",
         badge: "Advisor",
         icon: <Compass size={15} className="text-cyan-500" />,
@@ -156,7 +157,7 @@ export const DashboardCommandPalette: React.FC<DashboardCommandPaletteProps> = (
         id: "act-vox",
         group: "actions",
         title: "Ask Vox AI Assistant",
-        subtitle: "Chat with citation-grounded AiVerse research assistant",
+        subtitle: "Chat with citation-grounded AiVerze research assistant",
         badge: "Groq LPU",
         icon: <Zap size={15} className="text-indigo-500" />,
         onTrigger: () => {
@@ -360,7 +361,7 @@ export const DashboardCommandPalette: React.FC<DashboardCommandPaletteProps> = (
       className="fixed inset-0 z-50 flex items-start justify-center p-4 pt-[8vh] sm:pt-[12vh] bg-black/65 backdrop-blur-md animate-[fadeIn_0.15s_ease-out]"
       role="dialog"
       aria-modal="true"
-      aria-label="Global AiVerse Command Palette"
+      aria-label="Global AiVerze Command Palette"
       onClick={onClose}
     >
       <div
@@ -417,7 +418,7 @@ export const DashboardCommandPalette: React.FC<DashboardCommandPaletteProps> = (
         <div
           className={`flex items-center gap-1.5 px-4 py-2 border-b overflow-x-auto no-scrollbar ${
             isAmoled
-              ? "border-white/[0.06] bg-[#090a0e]"
+              ? "border-white/[0.06] bg-[#0a0a0a]"
               : "border-neutral-100 bg-neutral-50/70"
           }`}
         >
@@ -484,19 +485,11 @@ export const DashboardCommandPalette: React.FC<DashboardCommandPaletteProps> = (
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     {item.model ? (
-                      <div className="w-8 h-8 rounded-xl border border-neutral-200/80 dark:border-white/10 bg-white dark:bg-[#14161f] flex items-center justify-center shrink-0">
+                      <div className="w-8 h-8 rounded-xl border border-neutral-200/80 dark:border-white/10 bg-white dark:bg-[#191919] flex items-center justify-center shrink-0">
                         <LabLogo creator={item.model.creator} size={16} />
                       </div>
                     ) : item.entry ? (
-                      <span
-                        className={`w-8 h-8 rounded-xl flex items-center justify-center text-xs font-bold border shrink-0 ${
-                          isAmoled
-                            ? "bg-white/[0.05] border-white/10 text-indigo-300"
-                            : "bg-indigo-50 border-indigo-200/70 text-indigo-600"
-                        }`}
-                      >
-                        {TYPE_GLYPH[item.entry.type] ?? "◆"}
-                      </span>
+                      <EntryLogo entry={item.entry} size={28} />
                     ) : (
                       <span
                         className={`w-8 h-8 rounded-xl flex items-center justify-center border shrink-0 ${
@@ -540,7 +533,7 @@ export const DashboardCommandPalette: React.FC<DashboardCommandPaletteProps> = (
         <div
           className={`flex items-center justify-between px-4 py-2.5 border-t text-[11px] ${
             isAmoled
-              ? "border-white/[0.08] bg-[#090a0e] text-neutral-400"
+              ? "border-white/[0.08] bg-[#0a0a0a] text-neutral-400"
               : "border-neutral-200/80 bg-neutral-50 text-neutral-500"
           }`}
         >

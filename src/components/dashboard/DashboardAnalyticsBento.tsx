@@ -3,9 +3,7 @@ import {
   ArrowRight,
   BarChart3,
   Gauge,
-  PieChart,
-  Sparkles,
-  Trophy,
+
 } from "lucide-react";
 import { LEADERBOARD_MODELS, type LeaderboardModel } from "../../data/leaderboardData";
 import {
@@ -43,7 +41,7 @@ export const DashboardAnalyticsBento: React.FC<DashboardAnalyticsBentoProps> = (
   const [leftView, setLeftView] = useState<LeftViewMode>("types");
   const [hoveredKey, setHoveredKey] = useState<string | null>(null);
 
-  // Right panel: Frontier Leaderboard Pulse
+  // Right panel: Model rankings Pulse
   const [rightView, setRightView] = useState<RightViewMode>("ranked");
   const [weightsFilter, setWeightsFilter] = useState<"All" | "Open" | "Proprietary">("All");
   const [reasoningOnly, setReasoningOnly] = useState(false);
@@ -156,36 +154,35 @@ export const DashboardAnalyticsBento: React.FC<DashboardAnalyticsBentoProps> = (
     }
   };
 
+  const chartColors = isAmoled
+    ? ["#f5f5f5", "#939393", "#c4c4c4", "#555555", "#747474"]
+    : ["#171717", "#808080", "#484848", "#bcbcbc", "#999999"];
+
   return (
     <section
-      aria-label="Catalog Telemetry and Frontier Benchmark Pulse"
+      aria-label="Catalog and model rankings"
       className="grid grid-cols-1 lg:grid-cols-12 gap-5 w-full text-left"
     >
       {/* ── Left Panel (5 cols): Interactive Taxonomy / License / Task Intelligence ── */}
       <div
-        className={`lg:col-span-5 p-5 sm:p-6 rounded-2xl border flex flex-col justify-between gap-5 ${
+        className={`lg:col-span-5 p-5 sm:p-6 rounded-xl border flex flex-col justify-between gap-5 ${
           isAmoled
-            ? "bg-[#0c0d11] border-white/[0.08]"
+            ? "bg-[#121212] border-white/[0.08]"
             : "bg-white border-neutral-200/85 shadow-xs"
         }`}
       >
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3.5 border-b border-neutral-200/70 dark:border-white/[0.06]">
           <div>
-            <div className="flex items-center gap-2 mb-1">
-              <PieChart size={14} className="text-indigo-500" />
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
-                Catalog Architecture
-              </span>
-            </div>
-            <h3 className="text-base sm:text-lg font-bold tracking-tight text-neutral-900 dark:text-white">
-              Ecosystem Breakdown
+
+            <h3 className="text-base sm:text-lg font-semibold tracking-tight text-neutral-900 dark:text-white">
+              Catalog
             </h3>
           </div>
 
           <div
-            className={`inline-flex items-center p-1 rounded-xl border self-start sm:self-auto ${
+            className={`inline-flex items-center p-1 rounded-lg border self-start sm:self-auto ${
               isAmoled
-                ? "bg-[#121319] border-white/[0.08]"
+                ? "bg-[#191919] border-white/[0.08]"
                 : "bg-neutral-100 border-neutral-200/80"
             }`}
           >
@@ -206,8 +203,8 @@ export const DashboardAnalyticsBento: React.FC<DashboardAnalyticsBentoProps> = (
                 className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-all cursor-pointer ${
                   leftView === item.id
                     ? isAmoled
-                      ? "bg-indigo-500/20 text-indigo-300 border border-indigo-500/30"
-                      : "bg-white text-indigo-600 shadow-2xs"
+                      ? "bg-white/10 text-white"
+                      : "bg-white text-neutral-950 shadow-2xs"
                     : "text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white border border-transparent"
                 }`}
               >
@@ -229,16 +226,16 @@ export const DashboardAnalyticsBento: React.FC<DashboardAnalyticsBentoProps> = (
                   className="w-full text-left group cursor-pointer space-y-1.5"
                 >
                   <div className="flex items-center justify-between text-xs">
-                    <span className="font-semibold text-neutral-800 dark:text-neutral-200 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                    <span className="font-semibold text-neutral-800 dark:text-neutral-200 group-hover:underline transition-colors">
                       {t.task}
                     </span>
-                    <span className="font-mono text-[11px] tabular-nums text-neutral-500 dark:text-neutral-400">
+                    <span className="text-xs tabular-nums text-neutral-500 dark:text-neutral-400">
                       {t.count} ({t.pct}%)
                     </span>
                   </div>
                   <div className="h-2 w-full rounded-full bg-neutral-100 dark:bg-white/[0.06] overflow-hidden">
                     <div
-                      className="h-full rounded-full bg-gradient-to-r from-indigo-500 via-violet-500 to-cyan-500 group-hover:brightness-110 transition-all duration-300"
+                      className="h-full rounded-full bg-neutral-700 dark:bg-neutral-300 group-hover:brightness-110 transition-all duration-300"
                       style={{ width: `${widthPct}%` }}
                     />
                   </div>
@@ -247,7 +244,7 @@ export const DashboardAnalyticsBento: React.FC<DashboardAnalyticsBentoProps> = (
             })}
           </div>
         ) : (
-          <div className="flex flex-col sm:flex-row items-center gap-5 flex-1">
+          <div className="flex flex-col items-center justify-center gap-4 flex-1">
             {/* Interactive SVG Donut */}
             <div className="relative w-36 h-36 sm:w-40 sm:h-40 shrink-0 flex items-center justify-center">
               <svg viewBox="0 0 150 150" className="w-full h-full -rotate-90" aria-hidden="true">
@@ -260,7 +257,7 @@ export const DashboardAnalyticsBento: React.FC<DashboardAnalyticsBentoProps> = (
                   strokeWidth="16"
                   className="text-neutral-100 dark:text-white/[0.06]"
                 />
-                {activeDonutData.segments.map((seg) => {
+                {activeDonutData.segments.map((seg, index) => {
                   const isHovered = hoveredKey === seg.key;
                   const dimmed = hoveredKey !== null && !isHovered;
                   return (
@@ -270,7 +267,7 @@ export const DashboardAnalyticsBento: React.FC<DashboardAnalyticsBentoProps> = (
                       cy="75"
                       r={activeDonutData.radius}
                       fill="none"
-                      stroke={seg.stroke}
+                      stroke={chartColors[index % chartColors.length]}
                       strokeWidth={isHovered ? 20 : 16}
                       strokeDasharray={`${seg.dashLength} ${activeDonutData.circumference}`}
                       strokeDashoffset={seg.dashOffset}
@@ -289,14 +286,14 @@ export const DashboardAnalyticsBento: React.FC<DashboardAnalyticsBentoProps> = (
                   {hoveredSlice ? hoveredSlice.count : entries.length}
                 </span>
                 <span className="text-[10px] font-semibold text-neutral-500 dark:text-neutral-400 truncate max-w-[92px]">
-                  {hoveredSlice ? `${hoveredSlice.pct}% share` : "Total Assets"}
+                  {hoveredSlice ? `${hoveredSlice.pct}% share` : "Total resources"}
                 </span>
               </div>
             </div>
 
             {/* Interactive Legend */}
-            <div className="flex-1 w-full space-y-1.5">
-              {activeDonutData.segments.map((seg) => {
+            <div className="w-full space-y-1">
+              {activeDonutData.segments.map((seg, index) => {
                 const isHovered = hoveredKey === seg.key;
                 return (
                   <button
@@ -305,7 +302,7 @@ export const DashboardAnalyticsBento: React.FC<DashboardAnalyticsBentoProps> = (
                     onMouseEnter={() => setHoveredKey(seg.key)}
                     onMouseLeave={() => setHoveredKey(null)}
                     onClick={() => seg.filterType && onFilterByType(seg.filterType)}
-                    className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs transition-colors ${
+                    className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs transition-colors ${
                       seg.filterType ? "cursor-pointer" : "cursor-default"
                     } ${
                       isHovered
@@ -318,12 +315,12 @@ export const DashboardAnalyticsBento: React.FC<DashboardAnalyticsBentoProps> = (
                     }`}
                   >
                     <div className="flex items-center gap-2 min-w-0">
-                      <span className={`w-2.5 h-2.5 rounded-full shrink-0 ${seg.dotClass}`} />
+                      <span className="size-2.5 shrink-0 rounded-full" style={{ backgroundColor: chartColors[index % chartColors.length] }} />
                       <span className="font-medium text-neutral-800 dark:text-neutral-200 truncate">
                         {seg.label}
                       </span>
                     </div>
-                    <span className="font-mono text-[11px] tabular-nums text-neutral-500 dark:text-neutral-400 shrink-0 ml-2">
+                    <span className="text-xs tabular-nums text-neutral-500 dark:text-neutral-400 shrink-0 ml-2">
                       {seg.count} ({seg.pct}%)
                     </span>
                   </button>
@@ -333,20 +330,14 @@ export const DashboardAnalyticsBento: React.FC<DashboardAnalyticsBentoProps> = (
           </div>
         )}
 
-        <div className="pt-3 border-t border-neutral-200/70 dark:border-white/[0.06] flex items-center justify-between text-[11px] text-neutral-500 dark:text-neutral-400">
-          <span>
-            {leftView === "tasks"
-              ? "Click any task bar to filter catalog"
-              : leftView === "types"
-              ? "Click any slice to open filtered directory"
-              : "License distribution across all verified entries"}
-          </span>
+        <div className="pt-3 border-t border-neutral-200/70 dark:border-white/[0.06] flex flex-wrap items-center justify-between gap-2 text-xs text-neutral-500 dark:text-neutral-400">
+
           <button
             type="button"
             onClick={() => onFilterByType("All")}
-            className="font-semibold text-indigo-600 dark:text-indigo-400 hover:underline inline-flex items-center gap-1 cursor-pointer shrink-0"
+            className="font-semibold text-neutral-900 dark:text-neutral-200 hover:underline inline-flex items-center gap-1 cursor-pointer shrink-0"
           >
-            <span>Explore</span>
+            <span>Browse catalog</span>
             <ArrowRight size={11} />
           </button>
         </div>
@@ -354,31 +345,26 @@ export const DashboardAnalyticsBento: React.FC<DashboardAnalyticsBentoProps> = (
 
       {/* ── Right Panel (7 cols): Frontier Benchmark Intelligence Pulse ── */}
       <div
-        className={`lg:col-span-7 p-5 sm:p-6 rounded-2xl border flex flex-col justify-between gap-4 ${
+        className={`lg:col-span-7 p-5 sm:p-6 rounded-xl border flex flex-col justify-between gap-4 ${
           isAmoled
-            ? "bg-[#0c0d11] border-white/[0.08]"
+            ? "bg-[#121212] border-white/[0.08]"
             : "bg-white border-neutral-200/85 shadow-xs"
         }`}
       >
-        <div className="flex flex-col 2xl:flex-row 2xl:items-center justify-between gap-3 pb-3.5 border-b border-neutral-200/70 dark:border-white/[0.06]">
+        <div className="flex flex-col justify-between gap-3 pb-3.5 border-b border-neutral-200/70 dark:border-white/[0.06]">
           <div>
-            <div className="flex items-center gap-2 mb-1">
-              <Trophy size={14} className="text-amber-500" />
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
-                Artificial Analysis Sync
-              </span>
-            </div>
-            <h3 className="text-base sm:text-lg font-bold tracking-tight text-neutral-900 dark:text-white">
-              Frontier Benchmark Pulse
+
+            <h3 className="text-base sm:text-lg font-semibold tracking-tight text-neutral-900 dark:text-white">
+              Model rankings
             </h3>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
             {/* Weights Filter */}
             <div
-              className={`inline-flex items-center p-0.5 rounded-xl border ${
+              className={`inline-flex items-center p-0.5 rounded-lg border ${
                 isAmoled
-                  ? "bg-[#121319] border-white/[0.08]"
+                  ? "bg-[#191919] border-white/[0.08]"
                   : "bg-neutral-100 border-neutral-200/80"
               }`}
             >
@@ -390,8 +376,8 @@ export const DashboardAnalyticsBento: React.FC<DashboardAnalyticsBentoProps> = (
                   className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-all cursor-pointer ${
                     weightsFilter === w
                       ? isAmoled
-                        ? "bg-indigo-500/20 text-indigo-300 border border-indigo-500/30"
-                        : "bg-white text-indigo-600 shadow-2xs"
+                        ? "bg-white/10 text-white"
+                        : "bg-white text-neutral-950 shadow-2xs"
                       : "text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white border border-transparent"
                   }`}
                 >
@@ -405,23 +391,23 @@ export const DashboardAnalyticsBento: React.FC<DashboardAnalyticsBentoProps> = (
               type="button"
               onClick={() => setReasoningOnly((r) => !r)}
               aria-pressed={reasoningOnly}
-              className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-[11px] font-semibold border transition-all cursor-pointer ${
+              className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold border transition-all cursor-pointer ${
                 reasoningOnly
-                  ? "bg-amber-500/15 text-amber-600 dark:text-amber-300 border-amber-500/35"
+                  ? "bg-neutral-200 text-black dark:bg-white/15 dark:text-white border-transparent"
                   : isAmoled
-                  ? "border-white/[0.08] bg-[#121319] text-neutral-400 hover:text-white"
+                  ? "border-white/[0.08] bg-[#191919] text-neutral-400 hover:text-white"
                   : "border-neutral-200 bg-neutral-50 text-neutral-600 hover:text-neutral-900"
               }`}
             >
-              <Sparkles size={11} />
+
               <span>Reasoning</span>
             </button>
 
             {/* View Mode Toggle: Ranked vs Scatter */}
             <div
-              className={`inline-flex items-center p-0.5 rounded-xl border ${
+              className={`inline-flex items-center p-0.5 rounded-lg border ${
                 isAmoled
-                  ? "bg-[#121319] border-white/[0.08]"
+                  ? "bg-[#191919] border-white/[0.08]"
                   : "bg-neutral-100 border-neutral-200/80"
               }`}
             >
@@ -451,79 +437,42 @@ export const DashboardAnalyticsBento: React.FC<DashboardAnalyticsBentoProps> = (
                 }`}
               >
                 <Gauge size={11} />
-                <span>Speed × IQ</span>
+                <span>Speed vs. score</span>
               </button>
             </div>
           </div>
         </div>
 
         {rightView === "ranked" ? (
-          <div className="space-y-2.5">
+            <div className="divide-y divide-neutral-200 dark:divide-white/10">
+              <div className="flex items-center gap-3 pb-2 text-xs text-neutral-500 dark:text-neutral-400">
+                <span className="flex-1">Model</span>
+                <span className="hidden sm:block">Speed</span>
+                <span className="w-10 text-right" title="Intelligence Index">Score</span>
+              </div>
+              {rankedModels.length === 0 && <p className="py-5 text-sm text-neutral-500">No models match these filters.</p>}
             {rankedModels.map((model, idx) => {
               const score = model.intelligenceIndex ?? 0;
-              const barPct = Math.max(8, Math.min(100, Math.round((score / 70) * 100)));
+
               return (
                 <button
                   key={model.id}
                   type="button"
                   onClick={() => handleOpenLeaderboardModel(model)}
-                  className={`w-full group flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-xl border text-left transition-all cursor-pointer ${
-                    isAmoled
-                      ? "bg-[#121319] border-white/[0.06] hover:border-indigo-500/35 hover:bg-[#161824]"
-                      : "bg-neutral-50/70 border-neutral-200/70 hover:bg-white hover:border-indigo-300"
-                  }`}
+                  className="group flex w-full items-center gap-3 py-3 text-left"
                 >
-                  <div className="flex items-center gap-3 min-w-0 flex-1">
-                    <span
-                      className={`w-5 text-xs font-mono font-bold tabular-nums shrink-0 ${
-                        idx === 0
-                          ? "text-amber-500"
-                          : idx === 1
-                          ? "text-neutral-400"
-                          : idx === 2
-                          ? "text-amber-700 dark:text-amber-600"
-                          : "text-neutral-400"
-                      }`}
-                    >
-                      #{idx + 1}
+                  <span className="w-4 shrink-0 text-xs tabular-nums text-neutral-500 dark:text-neutral-400">{idx + 1}</span>
+                  <LabLogo creator={model.creator} size={20} />
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-sm font-medium text-neutral-950 group-hover:underline dark:text-white">{model.releaseName}</span>
+                    <span className="block truncate text-xs text-neutral-500 dark:text-neutral-400">
+                      {model.creator} · {model.license} · {model.contextWindow} context
                     </span>
-                    <LabLogo creator={model.creator} size={18} />
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-center gap-2">
-                        <span className="text-xs sm:text-[13px] font-semibold text-neutral-900 dark:text-white truncate group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
-                          {model.releaseName}
-                        </span>
-                        <span
-                          className={`text-[9px] font-semibold px-1.5 py-0.5 rounded-full border shrink-0 ${
-                            model.license === "Open"
-                              ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20"
-                              : isAmoled
-                              ? "bg-white/[0.04] text-neutral-400 border-white/10"
-                              : "bg-white text-neutral-600 border-neutral-200"
-                          }`}
-                        >
-                          {model.license}
-                        </span>
-                      </div>
-                      <p className="text-[11px] text-neutral-500 dark:text-neutral-400 truncate">
-                        {model.creator} · {model.contextWindow} ctx ·{" "}
-                        {model.speedMedian ? `${Math.round(model.speedMedian)} tok/s` : "--"}
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* Intelligence Index Bar */}
-                  <div className="flex items-center gap-3 sm:w-48 shrink-0">
-                    <div className="flex-1 h-2 rounded-full bg-neutral-200/80 dark:bg-white/[0.07] overflow-hidden">
-                      <div
-                        className="h-full rounded-full bg-gradient-to-r from-indigo-500 via-violet-500 to-emerald-400 transition-all duration-300"
-                        style={{ width: `${barPct}%` }}
-                      />
-                    </div>
-                    <span className="w-8 text-right text-xs font-mono font-bold tabular-nums text-neutral-900 dark:text-white">
-                      {score}
-                    </span>
-                  </div>
+                  </span>
+                  {model.speedMedian != null && (
+                    <span className="hidden text-xs tabular-nums text-neutral-500 sm:block dark:text-neutral-400">{Math.round(model.speedMedian)} tok/s</span>
+                  )}
+                  <span className="w-10 text-right text-sm font-semibold tabular-nums text-neutral-950 dark:text-white" title="Intelligence Index">{score}</span>
                 </button>
               );
             })}
@@ -532,9 +481,9 @@ export const DashboardAnalyticsBento: React.FC<DashboardAnalyticsBentoProps> = (
           /* Interactive Intelligence vs Speed Scatter Plot */
           <div className="space-y-2.5">
             <div
-              className={`relative rounded-xl border p-3 ${
+              className={`relative rounded-lg border p-3 ${
                 isAmoled
-                  ? "bg-[#090a0e] border-white/[0.06]"
+                  ? "bg-[#0a0a0a] border-white/[0.06]"
                   : "bg-neutral-50/70 border-neutral-200/70"
               }`}
             >
@@ -597,7 +546,7 @@ export const DashboardAnalyticsBento: React.FC<DashboardAnalyticsBentoProps> = (
                     Math.max(1, scatterBounds.maxIntel - scatterBounds.minIntel);
                   const y = 180 - Math.max(0, Math.min(1, yNorm)) * 155;
                   const isHovered = hoveredModelId === m.id;
-                  const fill = m.license === "Open" ? "#10b981" : "#6366f1";
+                  const fill = m.license === "Open" ? (isAmoled ? "#ffffff" : "#171717") : "#737373";
 
                   return (
                     <g
@@ -619,7 +568,7 @@ export const DashboardAnalyticsBento: React.FC<DashboardAnalyticsBentoProps> = (
                         cy={y}
                         r={isHovered ? 5.5 : 4}
                         fill={fill}
-                        stroke={isAmoled ? "#090a0e" : "#ffffff"}
+                        stroke={isAmoled ? "#0a0a0a" : "#ffffff"}
                         strokeWidth="1.5"
                       />
                     </g>
@@ -652,10 +601,10 @@ export const DashboardAnalyticsBento: React.FC<DashboardAnalyticsBentoProps> = (
                   <>
                     <div className="flex items-center gap-3 text-neutral-500 dark:text-neutral-400">
                       <span className="inline-flex items-center gap-1.5">
-                        <span className="w-2 h-2 rounded-full bg-indigo-500" /> Proprietary
+                        <span className="w-2 h-2 rounded-full bg-neutral-500" /> Proprietary
                       </span>
                       <span className="inline-flex items-center gap-1.5">
-                        <span className="w-2 h-2 rounded-full bg-emerald-500" /> Open Weights
+                        <span className="w-2 h-2 rounded-full bg-neutral-900 dark:bg-white" /> Open Weights
                       </span>
                     </div>
                     <span className="text-neutral-500 dark:text-neutral-400">
@@ -668,16 +617,14 @@ export const DashboardAnalyticsBento: React.FC<DashboardAnalyticsBentoProps> = (
           </div>
         )}
 
-        <div className="pt-3 border-t border-neutral-200/70 dark:border-white/[0.06] flex items-center justify-between text-[11px] text-neutral-500 dark:text-neutral-400">
-          <span>
-            Showing {rightView === "ranked" ? rankedModels.length : scatterModels.length} frontier releases
-          </span>
+        <div className="pt-3 border-t border-neutral-200/70 dark:border-white/[0.06] flex flex-wrap items-center justify-between gap-2 text-xs text-neutral-500 dark:text-neutral-400">
+          <span>Source · Artificial Analysis</span>
           <button
             type="button"
             onClick={onOpenLeaderboard}
-            className="font-semibold text-indigo-600 dark:text-indigo-400 hover:underline inline-flex items-center gap-1 cursor-pointer"
+            className="font-semibold text-neutral-900 dark:text-neutral-200 hover:underline inline-flex items-center gap-1 cursor-pointer"
           >
-            <span>Full Benchmark Leaderboard</span>
+            <span>View all rankings</span>
             <ArrowRight size={11} />
           </button>
         </div>

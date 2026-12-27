@@ -1,3 +1,4 @@
+import { EntryLogo } from "./EcosystemLogo";
 import React, { useState, useMemo } from "react";
 import { 
   ArrowLeft, 
@@ -26,7 +27,7 @@ import {
 import { EcosystemLogo } from "./EcosystemLogo";
 import { LabLogo } from "./LabLogo";
 import { EntryCard } from "./EntryCard";
-import { useTheme, TYPE_GLYPH } from "../lib/theme";
+import { useTheme } from "../lib/theme";
 
 interface EcosystemDeepDiveProps {
   ecosystem: EcosystemGroup;
@@ -97,7 +98,7 @@ export const EcosystemDeepDive: React.FC<EcosystemDeepDiveProps> = ({
   };
 
   const typeFilterOptions = [
-    { id: "All", label: "All Assets", count: ecosystem.totalCount, icon: Sparkles },
+    { id: "All", label: "All resources", count: ecosystem.totalCount, icon: Sparkles },
     ...(ecosystem.modelsCount > 0 ? [{ id: "Model", label: "Models & Weights", count: ecosystem.modelsCount, icon: Box }] : []),
     ...(ecosystem.frameworksCount > 0 ? [{ id: "Framework", label: "Frameworks & Tooling", count: ecosystem.frameworksCount, icon: Layers }] : []),
     ...(ecosystem.datasetsCount > 0 ? [{ id: "Dataset", label: "Datasets & Corpora", count: ecosystem.datasetsCount, icon: Database }] : []),
@@ -115,7 +116,7 @@ export const EcosystemDeepDive: React.FC<EcosystemDeepDiveProps> = ({
             className="hover:text-indigo-600 dark:hover:text-indigo-400 hover:underline cursor-pointer flex items-center gap-1 transition-colors"
           >
             <ArrowLeft size={14} />
-            <span>AI Labs & Ecosystems</span>
+            <span>AI labs</span>
           </button>
           <span>/</span>
           <span className="font-semibold text-neutral-900 dark:text-white">
@@ -125,7 +126,7 @@ export const EcosystemDeepDive: React.FC<EcosystemDeepDiveProps> = ({
 
         <button
           onClick={onBack}
-          className="self-start sm:self-auto flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border border-neutral-200 dark:border-white/[0.08] bg-white dark:bg-[#121319] text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-white/[0.05] transition-all cursor-pointer shadow-2xs"
+          className="self-start sm:self-auto flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border border-neutral-200 dark:border-white/[0.08] bg-white dark:bg-[#191919] text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-white/[0.05] transition-all cursor-pointer shadow-2xs"
         >
           <ArrowLeft size={13} />
           <span>Back to All Labs</span>
@@ -135,7 +136,7 @@ export const EcosystemDeepDive: React.FC<EcosystemDeepDiveProps> = ({
       {/* Lab Banner Header */}
       <div className={`p-5 sm:p-6 rounded-2xl border transition-all ${
         isAmoled 
-          ? "bg-[#0c0d11] border-white/[0.08] shadow-[0_4px_24px_rgba(0,0,0,0.5)]" 
+          ? "bg-[#121212] border-white/[0.08] shadow-[0_4px_24px_rgba(0,0,0,0.5)]"
           : "bg-white border-neutral-200/80 shadow-xs"
       }`}>
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-5 sm:gap-6">
@@ -161,7 +162,7 @@ export const EcosystemDeepDive: React.FC<EcosystemDeepDiveProps> = ({
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1 text-xs text-indigo-600 dark:text-indigo-400 hover:underline font-medium"
                   >
-                    <span>Official Portal</span>
+                    <span>Official website</span>
                     <ExternalLink size={11} className="opacity-70" />
                   </a>
                 )}
@@ -228,41 +229,41 @@ export const EcosystemDeepDive: React.FC<EcosystemDeepDiveProps> = ({
         {/* Right: View Mode Toggle (Grid vs List) + Family Count & Collapse/Expand */}
         <div className="flex items-center justify-between lg:justify-end gap-3 shrink-0">
           {/* View Mode Toggle: Grid Cards vs Compact List */}
-          <div className="flex items-center p-0.5 rounded-xl bg-neutral-100 dark:bg-[#121319] border border-neutral-200/80 dark:border-white/[0.08]">
+          <div className="flex items-center p-0.5 rounded-xl bg-neutral-100 dark:bg-[#191919] border border-neutral-200/80 dark:border-white/[0.08]">
             <button
               onClick={() => setViewMode("grid")}
               className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                 viewMode === "grid"
-                  ? "bg-white dark:bg-[#0c0d11] text-indigo-600 dark:text-indigo-400 shadow-2xs"
+                  ? "bg-white dark:bg-[#121212] text-indigo-600 dark:text-indigo-400 shadow-2xs"
                   : "text-neutral-500 hover:text-neutral-900 dark:hover:text-white"
               }`}
               title="Show rich resource cards grid"
             >
               <LayoutGrid size={13} />
-              <span className="hidden sm:inline">Cards Grid</span>
+              <span className="hidden sm:inline">Grid</span>
             </button>
             <button
               onClick={() => setViewMode("list")}
               className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                 viewMode === "list"
-                  ? "bg-white dark:bg-[#0c0d11] text-indigo-600 dark:text-indigo-400 shadow-2xs"
+                  ? "bg-white dark:bg-[#121212] text-indigo-600 dark:text-indigo-400 shadow-2xs"
                   : "text-neutral-500 hover:text-neutral-900 dark:hover:text-white"
               }`}
               title="Show structured directory list"
             >
               <List size={13} />
-              <span className="hidden sm:inline">Directory List</span>
+              <span className="hidden sm:inline">List</span>
             </button>
           </div>
 
           <span className="text-[11px] font-medium text-neutral-500 dark:text-neutral-400 whitespace-nowrap hidden sm:inline">
-            {families.length} {families.length === 1 ? "Family" : "Families"} · {filteredEntries.length} Assets
+            {families.length} {families.length === 1 ? "Family" : "Families"} · {filteredEntries.length} resources
           </span>
 
           <button
             type="button"
             onClick={toggleAllFamilies}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border border-neutral-200 dark:border-white/[0.08] bg-white dark:bg-[#121319] text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-white/[0.05] transition-all cursor-pointer shadow-2xs"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border border-neutral-200 dark:border-white/[0.08] bg-white dark:bg-[#191919] text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-white/[0.05] transition-all cursor-pointer shadow-2xs"
             title={allExpanded ? "Collapse all model families" : "Expand all model families"}
           >
             <ChevronsUpDown size={12} className="opacity-70" />
@@ -326,7 +327,7 @@ export const EcosystemDeepDive: React.FC<EcosystemDeepDiveProps> = ({
                 key={family.id}
                 className={`rounded-2xl border transition-all duration-200 overflow-hidden ${
                   isAmoled
-                    ? "bg-[#0c0d11] border-white/[0.08] shadow-sm"
+                    ? "bg-[#121212] border-white/[0.08] shadow-sm"
                     : "bg-white border-neutral-200/80 shadow-2xs"
                 }`}
               >
@@ -337,7 +338,7 @@ export const EcosystemDeepDive: React.FC<EcosystemDeepDiveProps> = ({
                     isExpanded ? "border-neutral-100 dark:border-white/[0.06]" : "border-transparent"
                   } ${
                     isAmoled
-                      ? "hover:bg-white/[0.03] bg-[#121319]/60"
+                      ? "hover:bg-white/[0.03] bg-[#191919]/60"
                       : "hover:bg-neutral-100/70 bg-neutral-50/70"
                   }`}
                 >
@@ -398,7 +399,7 @@ export const EcosystemDeepDive: React.FC<EcosystemDeepDiveProps> = ({
                 {isExpanded && (
                   <div className="p-4 sm:p-5">
                     {viewMode === "grid" ? (
-                      /* ─── Mode A: Rich Resource Cards Grid ─── */
+                      /* ─── Mode A: Rich Resource Grid ─── */
                       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
                         {family.entries.map((entry, index) => (
                           <EntryCard
@@ -414,7 +415,7 @@ export const EcosystemDeepDive: React.FC<EcosystemDeepDiveProps> = ({
                         ))}
                       </div>
                     ) : (
-                      /* ─── Mode B: Structured Directory List Rows ─── */
+                      /* ─── Mode B: Structured List Rows ─── */
                       <div className="flex flex-col gap-2.5 w-full">
                         {family.entries.map((entry) => {
                           const entryRating = ratingSummaries[entry.name];
@@ -426,21 +427,13 @@ export const EcosystemDeepDive: React.FC<EcosystemDeepDiveProps> = ({
                               onClick={() => onSelectEntry(entry.name)}
                               className={`group relative flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 sm:px-4 sm:py-3 rounded-xl border transition-all duration-200 cursor-pointer ${
                                 isAmoled
-                                  ? "bg-[#121319] border-white/[0.08] hover:border-indigo-500/35 hover:bg-[#161822] hover:shadow-md"
+                                  ? "bg-[#191919] border-white/[0.08] hover:border-indigo-500/35 hover:bg-[#222222] hover:shadow-md"
                                   : "bg-white border-neutral-200/80 hover:border-indigo-300 hover:bg-neutral-50/80 hover:shadow-2xs"
                               }`}
                             >
                               {/* Left: Glyph + Title + Badges + Snippet */}
                               <div className="flex items-start sm:items-center gap-3.5 min-w-0 flex-1">
-                                <div
-                                  className={`w-8 h-8 rounded-xl flex items-center justify-center text-xs font-semibold shrink-0 border ${
-                                    isAmoled
-                                      ? "bg-white/[0.05] border-white/[0.08] text-indigo-300"
-                                      : "bg-indigo-50 border-indigo-200/80 text-indigo-600"
-                                  }`}
-                                >
-                                  {TYPE_GLYPH[entry.type] ?? "◆"}
-                                </div>
+                                <EntryLogo entry={entry} size={28} />
 
                                 <div className="flex flex-col min-w-0 flex-1">
                                   <div className="flex items-center gap-2 flex-wrap mb-1">
@@ -515,7 +508,7 @@ export const EcosystemDeepDive: React.FC<EcosystemDeepDiveProps> = ({
                                   </button>
 
                                   <div className="flex items-center gap-1 text-xs font-semibold text-indigo-600 dark:text-indigo-400 group-hover:translate-x-0.5 transition-transform">
-                                    <span>Inspect</span>
+                                    <span>View details</span>
                                     <ChevronRight size={13} />
                                   </div>
                                 </div>

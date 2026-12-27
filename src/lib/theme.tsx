@@ -5,7 +5,7 @@ export const ThemeContext = createContext<{
   theme: Theme;
   resolvedTheme: "amoled" | "light";
   setTheme: (t: Theme) => void;
-}>({ theme: "system", resolvedTheme: "amoled", setTheme: () => {} });
+}>({ theme: "amoled", resolvedTheme: "amoled", setTheme: () => {} });
 
 export const useTheme = () => useContext(ThemeContext);
 
@@ -14,9 +14,9 @@ type TokenMap = Record<string, string>;
 
 const darkTokens: TokenMap = {
   // Layout
-  page: "bg-[#050507] text-neutral-100",
-  surface: "bg-[#0c0d11] border border-white/[0.08]",
-  surface2: "bg-[#121319] border border-white/[0.08]",
+  page: "bg-neutral-950 text-neutral-50",
+  surface: "bg-[#121212] border border-white/[0.08]",
+  surface2: "bg-[#191919] border border-white/[0.08]",
   surfaceHover: "hover:bg-white/[0.05]",
   // Text
   textPrimary: "text-white",
@@ -27,7 +27,7 @@ const darkTokens: TokenMap = {
   border: "border-white/[0.08]",
   borderHover: "hover:border-white/20",
   // Input
-  input: "bg-[#0c0d11] border border-white/10 text-white placeholder:text-neutral-500 focus:border-indigo-500/60 focus:ring-2 focus:ring-indigo-500/15",
+  input: "bg-[#121212] border border-white/10 text-white placeholder:text-neutral-500 focus:border-indigo-500/60 focus:ring-2 focus:ring-indigo-500/15",
   // Buttons
   btnPrimary: "bg-white hover:bg-neutral-200 text-neutral-950 font-semibold",
   btnSecondary: "border border-white/10 text-neutral-300 hover:text-white hover:border-white/25 hover:bg-white/[0.05]",
@@ -36,16 +36,16 @@ const darkTokens: TokenMap = {
   pillActive: "bg-white text-neutral-950 border border-white font-semibold",
   pillInactive: "border border-white/10 text-neutral-400 hover:border-white/25 hover:text-white",
   // Card
-  card: "transition-[background-color,border-color,box-shadow,transform] duration-200 ease-out bg-[#0c0d11] border border-white/[0.08] hover:border-indigo-400/35 hover:bg-[#11131a]",
+  card: "transition-[background-color,border-color,box-shadow,transform] duration-200 ease-out bg-[#121212] border border-white/[0.08] hover:border-indigo-400/35 hover:bg-[#11131a]",
   // Modal
-  modal: "bg-[#0d0e12] border border-white/10 shadow-2xl",
+  modal: "bg-[#121212] border border-white/10 shadow-2xl",
   modalOverlay: "fixed inset-0 z-50 flex items-center justify-center p-4 md:p-6 bg-black/70 backdrop-blur-md animate-[fadeIn_0.15s_ease-out]",
   sectionLabel: "text-[10px] font-semibold uppercase tracking-widest mb-3 text-neutral-500",
   iconBg: "bg-white/[0.06] text-neutral-300",
   iconBgSolid: "bg-white/[0.09] text-white",
   pillSmall: "text-[11px] px-2 py-0.5 rounded-full bg-white/[0.06] text-neutral-300 border border-white/[0.08]",
   // Nav
-  nav: "bg-[#090a0e]/90 border-b border-white/[0.08]",
+  nav: "bg-[#0a0a0a]/90 border-b border-white/[0.08]",
   // Code
   code: "bg-neutral-950 text-neutral-200 border border-white/10",
   // Stats

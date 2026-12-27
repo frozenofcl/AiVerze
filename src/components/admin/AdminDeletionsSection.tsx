@@ -28,7 +28,7 @@ export const AdminDeletionsSection: React.FC<AdminDeletionsSectionProps> = ({
       </div>
 
       {pendingDeletionUsers.length === 0 ? (
-        <div className="flex flex-col items-center justify-center py-20 px-4 gap-3 text-center border border-dashed rounded-2xl border-neutral-200 dark:border-white/10 bg-white dark:bg-[#0c0d11]">
+        <div className="flex flex-col items-center justify-center py-20 px-4 gap-3 text-center border border-dashed rounded-2xl border-neutral-200 dark:border-white/10 bg-white dark:bg-[#121212]">
           <div className="w-12 h-12 rounded-2xl flex items-center justify-center bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
             <Check size={22} className="stroke-[2.5px]" />
           </div>
@@ -44,7 +44,7 @@ export const AdminDeletionsSection: React.FC<AdminDeletionsSectionProps> = ({
           {pendingDeletionUsers.map((profile) => (
             <div
               key={profile.userKey}
-              className="p-4 rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#0c0d11] flex flex-col md:flex-row md:items-center justify-between gap-4"
+              className="p-4 rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#121212] flex flex-col md:flex-row md:items-center justify-between gap-4"
             >
               <div className="flex items-start gap-3 min-w-0 flex-1">
                 <div className="w-10 h-10 rounded-full overflow-hidden bg-neutral-100 dark:bg-white/[0.08] border border-neutral-200 dark:border-white/10 flex items-center justify-center font-bold text-sm text-neutral-800 dark:text-white shrink-0">

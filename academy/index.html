@@ -3,14 +3,27 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>AiVerse Academy — Learn AI. Build the Future.</title>
+    <title>AiVerze Academy — Learn AI. Build the Future.</title>
     <meta
       name="description"
-      content="Explore artificial intelligence with short lessons, guided paths and hands-on experiments at AiVerse Academy."
+      content="Explore artificial intelligence with short lessons, guided paths and hands-on experiments at AiVerze Academy."
     />
     <link rel="icon" href="/academy-logo.jpg" />
+    <meta name="theme-color" content="#0a0a0a" />
+    <script>
+      let saved;
+      try { saved = localStorage.getItem("aiverse_theme"); } catch {}
+      const system = matchMedia("(prefers-color-scheme: dark)");
+      function applyTheme() {
+        const light = saved === "light" || (saved === "system" && !system.matches);
+        document.documentElement.style.colorScheme = light ? "light" : "dark";
+        document.querySelector('meta[name="theme-color"]').content = light ? "#ffffff" : "#0a0a0a";
+      }
+      applyTheme();
+      system.addEventListener("change", applyTheme);
+    </script>
   </head>
-  <body style="margin: 0; background: #fff">
+  <body>
     <div id="root"></div>
     <script type="module" src="/src/academy/main.tsx"></script>
   </body>

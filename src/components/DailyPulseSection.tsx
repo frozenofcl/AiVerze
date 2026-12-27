@@ -1,3 +1,4 @@
+import { EntryLogo } from "./EcosystemLogo";
 import React, { useEffect, useState } from "react";
 import {
   Activity,
@@ -133,10 +134,10 @@ export const DailyPulseSection: React.FC<DailyPulseSectionProps> = ({
             </span>
           </div>
           <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-neutral-900 dark:text-white">
-            Live AI Radar & Ecosystem Spotlight
+            AI updates
           </h3>
           <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-1">
-            Real-time ecosystem radar: featured tool of the day, trending models, research papers, and automated ingestion health.
+            Today’s featured tool, trending models, research papers and update status.
           </p>
         </div>
 
@@ -146,7 +147,7 @@ export const DailyPulseSection: React.FC<DailyPulseSectionProps> = ({
           aria-label="Live AI Radar Feeds"
           className={`inline-flex items-center p-1 rounded-2xl border shrink-0 overflow-x-auto no-scrollbar max-w-full ${
             isAmoled
-              ? "bg-[#0c0d11] border-white/[0.08]"
+              ? "bg-[#121212] border-white/[0.08]"
               : "bg-neutral-100 border-neutral-200/80"
           }`}
         >
@@ -188,7 +189,7 @@ export const DailyPulseSection: React.FC<DailyPulseSectionProps> = ({
         <div
           className={`p-6 md:p-8 rounded-2xl border transition-all duration-200 ${
             isAmoled
-              ? "bg-[#0c0d11] border-white/[0.08]"
+              ? "bg-[#121212] border-white/[0.08]"
               : "bg-white/95 border-neutral-200/80 shadow-xs"
           }`}
         >
@@ -231,7 +232,7 @@ export const DailyPulseSection: React.FC<DailyPulseSectionProps> = ({
               </div>
 
               <h4 className="text-2xl md:text-3xl font-bold tracking-tight text-neutral-900 dark:text-white mb-2">
-                {spotlight.name}
+                <EntryLogo entry={spotlight} size={32} /> {spotlight.name}
               </h4>
 
               <p className="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed mb-6 font-normal">
@@ -244,7 +245,7 @@ export const DailyPulseSection: React.FC<DailyPulseSectionProps> = ({
                   <div
                     className={`p-3.5 rounded-xl border flex items-start gap-3 ${
                       isAmoled
-                        ? "bg-[#121319] border-white/[0.07]"
+                        ? "bg-[#191919] border-white/[0.07]"
                         : "bg-neutral-50/80 border-neutral-200/80 shadow-xs"
                     }`}
                   >
@@ -263,7 +264,7 @@ export const DailyPulseSection: React.FC<DailyPulseSectionProps> = ({
                   <div
                     className={`p-3.5 rounded-xl border flex items-start gap-3 ${
                       isAmoled
-                        ? "bg-[#121319] border-white/[0.07]"
+                        ? "bg-[#191919] border-white/[0.07]"
                         : "bg-neutral-50/80 border-neutral-200/80 shadow-xs"
                     }`}
                   >
@@ -299,7 +300,7 @@ export const DailyPulseSection: React.FC<DailyPulseSectionProps> = ({
                   rel="noopener noreferrer"
                   className={`px-5 py-2.5 rounded-xl text-xs font-medium border transition-all flex items-center justify-center gap-2 cursor-pointer ${
                     isAmoled
-                      ? "border-white/[0.1] bg-[#121319] text-neutral-200 hover:bg-white/[0.06] hover:border-white/20"
+                      ? "border-white/[0.1] bg-[#191919] text-neutral-200 hover:bg-white/[0.06] hover:border-white/20"
                       : "border-neutral-200 bg-white text-neutral-800 hover:bg-neutral-100"
                   }`}
                 >
@@ -323,7 +324,7 @@ export const DailyPulseSection: React.FC<DailyPulseSectionProps> = ({
                 rel="noopener noreferrer"
                 className={`group p-5 rounded-2xl border transition-all duration-200 flex flex-col justify-between cursor-pointer ${
                   isAmoled
-                    ? "bg-[#0c0d11] border-white/[0.08] hover:border-indigo-500/35 hover:bg-[#101218]"
+                    ? "bg-[#121212] border-white/[0.08] hover:border-indigo-500/35 hover:bg-[#121212]"
                     : "bg-white border-neutral-200/80 hover:border-indigo-300 shadow-2xs hover:shadow-xs"
                 } hover:-translate-y-0.5`}
               >
@@ -366,7 +367,7 @@ export const DailyPulseSection: React.FC<DailyPulseSectionProps> = ({
           ) : (
             <div
               className={`col-span-full p-8 text-center rounded-2xl border ${
-                isAmoled ? "bg-[#0c0d11] border-white/[0.08]" : "bg-neutral-50/70 border-neutral-200/80"
+                isAmoled ? "bg-[#121212] border-white/[0.08]" : "bg-neutral-50/70 border-neutral-200/80"
               } text-neutral-400`}
             >
               Daily models feed updating. Check back shortly.
@@ -387,7 +388,7 @@ export const DailyPulseSection: React.FC<DailyPulseSectionProps> = ({
                 rel="noopener noreferrer"
                 className={`group p-5 rounded-2xl border transition-all duration-200 flex flex-col justify-between cursor-pointer ${
                   isAmoled
-                    ? "bg-[#0c0d11] border-white/[0.08] hover:border-indigo-500/35 hover:bg-[#101218]"
+                    ? "bg-[#121212] border-white/[0.08] hover:border-indigo-500/35 hover:bg-[#121212]"
                     : "bg-white border-neutral-200/80 hover:border-indigo-300 shadow-2xs hover:shadow-xs"
                 } hover:-translate-y-0.5`}
               >
@@ -422,7 +423,7 @@ export const DailyPulseSection: React.FC<DailyPulseSectionProps> = ({
           ) : (
             <div
               className={`col-span-full p-8 text-center rounded-2xl border ${
-                isAmoled ? "bg-[#0c0d11] border-white/[0.08]" : "bg-neutral-50/70 border-neutral-200/80"
+                isAmoled ? "bg-[#121212] border-white/[0.08]" : "bg-neutral-50/70 border-neutral-200/80"
               } text-neutral-400`}
             >
               Daily papers feed updating. Check back shortly.
@@ -438,7 +439,7 @@ export const DailyPulseSection: React.FC<DailyPulseSectionProps> = ({
           <div
             className={`lg:col-span-8 p-5 rounded-2xl border space-y-4 ${
               isAmoled
-                ? "bg-[#0c0d11] border-white/[0.08]"
+                ? "bg-[#121212] border-white/[0.08]"
                 : "bg-white border-neutral-200/85 shadow-xs"
             }`}
           >
@@ -471,7 +472,7 @@ export const DailyPulseSection: React.FC<DailyPulseSectionProps> = ({
                     rel="noopener noreferrer"
                     className={`group p-3.5 rounded-xl border transition-all flex flex-col justify-between gap-2 ${
                       isAmoled
-                        ? "bg-[#121319] border-white/[0.07] hover:border-indigo-500/35"
+                        ? "bg-[#191919] border-white/[0.07] hover:border-indigo-500/35"
                         : "bg-neutral-50/70 border-neutral-200/80 hover:bg-white hover:border-indigo-300"
                     }`}
                   >
@@ -485,7 +486,7 @@ export const DailyPulseSection: React.FC<DailyPulseSectionProps> = ({
                         </span>
                       </div>
                       <h5 className="text-xs sm:text-sm font-semibold text-neutral-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors truncate">
-                        {asset.name}
+                        <EntryLogo entry={asset} size={20} /> {asset.name}
                       </h5>
                       <p className="text-[11px] text-neutral-500 dark:text-neutral-400 line-clamp-2 leading-relaxed">
                         {decodeHtmlEntities(asset.summary)}
@@ -511,7 +512,7 @@ export const DailyPulseSection: React.FC<DailyPulseSectionProps> = ({
           <div
             className={`lg:col-span-4 p-5 rounded-2xl border flex flex-col justify-between gap-4 ${
               isAmoled
-                ? "bg-[#0c0d11] border-white/[0.08]"
+                ? "bg-[#121212] border-white/[0.08]"
                 : "bg-white border-neutral-200/85 shadow-xs"
             }`}
           >
@@ -535,7 +536,7 @@ export const DailyPulseSection: React.FC<DailyPulseSectionProps> = ({
                   <div
                     className={`p-3.5 rounded-xl border ${
                       isAmoled
-                        ? "bg-[#121319] border-white/[0.07]"
+                        ? "bg-[#191919] border-white/[0.07]"
                         : "bg-neutral-50 border-neutral-200/80"
                     }`}
                   >
@@ -577,7 +578,7 @@ export const DailyPulseSection: React.FC<DailyPulseSectionProps> = ({
                             rel="noopener noreferrer"
                             className={`flex items-center justify-between gap-2 px-3 py-2 rounded-xl border text-[11px] transition-colors ${
                               isAmoled
-                                ? "bg-[#121319] border-white/[0.06] hover:border-amber-500/35"
+                                ? "bg-[#191919] border-white/[0.06] hover:border-amber-500/35"
                                 : "bg-neutral-50 border-neutral-200/70 hover:bg-white"
                             }`}
                           >

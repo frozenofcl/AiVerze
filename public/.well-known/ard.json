@@ -2,7 +2,7 @@
   "$schema": "https://raw.githubusercontent.com/ards-project/ard-spec/main/spec/schemas/ai-catalog.schema.json",
   "specVersion": "1.0",
   "host": {
-    "displayName": "AiVerse",
+    "displayName": "AiVerze",
     "identifier": "urn:air:aiverse.frozenn.in:host:root",
     "documentationUrl": "https://aiverse.frozenn.in",
     "logoUrl": "https://aiverse.frozenn.in/icon.png"

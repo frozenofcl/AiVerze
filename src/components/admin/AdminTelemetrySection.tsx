@@ -130,7 +130,7 @@ export const AdminTelemetrySection: React.FC<AdminTelemetrySectionProps> = ({
         ].map((item) => (
           <div
             key={item.label}
-            className="p-4 rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#0c0d11] flex flex-col justify-between"
+            className="p-4 rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#121212] flex flex-col justify-between"
           >
             <p className="text-[11px] font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
               {item.label}
@@ -151,7 +151,7 @@ export const AdminTelemetrySection: React.FC<AdminTelemetrySectionProps> = ({
       {/* Bento Charts Row */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
         {/* Interactive Donut Chart: Category Distribution */}
-        <div className="lg:col-span-5 p-5 rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#0c0d11] space-y-4">
+        <div className="lg:col-span-5 p-5 rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#121212] space-y-4">
           <div className="flex items-center justify-between">
             <div>
               <h3 className="text-sm font-semibold text-neutral-900 dark:text-white">
@@ -243,12 +243,12 @@ export const AdminTelemetrySection: React.FC<AdminTelemetrySectionProps> = ({
           </div>
         </div>
 
-        {/* Top Task Domains Bar Chart */}
-        <div className="lg:col-span-7 p-5 rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#0c0d11] space-y-4">
+        {/* Top Tasks Bar Chart */}
+        <div className="lg:col-span-7 p-5 rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#121212] space-y-4">
           <div className="flex items-center justify-between">
             <div>
               <h3 className="text-sm font-semibold text-neutral-900 dark:text-white">
-                Top Task Domains
+                Top Tasks
               </h3>
               <p className="text-[11px] text-neutral-500 dark:text-neutral-400">
                 Leading functional specialties across verified catalog entries
@@ -287,7 +287,7 @@ export const AdminTelemetrySection: React.FC<AdminTelemetrySectionProps> = ({
       </div>
 
       {/* Cold Storage Snapshot Vault */}
-      <div className="p-5 rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#0c0d11] space-y-4">
+      <div className="p-5 rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#121212] space-y-4">
         <div>
           <h3 className="text-sm font-semibold text-neutral-900 dark:text-white">
             Database Snapshots & Cold Storage

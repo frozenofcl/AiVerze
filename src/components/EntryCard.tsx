@@ -1,7 +1,8 @@
+import { EntryLogo } from "./EcosystemLogo";
 import { memo } from "react";
 import { Star, ChevronRight, Bookmark, ArrowLeftRight } from "lucide-react";
 import { decodeHtmlEntities } from "../lib/dashboard";
-import { useTheme, TYPE_GLYPH } from "../lib/theme";
+import { useTheme } from "../lib/theme";
 import type { Entry, EntryRatingSummary } from "../types";
 
 interface EntryCardProps {
@@ -44,7 +45,7 @@ export const EntryCard = memo(function EntryCard({
               ? "bg-[#11131d] border-indigo-500/60 ring-1 ring-indigo-500/25 shadow-[0_12px_32px_rgba(79,70,229,0.2)]"
               : "bg-indigo-50/40 border-indigo-500 ring-1 ring-indigo-500/20 shadow-sm"
             : isAmoled
-            ? "bg-[#0c0d11] border-white/[0.08] hover:border-indigo-500/35 hover:bg-[#101218] hover:shadow-[0_6px_18px_rgba(0,0,0,0.28)]"
+            ? "bg-[#121212] border-white/[0.08] hover:border-indigo-500/35 hover:bg-[#121212] hover:shadow-[0_6px_18px_rgba(0,0,0,0.28)]"
             : "bg-white border-neutral-200/80 hover:border-indigo-300 hover:shadow-[0_12px_28px_rgba(15,23,42,0.06)]"
         }
         motion-safe:hover:-translate-y-0.5
@@ -55,13 +56,7 @@ export const EntryCard = memo(function EntryCard({
       {/* ── 1. Breadcrumb & Favicon Row ── */}
       <div className="flex items-center justify-between gap-2 mb-2.5">
         <div className="flex items-center gap-2.5 min-w-0">
-          <div className={`w-7 h-7 rounded-xl flex items-center justify-center text-xs font-semibold shrink-0 border ${
-            isAmoled
-              ? "bg-white/[0.05] border-white/[0.08] text-indigo-300"
-              : "bg-neutral-100 border-neutral-200/80 text-indigo-600"
-          }`}>
-            {TYPE_GLYPH[entry.type] ?? "◆"}
-          </div>
+          <EntryLogo entry={entry} size={28} />
           <div className="flex flex-col min-w-0">
             {onViewEcosystem && entry.org ? (
               <button
@@ -71,13 +66,13 @@ export const EntryCard = memo(function EntryCard({
                   onViewEcosystem(entry.org);
                 }}
                 className="text-xs font-medium text-neutral-900 dark:text-neutral-100 truncate leading-tight hover:text-indigo-600 dark:hover:text-indigo-400 hover:underline cursor-pointer text-left transition-colors"
-                title={`View ${entry.org} Ecosystem`}
+                title={`View ${entry.org} resources`}
               >
                 {entry.org}
               </button>
             ) : (
               <span className="text-xs font-medium text-neutral-900 dark:text-neutral-100 truncate leading-tight">
-                {entry.org || "AiVerse Resource"}
+                {entry.org || "AiVerze Resource"}
               </span>
             )}
             <span className="text-[11px] text-neutral-500 dark:text-neutral-400 font-normal truncate leading-tight">

@@ -116,13 +116,13 @@ export const TermsOfService: React.FC<TermsOfServiceProps> = ({ onBackToHome }) 
           <div className="flex items-center gap-2 text-xs text-neutral-500 dark:text-neutral-400">
             <button
               onClick={onBackToHome}
-              className="hover:text-indigo-500 dark:hover:text-indigo-400 hover:underline cursor-pointer flex items-center gap-1 transition-colors"
+              className="hover:text-black dark:hover:text-white hover:underline cursor-pointer flex items-center gap-1 transition-colors"
             >
               <ArrowLeft size={12} />
               Dashboard
             </button>
             <span className="opacity-40">/</span>
-            <span>Legal & Governance</span>
+            <span>Legal</span>
             <span className="opacity-40">/</span>
             <span className="font-semibold text-neutral-900 dark:text-white">Terms of Service</span>
           </div>
@@ -130,7 +130,7 @@ export const TermsOfService: React.FC<TermsOfServiceProps> = ({ onBackToHome }) 
             <h1 className="text-2xl font-bold tracking-tight text-neutral-900 dark:text-white">
               Terms of Service
             </h1>
-            <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+            <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-neutral-50 dark:bg-white/[0.035] text-neutral-900 dark:text-neutral-100 border border-neutral-200 dark:border-white/10">
               Effective May 20, 2026
             </span>
           </div>
@@ -138,7 +138,7 @@ export const TermsOfService: React.FC<TermsOfServiceProps> = ({ onBackToHome }) 
 
         <button
           onClick={onBackToHome}
-          className="shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-medium border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#121319] text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-white/[0.06] transition-all cursor-pointer shadow-xs w-fit"
+          className="shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-medium border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#191919] text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-white/[0.06] transition-all cursor-pointer shadow-xs w-fit"
         >
           <ArrowLeft size={13} />
           Back to Dashboard
@@ -148,7 +148,7 @@ export const TermsOfService: React.FC<TermsOfServiceProps> = ({ onBackToHome }) 
       <div className="flex flex-col lg:flex-row gap-8 w-full items-start">
         {/* Left Column: Table of Contents */}
         <div className="w-full lg:w-72 shrink-0 lg:sticky lg:top-20 space-y-4">
-          <div className="p-4 rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white/90 dark:bg-[#0c0d11]/90 backdrop-blur-xl shadow-xs">
+          <div className="p-4 rounded-xl border border-neutral-200/80 dark:border-white/[0.08] bg-white/90 dark:bg-[#121212]/90 backdrop-blur-xl shadow-xs">
             <p className="text-[10px] font-bold uppercase tracking-wider text-neutral-400 dark:text-neutral-500 mb-3 px-1">
               Table of Contents
             </p>
@@ -163,15 +163,15 @@ export const TermsOfService: React.FC<TermsOfServiceProps> = ({ onBackToHome }) 
                     onClick={() => scrollToSection(sect.id)}
                     className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium text-left transition-all cursor-pointer ${
                       isActive
-                        ? "bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 font-semibold border border-indigo-500/20"
+                        ? "bg-neutral-100 dark:bg-white/10 text-neutral-900 dark:text-neutral-100 font-semibold border border-neutral-200 dark:border-white/10"
                         : "text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-white/[0.04] border border-transparent"
                     }`}
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
-                      <Icon size={14} className={isActive ? "text-indigo-500 dark:text-indigo-400" : "opacity-60"} />
+                      <Icon size={14} className={isActive ? "text-neutral-900 dark:text-neutral-100" : "opacity-60"} />
                       <span className="truncate">{sect.label}</span>
                     </div>
-                    {isActive && <ChevronRight size={12} className="text-indigo-500 dark:text-indigo-400 shrink-0" />}
+                    {isActive && <ChevronRight size={12} className="text-neutral-900 dark:text-neutral-100 shrink-0" />}
                   </button>
                 );
               })}
@@ -179,9 +179,9 @@ export const TermsOfService: React.FC<TermsOfServiceProps> = ({ onBackToHome }) 
           </div>
 
           {/* Help Box */}
-          <div className="hidden lg:block p-4 rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-neutral-50/80 dark:bg-[#0c0d11]">
+          <div className="hidden lg:block p-4 rounded-xl border border-neutral-200/80 dark:border-white/[0.08] bg-neutral-50/80 dark:bg-[#121212]">
             <h4 className="text-xs font-bold text-neutral-900 dark:text-white mb-1 flex items-center gap-1.5">
-              <Sparkles size={12} className="text-indigo-500 dark:text-indigo-400" /> Have Questions?
+              <Sparkles size={12} className="text-neutral-900 dark:text-neutral-100" /> Have Questions?
             </h4>
             <p className="text-[11px] leading-relaxed text-neutral-500 dark:text-neutral-400 mb-3">
               Inspect our open-source codebase, review platform specifications, or submit questions.
@@ -191,13 +191,13 @@ export const TermsOfService: React.FC<TermsOfServiceProps> = ({ onBackToHome }) 
                 href="https://github.com/frozenofcl/AiVerse"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full py-1.5 rounded-lg text-[11px] font-semibold text-center border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#121319] text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-white/[0.05] transition-all"
+                className="w-full py-1.5 rounded-lg text-[11px] font-semibold text-center border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#191919] text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-white/[0.05] transition-all"
               >
                 GitHub Repository
               </a>
               <a
                 href="mailto:frozennheart47@gmail.com"
-                className="w-full py-1.5 rounded-lg text-[11px] font-semibold text-center border border-indigo-500/20 bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-500/15 transition-all"
+                className="w-full py-1.5 rounded-lg text-[11px] font-semibold text-center border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-white/[0.035] text-neutral-900 dark:text-neutral-100 hover:bg-neutral-100 dark:hover:bg-white/10 transition-all"
               >
                 Email Legal Team
               </a>
@@ -206,35 +206,35 @@ export const TermsOfService: React.FC<TermsOfServiceProps> = ({ onBackToHome }) 
         </div>
 
         {/* Right Column: Complete Immersive content */}
-        <div className="flex-1 min-w-0 border border-neutral-200/80 dark:border-white/[0.08] bg-white/90 dark:bg-[#0c0d11] backdrop-blur-xl rounded-2xl p-6 sm:p-10 shadow-xs space-y-12">
+        <div className="flex-1 min-w-0 border border-neutral-200/80 dark:border-white/[0.08] bg-white/90 dark:bg-[#121212] backdrop-blur-xl rounded-xl p-6 sm:p-10 shadow-xs space-y-12">
           {/* Top Notice */}
-          <div className="p-4 rounded-xl border border-emerald-500/20 bg-emerald-500/5 text-xs text-neutral-700 dark:text-neutral-300 flex items-start gap-3">
-            <Scale size={18} className="shrink-0 text-emerald-500 mt-0.5" />
+          <div className="p-4 rounded-xl border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-white/[0.035] text-xs text-neutral-700 dark:text-neutral-300 flex items-start gap-3">
+            <Scale size={18} className="shrink-0 text-neutral-900 dark:text-neutral-100 mt-0.5" />
             <span className="leading-relaxed">
-              By accessing, browsing, or contributing to the AiVerse platform, you confirm your legal agreement to these Terms. All users are expected to contribute truthfully, respect open-weights licenses, and support safe AI practices.
+              By accessing, browsing, or contributing to the AiVerze platform, you confirm your legal agreement to these Terms. All users are expected to contribute truthfully, respect open-weights licenses, and support safe AI practices.
             </span>
           </div>
 
           {/* Section 1: Acceptance & Eligibility */}
           <section id="acceptance" className="space-y-4 pt-2 first:pt-0 scroll-mt-28">
             <div className="flex items-center gap-3">
-              <div className="p-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400">
+              <div className="text-neutral-600 dark:text-neutral-400">
                 <CheckCircle2 size={18} />
               </div>
-              <h2 className={`text-xl font-black tracking-tight ${t.textPrimary}`}>
+              <h2 className={`text-xl font-semibold tracking-tight ${t.textPrimary}`}>
                 1. Acceptance of Terms & Eligibility
               </h2>
             </div>
             <p className={`text-[13px] leading-relaxed font-light ${t.textSecondary}`}>
-              These Terms of Service (&quot;Terms&quot;) constitute a legally binding agreement between you (&quot;User,&quot; &quot;Developer,&quot; or &quot;Contributor&quot;) and <strong>AiVerse</strong> (&quot;Platform,&quot; &quot;we,&quot; &quot;us,&quot; or &quot;our&quot;), accessible at <a href={typeof window !== "undefined" ? window.location.origin : "https://aiverse.frozenn.in"} className="text-emerald-400 hover:text-emerald-300 hover:underline font-semibold">{typeof window !== "undefined" ? window.location.origin : "https://aiverse.frozenn.in"}</a>.
+              These Terms of Service (&quot;Terms&quot;) constitute a legally binding agreement between you (&quot;User,&quot; &quot;Developer,&quot; or &quot;Contributor&quot;) and <strong>AiVerze</strong> (&quot;Platform,&quot; &quot;we,&quot; &quot;us,&quot; or &quot;our&quot;), accessible at <a href={typeof window !== "undefined" ? window.location.origin : "https://aiverse.frozenn.in"} className="text-neutral-900 dark:text-neutral-100 hover:text-black dark:hover:text-white underline underline-offset-4 font-medium">{typeof window !== "undefined" ? window.location.origin : "https://aiverse.frozenn.in"}</a>.
             </p>
             <p className={`text-[13px] leading-relaxed font-light ${t.textSecondary}`}>
-              By accessing our website, querying our catalog, utilizing the Discovery Wizard, or authenticating an account, you represent and warrant that:
+              By accessing our website, querying our catalog, utilizing the Tool finder, or authenticating an account, you represent and warrant that:
             </p>
             <ul className="list-disc list-inside space-y-1.5 text-[13px] font-light text-neutral-300 pl-2">
               <li>You are at least 13 years of age (or the minimum legal age in your jurisdiction required to consent to online services).</li>
               <li>You possess the legal capacity and authority to enter into these Terms on behalf of yourself or an entity.</li>
-              <li>Your use of AiVerse does not violate any local, national, or international software and cryptographic export laws.</li>
+              <li>Your use of AiVerze does not violate any local, national, or international software and cryptographic export laws.</li>
             </ul>
           </section>
 
@@ -243,15 +243,15 @@ export const TermsOfService: React.FC<TermsOfServiceProps> = ({ onBackToHome }) 
           {/* Section 2: Platform Scope & Services */}
           <section id="purpose" className="space-y-4 scroll-mt-28">
             <div className="flex items-center gap-3">
-              <div className="p-2.5 rounded-xl bg-sky-500/15 border border-sky-500/30 text-sky-400">
+              <div className="text-neutral-600 dark:text-neutral-400">
                 <FileText size={18} />
               </div>
-              <h2 className={`text-xl font-black tracking-tight ${t.textPrimary}`}>
+              <h2 className={`text-xl font-semibold tracking-tight ${t.textPrimary}`}>
                 2. Platform Scope & Artificial Intelligence Directory
               </h2>
             </div>
             <p className={`text-[13px] leading-relaxed font-light ${t.textSecondary}`}>
-              AiVerse operates as a modern open-source index, benchmark comparison engine, and educational compendium covering over 242+ artificial intelligence technologies across five primary domains:
+              AiVerze operates as a modern open-source index, benchmark comparison engine, and educational compendium covering over 242+ artificial intelligence technologies across five primary domains:
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 pt-1">
               {[
@@ -262,8 +262,8 @@ export const TermsOfService: React.FC<TermsOfServiceProps> = ({ onBackToHome }) 
                 { title: "AI Applications", desc: "Production consumer tools, autonomous developer agents, and voice/audio synthesis platforms." },
                 { title: "Daily Pulse Sync", desc: "Automated daily crawling of trending Hugging Face models, ArXiv papers, and spotlight entries." },
               ].map((item, idx) => (
-                <div key={idx} className="p-3.5 rounded-xl border border-sky-500/20 bg-sky-500/5 space-y-1">
-                  <h4 className="text-[12px] font-bold text-sky-300">{item.title}</h4>
+                <div key={idx} className="p-3.5 rounded-xl border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-white/[0.035] space-y-1">
+                  <h4 className="text-[12px] font-bold text-neutral-900 dark:text-neutral-100">{item.title}</h4>
                   <p className={`text-[11px] leading-relaxed font-light ${t.textSecondary}`}>{item.desc}</p>
                 </div>
               ))}
@@ -275,27 +275,27 @@ export const TermsOfService: React.FC<TermsOfServiceProps> = ({ onBackToHome }) 
           {/* Section 3: Accounts & Security */}
           <section id="accounts" className="space-y-4 scroll-mt-28">
             <div className="flex items-center gap-3">
-              <div className="p-2.5 rounded-xl bg-violet-500/15 border border-violet-500/30 text-violet-400">
+              <div className="text-neutral-600 dark:text-neutral-400">
                 <ShieldAlert size={18} />
               </div>
-              <h2 className={`text-xl font-black tracking-tight ${t.textPrimary}`}>
+              <h2 className={`text-xl font-semibold tracking-tight ${t.textPrimary}`}>
                 3. Accounts, Authentication & Security Responsibilities
               </h2>
             </div>
             <p className={`text-[13px] leading-relaxed font-light ${t.textSecondary}`}>
-              While the public AiVerse directory can be browsed anonymously without authentication, personalized features (such as bookmarks, custom feeds, submission auditing, and rating submissions) require user authentication.
+              While the public AiVerze directory can be browsed anonymously without authentication, personalized features (such as bookmarks, custom feeds, submission auditing, and rating submissions) require user authentication.
             </p>
             <div className="space-y-3 pt-1">
-              <div className="p-4 rounded-xl border border-violet-500/20 bg-violet-500/5 space-y-2">
-                <h4 className="text-[13px] font-bold text-violet-300">Third-Party OAuth Authentication</h4>
+              <div className="p-4 rounded-xl border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-white/[0.035] space-y-2">
+                <h4 className="text-[13px] font-bold text-neutral-900 dark:text-neutral-100">Third-Party OAuth Authentication</h4>
                 <p className={`text-[12px] leading-relaxed font-light ${t.textSecondary}`}>
                   Authentication is handled through industry-standard OAuth 2.0 via Supabase Auth (connecting GitHub and Google OAuth). We do not store raw account passwords. You are responsible for preserving access to your linked provider accounts.
                 </p>
               </div>
-              <div className="p-4 rounded-xl border border-violet-500/20 bg-violet-500/5 space-y-2">
-                <h4 className="text-[13px] font-bold text-violet-300">Suspension & Administrative Sanctions</h4>
+              <div className="p-4 rounded-xl border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-white/[0.035] space-y-2">
+                <h4 className="text-[13px] font-bold text-neutral-900 dark:text-neutral-100">Suspension & Administrative Sanctions</h4>
                 <p className={`text-[12px] leading-relaxed font-light ${t.textSecondary}`}>
-                  AiVerse administrators reserve the authority to temporarily suspend, restrict, or permanently ban accounts that repeatedly violate submission policies, engage in automated rating manipulation, or disseminate malicious links.
+                  AiVerze administrators reserve the authority to temporarily suspend, restrict, or permanently ban accounts that repeatedly violate submission policies, engage in automated rating manipulation, or disseminate malicious links.
                 </p>
               </div>
             </div>
@@ -306,20 +306,20 @@ export const TermsOfService: React.FC<TermsOfServiceProps> = ({ onBackToHome }) 
           {/* Section 4: Community Submissions */}
           <section id="contributions" className="space-y-4 scroll-mt-28">
             <div className="flex items-center gap-3">
-              <div className="p-2.5 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-400">
+              <div className="text-neutral-600 dark:text-neutral-400">
                 <AlertTriangle size={18} />
               </div>
-              <h2 className={`text-xl font-black tracking-tight ${t.textPrimary}`}>
+              <h2 className={`text-xl font-semibold tracking-tight ${t.textPrimary}`}>
                 4. Community Submissions & Content Verification
               </h2>
             </div>
             <p className={`text-[13px] leading-relaxed font-light ${t.textSecondary}`}>
-              AiVerse thrives on builder community submissions. When you submit a new model, framework, dataset, or platform to our directory:
+              AiVerze thrives on builder community submissions. When you submit a new model, framework, dataset, or platform to our directory:
             </p>
             <ul className="list-disc list-inside space-y-2 text-[13px] font-light text-neutral-300 pl-2">
               <li><strong>Accuracy Representation:</strong> You warrant that all parameter sizes, release dates, benchmark results, and organization attributions are factual to the best of your knowledge.</li>
               <li><strong>License Transparency:</strong> You must state the authentic open-source or commercial license (e.g. MIT, Apache 2.0, OpenRAIL, CC-BY-4.0). Submitting deceptive license designations is strictly prohibited.</li>
-              <li><strong>Editorial Discretion:</strong> All submissions undergo review in the Admin Queue. AiVerse reviewers reserve the unilateral right to approve, request revisions, or discard submissions that do not meet architectural standards.</li>
+              <li><strong>Editorial Discretion:</strong> All submissions undergo review in the Admin Queue. AiVerze reviewers reserve the unilateral right to approve, request revisions, or discard submissions that do not meet architectural standards.</li>
             </ul>
           </section>
 
@@ -328,10 +328,10 @@ export const TermsOfService: React.FC<TermsOfServiceProps> = ({ onBackToHome }) 
           {/* Section 5: Licensing & Model Weights */}
           <section id="licensing" className="space-y-4 scroll-mt-28">
             <div className="flex items-center gap-3">
-              <div className="p-2.5 rounded-xl bg-cyan-500/15 border border-cyan-500/30 text-cyan-400">
+              <div className="text-neutral-600 dark:text-neutral-400">
                 <Code2 size={18} />
               </div>
-              <h2 className={`text-xl font-black tracking-tight ${t.textPrimary}`}>
+              <h2 className={`text-xl font-semibold tracking-tight ${t.textPrimary}`}>
                 5. Intellectual Property & Model Weights Distribution
               </h2>
             </div>
@@ -339,16 +339,16 @@ export const TermsOfService: React.FC<TermsOfServiceProps> = ({ onBackToHome }) 
               Understanding ownership of artificial intelligence assets is paramount in our community:
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
-              <div className="p-4 rounded-xl border border-cyan-500/20 bg-cyan-500/5 space-y-2">
-                <h4 className="text-[13px] font-bold text-cyan-300">AiVerse Codebase & Platform</h4>
+              <div className="p-4 rounded-xl border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-white/[0.035] space-y-2">
+                <h4 className="text-[13px] font-bold text-neutral-900 dark:text-neutral-100">AiVerze Codebase & Platform</h4>
                 <p className={`text-[12px] leading-relaxed font-light ${t.textSecondary}`}>
-                  The AiVerse user interface, search indexing algorithms, and custom front-end components are licensed under the MIT Open Source License. You are free to inspect, fork, and study the platform on GitHub.
+                  The AiVerze user interface, search indexing algorithms, and custom front-end components are licensed under the MIT Open Source License. You are free to inspect, fork, and study the platform on GitHub.
                 </p>
               </div>
-              <div className="p-4 rounded-xl border border-cyan-500/20 bg-cyan-500/5 space-y-2">
-                <h4 className="text-[13px] font-bold text-cyan-300">Indexed Third-Party Technologies</h4>
+              <div className="p-4 rounded-xl border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-white/[0.035] space-y-2">
+                <h4 className="text-[13px] font-bold text-neutral-900 dark:text-neutral-100">Indexed Third-Party Technologies</h4>
                 <p className={`text-[12px] leading-relaxed font-light ${t.textSecondary}`}>
-                  All listed model weights, checkpoints, framework libraries, and papers remain the intellectual property of their original creators (e.g. Meta, Anthropic, DeepSeek, Mistral, Google). AiVerse does not host model weights directly.
+                  All listed model weights, checkpoints, framework libraries, and papers remain the intellectual property of their original creators (e.g. Meta, Anthropic, DeepSeek, Mistral, Google). AiVerze does not host model weights directly.
                 </p>
               </div>
             </div>
@@ -359,23 +359,23 @@ export const TermsOfService: React.FC<TermsOfServiceProps> = ({ onBackToHome }) 
           {/* Section 6: DMCA & Copyright Policy */}
           <section id="dmca" className="space-y-4 scroll-mt-28">
             <div className="flex items-center gap-3">
-              <div className="p-2.5 rounded-xl bg-fuchsia-500/15 border border-fuchsia-500/30 text-fuchsia-400">
+              <div className="text-neutral-600 dark:text-neutral-400">
                 <BookOpen size={18} />
               </div>
-              <h2 className={`text-xl font-black tracking-tight ${t.textPrimary}`}>
+              <h2 className={`text-xl font-semibold tracking-tight ${t.textPrimary}`}>
                 6. DMCA & Copyright Infringement Notice
               </h2>
             </div>
             <p className={`text-[13px] leading-relaxed font-light ${t.textSecondary}`}>
-              AiVerse complies with the Digital Millennium Copyright Act (&quot;DMCA&quot;). If you believe your copyrighted materials or trademarked brand assets are displayed in our directory in an unauthorized manner, submit a formal notice to our designated agent containing:
+              AiVerze complies with the Digital Millennium Copyright Act (&quot;DMCA&quot;). If you believe your copyrighted materials or trademarked brand assets are displayed in our directory in an unauthorized manner, submit a formal notice to our designated agent containing:
             </p>
             <ul className="list-disc list-inside space-y-1.5 text-[13px] font-light text-neutral-300 pl-2">
               <li>Identification of the copyrighted asset claimed to have been infringed.</li>
-              <li>Identification of the specific AiVerse URL or entry metadata to be modified or removed.</li>
+              <li>Identification of the specific AiVerze URL or entry metadata to be modified or removed.</li>
               <li>Your contact coordinates (full name, company affiliation, email address, physical address).</li>
               <li>A physical or electronic signature of the authorized copyright holder.</li>
             </ul>
-            <p className={`text-[12px] font-mono text-fuchsia-300 pt-1`}>
+            <p className={`text-[12px] font-mono text-neutral-900 dark:text-neutral-100 pt-1`}>
               Direct notices to: dmca@frozenn.in or frozennheart47@gmail.com
             </p>
           </section>
@@ -385,10 +385,10 @@ export const TermsOfService: React.FC<TermsOfServiceProps> = ({ onBackToHome }) 
           {/* Section 7: Acceptable Use */}
           <section id="acceptable-use" className="space-y-4 scroll-mt-28">
             <div className="flex items-center gap-3">
-              <div className="p-2.5 rounded-xl bg-orange-500/15 border border-orange-500/30 text-orange-400">
+              <div className="text-neutral-600 dark:text-neutral-400">
                 <Ban size={18} />
               </div>
-              <h2 className={`text-xl font-black tracking-tight ${t.textPrimary}`}>
+              <h2 className={`text-xl font-semibold tracking-tight ${t.textPrimary}`}>
                 7. Acceptable Use & System Integrity Guidelines
               </h2>
             </div>
@@ -402,8 +402,8 @@ export const TermsOfService: React.FC<TermsOfServiceProps> = ({ onBackToHome }) 
                 { title: "Adversarial Injection", desc: "Submitting script tags or malicious payloads into summary or architecture fields." },
                 { title: "Malware Distribution", desc: "Linking to unauthorized binaries, trojan checkpoints, or malicious repositories." },
               ].map((rule, idx) => (
-                <div key={idx} className="p-3.5 rounded-xl border border-orange-500/20 bg-orange-500/5 space-y-1">
-                  <span className="text-[12px] font-bold text-orange-400">{rule.title}</span>
+                <div key={idx} className="p-3.5 rounded-xl border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-white/[0.035] space-y-1">
+                  <span className="text-[12px] font-bold text-neutral-900 dark:text-neutral-100">{rule.title}</span>
                   <p className={`text-[11px] font-light leading-relaxed ${t.textSecondary}`}>{rule.desc}</p>
                 </div>
               ))}
@@ -415,15 +415,15 @@ export const TermsOfService: React.FC<TermsOfServiceProps> = ({ onBackToHome }) 
           {/* Section 8: Third-Party Integrations */}
           <section id="third-party" className="space-y-4 scroll-mt-28">
             <div className="flex items-center gap-3">
-              <div className="p-2.5 rounded-xl bg-teal-500/15 border border-teal-500/30 text-teal-400">
+              <div className="text-neutral-600 dark:text-neutral-400">
                 <ExternalLink size={18} />
               </div>
-              <h2 className={`text-xl font-black tracking-tight ${t.textPrimary}`}>
+              <h2 className={`text-xl font-semibold tracking-tight ${t.textPrimary}`}>
                 8. Third-Party Links & External Repositories
               </h2>
             </div>
             <p className={`text-[13px] leading-relaxed font-light ${t.textSecondary}`}>
-              AiVerse contains hyperlinks to external web assets, including Hugging Face model cards, GitHub source trees, ArXiv whitepapers, and corporate technical portals. We have no control over and assume no liability for the content, privacy policies, safety, or stability of any third-party websites or services.
+              AiVerze contains hyperlinks to external web assets, including Hugging Face model cards, GitHub source trees, ArXiv whitepapers, and corporate technical portals. We have no control over and assume no liability for the content, privacy policies, safety, or stability of any third-party websites or services.
             </p>
             <p className={`text-[13px] leading-relaxed font-light ${t.textSecondary}`}>
               Before downloading weights or executing terminal commands from external sources, always review the original repository&apos;s code and security policies.
@@ -435,15 +435,15 @@ export const TermsOfService: React.FC<TermsOfServiceProps> = ({ onBackToHome }) 
           {/* Section 9: Warranties & Liability */}
           <section id="disclaimer" className="space-y-4 scroll-mt-28">
             <div className="flex items-center gap-3">
-              <div className="p-2.5 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-400">
+              <div className="text-neutral-600 dark:text-neutral-400">
                 <Scale size={18} />
               </div>
-              <h2 className={`text-xl font-black tracking-tight ${t.textPrimary}`}>
+              <h2 className={`text-xl font-semibold tracking-tight ${t.textPrimary}`}>
                 9. Disclaimer of Warranties & Limitation of Liability
               </h2>
             </div>
-            <div className="p-4.5 rounded-2xl border border-rose-500/30 bg-rose-500/5 space-y-2.5">
-              <p className="text-[12px] font-bold uppercase tracking-wider text-rose-400">
+            <div className="p-4.5 rounded-xl border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-white/[0.035] space-y-2.5">
+              <p className="text-[12px] font-bold uppercase tracking-wider text-neutral-900 dark:text-neutral-100">
                 &quot;AS-IS&quot; AND &quot;AS-AVAILABLE&quot; PROVISION
               </p>
               <p className={`text-[12px] leading-relaxed font-light ${t.textSecondary}`}>
@@ -460,10 +460,10 @@ export const TermsOfService: React.FC<TermsOfServiceProps> = ({ onBackToHome }) 
           {/* Section 10: Modifications & Contact */}
           <section id="contact" className="space-y-4 scroll-mt-28">
             <div className="flex items-center gap-3">
-              <div className="p-2.5 rounded-xl bg-indigo-500/15 border border-indigo-500/30 text-indigo-400">
+              <div className="text-neutral-600 dark:text-neutral-400">
                 <HelpCircle size={18} />
               </div>
-              <h2 className={`text-xl font-black tracking-tight ${t.textPrimary}`}>
+              <h2 className={`text-xl font-semibold tracking-tight ${t.textPrimary}`}>
                 10. Agreement Modifications & Contact Channels
               </h2>
             </div>
@@ -478,7 +478,7 @@ export const TermsOfService: React.FC<TermsOfServiceProps> = ({ onBackToHome }) 
                 href="https://github.com/frozenofcl/AiVerse"
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold border transition-all ${t.surface2} ${t.border} text-indigo-400 hover:border-indigo-500/40 hover:bg-indigo-500/10`}
+                className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold border transition-all ${t.surface2} ${t.border} text-neutral-900 dark:text-neutral-100 hover:border-neutral-400 dark:hover:border-white/25 hover:bg-neutral-100 dark:hover:bg-white/10`}
               >
                 GitHub Project
               </a>
@@ -486,13 +486,13 @@ export const TermsOfService: React.FC<TermsOfServiceProps> = ({ onBackToHome }) 
                 href="https://github.com/frozenofcl/AiVerse/issues"
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold border transition-all ${t.surface2} ${t.border} text-amber-400 hover:border-amber-500/40 hover:bg-amber-500/10`}
+                className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold border transition-all ${t.surface2} ${t.border} text-neutral-900 dark:text-neutral-100 hover:border-neutral-400 dark:hover:border-white/25 hover:bg-neutral-100 dark:hover:bg-white/10`}
               >
                 Feedback & Issues
               </a>
               <a
                 href="mailto:frozennheart47@gmail.com"
-                className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold border transition-all ${t.surface2} ${t.border} text-sky-400 hover:border-sky-500/40 hover:bg-sky-500/10`}
+                className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold border transition-all ${t.surface2} ${t.border} text-neutral-900 dark:text-neutral-100 hover:border-neutral-400 dark:hover:border-white/25 hover:bg-neutral-100 dark:hover:bg-white/10`}
               >
                 Email: frozennheart47@gmail.com
               </a>

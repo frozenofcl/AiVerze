@@ -27,7 +27,7 @@ import {
 } from "lucide-react";
 import type { Entry } from "../../types";
 import { useAuth } from "../AuthContext";
-import { EcosystemLogo } from "../EcosystemLogo";
+import { EntryLogo } from "../EcosystemLogo";
 
 interface WizardFinderProps {
   wizardStep: number;
@@ -82,7 +82,7 @@ export const WizardFinder: React.FC<WizardFinderProps> = ({
 
   const steps = [
     { label: "Objective", step: 1 },
-    { label: "Stack Layer", step: 2 },
+    { label: "Resource type", step: 2 },
     { label: "Licensing", step: 3 },
     { label: "Matches", step: 4 },
   ];
@@ -92,7 +92,7 @@ export const WizardFinder: React.FC<WizardFinderProps> = ({
     const insights: string[] = [];
     
     // Type match
-    insights.push(`Matches target layer: ${entry.type}`);
+    insights.push(`Resource type: ${entry.type}`);
 
     // Goal match
     if (wizardCustomGoal && wizardCustomGoal.trim()) {
@@ -106,7 +106,7 @@ export const WizardFinder: React.FC<WizardFinderProps> = ({
       if (matched.length > 0) {
         insights.push(`Keyword match: ${matched.slice(0, 2).join(", ")}`);
       } else {
-        insights.push("Relevant to custom objective");
+        insights.push("Matches your keywords");
       }
     } else {
       insights.push(`Optimized for ${entry.task}`);
@@ -116,11 +116,11 @@ export const WizardFinder: React.FC<WizardFinderProps> = ({
     if (wizardCustomLicense && wizardCustomLicense.trim()) {
       insights.push(`License match: ${entry.license}`);
     } else {
-      insights.push(`Compliance verified: ${entry.license}`);
+      insights.push(`License: ${entry.license}`);
     }
 
     if (entry.popular) {
-      insights.push("Widely adopted across industry");
+      insights.push("Popular");
     }
 
     return insights.slice(0, 3);
@@ -144,11 +144,11 @@ export const WizardFinder: React.FC<WizardFinderProps> = ({
   return (
     <div
       id="wizard"
-      className="relative rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#0c0d11] text-neutral-900 dark:text-neutral-100 transition-all scroll-mt-24 overflow-hidden shadow-xs"
+      className="relative rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#121212] text-neutral-900 dark:text-neutral-100 transition-all scroll-mt-24 overflow-hidden shadow-xs"
     >
       {/* ── Lock overlay if not logged in ── */}
       {!user && (
-        <div className="absolute inset-0 z-20 flex flex-col items-center justify-center p-6 text-center backdrop-blur-md bg-white/95 dark:bg-[#090a0e]/95 text-neutral-900 dark:text-white rounded-2xl transition-colors">
+        <div className="absolute inset-0 z-20 flex flex-col items-center justify-center p-6 text-center backdrop-blur-md bg-white/95 dark:bg-[#0a0a0a]/95 text-neutral-900 dark:text-white rounded-2xl transition-colors">
           <div className="w-12 h-12 rounded-2xl flex items-center justify-center mb-3.5 shadow-sm bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
             <Lock size={22} />
           </div>
@@ -156,12 +156,12 @@ export const WizardFinder: React.FC<WizardFinderProps> = ({
             Guided AI Architecture Advisor
           </h3>
           <p className="text-xs sm:text-sm mb-6 max-w-md leading-relaxed mx-auto text-neutral-600 dark:text-neutral-300">
-            Sign in to access personalized recommendation paths matched directly to your performance goals, tech stack, and licensing policies.
+            Sign in to find AI tools that match your project and license needs.
           </p>
           <div className="flex items-center gap-3">
             <button 
               onClick={() => openAuthModal("signin")}
-              className="px-5 py-2.5 rounded-xl text-xs font-semibold border border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#121319] text-neutral-800 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-white/[0.06] transition-colors cursor-pointer"
+              className="px-5 py-2.5 rounded-xl text-xs font-semibold border border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#191919] text-neutral-800 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-white/[0.06] transition-colors cursor-pointer"
             >
               Sign In
             </button>
@@ -192,7 +192,7 @@ export const WizardFinder: React.FC<WizardFinderProps> = ({
                   Guided Model & Stack Selector
                 </h3>
                 <p className="text-[11px] text-neutral-500 dark:text-neutral-400">
-                  Interactive workload discovery calibrated for production AI systems
+                  Find AI tools for your project
                 </p>
               </div>
             </div>
@@ -274,27 +274,27 @@ export const WizardFinder: React.FC<WizardFinderProps> = ({
             <div className="max-w-2xl text-left">
               <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 border border-indigo-500/20 mb-3">
                 <Sparkles size={13} />
-                <span>Decision Intelligence</span>
+                <span>Tool finder</span>
               </div>
               <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-neutral-900 dark:text-white mb-2">
-                Find the ideal AI tools for your workload
+                What are you working on?
               </h2>
               <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed mb-5">
-                Answer 3 quick questions about your deployment objective, tech stack layer, and open-source licensing policy. Our advisory engine analyzes catalogued models and frameworks to pinpoint optimal fits.
+                Answer three questions about your goal, the type of tool you need and your preferred license. We’ll suggest matching resources.
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <div className="p-3 rounded-xl border border-neutral-200/80 dark:border-white/[0.07] bg-neutral-50/80 dark:bg-[#121319]">
-                  <p className="text-xs font-bold text-neutral-900 dark:text-white mb-0.5">1. Target Objective</p>
-                  <p className="text-[11px] text-neutral-500 dark:text-neutral-400">Agents, tuning, or API inference</p>
+                <div className="p-3 rounded-xl border border-neutral-200/80 dark:border-white/[0.07] bg-neutral-50/80 dark:bg-[#191919]">
+                  <p className="text-xs font-bold text-neutral-900 dark:text-white mb-0.5">1. Your goal</p>
+                  <p className="text-[11px] text-neutral-500 dark:text-neutral-400">What do you want to build?</p>
                 </div>
-                <div className="p-3 rounded-xl border border-neutral-200/80 dark:border-white/[0.07] bg-neutral-50/80 dark:bg-[#121319]">
-                  <p className="text-xs font-bold text-neutral-900 dark:text-white mb-0.5">2. Stack Layer</p>
-                  <p className="text-[11px] text-neutral-500 dark:text-neutral-400">Base weights, SDKs, or runtimes</p>
+                <div className="p-3 rounded-xl border border-neutral-200/80 dark:border-white/[0.07] bg-neutral-50/80 dark:bg-[#191919]">
+                  <p className="text-xs font-bold text-neutral-900 dark:text-white mb-0.5">2. Resource type</p>
+                  <p className="text-[11px] text-neutral-500 dark:text-neutral-400">Models, tools or datasets</p>
                 </div>
-                <div className="p-3 rounded-xl border border-neutral-200/80 dark:border-white/[0.07] bg-neutral-50/80 dark:bg-[#121319]">
-                  <p className="text-xs font-bold text-neutral-900 dark:text-white mb-0.5">3. Compliance</p>
-                  <p className="text-[11px] text-neutral-500 dark:text-neutral-400">Permissive Apache vs proprietary</p>
+                <div className="p-3 rounded-xl border border-neutral-200/80 dark:border-white/[0.07] bg-neutral-50/80 dark:bg-[#191919]">
+                  <p className="text-xs font-bold text-neutral-900 dark:text-white mb-0.5">3. License</p>
+                  <p className="text-[11px] text-neutral-500 dark:text-neutral-400">Which licenses work for you?</p>
                 </div>
               </div>
             </div>
@@ -304,7 +304,7 @@ export const WizardFinder: React.FC<WizardFinderProps> = ({
                 onClick={() => setWizardStep(1)}
                 className="w-full sm:w-auto px-6 py-3.5 rounded-xl font-semibold text-xs sm:text-sm bg-indigo-600 hover:bg-indigo-500 text-white shadow-sm shadow-indigo-500/20 flex items-center justify-center gap-2 transition-all cursor-pointer"
               >
-                <span>Start Guided Advisor</span>
+                <span>Get started</span>
                 <ArrowRight size={15} />
               </button>
             </div>
@@ -320,7 +320,7 @@ export const WizardFinder: React.FC<WizardFinderProps> = ({
                   Step 1 • Target Goal
                 </span>
                 <h4 className="text-base sm:text-lg font-bold text-neutral-900 dark:text-white mt-0.5">
-                  What is your primary development objective?
+                  What do you want to do?
                 </h4>
               </div>
               <button 
@@ -337,11 +337,11 @@ export const WizardFinder: React.FC<WizardFinderProps> = ({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
               {[
-                { key: "web",      icon: Globe, title: "Web Apps & Agents", desc: "Chat clients, RAG search engines, client-side reasoning layers." },
-                { key: "train",    icon: Cpu, title: "Model Fine-Tuning", desc: "Adapt foundational weights, LoRA adapters, domain pre-training." },
-                { key: "scale",    icon: Zap, title: "Scale API Serving", desc: "High-throughput vLLM runtimes, low-latency microservices." },
-                { key: "creative", icon: Palette, title: "Creative & Media", desc: "Image synthesis, voice cloning, audio transcription." },
-                { key: "other",    icon: Target, title: "Custom Workload", desc: "Enter specific research domains or custom requirements." },
+                { key: "web",      icon: Globe, title: "Web Apps & Agents", desc: "Build a chatbot or an app that searches documents." },
+                { key: "train",    icon: Cpu, title: "Model Fine-Tuning", desc: "Train an existing model on your own data." },
+                { key: "scale",    icon: Zap, title: "Run models at scale", desc: "Handle many requests and keep response times short." },
+                { key: "creative", icon: Palette, title: "Creative & Media", desc: "Generate images, copy voices or turn speech into text." },
+                { key: "other",    icon: Target, title: "Something else", desc: "Describe your project in your own words." },
               ].map((opt) => {
                 const Icon = opt.icon;
                 const isSelected = wizardGoal === opt.key;
@@ -358,7 +358,7 @@ export const WizardFinder: React.FC<WizardFinderProps> = ({
                     className={`relative text-left p-4 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between ${
                       isSelected
                         ? "border-2 border-indigo-500 bg-indigo-500/[0.08] shadow-xs"
-                        : "border-neutral-200/80 dark:border-white/[0.08] bg-neutral-50/70 dark:bg-[#121319] hover:border-indigo-400 dark:hover:border-indigo-500/40 hover:bg-white dark:hover:bg-[#161822]"
+                        : "border-neutral-200/80 dark:border-white/[0.08] bg-neutral-50/70 dark:bg-[#191919] hover:border-indigo-400 dark:hover:border-indigo-500/40 hover:bg-white dark:hover:bg-[#222222]"
                     }`}
                   >
                     <div>
@@ -391,9 +391,9 @@ export const WizardFinder: React.FC<WizardFinderProps> = ({
             </div>
 
             {wizardGoal === "other" && (
-              <div className="p-4 rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-neutral-50/80 dark:bg-[#121319] text-left animate-[fadeIn_0.15s_ease-out]">
+              <div className="p-4 rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-neutral-50/80 dark:bg-[#191919] text-left animate-[fadeIn_0.15s_ease-out]">
                 <label className="block text-xs font-semibold text-neutral-900 dark:text-white mb-2">
-                  Describe your target application or enter keywords:
+                  Describe your project or enter keywords
                 </label>
                 <div className="flex flex-col sm:flex-row gap-2.5">
                   <input
@@ -401,7 +401,7 @@ export const WizardFinder: React.FC<WizardFinderProps> = ({
                     placeholder="e.g. Graph neural networks, biomedical RAG, Rust dev tools..."
                     value={wizardCustomGoal}
                     onChange={(e) => setWizardCustomGoal(e.target.value)}
-                    className="flex-1 px-3.5 py-2.5 rounded-xl text-xs border border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#090a0e] text-neutral-900 dark:text-white focus:outline-none focus:border-indigo-500"
+                    className="flex-1 px-3.5 py-2.5 rounded-xl text-xs border border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#0a0a0a] text-neutral-900 dark:text-white focus:outline-none focus:border-indigo-500"
                     onKeyDown={(e) => {
                       if (e.key === "Enter" && wizardCustomGoal.trim()) {
                         setWizardStep(2);
@@ -426,7 +426,7 @@ export const WizardFinder: React.FC<WizardFinderProps> = ({
           </div>
         )}
 
-        {/* ── STEP 2: Stack Layer ── */}
+        {/* ── STEP 2: Resource type ── */}
         {wizardStep === 2 && (
           <div className="flex flex-col gap-6 animate-[fadeIn_0.2s_ease-out]">
             <div className="flex items-center justify-between">
@@ -435,7 +435,7 @@ export const WizardFinder: React.FC<WizardFinderProps> = ({
                   Step 2 • Architectural Component
                 </span>
                 <h4 className="text-base sm:text-lg font-bold text-neutral-900 dark:text-white mt-0.5">
-                  Which layer of the stack are you targeting?
+                  What kind of resource do you need?
                 </h4>
               </div>
               <button 
@@ -448,12 +448,12 @@ export const WizardFinder: React.FC<WizardFinderProps> = ({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
               {[
-                { key: "AI",        icon: Bot, title: "AI Assistants & Agents", desc: "Chatbots, coding assistants, agentic runtime frameworks." },
-                { key: "Model",     icon: Cpu, title: "Neural Weights & Base LLMs", desc: "Raw foundational models, vision checkpoints, embedding weights." },
-                { key: "Framework", icon: Code2, title: "ML Frameworks & Libraries", desc: "Developer SDKs, orchestration toolkits (LangChain, LlamaIndex)." },
-                { key: "Dataset",   icon: Database, title: "Curated Datasets & Evals", desc: "Training corpora, academic benchmark suites, fine-tuning pairs." },
-                { key: "Platform",  icon: Cloud, title: "Platforms & GPU Runtimes", desc: "Inference scaling engines (Groq, vLLM, Ollama, HuggingFace)." },
-                { key: "other",     icon: Sliders, title: "Cross-Stack / Any Layer", desc: "Search across all architecture categories without restriction." },
+                { key: "AI",        icon: Bot, title: "AI Assistants & Agents", desc: "Chatbots, coding assistants and AI agents." },
+                { key: "Model",     icon: Cpu, title: "AI models", desc: "Models for text, images and embeddings." },
+                { key: "Framework", icon: Code2, title: "ML Frameworks & Libraries", desc: "Tools for building AI apps, such as LangChain and LlamaIndex." },
+                { key: "Dataset",   icon: Database, title: "Datasets and tests", desc: "Data for training and testing models." },
+                { key: "Platform",  icon: Cloud, title: "Platforms for running models", desc: "Run models locally or online with tools like Ollama and vLLM." },
+                { key: "other",     icon: Sliders, title: "All categories", desc: "Show all types of resources." },
               ].map((opt) => {
                 const Icon = opt.icon;
                 const isSelected = wizardType === opt.key;
@@ -467,7 +467,7 @@ export const WizardFinder: React.FC<WizardFinderProps> = ({
                     className={`relative text-left p-4 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between ${
                       isSelected
                         ? "border-2 border-indigo-500 bg-indigo-500/[0.08] shadow-xs"
-                        : "border-neutral-200/80 dark:border-white/[0.08] bg-neutral-50/70 dark:bg-[#121319] hover:border-indigo-400 dark:hover:border-indigo-500/40 hover:bg-white dark:hover:bg-[#161822]"
+                        : "border-neutral-200/80 dark:border-white/[0.08] bg-neutral-50/70 dark:bg-[#191919] hover:border-indigo-400 dark:hover:border-indigo-500/40 hover:bg-white dark:hover:bg-[#222222]"
                     }`}
                   >
                     <div>
@@ -510,7 +510,7 @@ export const WizardFinder: React.FC<WizardFinderProps> = ({
                   Step 3 • Governance & Licensing
                 </span>
                 <h4 className="text-base sm:text-lg font-bold text-neutral-900 dark:text-white mt-0.5">
-                  What are your licensing and compliance requirements?
+                  Which licenses can you use?
                 </h4>
               </div>
               <button 
@@ -523,9 +523,9 @@ export const WizardFinder: React.FC<WizardFinderProps> = ({
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
               {[
-                { key: "permissive", icon: ShieldCheck, title: "Permissive Open-Source", desc: "Apache 2.0, MIT, or BSD licenses safe for commercial distribution with zero royalty." },
-                { key: "any",        icon: Unlock, title: "Any License / Cloud API", desc: "No restrictions. Allows proprietary APIs, commercial weight licenses, and community tiers." },
-                { key: "other",      icon: FileText, title: "Custom License Query", desc: "Specify exact license terms (e.g. GPL, Llama Community, Creative Commons)." },
+                { key: "permissive", icon: ShieldCheck, title: "Permissive Open-Source", desc: "Look for licenses such as Apache 2.0, MIT or BSD." },
+                { key: "any",        icon: Unlock, title: "Any license", desc: "Include commercial and community licenses." },
+                { key: "other",      icon: FileText, title: "Specific license", desc: "Specify exact license terms (e.g. GPL, Llama Community, Creative Commons)." },
               ].map((opt) => {
                 const Icon = opt.icon;
                 const isSelected = wizardLicense === opt.key;
@@ -542,7 +542,7 @@ export const WizardFinder: React.FC<WizardFinderProps> = ({
                     className={`relative text-left p-4 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between ${
                       isSelected
                         ? "border-2 border-indigo-500 bg-indigo-500/[0.08] shadow-xs"
-                        : "border-neutral-200/80 dark:border-white/[0.08] bg-neutral-50/70 dark:bg-[#121319] hover:border-indigo-400 dark:hover:border-indigo-500/40 hover:bg-white dark:hover:bg-[#161822]"
+                        : "border-neutral-200/80 dark:border-white/[0.08] bg-neutral-50/70 dark:bg-[#191919] hover:border-indigo-400 dark:hover:border-indigo-500/40 hover:bg-white dark:hover:bg-[#222222]"
                     }`}
                   >
                     <div>
@@ -575,7 +575,7 @@ export const WizardFinder: React.FC<WizardFinderProps> = ({
             </div>
 
             {wizardLicense === "other" && (
-              <div className="p-4 rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-neutral-50/80 dark:bg-[#121319] text-left animate-[fadeIn_0.15s_ease-out]">
+              <div className="p-4 rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-neutral-50/80 dark:bg-[#191919] text-left animate-[fadeIn_0.15s_ease-out]">
                 <label className="block text-xs font-semibold text-neutral-900 dark:text-white mb-2">
                   Enter target license keywords:
                 </label>
@@ -585,7 +585,7 @@ export const WizardFinder: React.FC<WizardFinderProps> = ({
                     placeholder="e.g. GPL-3.0, Llama 3.3 Community, Creative Commons..."
                     value={wizardCustomLicense}
                     onChange={(e) => setWizardCustomLicense(e.target.value)}
-                    className="flex-1 px-3.5 py-2.5 rounded-xl text-xs border border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#090a0e] text-neutral-900 dark:text-white focus:outline-none focus:border-indigo-500"
+                    className="flex-1 px-3.5 py-2.5 rounded-xl text-xs border border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#0a0a0a] text-neutral-900 dark:text-white focus:outline-none focus:border-indigo-500"
                     onKeyDown={(e) => {
                       if (e.key === "Enter") {
                         setWizardStep(4);
@@ -609,7 +609,7 @@ export const WizardFinder: React.FC<WizardFinderProps> = ({
         {wizardStep === 4 && (
           <div className="flex flex-col gap-6 animate-[fadeIn_0.2s_ease-out]">
             {/* Results Header Bar */}
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 p-4 rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-neutral-50/80 dark:bg-[#121319] text-left">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 p-4 rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-neutral-50/80 dark:bg-[#191919] text-left">
               <div>
                 <div className="flex items-center gap-2 mb-1">
                   <span className="w-2 h-2 rounded-full bg-indigo-500" />
@@ -622,13 +622,13 @@ export const WizardFinder: React.FC<WizardFinderProps> = ({
                 </h4>
                 <div className="flex items-center gap-2 flex-wrap mt-1 text-[11px] text-neutral-500 dark:text-neutral-400">
                   <span>Criteria:</span>
-                  <span className="px-2 py-0.5 rounded-md bg-white dark:bg-[#0c0d11] border border-neutral-200/80 dark:border-white/[0.08] font-medium">
+                  <span className="px-2 py-0.5 rounded-md bg-white dark:bg-[#121212] border border-neutral-200/80 dark:border-white/[0.08] font-medium">
                     Goal: {getGoalLabel()}
                   </span>
-                  <span className="px-2 py-0.5 rounded-md bg-white dark:bg-[#0c0d11] border border-neutral-200/80 dark:border-white/[0.08] font-medium">
+                  <span className="px-2 py-0.5 rounded-md bg-white dark:bg-[#121212] border border-neutral-200/80 dark:border-white/[0.08] font-medium">
                     Layer: {wizardType || "All"}
                   </span>
-                  <span className="px-2 py-0.5 rounded-md bg-white dark:bg-[#0c0d11] border border-neutral-200/80 dark:border-white/[0.08] font-medium">
+                  <span className="px-2 py-0.5 rounded-md bg-white dark:bg-[#121212] border border-neutral-200/80 dark:border-white/[0.08] font-medium">
                     License: {wizardLicense === "permissive" ? "Permissive OSS" : wizardLicense === "other" ? (wizardCustomLicense || "Custom") : "Any"}
                   </span>
                 </div>
@@ -643,10 +643,10 @@ export const WizardFinder: React.FC<WizardFinderProps> = ({
                   setWizardLicense(null);
                   setWizardCustomLicense("");
                 }}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#0c0d11] text-xs font-semibold text-neutral-600 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-white/[0.06] transition-colors cursor-pointer self-start sm:self-auto shrink-0 shadow-xs"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#121212] text-xs font-semibold text-neutral-600 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-white/[0.06] transition-colors cursor-pointer self-start sm:self-auto shrink-0 shadow-xs"
               >
                 <RefreshCw size={13} />
-                <span>Adjust Criteria</span>
+                <span>Change answers</span>
               </button>
             </div>
 
@@ -655,7 +655,7 @@ export const WizardFinder: React.FC<WizardFinderProps> = ({
               <div className="flex items-center justify-between mb-3.5">
                 <h5 className="text-xs font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400 flex items-center gap-1.5">
                   <Sparkles size={13} className="text-indigo-600 dark:text-indigo-400" />
-                  <span>Primary Recommendations</span>
+                  <span>Top matches</span>
                 </h5>
                 <span className="text-[11px] text-neutral-500 dark:text-neutral-400">
                   Ranked by objective compatibility
@@ -663,7 +663,7 @@ export const WizardFinder: React.FC<WizardFinderProps> = ({
               </div>
               
               {topMatches.length === 0 ? (
-                <div className="p-8 text-center border border-neutral-200/80 dark:border-white/[0.08] rounded-2xl bg-neutral-50/70 dark:bg-[#121319]">
+                <div className="p-8 text-center border border-neutral-200/80 dark:border-white/[0.08] rounded-2xl bg-neutral-50/70 dark:bg-[#191919]">
                   <p className="text-sm text-neutral-500 dark:text-neutral-400">
                     No entries match this specific criteria. Try selecting "Cross-Stack" or "Any License".
                   </p>
@@ -678,13 +678,13 @@ export const WizardFinder: React.FC<WizardFinderProps> = ({
                     return (
                       <div
                         key={idx}
-                        className="p-5 rounded-2xl flex flex-col justify-between border border-neutral-200/80 dark:border-white/[0.08] bg-neutral-50/60 dark:bg-[#121319] hover:border-indigo-400 dark:hover:border-indigo-500/40 transition-all shadow-xs"
+                        className="p-5 rounded-2xl flex flex-col justify-between border border-neutral-200/80 dark:border-white/[0.08] bg-neutral-50/60 dark:bg-[#191919] hover:border-indigo-400 dark:hover:border-indigo-500/40 transition-all shadow-xs"
                       >
                         <div>
                           {/* Card Header: Logo, Name, Match pill */}
                           <div className="flex items-start justify-between gap-3 mb-3">
                             <div className="flex items-center gap-2.5 min-w-0">
-                              <EcosystemLogo name={entry.org || entry.name} website={entry.url} size={28} />
+                              <EntryLogo entry={entry} size={28} />
                               <div className="min-w-0">
                                 <h5 className="font-bold text-sm text-neutral-900 dark:text-white truncate">
                                   {entry.name}
@@ -701,14 +701,14 @@ export const WizardFinder: React.FC<WizardFinderProps> = ({
 
                           {/* Classification badges */}
                           <div className="flex items-center gap-1.5 flex-wrap mb-3">
-                            <span className="text-[10px] font-medium px-2 py-0.5 rounded-md bg-white dark:bg-[#0c0d11] border border-neutral-200/80 dark:border-white/[0.06] text-neutral-600 dark:text-neutral-300">
+                            <span className="text-[10px] font-medium px-2 py-0.5 rounded-md bg-white dark:bg-[#121212] border border-neutral-200/80 dark:border-white/[0.06] text-neutral-600 dark:text-neutral-300">
                               {entry.type}
                             </span>
-                            <span className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-white dark:bg-[#0c0d11] border border-neutral-200/80 dark:border-white/[0.06] text-neutral-600 dark:text-neutral-300">
+                            <span className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-white dark:bg-[#121212] border border-neutral-200/80 dark:border-white/[0.06] text-neutral-600 dark:text-neutral-300">
                               {entry.license}
                             </span>
                             {entry.size && (
-                              <span className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-white dark:bg-[#0c0d11] border border-neutral-200/80 dark:border-white/[0.06] text-neutral-600 dark:text-neutral-300">
+                              <span className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-white dark:bg-[#121212] border border-neutral-200/80 dark:border-white/[0.06] text-neutral-600 dark:text-neutral-300">
                                 {entry.size}
                               </span>
                             )}
@@ -719,7 +719,7 @@ export const WizardFinder: React.FC<WizardFinderProps> = ({
                           </p>
 
                           {/* Match Insights Callout */}
-                          <div className="mb-4 p-3 rounded-xl border border-neutral-200/80 dark:border-white/[0.06] bg-white dark:bg-[#0c0d11] text-left">
+                          <div className="mb-4 p-3 rounded-xl border border-neutral-200/80 dark:border-white/[0.06] bg-white dark:bg-[#121212] text-left">
                             <p className="font-semibold text-[10px] uppercase tracking-wider text-neutral-500 dark:text-neutral-400 mb-1.5">
                               Why it matches your stack
                             </p>
@@ -741,7 +741,7 @@ export const WizardFinder: React.FC<WizardFinderProps> = ({
                             className={`p-2 rounded-lg border transition-colors cursor-pointer flex items-center justify-center shrink-0 ${
                               isB
                                 ? "border-amber-500/40 bg-amber-500/10 text-amber-600 dark:text-amber-400"
-                                : "border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#0c0d11] text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white"
+                                : "border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#121212] text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white"
                             }`}
                             title={isB ? "Remove Bookmark" : "Bookmark Entry"}
                           >
@@ -761,7 +761,7 @@ export const WizardFinder: React.FC<WizardFinderProps> = ({
                                   if (el) el.scrollIntoView({ behavior: "smooth" });
                                 }, 100);
                               }}
-                              className="px-2.5 py-1.5 rounded-lg border border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#0c0d11] text-neutral-700 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-white/[0.06] text-[11px] font-semibold transition-colors cursor-pointer flex items-center gap-1"
+                              className="px-2.5 py-1.5 rounded-lg border border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#121212] text-neutral-700 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-white/[0.06] text-[11px] font-semibold transition-colors cursor-pointer flex items-center gap-1"
                               title="Compare side-by-side"
                             >
                               <GitCompare size={12} />
@@ -772,7 +772,7 @@ export const WizardFinder: React.FC<WizardFinderProps> = ({
                               onClick={() => setSelected(entry)}
                               className="px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-semibold transition-colors shadow-sm shadow-indigo-500/20 cursor-pointer flex items-center gap-1"
                             >
-                              <span>Inspect</span>
+                              <span>View details</span>
                               <ArrowRight size={12} />
                             </button>
                           </div>
@@ -799,12 +799,12 @@ export const WizardFinder: React.FC<WizardFinderProps> = ({
                     return (
                       <div
                         key={idx + 3}
-                        className="p-3.5 rounded-xl border border-neutral-200/80 dark:border-white/[0.08] bg-neutral-50/70 dark:bg-[#121319] flex flex-col justify-between hover:border-indigo-300 dark:hover:border-indigo-500/35 transition-all"
+                        className="p-3.5 rounded-xl border border-neutral-200/80 dark:border-white/[0.08] bg-neutral-50/70 dark:bg-[#191919] flex flex-col justify-between hover:border-indigo-300 dark:hover:border-indigo-500/35 transition-all"
                       >
                         <div>
                           <div className="flex items-center justify-between gap-2 mb-2">
                             <div className="flex items-center gap-2 min-w-0">
-                              <EcosystemLogo name={entry.org || entry.name} website={entry.url} size={18} />
+                              <EntryLogo entry={entry} size={18} />
                               <h5 className="font-bold text-xs text-neutral-900 dark:text-white truncate">
                                 {entry.name}
                               </h5>

@@ -387,102 +387,102 @@ export function useAppRouter() {
  * Generates SEO meta tags, title, and description for any route.
  */
 export function getRouteSeo(route: AppRoute, entryName?: string | null) {
-  let title = "AiVerse - The Ultimate AI Tool & Model Directory";
+  let title = "AiVerze - The Ultimate AI Tool & Model Directory";
   let desc =
-    "AiVerse is a comprehensive, open-source guide to AI tools, models, datasets, and frameworks. Search, compare, and discover the best AI technologies.";
+    "AiVerze is a comprehensive, open-source guide to AI tools, models, datasets, and frameworks. Search, compare, and discover the best AI technologies.";
   let path = "/";
 
   switch (route.type) {
     case "dashboard":
-      title = "AiVerse — Universal AI Knowledge Directory & Model Ecosystem";
+      title = "AiVerze — Universal AI Knowledge Directory & Model Ecosystem";
       desc =
-        "Explore verified AI models, architectures, benchmark evaluations, licenses, and ecosystem telemetry on AiVerse.";
+        "Explore verified AI models, architectures, benchmark evaluations, licenses, and ecosystem telemetry on AiVerze.";
       path = typeof window !== "undefined" && window.location.pathname.startsWith("/dashboard") ? "/dashboard" : "/";
       break;
 
     case "entries":
       if (route.tab === "ecosystems") {
-        title = "AI Ecosystems Map & Labs Directory | AiVerse";
+        title = "AI Ecosystems Map & Labs Directory | AiVerze";
         desc = "Explore leading AI organizations, labs, and their ecosystems of models, frameworks, and datasets.";
         path = "/entries?view=ecosystems";
       } else if (route.tab === "saved") {
-        title = "Saved Bookmarks & Resources | AiVerse";
-        desc = "Your saved and bookmarked AI tools, frameworks, and models on AiVerse.";
+        title = "Saved Bookmarks & Resources | AiVerze";
+        desc = "Your saved and bookmarked AI tools, frameworks, and models on AiVerze.";
         path = "/entries?tab=saved";
       } else {
-        title = "AI Catalog Directory | AiVerse";
+        title = "AI Catalog Directory | AiVerze";
         desc = "Explore our comprehensive directory of language models, frameworks, datasets, platforms, and AI apps.";
         path = "/entries";
       }
       break;
 
     case "admin":
-      title = "Administrator Cloud Console | AiVerse";
+      title = "Administrator Cloud Console | AiVerze";
       desc = "Platform administration console for managing database catalog, cloud storage, review queues, and IAM governance.";
       path = route.section ? `/admin?section=${route.section}` : "/admin";
       break;
 
     case "features":
       if (route.subpage === "compare") {
-        title = "Comparison Arena | AiVerse Features";
+        title = "Comparison Arena | AiVerze Features";
         desc = "Compare advanced machine learning models and AI platforms side-by-side on technical specs, architecture, benchmarks, and licensing.";
         path = "/features/compare";
       } else if (route.subpage === "wizard") {
-        title = "AI Discovery Wizard | AiVerse Features";
+        title = "AI Discovery Wizard | AiVerze Features";
         desc = "Use the interactive AI Discovery Wizard to identify the best language models, frameworks, and datasets based on your tech stack.";
         path = "/features/wizard";
       } else if (route.subpage === "playground") {
-        title = "Model Playground | AiVerse Features";
+        title = "Model Playground | AiVerze Features";
         desc = "Prompt LLMs side-by-side with system constraints, custom prompts, and live comparison.";
         path = "/features/playground";
       } else {
-        title = "Features Suite | AiVerse";
+        title = "Features Suite | AiVerze";
         desc = "Explore category dashboards, system capacity metrics, spotlight highlights, values prop overlays, and all integrated capabilities.";
         path = "/features";
       }
       break;
 
     case "learn":
-      title = "Learn AI | AiVerse";
+      title = "Learn AI | AiVerze";
       desc = "Explore how ChatGPT works and train a small model with interactive lessons.";
       path = "/learn";
       break;
     case "leaderboard":
-      title = "AI Intelligence & Performance Leaderboard | AiVerse";
+      title = "AI Intelligence & Performance Leaderboard | AiVerze";
       desc = "Comprehensive AI benchmarks, intelligence index, real-world pricing ($/1M tokens), generation speed, and latency verified across global model providers.";
       path = "/leaderboard";
       break;
 
     case "chat":
-      title = "Vox AI Technical Assistant | AI Studio | AiVerse";
-      desc = "Chat with Vox, the flagship AI research assistant on AiVerse covering 330+ models, benchmarks, and architectures.";
+      title = "Vox AI Technical Assistant | AI Studio | AiVerze";
+      desc = "Chat with Vox, the flagship AI research assistant on AiVerze covering 330+ models, benchmarks, and architectures.";
       path = "/chat";
       break;
 
     case "profile": {
       const displayUser = route.username.startsWith("@") ? route.username : `@${route.username}`;
-      title = `${displayUser}'s Builder Profile | AiVerse`;
-      desc = `View developer preferences, role interests, and bookmarked AI collections of ${displayUser} on AiVerse.`;
+      title = `${displayUser}'s Builder Profile | AiVerze`;
+      desc = `View developer preferences, role interests, and bookmarked AI collections of ${displayUser} on AiVerze.`;
       path = `/user/${profilePathSlug(route.username)}`;
       break;
     }
 
     case "privacy":
-      title = "Privacy Policy | AiVerse";
-      desc = "Read the AiVerse Privacy Policy to understand how we secure your data, personalization preferences, and catalog contributions.";
+      title = "Privacy Policy | AiVerze";
+      desc = "Read the AiVerze Privacy Policy to understand how we secure your data, personalization preferences, and catalog contributions.";
       path = "/privacy";
       break;
 
     case "terms":
-      title = "Terms of Service | AiVerse";
-      desc = "Review the AiVerse Terms of Service for contributing tools, utilizing the comparison arena, and interacting with our directory.";
+      title = "Terms of Service | AiVerze";
+      desc = "Review the AiVerze Terms of Service for contributing tools, utilizing the comparison arena, and interacting with our directory.";
       path = "/terms";
       break;
   }
 
   if (entryName) {
-    title = `${entryName} - Technical Specs & Details | AiVerse`;
-    desc = `Technical specifications, architecture details, benchmarks, and code templates for ${entryName} on AiVerse.`;
+    title = `${entryName} - Technical Specs & Details | AiVerze`;
+    desc = `Technical specifications, architecture details, benchmarks, and code templates for ${entryName} on AiVerze.`;
     path = `${path}${path.includes("?") ? "&" : "?"}entry=${encodeURIComponent(entryName)}`;
   }
 

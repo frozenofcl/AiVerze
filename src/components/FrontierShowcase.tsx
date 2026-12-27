@@ -16,7 +16,7 @@ import { classifyLicenseBucket } from "../lib/dashboard";
 import { groupEntriesByEcosystem, type EcosystemGroup } from "../lib/ecosystems";
 import { useTheme } from "../lib/theme";
 import type { Entry, EntryRatingSummary } from "../types";
-import { EcosystemLogo } from "./EcosystemLogo";
+import { EcosystemLogo, EntryLogo } from "./EcosystemLogo";
 import { EntryCard } from "./EntryCard";
 
 interface CategoryConfig {
@@ -35,11 +35,11 @@ type SliceMode = "curated" | "latest" | "open" | "rated";
 const SHOWCASE_CATEGORIES: CategoryConfig[] = [
   {
     id: "All",
-    label: "All Assets",
+    label: "All resources",
     singular: "Asset",
-    badge: "Top 6 Frontier Assets",
-    title: "Frontier Highlights · All Assets",
-    subtitle: "Top 6 flagship models, frameworks, and platform hubs across the verified AI universe.",
+    badge: "6 featured resources",
+    title: "Frontier Highlights · All resources",
+    subtitle: "Explore six featured models, frameworks and platforms.",
     icon: Globe,
     curated: [
       "GPT-6 Astra",
@@ -383,7 +383,7 @@ export const FrontierShowcase: React.FC<FrontierShowcaseProps> = ({
             <div
               className={`p-1 rounded-2xl border flex items-center overflow-x-auto no-scrollbar max-w-full w-full sm:w-auto ${
                 isAmoled
-                  ? "bg-[#0c0d11] border-white/[0.08] shadow-xs"
+                  ? "bg-[#121212] border-white/[0.08] shadow-xs"
                   : "bg-neutral-100/90 border-neutral-200/80 shadow-2xs"
               }`}
             >
@@ -450,7 +450,7 @@ export const FrontierShowcase: React.FC<FrontierShowcaseProps> = ({
                   sliceMode === mode.id
                     ? "bg-neutral-900 text-white border-neutral-900 dark:bg-white dark:text-neutral-950 dark:border-white"
                     : isAmoled
-                    ? "border-white/[0.08] bg-[#0c0d11] text-neutral-400 hover:text-white"
+                    ? "border-white/[0.08] bg-[#121212] text-neutral-400 hover:text-white"
                     : "border-neutral-200 bg-white text-neutral-600 hover:text-neutral-900"
                 }`}
               >
@@ -464,7 +464,7 @@ export const FrontierShowcase: React.FC<FrontierShowcaseProps> = ({
             <div
               className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border text-xs ${
                 isAmoled
-                  ? "bg-[#0c0d11] border-white/[0.08] text-neutral-300"
+                  ? "bg-[#121212] border-white/[0.08] text-neutral-300"
                   : "bg-white border-neutral-200/85 text-neutral-700 shadow-2xs"
               }`}
             >
@@ -520,7 +520,7 @@ export const FrontierShowcase: React.FC<FrontierShowcaseProps> = ({
         searchResults.length === 0 ? (
           <div
             className={`p-12 text-center rounded-2xl border flex flex-col items-center justify-center ${
-              isAmoled ? "bg-[#0c0d11] border-white/[0.08]" : "bg-neutral-50 border-neutral-200/80"
+              isAmoled ? "bg-[#121212] border-white/[0.08]" : "bg-neutral-50 border-neutral-200/80"
             }`}
           >
             <p className="text-base font-semibold text-neutral-900 dark:text-white mb-1.5">
@@ -565,7 +565,7 @@ export const FrontierShowcase: React.FC<FrontierShowcaseProps> = ({
               onClick={() => onViewEcosystem(eco.name)}
               className={`group flex flex-col justify-between p-5 rounded-2xl border text-left transition-all duration-200 cursor-pointer ${
                 isAmoled
-                  ? "bg-[#0c0d11] border-white/[0.08] hover:border-indigo-500/35 hover:bg-[#101218]"
+                  ? "bg-[#121212] border-white/[0.08] hover:border-indigo-500/35 hover:bg-[#121212]"
                   : "bg-white border-neutral-200/80 hover:border-indigo-300 shadow-2xs hover:shadow-xs"
               } hover:-translate-y-0.5`}
             >
@@ -583,7 +583,7 @@ export const FrontierShowcase: React.FC<FrontierShowcaseProps> = ({
                     </div>
                   </div>
                   <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-semibold border tabular-nums shrink-0 ${eco.colorScheme.badge}`}>
-                    {eco.totalCount} Assets
+                    {eco.totalCount} resources
                   </span>
                 </div>
 
@@ -597,18 +597,18 @@ export const FrontierShowcase: React.FC<FrontierShowcaseProps> = ({
                       key={f.name}
                       className={`text-[10px] font-medium px-2 py-0.5 rounded-md border ${
                         isAmoled
-                          ? "bg-[#121319] text-neutral-300 border-white/[0.06]"
+                          ? "bg-[#191919] text-neutral-300 border-white/[0.06]"
                           : "bg-neutral-100/80 text-neutral-700 border-neutral-200/60"
                       }`}
                     >
-                      {f.name}
+                      <EntryLogo entry={f} size={18} />{f.name}
                     </span>
                   ))}
                 </div>
               </div>
 
               <div className="mt-4 pt-3 border-t border-neutral-100 dark:border-white/[0.06] flex items-center justify-between text-xs font-semibold text-neutral-500 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
-                <span>Explore Ecosystem</span>
+                <span>View lab</span>
                 <ArrowRight size={12} className="group-hover:translate-x-1 transition-transform" />
               </div>
             </div>
@@ -638,7 +638,7 @@ export const FrontierShowcase: React.FC<FrontierShowcaseProps> = ({
       <div
         className={`p-6 sm:p-8 rounded-2xl border flex flex-col md:flex-row md:items-center justify-between gap-5 transition-all ${
           isAmoled
-            ? "bg-gradient-to-r from-indigo-950/30 via-[#0c0d11] to-violet-950/20 border-white/[0.08]"
+            ? "bg-gradient-to-r from-indigo-950/30 via-[#121212] to-violet-950/20 border-white/[0.08]"
             : "bg-gradient-to-r from-indigo-50/70 via-white to-violet-50/60 border-indigo-200/70 shadow-2xs"
         }`}
       >
@@ -657,7 +657,7 @@ export const FrontierShowcase: React.FC<FrontierShowcaseProps> = ({
               {currentCategory === "Ecosystems"
                 ? `Explore All Pioneer Ecosystems (${allEcosystems.length} AI Labs)`
                 : currentCategory === "All"
-                ? `Explore the Full Compendium (${entries.length} Verified Assets)`
+                ? `Explore the Full Compendium (${entries.length} Reviewed resources)`
                 : `Explore All ${activeTotalCount} ${currentConfig.label}`}
             </h4>
             <p className="text-xs sm:text-[13px] text-neutral-500 dark:text-neutral-400 mt-0.5">

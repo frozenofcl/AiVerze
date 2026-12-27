@@ -86,7 +86,7 @@ function Brand() {
   return (
     <a className="brand" href="#home">
       <span className="logo" />
-      AiVerse <span>Academy</span>
+      AiVerze <span>Academy</span>
     </a>
   );
 }
@@ -770,7 +770,7 @@ function App() {
       <footer className="wrap">
         <Brand />
         <a href="/learn">
-          AiVerse interactive course <ArrowUpRight size={15} />
+          AiVerze interactive course <ArrowUpRight size={15} />
         </a>
         <a href="#dashboard">My Learning</a>
         <a href="#topics">Curriculum</a>

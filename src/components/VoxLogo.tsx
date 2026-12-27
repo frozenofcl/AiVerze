@@ -27,5 +27,5 @@ export function VoxLogo({ size = 24, className, variant = "gradient" }: VoxLogoP
 }
 
 export function VoxLauncherLabel() {
-  return <><VoxLogo size={30} /><span className="text-sm font-semibold tracking-tight">Ask Vox</span></>;
+  return <><VoxLogo size={20} variant="current" /><span className="text-sm font-medium">Ask Vox</span></>;
 }

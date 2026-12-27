@@ -22,8 +22,8 @@ export const FeatureRibbon: React.FC<FeatureRibbonProps> = ({
 
   const features = [
     {
-      title: "Discovery Wizard",
-      desc: "Interactive matching quiz tuned to your goals, hardware & licensing stack",
+      title: "Tool finder",
+      desc: "Answer three questions to find tools for your project",
       icon: Sparkles,
       badge: "Advisor",
       badgeStyle: isAmoled
@@ -32,10 +32,10 @@ export const FeatureRibbon: React.FC<FeatureRibbonProps> = ({
       onClick: onOpenWizard,
     },
     {
-      title: "Comparison Arena",
-      desc: "Head-to-head architectural specs, benchmarks & latency comparisons",
+      title: "Compare models",
+      desc: "Compare model features, test scores and response times",
       icon: Cpu,
-      badge: "Arena",
+      badge: "Compare",
       badgeStyle: isAmoled
         ? "bg-purple-500/15 text-purple-300 border-purple-500/25"
         : "bg-purple-50 text-purple-700 border-purple-200",
@@ -43,7 +43,7 @@ export const FeatureRibbon: React.FC<FeatureRibbonProps> = ({
     },
     {
       title: "Model Playground",
-      desc: "Prompt LLMs side-by-side with system constraints & live streaming",
+      desc: "Send the same prompt to several models and compare replies",
       icon: Bot,
       badge: "Groq LPU",
       badgeStyle: isAmoled
@@ -52,8 +52,8 @@ export const FeatureRibbon: React.FC<FeatureRibbonProps> = ({
       onClick: onOpenPlayground,
     },
     {
-      title: "Ecosystem Suite",
-      desc: "Category deep-dives, hardware matrix & live system capacity telemetry",
+      title: "All features",
+      desc: "Browse AI resources by category",
       icon: Layers,
       badge: "Active",
       badgeStyle: isAmoled
@@ -68,7 +68,7 @@ export const FeatureRibbon: React.FC<FeatureRibbonProps> = ({
       aria-label="Intelligent Command Workflows"
       className={`p-6 sm:p-7 rounded-2xl border transition-all duration-200 text-left ${
         isAmoled
-          ? "bg-[#0c0d11] border-white/[0.08]"
+          ? "bg-[#121212] border-white/[0.08]"
           : "bg-white/95 border-neutral-200/80 shadow-xs"
       }`}
     >
@@ -94,7 +94,7 @@ export const FeatureRibbon: React.FC<FeatureRibbonProps> = ({
               onClick={f.onClick}
               className={`group flex flex-col justify-between p-4.5 rounded-2xl border text-left transition-all duration-200 cursor-pointer hover:-translate-y-0.5 ${
                 isAmoled
-                  ? "bg-[#121319] border-white/[0.07] hover:bg-[#161822] hover:border-indigo-500/35 hover:shadow-lg"
+                  ? "bg-[#191919] border-white/[0.07] hover:bg-[#222222] hover:border-indigo-500/35 hover:shadow-lg"
                   : "bg-neutral-50/80 border-neutral-200/80 hover:bg-white hover:border-indigo-300 shadow-2xs hover:shadow-xs"
               }`}
             >
@@ -125,7 +125,7 @@ export const FeatureRibbon: React.FC<FeatureRibbonProps> = ({
               </div>
 
               <div className="mt-5 pt-3 border-t border-neutral-200/60 dark:border-white/[0.05] flex items-center justify-between text-xs font-semibold text-neutral-400 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
-                <span>Launch Workflow</span>
+                <span>Get started</span>
                 <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform" />
               </div>
             </button>

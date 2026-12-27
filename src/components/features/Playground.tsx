@@ -166,24 +166,24 @@ export const Playground: React.FC = () => {
   return (
     <div
       id="playground"
-      className="relative rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#0c0d11] text-neutral-900 dark:text-neutral-100 transition-all scroll-mt-24 overflow-hidden shadow-xs"
+      className="relative rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#121212] text-neutral-900 dark:text-neutral-100 transition-all scroll-mt-24 overflow-hidden shadow-xs"
     >
       {/* ── Lock overlay if not logged in ── */}
       {!user && (
-        <div className="absolute inset-0 z-20 flex flex-col items-center justify-center p-6 text-center backdrop-blur-md bg-white/95 dark:bg-[#090a0e]/95 text-neutral-900 dark:text-white rounded-2xl transition-colors">
+        <div className="absolute inset-0 z-20 flex flex-col items-center justify-center p-6 text-center backdrop-blur-md bg-white/95 dark:bg-[#0a0a0a]/95 text-neutral-900 dark:text-white rounded-2xl transition-colors">
           <div className="w-12 h-12 rounded-2xl flex items-center justify-center mb-3.5 shadow-sm bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
             <Lock size={22} />
           </div>
           <h3 className="text-lg sm:text-xl font-bold mb-1.5 tracking-tight text-neutral-900 dark:text-white">
-            AiVerse Inference Playground
+            AiVerze Inference Playground
           </h3>
           <p className="text-xs sm:text-sm mb-6 max-w-md leading-relaxed mx-auto text-neutral-600 dark:text-neutral-300">
-            Sign in to run real-time prompt inference across multiple open-weight models side-by-side with latency benchmarking.
+            Sign in to compare answers and response times across models.
           </p>
           <div className="flex items-center gap-3">
             <button
               onClick={() => openAuthModal("signin")}
-              className="px-5 py-2.5 rounded-xl text-xs font-semibold border border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#121319] text-neutral-800 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-white/[0.06] transition-colors cursor-pointer"
+              className="px-5 py-2.5 rounded-xl text-xs font-semibold border border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#191919] text-neutral-800 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-white/[0.06] transition-colors cursor-pointer"
             >
               Sign In
             </button>
@@ -199,7 +199,7 @@ export const Playground: React.FC = () => {
 
       {/* Main content */}
       <div
-        className={`p-5 sm:p-7 rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#0c0d11] ${!user ? "filter blur-xs pointer-events-none select-none" : ""}`}
+        className={`p-5 sm:p-7 rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#121212] ${!user ? "filter blur-xs pointer-events-none select-none" : ""}`}
         {...(!user ? { inert: true } : {})}
       >
         {/* Top Header */}
@@ -217,7 +217,7 @@ export const Playground: React.FC = () => {
               Prompt Inference Sandbox
             </h3>
             <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
-              Execute test prompts across multiple models simultaneously to compare output reasoning and latency
+              Send one prompt to several models and compare their answers and response times
             </p>
           </div>
 
@@ -225,7 +225,7 @@ export const Playground: React.FC = () => {
           <div className="relative self-start md:self-end">
             <button
               onClick={() => setOpenTemplates((prev) => !prev)}
-              className="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-medium border border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#121319] text-neutral-800 dark:text-neutral-200 hover:bg-neutral-50 dark:hover:bg-white/[0.06] transition-colors cursor-pointer shadow-xs"
+              className="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-medium border border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#191919] text-neutral-800 dark:text-neutral-200 hover:bg-neutral-50 dark:hover:bg-white/[0.06] transition-colors cursor-pointer shadow-xs"
             >
               <Sparkles size={13} className="text-indigo-600 dark:text-indigo-400" />
               <span>Prompt Templates</span>
@@ -237,7 +237,7 @@ export const Playground: React.FC = () => {
                   className="fixed inset-0 z-20"
                   onClick={() => setOpenTemplates(false)}
                 />
-                <div className="absolute right-0 mt-1.5 w-64 rounded-xl border border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#0d0e12] p-1.5 z-30 shadow-2xl">
+                <div className="absolute right-0 mt-1.5 w-64 rounded-xl border border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#121212] p-1.5 z-30 shadow-2xl">
                   <p className="text-[10px] font-semibold uppercase tracking-wider px-2.5 py-1 text-neutral-400 dark:text-neutral-500">
                     Select a Template
                   </p>
@@ -284,7 +284,7 @@ export const Playground: React.FC = () => {
                       className={`flex items-center justify-between w-full px-3 py-2.5 rounded-xl border text-xs font-semibold text-left cursor-pointer transition-colors ${
                         isSelected
                           ? "border-indigo-500/40 bg-indigo-500/10 text-indigo-600 dark:text-indigo-300"
-                          : "border-neutral-200/80 dark:border-white/[0.08] bg-neutral-50 dark:bg-[#121319] text-neutral-600 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-white/[0.05]"
+                          : "border-neutral-200/80 dark:border-white/[0.08] bg-neutral-50 dark:bg-[#191919] text-neutral-600 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-white/[0.05]"
                       }`}
                     >
                       <div className="flex items-center gap-2 truncate">
@@ -295,7 +295,7 @@ export const Playground: React.FC = () => {
                         className={`text-[9.5px] uppercase font-mono px-1.5 py-0.5 rounded shrink-0 ${
                           isSelected
                             ? "bg-indigo-500/20 text-indigo-600 dark:text-indigo-300"
-                            : "bg-white dark:bg-[#0c0d11] text-neutral-500 dark:text-neutral-400"
+                            : "bg-white dark:bg-[#121212] text-neutral-500 dark:text-neutral-400"
                         }`}
                       >
                         {model.badge}
@@ -327,12 +327,12 @@ export const Playground: React.FC = () => {
                 onChange={(e) => setPrompt(e.target.value)}
                 placeholder="Enter a prompt to test across selected models..."
                 rows={5}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#121319] text-neutral-900 dark:text-white text-xs leading-relaxed resize-none outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-colors"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#191919] text-neutral-900 dark:text-white text-xs leading-relaxed resize-none outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-colors"
               />
             </div>
 
             {/* Advanced System Instructions (Collapsible) */}
-            <div className="border border-neutral-200/80 dark:border-white/[0.08] rounded-xl overflow-hidden bg-neutral-50/70 dark:bg-[#121319]">
+            <div className="border border-neutral-200/80 dark:border-white/[0.08] rounded-xl overflow-hidden bg-neutral-50/70 dark:bg-[#191919]">
               <button
                 type="button"
                 onClick={() => setShowAdvanced((prev) => !prev)}
@@ -353,9 +353,9 @@ export const Playground: React.FC = () => {
                   <textarea
                     value={systemInstruction}
                     onChange={(e) => setSystemInstruction(e.target.value)}
-                    placeholder="Instructions to enforce output style, persona, or JSON output rules..."
+                    placeholder="Describe how the model should answer…"
                     rows={3}
-                    className="w-full px-3 py-2 rounded-lg border border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#090a0e] text-neutral-900 dark:text-white text-xs leading-relaxed resize-none outline-none focus:border-indigo-500"
+                    className="w-full px-3 py-2 rounded-lg border border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#0a0a0a] text-neutral-900 dark:text-white text-xs leading-relaxed resize-none outline-none focus:border-indigo-500"
                   />
                   <div className="flex items-start gap-1.5">
                     <Info size={11} className="mt-0.5 shrink-0 text-neutral-400" />
@@ -389,14 +389,14 @@ export const Playground: React.FC = () => {
                   return (
                     <div
                       key={modelId}
-                      className="flex flex-col justify-between rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] p-5 text-left bg-neutral-50/80 dark:bg-[#121319]"
+                      className="flex flex-col justify-between rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] p-5 text-left bg-neutral-50/80 dark:bg-[#191919]"
                     >
                       <div>
                         <div className="flex items-center justify-between mb-1">
                           <h4 className="text-xs sm:text-sm font-bold text-neutral-900 dark:text-white">
                             {mInfo?.label || modelId}
                           </h4>
-                          <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-white dark:bg-[#0c0d11] border border-neutral-200/80 dark:border-white/[0.08] text-neutral-500 dark:text-neutral-400">
+                          <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-white dark:bg-[#121212] border border-neutral-200/80 dark:border-white/[0.08] text-neutral-500 dark:text-neutral-400">
                             {mInfo?.badge}
                           </span>
                         </div>
@@ -424,10 +424,10 @@ export const Playground: React.FC = () => {
                   return (
                     <div
                       key={modelId}
-                      className="flex flex-col rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] overflow-hidden text-left bg-white dark:bg-[#090a0e] shadow-xs"
+                      className="flex flex-col rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] overflow-hidden text-left bg-white dark:bg-[#0a0a0a] shadow-xs"
                     >
                       {/* Column Header */}
-                      <header className="px-4 py-3 border-b border-neutral-200/70 dark:border-white/[0.06] bg-neutral-50 dark:bg-[#121319] flex items-center justify-between shrink-0">
+                      <header className="px-4 py-3 border-b border-neutral-200/70 dark:border-white/[0.06] bg-neutral-50 dark:bg-[#191919] flex items-center justify-between shrink-0">
                         <div className="min-w-0 pr-2">
                           <h4 className="text-xs sm:text-sm font-bold tracking-tight text-neutral-900 dark:text-white truncate">
                             {resp.modelLabel}
@@ -449,7 +449,7 @@ export const Playground: React.FC = () => {
                           <button
                             type="button"
                             onClick={() => handleCopy(resp.output, modelId)}
-                            className="p-1.5 rounded-lg border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#0c0d11] text-neutral-500 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white transition-colors cursor-pointer shrink-0"
+                            className="p-1.5 rounded-lg border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#121212] text-neutral-500 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white transition-colors cursor-pointer shrink-0"
                             title="Copy response"
                           >
                             {copiedIndex === modelId ? (

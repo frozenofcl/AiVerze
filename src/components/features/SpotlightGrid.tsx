@@ -1,3 +1,4 @@
+import { EntryLogo } from "../EcosystemLogo";
 import React from "react";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import type { Entry } from "../../types";
@@ -43,12 +44,12 @@ export const SpotlightGrid: React.FC<SpotlightGridProps> = ({
         {spotlights.map((entry) => (
           <div
             key={entry.name}
-            className="group relative flex flex-col p-4 rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#0c0d11] hover:border-indigo-300 dark:hover:border-indigo-500/35 hover:-translate-y-0.5 shadow-xs transition-all"
+            className="group relative flex flex-col p-4 rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#121212] hover:border-indigo-300 dark:hover:border-indigo-500/35 hover:-translate-y-0.5 shadow-xs transition-all"
           >
             <div className="flex items-start justify-between gap-3 mb-2.5">
               <div>
                 <div className="flex items-center gap-1.5">
-                  <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-neutral-100 dark:bg-[#121319] text-neutral-600 dark:text-neutral-300 border border-neutral-200/80 dark:border-white/[0.08]">
+                  <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-neutral-100 dark:bg-[#191919] text-neutral-600 dark:text-neutral-300 border border-neutral-200/80 dark:border-white/[0.08]">
                     {entry.type}
                   </span>
                   <span className="text-[10px] font-medium text-emerald-600 dark:text-emerald-400 flex items-center gap-0.5">
@@ -56,7 +57,7 @@ export const SpotlightGrid: React.FC<SpotlightGridProps> = ({
                   </span>
                 </div>
                 <h4 className="text-sm font-bold mt-1.5 text-neutral-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
-                  {entry.name}
+                  <EntryLogo entry={entry} size={20} /> {entry.name}
                 </h4>
               </div>
               <span className="text-[11px] text-neutral-500 dark:text-neutral-400 font-medium shrink-0">
@@ -76,7 +77,7 @@ export const SpotlightGrid: React.FC<SpotlightGridProps> = ({
                 onClick={() => setSelected(entry)}
                 className="text-xs font-semibold px-3 py-1 rounded-xl bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 transition-colors cursor-pointer"
               >
-                Inspect Specs
+                View details
               </button>
             </div>
           </div>

@@ -12,7 +12,7 @@ interface PreferencesLoginPromptProps {
 export function PreferencesLoginPrompt({
   onClose,
   label = "Personal preferences",
-  title = "Sign in to personalize AiVerse",
+  title = "Sign in to personalize AiVerze",
   description = "Create a free account to save your role and interests and get a catalog feed picked for you. Preferences stay synced across all your sessions.",
 }: PreferencesLoginPromptProps) {
   const { openAuthModal } = useAuth();
@@ -33,7 +33,7 @@ export function PreferencesLoginPrompt({
       }}
     >
       <div
-        className="relative w-full max-w-md rounded-2xl border shadow-2xl p-6 sm:p-7 overflow-hidden bg-white dark:bg-[#0d0e12] border-neutral-200/90 dark:border-white/[0.08]"
+        className="relative w-full max-w-md rounded-2xl border shadow-2xl p-6 sm:p-7 overflow-hidden bg-white dark:bg-[#121212] border-neutral-200/90 dark:border-white/[0.08]"
       >
         {/* Close button */}
         <button
@@ -60,7 +60,7 @@ export function PreferencesLoginPrompt({
         </p>
 
         {/* Benefit Highlights */}
-        <div className="space-y-2 mb-6 p-3.5 rounded-xl bg-neutral-50/80 dark:bg-[#121319] border border-neutral-200/80 dark:border-white/[0.08] text-xs text-neutral-700 dark:text-neutral-300">
+        <div className="space-y-2 mb-6 p-3.5 rounded-xl bg-neutral-50/80 dark:bg-[#191919] border border-neutral-200/80 dark:border-white/[0.08] text-xs text-neutral-700 dark:text-neutral-300">
           <div className="flex items-center gap-2.5">
             <div className="w-5 h-5 rounded-full bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
               <Check size={11} className="stroke-[2.5]" />
@@ -77,7 +77,7 @@ export function PreferencesLoginPrompt({
             <div className="w-5 h-5 rounded-full bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
               <Check size={11} className="stroke-[2.5]" />
             </div>
-            <span>Access Control Plane sandbox & interactive arena</span>
+            <span>Test and compare models</span>
           </div>
         </div>
 
@@ -89,7 +89,7 @@ export function PreferencesLoginPrompt({
               onClose();
               openAuthModal("signin");
             }}
-            className="flex-1 py-2.5 px-4 rounded-xl border border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#121319] hover:bg-neutral-50 dark:hover:bg-white/[0.06] text-neutral-800 dark:text-neutral-200 font-semibold text-xs sm:text-sm transition-all cursor-pointer text-center"
+            className="flex-1 py-2.5 px-4 rounded-xl border border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#191919] hover:bg-neutral-50 dark:hover:bg-white/[0.06] text-neutral-800 dark:text-neutral-200 font-semibold text-xs sm:text-sm transition-all cursor-pointer text-center"
           >
             Sign in
           </button>

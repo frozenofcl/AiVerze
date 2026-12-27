@@ -11,7 +11,7 @@ export interface SiteAnnouncement {
 
 export const DEFAULT_ANNOUNCEMENT: SiteAnnouncement = {
   enabled: false,
-  message: "🚀 Welcome to AiVerse — Discover and compare 242+ open & commercial AI technologies.",
+  message: "🚀 Welcome to AiVerze — Discover and compare 242+ open & commercial AI technologies.",
   type: "special",
   linkText: "Explore Models",
   linkUrl: "#catalog",

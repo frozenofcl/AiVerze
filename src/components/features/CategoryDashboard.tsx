@@ -90,7 +90,7 @@ export const CategoryDashboard: React.FC<CategoryDashboardProps> = ({
   return (
     <div
       id="categories"
-      className="p-5 sm:p-6 rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#0c0d11] shadow-xs"
+      className="p-5 sm:p-6 rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#121212] shadow-xs"
     >
       {/* Section heading */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-4 border-b border-neutral-200/70 dark:border-white/[0.06]">
@@ -102,7 +102,7 @@ export const CategoryDashboard: React.FC<CategoryDashboardProps> = ({
             </span>
           </div>
           <h2 className="text-xl font-bold tracking-tight text-neutral-900 dark:text-white">
-            Discover by Ecosystem Category
+            Browse by category
           </h2>
           <p className="text-xs leading-relaxed max-w-xl text-neutral-500 dark:text-neutral-400 mt-0.5">
             Access curated collections of artificial intelligence models, frameworks, fine-tuning datasets, and platform services.
@@ -112,10 +112,10 @@ export const CategoryDashboard: React.FC<CategoryDashboardProps> = ({
         <div className="shrink-0 flex items-center">
           <button
             onClick={navigateCatalog}
-            className="px-3.5 py-2 rounded-xl text-xs font-semibold border border-neutral-200 dark:border-white/[0.1] bg-neutral-50 dark:bg-[#121319] text-neutral-800 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-white/[0.06] transition-all cursor-pointer shadow-xs flex items-center gap-2"
+            className="px-3.5 py-2 rounded-xl text-xs font-semibold border border-neutral-200 dark:border-white/[0.1] bg-neutral-50 dark:bg-[#191919] text-neutral-800 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-white/[0.06] transition-all cursor-pointer shadow-xs flex items-center gap-2"
           >
             <BookOpen size={13} />
-            <span>Browse All {entries.length} Assets</span>
+            <span>Browse All {entries.length} resources</span>
           </button>
         </div>
       </div>
@@ -134,10 +134,10 @@ export const CategoryDashboard: React.FC<CategoryDashboardProps> = ({
                 setActiveView("catalog");
                 window.scrollTo({ top: 0, behavior: "smooth" });
               }}
-              className="group relative flex flex-col items-start p-4 rounded-xl border border-neutral-200/80 dark:border-white/[0.07] bg-neutral-50/80 dark:bg-[#121319] hover:border-indigo-300 dark:hover:border-indigo-500/35 hover:bg-white dark:hover:bg-[#161822] transition-all cursor-pointer text-left"
+              className="group relative flex flex-col items-start p-4 rounded-xl border border-neutral-200/80 dark:border-white/[0.07] bg-neutral-50/80 dark:bg-[#191919] hover:border-indigo-300 dark:hover:border-indigo-500/35 hover:bg-white dark:hover:bg-[#222222] transition-all cursor-pointer text-left"
             >
               <div className="absolute top-3.5 right-3.5">
-                <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white dark:bg-[#0c0d11] text-neutral-600 dark:text-neutral-400 border border-neutral-200/80 dark:border-white/[0.08] tabular-nums">
+                <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white dark:bg-[#121212] text-neutral-600 dark:text-neutral-400 border border-neutral-200/80 dark:border-white/[0.08] tabular-nums">
                   {cat.count} items
                 </span>
               </div>

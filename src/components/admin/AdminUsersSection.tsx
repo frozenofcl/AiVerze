@@ -61,7 +61,7 @@ export const AdminUsersSection: React.FC<AdminUsersSectionProps> = ({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h2 className="text-lg font-semibold tracking-tight text-neutral-900 dark:text-white flex items-center gap-2">
-            <span>Identity & Access Directory</span>
+            <span>Users and permissions</span>
             <span className="px-2 py-0.5 rounded-full text-[11px] font-mono font-medium bg-neutral-100 dark:bg-white/[0.07] text-neutral-600 dark:text-neutral-300 border border-neutral-200/80 dark:border-white/[0.08]">
               {users.length}
             </span>
@@ -74,7 +74,7 @@ export const AdminUsersSection: React.FC<AdminUsersSectionProps> = ({
         <button
           type="button"
           onClick={onExportUsers}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium border border-neutral-200 dark:border-white/10 bg-white dark:bg-[#0c0d11] hover:bg-neutral-50 dark:hover:bg-white/[0.05] text-neutral-700 dark:text-neutral-200 cursor-pointer transition-colors self-start sm:self-auto"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium border border-neutral-200 dark:border-white/10 bg-white dark:bg-[#121212] hover:bg-neutral-50 dark:hover:bg-white/[0.05] text-neutral-700 dark:text-neutral-200 cursor-pointer transition-colors self-start sm:self-auto"
         >
           <Download size={13} />
           Export Directory
@@ -106,7 +106,7 @@ export const AdminUsersSection: React.FC<AdminUsersSectionProps> = ({
       )}
 
       {/* Search, Status Chips, Role & Sort */}
-      <div className="p-3.5 rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#0c0d11] space-y-3">
+      <div className="p-3.5 rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#121212] space-y-3">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <div className="relative flex-1 max-w-md w-full">
             <Search
@@ -118,7 +118,7 @@ export const AdminUsersSection: React.FC<AdminUsersSectionProps> = ({
               value={usersSearch}
               onChange={(e) => onUsersSearchChange(e.target.value)}
               placeholder="Search by display name, @handle, role, or email..."
-              className="w-full pl-9 pr-3 py-2 rounded-xl border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-white/[0.03] focus:bg-white dark:focus:bg-[#111319] text-xs text-neutral-900 dark:text-white placeholder:text-neutral-400 outline-none focus:border-indigo-500/60 focus:ring-2 focus:ring-indigo-500/15 transition-all"
+              className="w-full pl-9 pr-3 py-2 rounded-xl border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-white/[0.03] focus:bg-white dark:focus:bg-[#191919] text-xs text-neutral-900 dark:text-white placeholder:text-neutral-400 outline-none focus:border-indigo-500/60 focus:ring-2 focus:ring-indigo-500/15 transition-all"
             />
           </div>
 
@@ -126,7 +126,7 @@ export const AdminUsersSection: React.FC<AdminUsersSectionProps> = ({
             <select
               value={usersRoleFilter}
               onChange={(e) => onUsersRoleFilterChange(e.target.value)}
-              className="px-3 py-2 rounded-xl border border-neutral-200 dark:border-white/10 bg-white dark:bg-[#111319] text-xs text-neutral-700 dark:text-neutral-200 outline-none cursor-pointer"
+              className="px-3 py-2 rounded-xl border border-neutral-200 dark:border-white/10 bg-white dark:bg-[#191919] text-xs text-neutral-700 dark:text-neutral-200 outline-none cursor-pointer"
             >
               <option value="all">All Roles ({users.length})</option>
               <option value="developer">Developers</option>
@@ -140,7 +140,7 @@ export const AdminUsersSection: React.FC<AdminUsersSectionProps> = ({
             <select
               value={usersSortBy}
               onChange={(e) => onUsersSortByChange(e.target.value as UserSortBy)}
-              className="px-3 py-2 rounded-xl border border-neutral-200 dark:border-white/10 bg-white dark:bg-[#111319] text-xs text-neutral-700 dark:text-neutral-200 outline-none cursor-pointer"
+              className="px-3 py-2 rounded-xl border border-neutral-200 dark:border-white/10 bg-white dark:bg-[#191919] text-xs text-neutral-700 dark:text-neutral-200 outline-none cursor-pointer"
             >
               <option value="recent">Sort: Last Active</option>
               <option value="name">Sort: Name A–Z</option>
@@ -192,7 +192,7 @@ export const AdminUsersSection: React.FC<AdminUsersSectionProps> = ({
       </div>
 
       {/* Users Table */}
-      <div className="rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#0c0d11] overflow-hidden">
+      <div className="rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#121212] overflow-hidden">
         {filteredUsers.length === 0 ? (
           <div className="py-14 px-4 text-center space-y-2">
             <Users size={26} className="mx-auto text-neutral-400 opacity-60" />

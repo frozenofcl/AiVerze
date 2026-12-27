@@ -1,3 +1,4 @@
+import { EntryLogo } from "./EcosystemLogo";
 import React from "react";
 import { ArrowRight, ExternalLink, Sparkles, Box, Layers, Database, Server, Bot } from "lucide-react";
 import type { Entry } from "../types";
@@ -16,7 +17,7 @@ export const EcosystemCard: React.FC<EcosystemCardProps> = ({
   onSelectEntry,
 }) => {
   return (
-    <div className="group relative flex flex-col justify-between p-5 rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#0c0d11] hover:border-indigo-300 dark:hover:border-indigo-500/35 hover:-translate-y-0.5 transition-all duration-200 shadow-xs hover:shadow-[0_12px_28px_rgba(15,23,42,0.06)] dark:hover:shadow-[0_12px_32px_rgba(0,0,0,0.65)] text-left">
+    <div className="group relative flex flex-col justify-between p-5 rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#121212] hover:border-indigo-300 dark:hover:border-indigo-500/35 hover:-translate-y-0.5 transition-all duration-200 shadow-xs hover:shadow-[0_12px_28px_rgba(15,23,42,0.06)] dark:hover:shadow-[0_12px_32px_rgba(0,0,0,0.65)] text-left">
       <div>
         {/* Top bar: Real Logo + Name + Count Badge */}
         <div className="flex items-start justify-between gap-3 mb-3">
@@ -74,10 +75,10 @@ export const EcosystemCard: React.FC<EcosystemCardProps> = ({
                   e.stopPropagation();
                   onSelectEntry(entry);
                 }}
-                className="px-2.5 py-1 rounded-lg text-[11px] font-semibold border border-neutral-200/80 dark:border-white/[0.08] bg-neutral-50 dark:bg-[#121319] text-neutral-700 dark:text-neutral-300 hover:border-indigo-500/40 hover:text-indigo-600 dark:hover:text-indigo-400 transition-all cursor-pointer flex items-center gap-1"
+                className="px-2.5 py-1 rounded-lg text-[11px] font-semibold border border-neutral-200/80 dark:border-white/[0.08] bg-neutral-50 dark:bg-[#191919] text-neutral-700 dark:text-neutral-300 hover:border-indigo-500/40 hover:text-indigo-600 dark:hover:text-indigo-400 transition-all cursor-pointer flex items-center gap-1"
                 title={`View specs for ${entry.name}`}
               >
-                <span>{entry.name}</span>
+                <EntryLogo entry={entry} size={18} /><span>{entry.name}</span>
                 <span className="text-[9px] opacity-60">({entry.type})</span>
               </button>
             ))}
@@ -85,7 +86,7 @@ export const EcosystemCard: React.FC<EcosystemCardProps> = ({
         </div>
       </div>
 
-      {/* Footer: Breakdown counts + View Ecosystem Action */}
+      {/* Footer: Breakdown counts + View lab Action */}
       <div className="pt-3 border-t border-neutral-100 dark:border-white/[0.06] flex items-center justify-between gap-2 mt-2">
         <div className="flex items-center gap-2 text-[10px] font-medium text-neutral-400 dark:text-neutral-500">
           {ecosystem.modelsCount > 0 && (
@@ -119,7 +120,7 @@ export const EcosystemCard: React.FC<EcosystemCardProps> = ({
           onClick={() => onExplore(ecosystem)}
           className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-1 cursor-pointer transition-all shrink-0"
         >
-          <span>Explore Ecosystem</span>
+          <span>View lab</span>
           <ArrowRight size={12} />
         </button>
       </div>

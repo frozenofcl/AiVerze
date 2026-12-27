@@ -251,7 +251,7 @@ export const AccountDeletionModal: React.FC<AccountDeletionModalProps> = ({
       <div
         className={`relative w-full max-w-lg p-6 sm:p-7 rounded-2xl shadow-2xl space-y-4 my-auto max-h-[92vh] overflow-y-auto border transition-all animate-[fadeIn_0.15s_ease-out] ${
           isDark
-            ? "bg-[#0d0e12] border-white/[0.08] text-white"
+            ? "bg-[#121212] border-white/[0.08] text-white"
             : "bg-white border-neutral-200/90 text-neutral-900"
         }`}
       >
@@ -285,13 +285,13 @@ export const AccountDeletionModal: React.FC<AccountDeletionModalProps> = ({
         <div
           className={`p-3.5 rounded-2xl border text-xs space-y-1.5 ${
             isDark
-              ? "bg-[#121319] border-white/[0.08] text-neutral-300"
+              ? "bg-[#191919] border-white/[0.08] text-neutral-300"
               : "bg-indigo-50/70 border-indigo-200/80 text-indigo-950"
           }`}
         >
           <div className="flex items-center gap-2 font-semibold">
             <Shield size={14} className={isDark ? "text-indigo-400" : "text-indigo-600"} />
-            <span>Security & Governance Policy</span>
+            <span>Account deletion policy</span>
           </div>
           <p className="text-[11.5px] leading-relaxed opacity-90 font-light">
             Under platform security policy, regular users do not have permission to delete accounts directly. An account deletion request must be reviewed and approved by a platform administrator.
@@ -367,7 +367,7 @@ export const AccountDeletionModal: React.FC<AccountDeletionModalProps> = ({
                 <li>
                   Your login credentials in <strong className="text-neutral-700 dark:text-neutral-200 font-medium">auth.users</strong> will be permanently purged.
                 </li>
-                <li>Saved bookmarks, ratings, and profile links will be wiped.</li>
+                <li>Your bookmarks, ratings and profile links will be deleted.</li>
                 <li>This action cannot be undone once approved.</li>
               </ul>
             </div>
@@ -383,7 +383,7 @@ export const AccountDeletionModal: React.FC<AccountDeletionModalProps> = ({
                 placeholder="Tell the administrator why you are requesting account deletion..."
                 className={`w-full p-3 rounded-xl border text-xs resize-none outline-none transition-all ${
                   isDark
-                    ? "bg-[#121319] border-white/[0.1] text-white placeholder:text-neutral-500 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20"
+                    ? "bg-[#191919] border-white/[0.1] text-white placeholder:text-neutral-500 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20"
                     : "bg-white border-neutral-200 text-neutral-900 placeholder:text-neutral-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20"
                 }`}
               />

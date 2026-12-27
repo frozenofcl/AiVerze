@@ -53,14 +53,14 @@ export const AdminBroadcastSection: React.FC<AdminBroadcastSectionProps> = ({
       <div>
         <h2 className="text-lg font-semibold tracking-tight text-neutral-900 dark:text-white flex items-center gap-2">
           <Megaphone size={18} className="text-indigo-500" />
-          <span>Site-Wide Broadcast Studio</span>
+          <span>Site announcements</span>
         </h2>
         <p className="text-xs text-neutral-500 dark:text-neutral-400">
           Configure and publish live global alert banners synced across all visitors and signed-in accounts.
         </p>
       </div>
 
-      <div className="p-5 rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#0c0d11] space-y-5">
+      <div className="p-5 rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#121212] space-y-5">
         {/* Live Preview */}
         <div className="space-y-1.5">
           <div className="flex items-center justify-between">
@@ -166,7 +166,7 @@ export const AdminBroadcastSection: React.FC<AdminBroadcastSectionProps> = ({
             }
             rows={2}
             maxLength={180}
-            className="w-full p-3 rounded-xl border border-neutral-200 dark:border-white/10 bg-neutral-50/70 dark:bg-white/[0.03] focus:bg-white dark:focus:bg-[#111319] text-xs text-neutral-900 dark:text-white outline-none focus:border-indigo-500/60"
+            className="w-full p-3 rounded-xl border border-neutral-200 dark:border-white/10 bg-neutral-50/70 dark:bg-white/[0.03] focus:bg-white dark:focus:bg-[#191919] text-xs text-neutral-900 dark:text-white outline-none focus:border-indigo-500/60"
           />
         </div>
 

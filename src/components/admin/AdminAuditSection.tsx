@@ -62,7 +62,7 @@ export const AdminAuditSection: React.FC<AdminAuditSectionProps> = ({
             <button
               type="button"
               onClick={onExportLogs}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium border border-neutral-200 dark:border-white/10 bg-white dark:bg-[#0c0d11] text-neutral-700 dark:text-neutral-200 hover:bg-neutral-50 dark:hover:bg-white/[0.05] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium border border-neutral-200 dark:border-white/10 bg-white dark:bg-[#121212] text-neutral-700 dark:text-neutral-200 hover:bg-neutral-50 dark:hover:bg-white/[0.05] transition-colors cursor-pointer"
             >
               <Download size={13} />
               Export Logs
@@ -95,7 +95,7 @@ export const AdminAuditSection: React.FC<AdminAuditSectionProps> = ({
         />
 
         <PipelineCard
-          title="Frontier Leaderboard Sync"
+          title="Model rankings Sync"
           schedule="Runs daily at 04:00 UTC via GitHub Actions"
           icon={<Zap size={16} />}
           iconBg="bg-cyan-500/12 border-cyan-500/25 text-cyan-500"
@@ -130,7 +130,7 @@ export const AdminAuditSection: React.FC<AdminAuditSectionProps> = ({
                 className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium transition-colors cursor-pointer border ${
                   active
                     ? "bg-neutral-900 text-white border-neutral-900 dark:bg-white dark:text-black dark:border-white font-semibold"
-                    : "bg-white dark:bg-[#0c0d11] text-neutral-600 dark:text-neutral-400 border-neutral-200 dark:border-white/10 hover:border-neutral-300 dark:hover:border-white/25"
+                    : "bg-white dark:bg-[#121212] text-neutral-600 dark:text-neutral-400 border-neutral-200 dark:border-white/10 hover:border-neutral-300 dark:hover:border-white/25"
                 }`}
               >
                 <span>{tab.label}</span>
@@ -158,7 +158,7 @@ export const AdminAuditSection: React.FC<AdminAuditSectionProps> = ({
             value={auditSearchQuery}
             onChange={(e) => onAuditSearchQueryChange(e.target.value)}
             placeholder="Search action, details, or actor..."
-            className="w-full pl-9 pr-8 py-2 text-xs rounded-xl border border-neutral-200 dark:border-white/10 bg-white dark:bg-[#0c0d11] text-neutral-900 dark:text-white placeholder:text-neutral-400 outline-none focus:border-indigo-500/60"
+            className="w-full pl-9 pr-8 py-2 text-xs rounded-xl border border-neutral-200 dark:border-white/10 bg-white dark:bg-[#121212] text-neutral-900 dark:text-white placeholder:text-neutral-400 outline-none focus:border-indigo-500/60"
           />
           {auditSearchQuery && (
             <button
@@ -174,7 +174,7 @@ export const AdminAuditSection: React.FC<AdminAuditSectionProps> = ({
 
       {/* Table */}
       {filteredAuditLogs.length === 0 ? (
-        <div className="flex flex-col items-center justify-center py-16 gap-3 text-center border border-dashed rounded-2xl border-neutral-200 dark:border-white/10 bg-white dark:bg-[#0c0d11]">
+        <div className="flex flex-col items-center justify-center py-16 gap-3 text-center border border-dashed rounded-2xl border-neutral-200 dark:border-white/10 bg-white dark:bg-[#121212]">
           <div className="w-11 h-11 rounded-2xl flex items-center justify-center bg-neutral-100 dark:bg-white/[0.06] text-neutral-500">
             <History size={20} />
           </div>
@@ -200,7 +200,7 @@ export const AdminAuditSection: React.FC<AdminAuditSectionProps> = ({
           )}
         </div>
       ) : (
-        <div className="rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#0c0d11] overflow-hidden">
+        <div className="rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#121212] overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
@@ -386,7 +386,7 @@ const PipelineCard: React.FC<PipelineCardProps> = ({
     className={`w-full text-left p-4 rounded-2xl border transition-all cursor-pointer ${
       selected
         ? "border-indigo-500/60 ring-2 ring-indigo-500/15 bg-indigo-50/40 dark:bg-indigo-500/10"
-        : "border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#0c0d11] hover:border-neutral-300 dark:hover:border-white/20"
+        : "border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#121212] hover:border-neutral-300 dark:hover:border-white/20"
     }`}
   >
     <div className="flex items-start justify-between gap-2">

@@ -6,11 +6,15 @@
     <link id="favicon-dark" rel="icon" type="image/png" href="/icond.png" media="(prefers-color-scheme: dark)" />
     <link id="favicon-light" rel="icon" type="image/png" href="/iconl.png" media="(prefers-color-scheme: light)" />
     <link id="favicon-default" rel="icon" type="image/png" href="/iconl.png" />
+    <meta name="theme-color" content="#0a0a0a" />
     <script>
       (function() {
         try {
           var saved = localStorage.getItem("aiverse_theme");
-          var isDark = saved === "amoled" || (!saved || saved === "system") && window.matchMedia("(prefers-color-scheme: dark)").matches;
+          var isDark = !saved || saved === "amoled" || saved === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.classList.toggle("dark", isDark);
+          document.documentElement.style.backgroundColor = isDark ? "#0a0a0a" : "#ffffff";
+          document.querySelector('meta[name="theme-color"]').content = isDark ? "#0a0a0a" : "#ffffff";
           var href = isDark ? "/icond.png" : "/iconl.png";
           var links = document.querySelectorAll("link[rel*='icon']");
           links.forEach(function(l) {
@@ -21,25 +25,25 @@
       })();
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#ffffff" />
+
     
     <!-- Basic SEO -->
-    <meta name="description" content="AiVerse is a comprehensive AI Knowledge Encyclopedia. Explore the latest in Artificial Intelligence, machine learning, neural networks, and more." />
+    <meta name="description" content="Find AI models, tools and datasets, compare results and learn how AI works." />
     <meta name="keywords" content="AI, Artificial Intelligence, Machine Learning, Encyclopedia, Neural Networks, Technology" />
-    <meta name="author" content="AiVerse" />
+    <meta name="author" content="AiVerze" />
 
     <!-- Open Graph / Facebook / WhatsApp / LinkedIn -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://aiverse.frozenn.in/" />
-    <meta property="og:title" content="AiVerse - AI Knowledge Encyclopedia" />
-    <meta property="og:description" content="Explore the definitive AI Knowledge Encyclopedia. Discover machine learning, neural networks, and the future of technology." />
+    <meta property="og:title" content="AiVerze - AI Directory" />
+    <meta property="og:description" content="Find AI models, tools and datasets, compare results and learn how AI works." />
     <meta property="og:image" content="/card.png" />
 
     <!-- Twitter / Social Cards -->
     <meta property="twitter:card" content="summary_large_image" />
     <meta property="twitter:url" content="https://aiverse.frozenn.in/" />
-    <meta property="twitter:title" content="AiVerse - AI Knowledge Encyclopedia" />
-    <meta property="twitter:description" content="Explore the definitive AI Knowledge Encyclopedia. Discover machine learning, neural networks, and the future of technology." />
+    <meta property="twitter:title" content="AiVerze - AI Directory" />
+    <meta property="twitter:description" content="Find AI models, tools and datasets, compare results and learn how AI works." />
     <meta property="twitter:image" content="/card.png" />
 
     <!-- Advanced SEO & Agentic Resource Discovery -->
@@ -51,17 +55,17 @@
     <!-- Apple/Mobile Optimization -->
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="apple-mobile-web-app-title" content="AiVerse" />
-    <meta name="application-name" content="AiVerse" />
+    <meta name="apple-mobile-web-app-title" content="AiVerze" />
+    <meta name="application-name" content="AiVerze" />
     
     <!-- Structured Data (JSON-LD) -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "WebSite",
-      "name": "AiVerse",
+      "name": "AiVerze",
       "url": "https://aiverse.frozenn.in/",
-      "description": "Explore the definitive AI Knowledge Encyclopedia. Discover machine learning, neural networks, and the future of technology.",
+      "description": "Find AI models, tools and datasets, compare results and learn how AI works.",
       "potentialAction": {
         "@type": "SearchAction",
         "target": "https://aiverse.frozenn.in/?q={search_term_string}",
@@ -81,7 +85,7 @@
       <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     </noscript>
     
-    <title>AiVerse - AI Knowledge Encyclopedia</title>
+    <title>AiVerze - AI Directory</title>
   </head>
   <body>
     <div id="root"></div>

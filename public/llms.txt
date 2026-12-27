@@ -1,4 +1,4 @@
-# AiVerse
+# AiVerze
 
 > The citation-backed AI Knowledge Encyclopedia. An authoritative directory of foundation models, machine learning frameworks, open datasets, and AI platforms.
 

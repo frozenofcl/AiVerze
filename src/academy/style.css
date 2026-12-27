@@ -3,10 +3,10 @@
 }
 :root {
   font-family: "Geist Variable", Arial, sans-serif;
-  color: #101014;
-  background: white;
+  color: light-dark(#101014, #fafafa);
+  background: light-dark(white, #0a0a0a);
   letter-spacing: -0.015em;
-  --line: #e9e9ef;
+  --line: light-dark(#e9e9ef, #2b2b2b);
 }
 body,
 h1,
@@ -34,7 +34,7 @@ button {
 }
 a:hover,
 button:hover {
-  color: #7250d7;
+  color: light-dark(#7250d7, color-mix(in srgb, #7250d7 55%, white));
 }
 .wrap {
   width: min(86%, 1232px);
@@ -42,7 +42,7 @@ button:hover {
 }
 header {
   position: relative;
-  background: white;
+  background: light-dark(white, #121212);
   z-index: 4;
   border-bottom: 1px solid var(--line);
 }
@@ -96,14 +96,14 @@ button,
 }
 nav {
   gap: clamp(16px, 2vw, 34px);
-  color: #60616b;
+  color: light-dark(#60616b, #b5b5b5);
   height: 100%;
 }
 nav a {
   position: relative;
 }
 nav a[aria-current] {
-  color: #101014;
+  color: light-dark(#101014, #fafafa);
   font-weight: 650;
 }
 nav a[aria-current]:after {
@@ -113,7 +113,7 @@ nav a[aria-current]:after {
   left: 45%;
   width: 5px;
   height: 5px;
-  background: #101014;
+  background: currentColor;
   border-radius: 50%;
 }
 .actions {
@@ -125,8 +125,8 @@ nav a[aria-current]:after {
   font-size: 15px;
   font-weight: 560;
   letter-spacing: -0.01em;
-  background: #111114;
-  color: white;
+  background: light-dark(#111114, #ffffff);
+  color: light-dark(white, #0a0a0a);
   border: 1px solid #111114;
   height: 54px;
   padding: 0 25px;
@@ -135,8 +135,8 @@ nav a[aria-current]:after {
   width: fit-content;
 }
 .btn:hover {
-  background: #31313a;
-  color: white;
+  background: light-dark(#31313a, #e5e5e5);
+  color: light-dark(white, #0a0a0a);
   transform: translateY(-2px);
 }
 .btn.small {
@@ -150,9 +150,9 @@ nav a[aria-current]:after {
   width: 19px;
 }
 .btn.outline {
-  background: #ffffffda;
-  border-color: #dddde5;
-  color: #18181c;
+  background: light-dark(#ffffffda, #121212da);
+  border-color: light-dark(#dddde5, #2b2b2b);
+  color: light-dark(#18181c, #fafafa);
   gap: 10px;
 }
 .btn.outline:hover {
@@ -166,8 +166,8 @@ nav a[aria-current]:after {
   overflow: hidden;
   border-bottom: 1px solid var(--line);
   background:
-    radial-gradient(ellipse at 80% 80%, #f2faff, transparent 40%),
-    radial-gradient(ellipse at 82% 36%, #f9f5ff, transparent 46%), white;
+    radial-gradient(ellipse at 80% 80%, light-dark(#f2faff, #191919), transparent 40%),
+    radial-gradient(ellipse at 82% 36%, light-dark(#f9f5ff, #121212), transparent 46%), light-dark(white, #121212);
 }
 .hero:before,
 .topic:before {
@@ -190,9 +190,9 @@ nav a[aria-current]:after {
   z-index: 1;
 }
 .pill {
-  background: #f6f4ff;
-  border: 1px solid #e7e1fd;
-  color: #6745bd;
+  background: light-dark(#f6f4ff, #121212);
+  border: 1px solid light-dark(#e7e1fd, #2b2b2b);
+  color: light-dark(#6745bd, color-mix(in srgb, #6745bd 55%, white));
   font-size: 13px;
   gap: 8px;
   padding: 7px 13px;
@@ -220,7 +220,7 @@ h1 span {
   padding-right: 0.05em;
 }
 p {
-  color: #636571;
+  color: light-dark(#636571, #b5b5b5);
   line-height: 1.62;
 }
 .copy p {
@@ -262,15 +262,15 @@ p {
   position: absolute;
   display: grid;
   place-items: center;
-  background: white;
+  background: light-dark(white, #121212);
   box-shadow:
     0 9px 21px #30246010,
     0 2px 4px #3024600a;
-  border: 1px solid #e8e7f0;
+  border: 1px solid light-dark(#e8e7f0, #2b2b2b);
   width: 11%;
   aspect-ratio: 1;
   border-radius: 27%;
-  color: #6845f9;
+  color: light-dark(#6845f9, color-mix(in srgb, #6845f9 55%, white));
 }
 .art i svg {
   width: 51%;
@@ -286,13 +286,13 @@ p {
   top: 21%;
   right: 5%;
   transform: rotate(13deg);
-  color: #cf55b8;
+  color: light-dark(#cf55b8, color-mix(in srgb, #cf55b8 55%, white));
 }
 .art i:nth-of-type(3) {
   right: 17%;
   bottom: 10%;
   transform: rotate(11deg);
-  color: #158ec4;
+  color: light-dark(#158ec4, color-mix(in srgb, #158ec4 55%, white));
 }
 .art b {
   position: absolute;
@@ -369,8 +369,8 @@ h2 {
 }
 .topic {
   position: relative;
-  background: linear-gradient(126deg, var(--wash), white 145%);
-  border-color: color-mix(in srgb, var(--ink) 14%, white);
+  background: linear-gradient(126deg, var(--wash), light-dark(white, #121212) 145%);
+  border-color: color-mix(in srgb, var(--ink) 14%, light-dark(white, #2b2b2b));
   overflow: hidden;
 }
 .topic:before {
@@ -382,23 +382,23 @@ a.panel:hover,
 .step:hover {
   transform: translateY(-3px);
   box-shadow: 0 8px 25px #28224e0c;
-  border-color: #c7bfde;
+  border-color: light-dark(#c7bfde, #2b2b2b);
 }
 .tone0 {
-  --ink: #7545d9;
-  --wash: #f3eeff;
+  --ink: light-dark(#7545d9, color-mix(in srgb, #7545d9 55%, white));
+  --wash: light-dark(#f3eeff, #191919);
 }
 .tone1 {
-  --ink: #1175e6;
-  --wash: #edf5ff;
+  --ink: light-dark(#1175e6, color-mix(in srgb, #1175e6 55%, white));
+  --wash: light-dark(#edf5ff, #191919);
 }
 .tone2 {
-  --ink: #009690;
-  --wash: #e8fbf8;
+  --ink: light-dark(#009690, color-mix(in srgb, #009690 55%, white));
+  --wash: light-dark(#e8fbf8, #191919);
 }
 .tone3 {
-  --ink: #d64492;
-  --wash: #fff0f7;
+  --ink: light-dark(#d64492, color-mix(in srgb, #d64492 55%, white));
+  --wash: light-dark(#fff0f7, #191919);
 }
 .symbol {
   display: grid;
@@ -406,7 +406,7 @@ a.panel:hover,
   width: 49px;
   height: 49px;
   border-radius: 14px;
-  background: color-mix(in srgb, var(--ink) 13%, white);
+  background: color-mix(in srgb, var(--ink) 13%, light-dark(white, #121212));
   color: var(--ink);
 }
 .symbol svg {
@@ -415,7 +415,7 @@ a.panel:hover,
   stroke-width: 1.8;
 }
 .topic .row > svg {
-  color: #56545e;
+  color: light-dark(#56545e, #b5b5b5);
   align-self: flex-start;
 }
 h3 {
@@ -442,7 +442,7 @@ h3 {
 article > svg,
 em,
 .cta svg:first-child {
-  color: #7545d9;
+  color: light-dark(#7545d9, color-mix(in srgb, #7545d9 55%, white));
 }
 .panel p {
   margin: 10px 0 22px;
@@ -458,11 +458,11 @@ input[type="range"] {
 }
 small {
   font-size: 14px;
-  color: #635883;
+  color: light-dark(#635883, #b5b5b5);
 }
 .cta {
   text-align: center;
-  background: linear-gradient(110deg, #effaff, #faf5ff);
+  background: linear-gradient(110deg, light-dark(#effaff, #191919), light-dark(#faf5ff, #121212));
   padding: 58px 20px;
 }
 .cta h2 {
@@ -504,9 +504,9 @@ select,
 .filters label {
   padding: 16px;
   border-radius: 12px;
-  border: 1px solid #dedee8;
-  background: white;
-  color: #22222c;
+  border: 1px solid light-dark(#dedee8, #2b2b2b);
+  background: light-dark(white, #121212);
+  color: light-dark(#22222c, #fafafa);
 }
 .step {
   width: 100%;
@@ -521,17 +521,17 @@ select,
   width: 19px;
 }
 article .panel {
-  background: #f7f5ff;
+  background: light-dark(#f7f5ff, #121212);
 }
 article .btn {
   margin-top: 22px;
 }
 .correct {
-  background: #edfff7;
+  background: light-dark(#edfff7, #191919);
   border-color: teal;
 }
 .wrong {
-  background: #fff0f0;
+  background: light-dark(#fff0f0, #191919);
   border-color: #e67878;
 }
 .filters {
@@ -591,7 +591,7 @@ input[type="range"] {
     inset: 100% 0 auto;
     height: auto;
     padding: 25px 6%;
-    background: white;
+  background: light-dark(white, #121212);
     box-shadow: 0 15px 20px #25254212;
     font-size: 16px;
   }
@@ -762,14 +762,14 @@ input[type="range"] {
   font-weight: inherit;
 }
 .navbox button[aria-expanded="true"] {
-  color: #6544cc;
+  color: light-dark(#6544cc, color-mix(in srgb, #6544cc 55%, white));
 }
 .fly {
   position: absolute;
   left: -22px;
   top: calc(100% + 20px);
   width: 386px;
-  background: white;
+  background: light-dark(white, #121212);
   border: 1px solid var(--line);
   border-radius: 16px;
   box-shadow: 0 18px 56px #19114218;
@@ -786,15 +786,15 @@ input[type="range"] {
   align-items: center;
   padding: 12px;
   border-radius: 9px;
-  color: #222330;
+  color: light-dark(#222330, #fafafa);
 }
 .fly a:hover,
 .unit:hover {
-  background: #f7f6ff;
+  background: light-dark(#f7f6ff, #121212);
 }
 .fly small {
   margin-left: auto;
-  color: #767382;
+  color: light-dark(#767382, #b5b5b5);
   font-weight: 420;
   font-size: 12px;
 }
@@ -804,12 +804,12 @@ input[type="range"] {
   font:
     500 14px ui-monospace,
     monospace;
-  color: #79758a;
+  color: light-dark(#79758a, #b5b5b5);
 }
 .fly a:last-child {
   border-top: 1px solid var(--line);
   border-radius: 0;
-  color: #6343bd;
+  color: light-dark(#6343bd, color-mix(in srgb, #6343bd 55%, white));
   margin-top: 6px;
 }
 .eyebrow {
@@ -817,7 +817,7 @@ input[type="range"] {
   letter-spacing: 0.13em;
   font-size: 12px;
   font-weight: 650;
-  color: #714bcb;
+  color: light-dark(#714bcb, color-mix(in srgb, #714bcb 55%, white));
   margin-bottom: 10px;
 }
 .crumb {
@@ -840,7 +840,7 @@ input[type="range"] {
   gap: 28px;
 }
 .phaseRow:hover {
-  background: linear-gradient(90deg, white, var(--wash), white);
+  background: linear-gradient(90deg, light-dark(white, #121212), var(--wash), light-dark(white, #121212));
 }
 .phaseRow h3,
 .chapter h3 {
@@ -855,7 +855,7 @@ input[type="range"] {
 .phaseRow small {
   margin-left: auto;
   white-space: nowrap;
-  color: #54525e;
+  color: light-dark(#54525e, #b5b5b5);
 }
 .phaseRow > svg,
 .phaseRow .symbol,
@@ -877,8 +877,8 @@ input[type="range"] {
   font-size: 14px;
 }
 .chips a[aria-current="true"] {
-  background: #17171c;
-  color: white;
+  background: light-dark(#17171c, #ffffff);
+  color: light-dark(white, #0a0a0a);
 }
 .chapter {
   display: grid;
@@ -897,8 +897,8 @@ input[type="range"] {
 }
 .unit small {
   font-size: 11px;
-  color: #6345bc;
-  background: #f2eeff;
+  color: light-dark(#6345bc, color-mix(in srgb, #6345bc 55%, white));
+  background: light-dark(#f2eeff, #191919);
   padding: 4px 8px;
   border-radius: 6px;
 }
@@ -906,7 +906,7 @@ input[type="range"] {
   margin-left: auto;
 }
 .unit span svg {
-  color: #15846e;
+  color: light-dark(#15846e, color-mix(in srgb, #15846e 55%, white));
 }
 .fold {
   padding: 21px 0;
@@ -921,7 +921,7 @@ input[type="range"] {
 }
 .fold summary:after {
   content: "+";
-  color: #665097;
+  color: light-dark(#665097, color-mix(in srgb, #665097 55%, white));
 }
 .fold[open] summary:after {
   content: "−";
@@ -931,7 +931,7 @@ input[type="range"] {
   margin: 14px 0;
 }
 .fold a {
-  color: #6947c9;
+  color: light-dark(#6947c9, color-mix(in srgb, #6947c9 55%, white));
 }
 .starters {
   max-width: 600px;

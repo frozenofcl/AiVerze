@@ -12864,7 +12864,7 @@
         "size": "Python Library",
         "summary": "Industry-standard model-definition framework providing unified APIs and pretrained weights for text, vision, audio, and multimodal foundation models across PyTorch and JAX.",
         "architecture": "Modular Python framework offering AutoModel/AutoTokenizer abstractions, pipeline runners, and quantized device mapping.",
-        "usage": "pip install transformers\npython -c \"from transformers import pipeline; print(pipeline('sentiment-analysis')('AiVerse is awesome'))\"",
+        "usage": "pip install transformers\npython -c \"from transformers import pipeline; print(pipeline('sentiment-analysis')('AiVerze is awesome'))\"",
         "benchmarks": "150k+ GitHub Stars, standard backend for Hugging Face Hub",
         "limitations": "Large foundation models require local GPU VRAM or remote inference offloading.",
         "url": "https://huggingface.co/docs/transformers",

@@ -117,11 +117,11 @@ const TAXONOMY_META: Array<{
   stroke: string;
   dotClass: string;
 }> = [
-  { type: "Model", label: "Models & LLMs", stroke: "#8b5cf6", dotClass: "bg-violet-500" },
-  { type: "Platform", label: "Platforms & Compute", stroke: "#0ea5e9", dotClass: "bg-sky-500" },
-  { type: "Dataset", label: "Datasets & Corpora", stroke: "#10b981", dotClass: "bg-emerald-500" },
+  { type: "Model", label: "Models", stroke: "#8b5cf6", dotClass: "bg-violet-500" },
+  { type: "Platform", label: "Platforms", stroke: "#0ea5e9", dotClass: "bg-sky-500" },
+  { type: "Dataset", label: "Datasets", stroke: "#10b981", dotClass: "bg-emerald-500" },
   { type: "AI", label: "AI Applications", stroke: "#f43f5e", dotClass: "bg-rose-500" },
-  { type: "Framework", label: "Frameworks & Runtimes", stroke: "#f59e0b", dotClass: "bg-amber-500" },
+  { type: "Framework", label: "Frameworks", stroke: "#f59e0b", dotClass: "bg-amber-500" },
 ];
 
 const LICENSE_META: Array<{

@@ -1,3 +1,4 @@
+import { EntryLogo } from "../EcosystemLogo";
 import React, { useState } from "react";
 import {
   Check,
@@ -109,7 +110,7 @@ export const AdminReviewQueueSection: React.FC<AdminReviewQueueSectionProps> = (
             <button
               type="button"
               onClick={onOpenSyncCenter}
-              className="px-3 py-1.5 rounded-xl text-xs font-medium border border-neutral-200 dark:border-white/10 bg-white dark:bg-[#0c0d11] hover:bg-neutral-50 dark:hover:bg-white/[0.05] text-neutral-700 dark:text-neutral-200 cursor-pointer transition-colors inline-flex items-center gap-1.5"
+              className="px-3 py-1.5 rounded-xl text-xs font-medium border border-neutral-200 dark:border-white/10 bg-white dark:bg-[#121212] hover:bg-neutral-50 dark:hover:bg-white/[0.05] text-neutral-700 dark:text-neutral-200 cursor-pointer transition-colors inline-flex items-center gap-1.5"
             >
               <Terminal size={13} className="text-indigo-500" />
               Sync Center
@@ -117,7 +118,7 @@ export const AdminReviewQueueSection: React.FC<AdminReviewQueueSectionProps> = (
             <button
               type="button"
               onClick={() => onExportQueue(pendingEntries, "aiverse_pending_queue")}
-              className="px-3 py-1.5 rounded-xl text-xs font-medium border border-neutral-200 dark:border-white/10 bg-white dark:bg-[#0c0d11] hover:bg-neutral-50 dark:hover:bg-white/[0.05] text-neutral-600 dark:text-neutral-300 cursor-pointer transition-colors inline-flex items-center gap-1.5"
+              className="px-3 py-1.5 rounded-xl text-xs font-medium border border-neutral-200 dark:border-white/10 bg-white dark:bg-[#121212] hover:bg-neutral-50 dark:hover:bg-white/[0.05] text-neutral-600 dark:text-neutral-300 cursor-pointer transition-colors inline-flex items-center gap-1.5"
             >
               <Download size={13} />
               Export JSON
@@ -178,7 +179,7 @@ export const AdminReviewQueueSection: React.FC<AdminReviewQueueSectionProps> = (
 
       {/* Search & Category Chips */}
       {pendingEntries.length > 0 && (
-        <div className="p-3.5 rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#0c0d11] flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div className="p-3.5 rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#121212] flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <div className="relative flex-1 max-w-sm w-full">
             <Search
               size={14}
@@ -188,8 +189,8 @@ export const AdminReviewQueueSection: React.FC<AdminReviewQueueSectionProps> = (
               type="text"
               value={submissionsSearch}
               onChange={(e) => onSubmissionsSearchChange(e.target.value)}
-              placeholder="Search queue by asset, org, or task..."
-              className="w-full pl-9 pr-3 py-2 rounded-xl border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-white/[0.03] focus:bg-white dark:focus:bg-[#111319] text-xs text-neutral-900 dark:text-white outline-none focus:border-indigo-500/60"
+              placeholder="Search by resource, organization or task..."
+              className="w-full pl-9 pr-3 py-2 rounded-xl border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-white/[0.03] focus:bg-white dark:focus:bg-[#191919] text-xs text-neutral-900 dark:text-white outline-none focus:border-indigo-500/60"
             />
           </div>
 
@@ -219,7 +220,7 @@ export const AdminReviewQueueSection: React.FC<AdminReviewQueueSectionProps> = (
 
       {/* Empty State or Table */}
       {filteredSubmissions.length === 0 ? (
-        <div className="flex flex-col items-center justify-center py-16 px-4 gap-4 text-center border border-dashed rounded-2xl border-neutral-200 dark:border-white/10 bg-white dark:bg-[#0c0d11]">
+        <div className="flex flex-col items-center justify-center py-16 px-4 gap-4 text-center border border-dashed rounded-2xl border-neutral-200 dark:border-white/10 bg-white dark:bg-[#121212]">
           <div className="w-16 h-16 rounded-2xl flex items-center justify-center bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
             <Sparkles size={28} />
           </div>
@@ -254,7 +255,7 @@ export const AdminReviewQueueSection: React.FC<AdminReviewQueueSectionProps> = (
           </div>
         </div>
       ) : (
-        <div className="rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#0c0d11] overflow-hidden">
+        <div className="rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#121212] overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
@@ -282,10 +283,10 @@ export const AdminReviewQueueSection: React.FC<AdminReviewQueueSectionProps> = (
                       )}
                     </button>
                   </th>
-                  <th className="px-3 py-3">Asset</th>
+                  <th className="px-3 py-3">Resource</th>
                   <th className="px-3 py-3">Organization</th>
                   <th className="px-3 py-3">Category</th>
-                  <th className="px-3 py-3">Task Domain</th>
+                  <th className="px-3 py-3">Task</th>
                   <th className="px-3 py-3">Submitter</th>
                   <th className="px-3 py-3">License & Size</th>
                   <th className="px-4 py-3 text-right">Actions</th>
@@ -334,7 +335,7 @@ export const AdminReviewQueueSection: React.FC<AdminReviewQueueSectionProps> = (
                               onClick={() => onInspectSpecs(entry)}
                               className="font-semibold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer text-left"
                             >
-                              {entry.name}
+                              <EntryLogo entry={entry} size={20} /> {entry.name}
                             </button>
                             {isNew && (
                               <span className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 border border-indigo-500/20">
@@ -421,7 +422,7 @@ export const AdminReviewQueueSection: React.FC<AdminReviewQueueSectionProps> = (
                               </div>
 
                               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
-                                <div className="p-2.5 rounded-xl bg-white dark:bg-[#0c0d11] border border-neutral-200/80 dark:border-white/[0.08]">
+                                <div className="p-2.5 rounded-xl bg-white dark:bg-[#121212] border border-neutral-200/80 dark:border-white/[0.08]">
                                   <span className="text-[10px] text-neutral-400 block">
                                     Architecture
                                   </span>
@@ -429,7 +430,7 @@ export const AdminReviewQueueSection: React.FC<AdminReviewQueueSectionProps> = (
                                     {entry.architecture || "Standard"}
                                   </span>
                                 </div>
-                                <div className="p-2.5 rounded-xl bg-white dark:bg-[#0c0d11] border border-neutral-200/80 dark:border-white/[0.08]">
+                                <div className="p-2.5 rounded-xl bg-white dark:bg-[#121212] border border-neutral-200/80 dark:border-white/[0.08]">
                                   <span className="text-[10px] text-neutral-400 block">
                                     Benchmarks
                                   </span>
@@ -437,7 +438,7 @@ export const AdminReviewQueueSection: React.FC<AdminReviewQueueSectionProps> = (
                                     {entry.benchmarks || "N/A"}
                                   </span>
                                 </div>
-                                <div className="p-2.5 rounded-xl bg-white dark:bg-[#0c0d11] border border-neutral-200/80 dark:border-white/[0.08]">
+                                <div className="p-2.5 rounded-xl bg-white dark:bg-[#121212] border border-neutral-200/80 dark:border-white/[0.08]">
                                   <span className="text-[10px] text-neutral-400 block">
                                     Size / Scale
                                   </span>
@@ -445,7 +446,7 @@ export const AdminReviewQueueSection: React.FC<AdminReviewQueueSectionProps> = (
                                     {entry.size || "Unknown"}
                                   </span>
                                 </div>
-                                <div className="p-2.5 rounded-xl bg-white dark:bg-[#0c0d11] border border-neutral-200/80 dark:border-white/[0.08]">
+                                <div className="p-2.5 rounded-xl bg-white dark:bg-[#121212] border border-neutral-200/80 dark:border-white/[0.08]">
                                   <span className="text-[10px] text-neutral-400 block">
                                     Documentation
                                   </span>

@@ -8,18 +8,18 @@ export const ValueProps: React.FC = () => {
 
   const props = [
     {
-      title: "Curated Technical Schemas",
-      desc: "Citation-backed specs, licenses, and architecture blueprints for swift integration.",
+      title: "Model details",
+      desc: "Check how models work, which licenses they use and where the information comes from.",
       icon: Sparkles,
     },
     {
-      title: "Autonomous Assistant",
-      desc: "Invoke Vox anytime for cross-comparisons, benchmark queries, or syntax lookups.",
+      title: "Ask Vox",
+      desc: "Ask Vox to compare models, explain scores or help with code.",
       icon: Cpu,
     },
     {
-      title: "Community Powered",
-      desc: "Open source index. Rate models, save bookmarks, and submit builder credentials.",
+      title: "Community contributions",
+      desc: "Rate models, save bookmarks and suggest new resources.",
       icon: Layers,
     },
   ];

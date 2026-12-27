@@ -117,13 +117,13 @@ export const PrivacyPolicy: React.FC<PrivacyPolicyProps> = ({ onBackToHome }) =>
           <div className="flex items-center gap-2 text-xs text-neutral-500 dark:text-neutral-400">
             <button
               onClick={onBackToHome}
-              className="hover:text-indigo-500 dark:hover:text-indigo-400 hover:underline cursor-pointer flex items-center gap-1 transition-colors"
+              className="hover:text-black dark:hover:text-white hover:underline cursor-pointer flex items-center gap-1 transition-colors"
             >
               <ArrowLeft size={12} />
               Dashboard
             </button>
             <span className="opacity-40">/</span>
-            <span>Legal & Governance</span>
+            <span>Legal</span>
             <span className="opacity-40">/</span>
             <span className="font-semibold text-neutral-900 dark:text-white">Privacy Policy</span>
           </div>
@@ -131,7 +131,7 @@ export const PrivacyPolicy: React.FC<PrivacyPolicyProps> = ({ onBackToHome }) =>
             <h1 className="text-2xl font-bold tracking-tight text-neutral-900 dark:text-white">
               Privacy Policy
             </h1>
-            <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+            <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-neutral-50 dark:bg-white/[0.035] text-neutral-900 dark:text-neutral-100 border border-neutral-200 dark:border-white/10">
               Effective May 20, 2026
             </span>
           </div>
@@ -139,7 +139,7 @@ export const PrivacyPolicy: React.FC<PrivacyPolicyProps> = ({ onBackToHome }) =>
 
         <button
           onClick={onBackToHome}
-          className="shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-medium border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#121319] text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-white/[0.06] transition-all cursor-pointer shadow-xs w-fit"
+          className="shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-medium border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#191919] text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-white/[0.06] transition-all cursor-pointer shadow-xs w-fit"
         >
           <ArrowLeft size={13} />
           Back to Dashboard
@@ -149,7 +149,7 @@ export const PrivacyPolicy: React.FC<PrivacyPolicyProps> = ({ onBackToHome }) =>
       <div className="flex flex-col lg:flex-row gap-8 w-full items-start">
         {/* Left Column: Table of Contents */}
         <div className="w-full lg:w-72 shrink-0 lg:sticky lg:top-20 space-y-4">
-          <div className="p-4 rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white/90 dark:bg-[#0c0d11]/90 backdrop-blur-xl shadow-xs">
+          <div className="p-4 rounded-xl border border-neutral-200/80 dark:border-white/[0.08] bg-white/90 dark:bg-[#121212]/90 backdrop-blur-xl shadow-xs">
             <p className="text-[10px] font-bold uppercase tracking-wider text-neutral-400 dark:text-neutral-500 mb-3 px-1">
               Table of Contents
             </p>
@@ -164,15 +164,15 @@ export const PrivacyPolicy: React.FC<PrivacyPolicyProps> = ({ onBackToHome }) =>
                     onClick={() => scrollToSection(sect.id)}
                     className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium text-left transition-all cursor-pointer ${
                       isActive
-                        ? "bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 font-semibold border border-indigo-500/20"
+                        ? "bg-neutral-100 dark:bg-white/10 text-neutral-900 dark:text-neutral-100 font-semibold border border-neutral-200 dark:border-white/10"
                         : "text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-white/[0.04] border border-transparent"
                     }`}
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
-                      <Icon size={14} className={isActive ? "text-indigo-500 dark:text-indigo-400" : "opacity-60"} />
+                      <Icon size={14} className={isActive ? "text-neutral-900 dark:text-neutral-100" : "opacity-60"} />
                       <span className="truncate">{sect.label}</span>
                     </div>
-                    {isActive && <ChevronRight size={12} className="text-indigo-500 dark:text-indigo-400 shrink-0" />}
+                    {isActive && <ChevronRight size={12} className="text-neutral-900 dark:text-neutral-100 shrink-0" />}
                   </button>
                 );
               })}
@@ -180,9 +180,9 @@ export const PrivacyPolicy: React.FC<PrivacyPolicyProps> = ({ onBackToHome }) =>
           </div>
 
           {/* Help Box */}
-          <div className="hidden lg:block p-4 rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-neutral-50/80 dark:bg-[#0c0d11]">
+          <div className="hidden lg:block p-4 rounded-xl border border-neutral-200/80 dark:border-white/[0.08] bg-neutral-50/80 dark:bg-[#121212]">
             <h4 className="text-xs font-bold text-neutral-900 dark:text-white mb-1 flex items-center gap-1.5">
-              <Sparkles size={12} className="text-indigo-500 dark:text-indigo-400" /> Privacy Questions?
+              <Sparkles size={12} className="text-neutral-900 dark:text-neutral-100" /> Privacy Questions?
             </h4>
             <p className="text-[11px] leading-relaxed text-neutral-500 dark:text-neutral-400 mb-3">
               Inspect our open telemetry safeguards, request records purges, or contact our security engineers.
@@ -192,13 +192,13 @@ export const PrivacyPolicy: React.FC<PrivacyPolicyProps> = ({ onBackToHome }) =>
                 href="https://github.com/frozenofcl/AiVerse"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full py-1.5 rounded-lg text-[11px] font-semibold text-center border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#121319] text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-white/[0.05] transition-all"
+                className="w-full py-1.5 rounded-lg text-[11px] font-semibold text-center border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#191919] text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-white/[0.05] transition-all"
               >
                 GitHub Repository
               </a>
               <a
                 href="mailto:frozennheart47@gmail.com"
-                className="w-full py-1.5 rounded-lg text-[11px] font-semibold text-center border border-indigo-500/20 bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-500/15 transition-all"
+                className="w-full py-1.5 rounded-lg text-[11px] font-semibold text-center border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-white/[0.035] text-neutral-900 dark:text-neutral-100 hover:bg-neutral-100 dark:hover:bg-white/10 transition-all"
               >
                 Email Privacy Team
               </a>
@@ -207,27 +207,27 @@ export const PrivacyPolicy: React.FC<PrivacyPolicyProps> = ({ onBackToHome }) =>
         </div>
 
         {/* Right Column: Complete Immersive content */}
-        <div className="flex-1 min-w-0 border border-neutral-200/80 dark:border-white/[0.08] bg-white/90 dark:bg-[#0c0d11] backdrop-blur-xl rounded-2xl p-6 sm:p-10 shadow-xs space-y-12">
+        <div className="flex-1 min-w-0 border border-neutral-200/80 dark:border-white/[0.08] bg-white/90 dark:bg-[#121212] backdrop-blur-xl rounded-xl p-6 sm:p-10 shadow-xs space-y-12">
           {/* Top Notice */}
-          <div className="p-4 rounded-xl border border-indigo-500/20 bg-indigo-500/5 text-xs text-neutral-700 dark:text-neutral-300 flex items-start gap-3">
-            <Shield size={18} className="shrink-0 text-indigo-500 dark:text-indigo-400 mt-0.5" />
+          <div className="p-4 rounded-xl border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-white/[0.035] text-xs text-neutral-700 dark:text-neutral-300 flex items-start gap-3">
+            <Shield size={18} className="shrink-0 text-neutral-900 dark:text-neutral-100 mt-0.5" />
             <span className="leading-relaxed">
-              AiVerse is engineered on developer privacy by default. We do not monetize personal data, we do not trade telemetry to third-party ad networks, and your catalog bookmarks remain under your explicit control.
+              AiVerze is engineered on developer privacy by default. We do not monetize personal data, we do not trade telemetry to third-party ad networks, and your catalog bookmarks remain under your explicit control.
             </span>
           </div>
 
           {/* Section 1: Introduction & Scope */}
           <section id="intro" className="space-y-4 pt-2 first:pt-0 scroll-mt-28">
             <div className="flex items-center gap-3">
-              <div className="p-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400">
+              <div className="text-neutral-600 dark:text-neutral-400">
                 <Eye size={18} />
               </div>
-              <h2 className={`text-xl font-black tracking-tight ${t.textPrimary}`}>
+              <h2 className={`text-xl font-semibold tracking-tight ${t.textPrimary}`}>
                 1. Introduction & Scope of Policy
               </h2>
             </div>
             <p className={`text-[13px] leading-relaxed font-light ${t.textSecondary}`}>
-              Welcome to <strong>AiVerse</strong> (&quot;Platform,&quot; &quot;we,&quot; &quot;us,&quot; or &quot;our&quot;), available at <a href={typeof window !== "undefined" ? window.location.origin : "https://aiverse.frozenn.in"} className="text-sky-400 hover:text-sky-300 hover:underline font-semibold">{typeof window !== "undefined" ? window.location.origin : "https://aiverse.frozenn.in"}</a>. We are committed to safeguarding builder privacy and maintaining transparency in all computational practices.
+              Welcome to <strong>AiVerze</strong> (&quot;Platform,&quot; &quot;we,&quot; &quot;us,&quot; or &quot;our&quot;), available at <a href={typeof window !== "undefined" ? window.location.origin : "https://aiverse.frozenn.in"} className="text-neutral-900 dark:text-neutral-100 hover:text-black dark:hover:text-white underline underline-offset-4 font-medium">{typeof window !== "undefined" ? window.location.origin : "https://aiverse.frozenn.in"}</a>. We are committed to safeguarding builder privacy and maintaining transparency in all computational practices.
             </p>
             <p className={`text-[13px] leading-relaxed font-light ${t.textSecondary}`}>
               This Privacy Policy describes the minimal categories of information we collect, the cloud infrastructures utilized, and the global mechanisms provided for you to inspect, export, or permanently erase your data.
@@ -239,10 +239,10 @@ export const PrivacyPolicy: React.FC<PrivacyPolicyProps> = ({ onBackToHome }) =>
           {/* Section 2: Information We Collect */}
           <section id="collection" className="space-y-4 scroll-mt-28">
             <div className="flex items-center gap-3">
-              <div className="p-2.5 rounded-xl bg-sky-500/15 border border-sky-500/30 text-sky-400">
+              <div className="text-neutral-600 dark:text-neutral-400">
                 <Database size={18} />
               </div>
-              <h2 className={`text-xl font-black tracking-tight ${t.textPrimary}`}>
+              <h2 className={`text-xl font-semibold tracking-tight ${t.textPrimary}`}>
                 2. Information We Collect
               </h2>
             </div>
@@ -250,26 +250,26 @@ export const PrivacyPolicy: React.FC<PrivacyPolicyProps> = ({ onBackToHome }) =>
               We collect information strictly necessary to provide interactive discovery, personalized catalog feeds, and verified community contributions:
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
-              <div className="p-4.5 rounded-2xl border border-sky-500/20 bg-sky-500/5 hover:border-sky-500/40 transition-all space-y-2">
-                <h4 className="text-[13px] font-bold text-sky-300">OAuth Identity Tokens</h4>
+              <div className="p-4.5 rounded-xl border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-white/[0.035] hover:border-neutral-400 dark:hover:border-white/25 transition-all space-y-2">
+                <h4 className="text-[13px] font-bold text-neutral-900 dark:text-neutral-100">OAuth Identity Tokens</h4>
                 <p className={`text-[12px] leading-relaxed font-light ${t.textSecondary}`}>
                   When signing in via GitHub or Google, Supabase Auth retrieves your primary email, public username/name, and OAuth provider avatar. We never access passwords or private repositories.
                 </p>
               </div>
-              <div className="p-4.5 rounded-2xl border border-violet-500/20 bg-violet-500/5 hover:border-violet-500/40 transition-all space-y-2">
-                <h4 className="text-[13px] font-bold text-violet-300">Developer Profile Preferences</h4>
+              <div className="p-4.5 rounded-xl border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-white/[0.035] hover:border-neutral-400 dark:hover:border-white/25 transition-all space-y-2">
+                <h4 className="text-[13px] font-bold text-neutral-900 dark:text-neutral-100">Developer Profile Preferences</h4>
                 <p className={`text-[12px] leading-relaxed font-light ${t.textSecondary}`}>
                   Selected technical roles (e.g. ML Engineer, Researcher), bio descriptions, social portfolio URLs, and interest tags chosen during onboarding.
                 </p>
               </div>
-              <div className="p-4.5 rounded-2xl border border-amber-500/20 bg-amber-500/5 hover:border-amber-500/40 transition-all space-y-2">
-                <h4 className="text-[13px] font-bold text-amber-300">Bookmarked Collections</h4>
+              <div className="p-4.5 rounded-xl border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-white/[0.035] hover:border-neutral-400 dark:hover:border-white/25 transition-all space-y-2">
+                <h4 className="text-[13px] font-bold text-neutral-900 dark:text-neutral-100">Bookmarked Collections</h4>
                 <p className={`text-[12px] leading-relaxed font-light ${t.textSecondary}`}>
                   Your saved models, frameworks, and datasets. Stored to allow multi-device sync across desktop and mobile browsers.
                 </p>
               </div>
-              <div className="p-4.5 rounded-2xl border border-emerald-500/20 bg-emerald-500/5 hover:border-emerald-500/40 transition-all space-y-2">
-                <h4 className="text-[13px] font-bold text-emerald-300">Community Directory Submissions</h4>
+              <div className="p-4.5 rounded-xl border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-white/[0.035] hover:border-neutral-400 dark:hover:border-white/25 transition-all space-y-2">
+                <h4 className="text-[13px] font-bold text-neutral-900 dark:text-neutral-100">Community Directory Submissions</h4>
                 <p className={`text-[12px] leading-relaxed font-light ${t.textSecondary}`}>
                   Assets submitted to the directory (name, parameters, benchmarks, license, URL) and optional ratings/reviews linked to your builder profile handle.
                 </p>
@@ -282,10 +282,10 @@ export const PrivacyPolicy: React.FC<PrivacyPolicyProps> = ({ onBackToHome }) =>
           {/* Section 3: How We Process Data */}
           <section id="usage" className="space-y-4 scroll-mt-28">
             <div className="flex items-center gap-3">
-              <div className="p-2.5 rounded-xl bg-violet-500/15 border border-violet-500/30 text-violet-400">
+              <div className="text-neutral-600 dark:text-neutral-400">
                 <UserCheck size={18} />
               </div>
-              <h2 className={`text-xl font-black tracking-tight ${t.textPrimary}`}>
+              <h2 className={`text-xl font-semibold tracking-tight ${t.textPrimary}`}>
                 3. How We Process & Utilize Data
               </h2>
             </div>
@@ -294,13 +294,13 @@ export const PrivacyPolicy: React.FC<PrivacyPolicyProps> = ({ onBackToHome }) =>
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
               {[
-                { title: "Personalized 'Picked For You' Feeds", desc: "Matching catalog entries against your chosen role and technical interests without third-party tracking.", color: "bg-sky-400 shadow-[0_0_8px_rgba(56,189,248,0.8)]" },
-                { title: "Cross-Device State Synchronization", desc: "Securely reloading your saved bookmarks and custom theme preferences across different workstations.", color: "bg-violet-400 shadow-[0_0_8px_rgba(167,139,250,0.8)]" },
-                { title: "Catalog Quality & Audit Trails", desc: "Verifying the authenticity of model submissions and maintaining audit logs of administrative actions.", color: "bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)]" },
-                { title: "Anti-Sybil & Bot Prevention", desc: "Preventing automated vote stuffing, rate limiting API calls, and protecting community ratings.", color: "bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.8)]" },
+                { title: "Personalized 'Picked For You' Feeds", desc: "Matching catalog entries against your chosen role and technical interests without third-party tracking." },
+                { title: "Cross-Device State Synchronization", desc: "Securely reloading your saved bookmarks and custom theme preferences across different workstations." },
+                { title: "Catalog Quality & Audit Trails", desc: "Verifying the authenticity of model submissions and maintaining audit logs of administrative actions." },
+                { title: "Anti-Sybil & Bot Prevention", desc: "Preventing automated vote stuffing, rate limiting API calls, and protecting community ratings." },
               ].map((item, idx) => (
                 <div key={idx} className="flex gap-3 items-start p-3.5 rounded-xl bg-white/[0.02] border border-white/5">
-                  <span className={`w-2 h-2 rounded-full shrink-0 mt-2 ${item.color}`} />
+                  <span className="mt-2 size-1.5 shrink-0 rounded-full bg-neutral-500" />
                   <div>
                     <h4 className={`text-[13px] font-bold ${t.textPrimary} mb-0.5`}>{item.title}</h4>
                     <p className={`text-[12px] leading-relaxed ${t.textSecondary}`}>{item.desc}</p>
@@ -315,10 +315,10 @@ export const PrivacyPolicy: React.FC<PrivacyPolicyProps> = ({ onBackToHome }) =>
           {/* Section 4: Legal Bases (GDPR) */}
           <section id="legal-bases" className="space-y-4 scroll-mt-28">
             <div className="flex items-center gap-3">
-              <div className="p-2.5 rounded-xl bg-teal-500/15 border border-teal-500/30 text-teal-400">
+              <div className="text-neutral-600 dark:text-neutral-400">
                 <Scale size={18} />
               </div>
-              <h2 className={`text-xl font-black tracking-tight ${t.textPrimary}`}>
+              <h2 className={`text-xl font-semibold tracking-tight ${t.textPrimary}`}>
                 4. Legal Bases for Processing Under GDPR & Global Regulations
               </h2>
             </div>
@@ -337,27 +337,27 @@ export const PrivacyPolicy: React.FC<PrivacyPolicyProps> = ({ onBackToHome }) =>
           {/* Section 5: Cookies & Local Storage */}
           <section id="cookies" className="space-y-4 scroll-mt-28">
             <div className="flex items-center gap-3">
-              <div className="p-2.5 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-400">
+              <div className="text-neutral-600 dark:text-neutral-400">
                 <Cookie size={18} />
               </div>
-              <h2 className={`text-xl font-black tracking-tight ${t.textPrimary}`}>
+              <h2 className={`text-xl font-semibold tracking-tight ${t.textPrimary}`}>
                 5. Cookies, Local Storage & Client Memory
               </h2>
             </div>
             <p className={`text-[13px] leading-relaxed font-light ${t.textSecondary}`}>
-              AiVerse does NOT use commercial behavioral advertising cookies or cross-site fingerprinting trackers. We use strictly functional client memory for:
+              AiVerze does NOT use commercial behavioral advertising cookies or cross-site fingerprinting trackers. We use strictly functional client memory for:
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
-              <div className="p-3.5 rounded-xl border border-amber-500/20 bg-amber-500/5 space-y-1">
-                <span className="text-[12px] font-bold text-amber-300">Theme Preference</span>
+              <div className="p-3.5 rounded-xl border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-white/[0.035] space-y-1">
+                <span className="text-[12px] font-bold text-neutral-900 dark:text-neutral-100">Theme Preference</span>
                 <p className={`text-[11px] leading-relaxed font-light ${t.textSecondary}`}>Stores your chosen AMOLED Dark mode or Light mode in localStorage.</p>
               </div>
-              <div className="p-3.5 rounded-xl border border-amber-500/20 bg-amber-500/5 space-y-1">
-                <span className="text-[12px] font-bold text-amber-300">Session JWT Token</span>
+              <div className="p-3.5 rounded-xl border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-white/[0.035] space-y-1">
+                <span className="text-[12px] font-bold text-neutral-900 dark:text-neutral-100">Session JWT Token</span>
                 <p className={`text-[11px] leading-relaxed font-light ${t.textSecondary}`}>Encrypted authentication tokens managed securely by Supabase Auth.</p>
               </div>
-              <div className="p-3.5 rounded-xl border border-amber-500/20 bg-amber-500/5 space-y-1">
-                <span className="text-[12px] font-bold text-amber-300">Search Caches</span>
+              <div className="p-3.5 rounded-xl border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-white/[0.035] space-y-1">
+                <span className="text-[12px] font-bold text-neutral-900 dark:text-neutral-100">Search Caches</span>
                 <p className={`text-[11px] leading-relaxed font-light ${t.textSecondary}`}>Temporary query caches to optimize responsiveness during catalog lookups.</p>
               </div>
             </div>
@@ -368,10 +368,10 @@ export const PrivacyPolicy: React.FC<PrivacyPolicyProps> = ({ onBackToHome }) =>
           {/* Section 6: Cloud Infrastructure */}
           <section id="storage" className="space-y-4 scroll-mt-28">
             <div className="flex items-center gap-3">
-              <div className="p-2.5 rounded-xl bg-cyan-500/15 border border-cyan-500/30 text-cyan-400">
+              <div className="text-neutral-600 dark:text-neutral-400">
                 <Lock size={18} />
               </div>
-              <h2 className={`text-xl font-black tracking-tight ${t.textPrimary}`}>
+              <h2 className={`text-xl font-semibold tracking-tight ${t.textPrimary}`}>
                 6. Storage & Cloud Infrastructure Architecture
               </h2>
             </div>
@@ -379,8 +379,8 @@ export const PrivacyPolicy: React.FC<PrivacyPolicyProps> = ({ onBackToHome }) =>
               Our technical infrastructure is distributed across world-class enterprise cloud providers:
             </p>
             <div className="space-y-3 pt-1">
-              <div className="p-4 rounded-xl border border-emerald-500/20 bg-emerald-500/5 flex flex-col sm:flex-row gap-3 items-start">
-                <div className="px-2.5 py-1 rounded font-mono text-[10px] font-bold uppercase shrink-0 bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">Supabase Cloud</div>
+              <div className="p-4 rounded-xl border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-white/[0.035] flex flex-col sm:flex-row gap-3 items-start">
+                <div className="px-2.5 py-1 rounded font-mono text-[10px] font-bold uppercase shrink-0 bg-neutral-50 dark:bg-white/[0.035] text-neutral-900 dark:text-neutral-100 border border-neutral-200 dark:border-white/10">Supabase Cloud</div>
                 <p className={`text-[12px] leading-relaxed font-light ${t.textSecondary}`}>
                   PostgreSQL cluster configured with Row-Level Security (RLS) policies. Enforces strict cryptographic isolation so builders can only read or mutate their authorized records.
                 </p>
@@ -391,8 +391,8 @@ export const PrivacyPolicy: React.FC<PrivacyPolicyProps> = ({ onBackToHome }) =>
                   Global Edge CDN for asset acceleration, automated TLS certificate renewal, and DDoS mitigation against malicious automated bots.
                 </p>
               </div>
-              <div className="p-4 rounded-xl border border-sky-500/20 bg-sky-500/5 flex flex-col sm:flex-row gap-3 items-start">
-                <div className="px-2.5 py-1 rounded font-mono text-[10px] font-bold uppercase shrink-0 bg-sky-500/15 text-sky-400 border border-sky-500/30">Hugging Face Daily Pulse</div>
+              <div className="p-4 rounded-xl border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-white/[0.035] flex flex-col sm:flex-row gap-3 items-start">
+                <div className="px-2.5 py-1 rounded font-mono text-[10px] font-bold uppercase shrink-0 bg-neutral-50 dark:bg-white/[0.035] text-neutral-900 dark:text-neutral-100 border border-neutral-200 dark:border-white/10">Hugging Face Daily Pulse</div>
                 <p className={`text-[12px] leading-relaxed font-light ${t.textSecondary}`}>
                   Daily automated cron jobs query public Hugging Face and ArXiv feeds to update open-weights model rankings without processing user identifiers.
                 </p>
@@ -405,18 +405,18 @@ export const PrivacyPolicy: React.FC<PrivacyPolicyProps> = ({ onBackToHome }) =>
           {/* Section 7: Data Retention & Purging */}
           <section id="retention" className="space-y-4 scroll-mt-28">
             <div className="flex items-center gap-3">
-              <div className="p-2.5 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-400">
+              <div className="text-neutral-600 dark:text-neutral-400">
                 <Trash2 size={18} />
               </div>
-              <h2 className={`text-xl font-black tracking-tight ${t.textPrimary}`}>
+              <h2 className={`text-xl font-semibold tracking-tight ${t.textPrimary}`}>
                 7. Data Retention & Account Purging (Right to be Forgotten)
               </h2>
             </div>
             <p className={`text-[13px] leading-relaxed font-light ${t.textSecondary}`}>
               We adhere strictly to data minimization. We only retain personal preferences and bookmark entries for as long as your account remains active.
             </p>
-            <div className="p-4.5 rounded-2xl border border-rose-500/30 bg-rose-500/5 space-y-2">
-              <h4 className="text-[13px] font-bold text-rose-400">Automated Data Erasure</h4>
+            <div className="p-4.5 rounded-xl border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-white/[0.035] space-y-2">
+              <h4 className="text-[13px] font-bold text-neutral-900 dark:text-neutral-100">Automated Data Erasure</h4>
               <p className={`text-[12px] leading-relaxed font-light ${t.textSecondary}`}>
                 You may request complete account deletion at any time through the User Profile Menu or by emailing our privacy team. When processed, your profile metadata, bookmarks, and preferences are permanently purged from Supabase databases within 72 hours.
               </p>
@@ -428,15 +428,15 @@ export const PrivacyPolicy: React.FC<PrivacyPolicyProps> = ({ onBackToHome }) =>
           {/* Section 8: Global Privacy Rights */}
           <section id="rights" className="space-y-4 scroll-mt-28">
             <div className="flex items-center gap-3">
-              <div className="p-2.5 rounded-xl bg-fuchsia-500/15 border border-fuchsia-500/30 text-fuchsia-400">
+              <div className="text-neutral-600 dark:text-neutral-400">
                 <Globe size={18} />
               </div>
-              <h2 className={`text-xl font-black tracking-tight ${t.textPrimary}`}>
+              <h2 className={`text-xl font-semibold tracking-tight ${t.textPrimary}`}>
                 8. Your Global Privacy Rights (GDPR, CCPA & Beyond)
               </h2>
             </div>
             <p className={`text-[13px] leading-relaxed font-light ${t.textSecondary}`}>
-              Regardless of your geographic location, AiVerse extends full data privacy rights:
+              Regardless of your geographic location, AiVerze extends full data privacy rights:
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
               {[
@@ -445,8 +445,8 @@ export const PrivacyPolicy: React.FC<PrivacyPolicyProps> = ({ onBackToHome }) =>
                 { title: "Right to Erasure", desc: "Request permanent deletion of all stored database records without retention delays." },
                 { title: "Right to Non-Discrimination", desc: "You will never receive reduced catalog quality, throttling, or restricted browsing for exercising your rights." },
               ].map((right, idx) => (
-                <div key={idx} className="p-3.5 rounded-xl border border-fuchsia-500/20 bg-fuchsia-500/5 space-y-1">
-                  <span className="text-[12px] font-bold text-fuchsia-300">{right.title}</span>
+                <div key={idx} className="p-3.5 rounded-xl border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-white/[0.035] space-y-1">
+                  <span className="text-[12px] font-bold text-neutral-900 dark:text-neutral-100">{right.title}</span>
                   <p className={`text-[11px] font-light leading-relaxed ${t.textSecondary}`}>{right.desc}</p>
                 </div>
               ))}
@@ -458,10 +458,10 @@ export const PrivacyPolicy: React.FC<PrivacyPolicyProps> = ({ onBackToHome }) =>
           {/* Section 9: Security Safeguards */}
           <section id="security" className="space-y-4 scroll-mt-28">
             <div className="flex items-center gap-3">
-              <div className="p-2.5 rounded-xl bg-indigo-500/15 border border-indigo-500/30 text-indigo-400">
+              <div className="text-neutral-600 dark:text-neutral-400">
                 <ShieldCheck size={18} />
               </div>
-              <h2 className={`text-xl font-black tracking-tight ${t.textPrimary}`}>
+              <h2 className={`text-xl font-semibold tracking-tight ${t.textPrimary}`}>
                 9. Security Safeguards & Row-Level Security
               </h2>
             </div>
@@ -471,7 +471,7 @@ export const PrivacyPolicy: React.FC<PrivacyPolicyProps> = ({ onBackToHome }) =>
             <ul className="list-disc list-inside space-y-2 text-[13px] font-light text-neutral-300 pl-2">
               <li><strong>Row-Level Security (RLS):</strong> Every PostgreSQL table employs strict RLS policies restricting read/write access based on cryptographic session authentication.</li>
               <li><strong>TLS 1.3 Encryption:</strong> All traffic in transit between your browser and our edge servers is encrypted using modern TLS cipher suites.</li>
-              <li><strong>Zero Password Storage:</strong> By utilizing federated OAuth 2.0 with GitHub and Google, AiVerse eliminates the risk of credential database leaks.</li>
+              <li><strong>Zero Password Storage:</strong> By utilizing federated OAuth 2.0 with GitHub and Google, AiVerze eliminates the risk of credential database leaks.</li>
             </ul>
           </section>
 
@@ -480,15 +480,15 @@ export const PrivacyPolicy: React.FC<PrivacyPolicyProps> = ({ onBackToHome }) =>
           {/* Section 10: Updates & Inquiries */}
           <section id="changes" className="space-y-4 scroll-mt-28">
             <div className="flex items-center gap-3">
-              <div className="p-2.5 rounded-xl bg-orange-500/15 border border-orange-500/30 text-orange-400">
+              <div className="text-neutral-600 dark:text-neutral-400">
                 <HelpCircle size={18} />
               </div>
-              <h2 className={`text-xl font-black tracking-tight ${t.textPrimary}`}>
+              <h2 className={`text-xl font-semibold tracking-tight ${t.textPrimary}`}>
                 10. Children&apos;s Privacy, Policy Modifications & Contact
               </h2>
             </div>
             <p className={`text-[13px] leading-relaxed font-light ${t.textSecondary}`}>
-              AiVerse is not intended for children under 13 years of age. We do not knowingly collect personal information from children. If we discover that a user under 13 has provided personal information, we will delete it promptly.
+              AiVerze is not intended for children under 13 years of age. We do not knowingly collect personal information from children. If we discover that a user under 13 has provided personal information, we will delete it promptly.
             </p>
             <p className={`text-[13px] leading-relaxed font-light ${t.textSecondary}`}>
               We may update this policy periodically. Any changes will be published here with an updated Effective Date. For questions regarding our privacy architecture, contact our team:
@@ -498,7 +498,7 @@ export const PrivacyPolicy: React.FC<PrivacyPolicyProps> = ({ onBackToHome }) =>
                 href="https://github.com/frozenofcl/AiVerse"
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold border transition-all ${t.surface2} ${t.border} text-sky-400 hover:border-sky-500/40 hover:bg-sky-500/10`}
+                className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold border transition-all ${t.surface2} ${t.border} text-neutral-900 dark:text-neutral-100 hover:border-neutral-400 dark:hover:border-white/25 hover:bg-neutral-100 dark:hover:bg-white/10`}
               >
                 GitHub Repository
               </a>
@@ -506,13 +506,13 @@ export const PrivacyPolicy: React.FC<PrivacyPolicyProps> = ({ onBackToHome }) =>
                 href="https://github.com/frozenofcl/AiVerse/issues"
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold border transition-all ${t.surface2} ${t.border} text-rose-400 hover:border-rose-500/40 hover:bg-rose-500/10`}
+                className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold border transition-all ${t.surface2} ${t.border} text-neutral-900 dark:text-neutral-100 hover:border-neutral-400 dark:hover:border-white/25 hover:bg-neutral-100 dark:hover:bg-white/10`}
               >
                 Report Security Issue
               </a>
               <a
                 href="mailto:frozennheart47@gmail.com"
-                className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold border transition-all ${t.surface2} ${t.border} text-indigo-400 hover:border-indigo-500/40 hover:bg-indigo-500/10`}
+                className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold border transition-all ${t.surface2} ${t.border} text-neutral-900 dark:text-neutral-100 hover:border-neutral-400 dark:hover:border-white/25 hover:bg-neutral-100 dark:hover:bg-white/10`}
               >
                 Email: frozennheart47@gmail.com
               </a>

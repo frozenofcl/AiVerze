@@ -71,7 +71,7 @@ const DevToLogo = ({ className }: { className?: string }) => (
 
 
 
-// Premium Role Details for Visual Cards Grid
+// Premium Role Details for Visual Grid
 const ROLE_DETAILS: Record<
   UserRole,
   {
@@ -215,7 +215,7 @@ export const UserProfileMenu: React.FC<UserProfileMenuProps> = ({
           ? "bg-white/[0.03] border-white/[0.06] opacity-60"
           : "bg-neutral-100 border-neutral-200 opacity-60")
       : (isDark
-          ? "bg-[#121319] border-white/[0.1] hover:border-white/20 focus-within:border-indigo-500 focus-within:ring-2 focus-within:ring-indigo-500/20"
+          ? "bg-[#191919] border-white/[0.1] hover:border-white/20 focus-within:border-indigo-500 focus-within:ring-2 focus-within:ring-indigo-500/20"
           : "bg-white border-neutral-200 hover:border-neutral-300 focus-within:border-indigo-500 focus-within:ring-2 focus-within:ring-indigo-500/20")
   ].join(" ");
 
@@ -522,7 +522,7 @@ export const UserProfileMenu: React.FC<UserProfileMenuProps> = ({
             const connectedSocialsCount = [github, linkedin, medium, devto, portfolio].filter((v) => Boolean(v?.trim())).length;
 
             return (
-              <div className="rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-neutral-50/70 dark:bg-[#121319] overflow-hidden transition-all shadow-2xs">
+              <div className="rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-neutral-50/70 dark:bg-[#191919] overflow-hidden transition-all shadow-2xs">
                 <button
                   type="button"
                   onClick={() => setSocialsExpanded(!socialsExpanded)}
@@ -559,7 +559,7 @@ export const UserProfileMenu: React.FC<UserProfileMenuProps> = ({
                 </button>
 
                 {socialsExpanded && (
-                  <div className="p-3 border-t border-neutral-200/80 dark:border-white/[0.08] space-y-2.5 bg-white dark:bg-[#0d0e12]">
+                  <div className="p-3 border-t border-neutral-200/80 dark:border-white/[0.08] space-y-2.5 bg-white dark:bg-[#121212]">
                     {socialConfigs.map((soc) => {
                       const Icon = soc.icon;
                       const hasVal = Boolean(soc.value?.trim());
@@ -582,7 +582,7 @@ export const UserProfileMenu: React.FC<UserProfileMenuProps> = ({
                               </a>
                             )}
                           </div>
-                          <div className="flex items-center gap-2 rounded-xl border border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#121319] px-2.5 py-1.5 focus-within:border-indigo-500 focus-within:ring-2 focus-within:ring-indigo-500/20 transition-all">
+                          <div className="flex items-center gap-2 rounded-xl border border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#191919] px-2.5 py-1.5 focus-within:border-indigo-500 focus-within:ring-2 focus-within:ring-indigo-500/20 transition-all">
                             <div className={`w-5.5 h-5.5 rounded-lg flex items-center justify-center shrink-0 ${soc.badgeBg}`}>
                               <Icon className="w-3.5 h-3.5" />
                             </div>
@@ -674,7 +674,7 @@ export const UserProfileMenu: React.FC<UserProfileMenuProps> = ({
                     className={`flex items-start gap-3 p-2.5 rounded-2xl border text-left cursor-pointer transition-all ${
                       isSelected
                         ? "border-indigo-500/40 bg-indigo-500/10 ring-1 ring-indigo-500/40"
-                        : "border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#121319] hover:bg-neutral-50 dark:hover:bg-white/[0.05]"
+                        : "border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#191919] hover:bg-neutral-50 dark:hover:bg-white/[0.05]"
                     }`}
                   >
                     <div
@@ -700,7 +700,7 @@ export const UserProfileMenu: React.FC<UserProfileMenuProps> = ({
                         <div
                           className={`w-4 h-4 rounded-full border-2 flex items-center justify-center ${
                             isSelected
-                              ? "border-indigo-600 dark:border-indigo-400 bg-white dark:bg-[#0d0e12]"
+                              ? "border-indigo-600 dark:border-indigo-400 bg-white dark:bg-[#121212]"
                               : "border-neutral-300 dark:border-neutral-600"
                           }`}
                         >
@@ -740,7 +740,7 @@ export const UserProfileMenu: React.FC<UserProfileMenuProps> = ({
                     className={`text-[11px] font-medium px-3 py-1 rounded-full border transition-all cursor-pointer flex items-center gap-1.5 ${
                       selected
                         ? "bg-indigo-600 text-white border-indigo-600 dark:bg-indigo-500/20 dark:text-indigo-200 dark:border-indigo-500/40 shadow-2xs font-semibold"
-                        : "bg-white dark:bg-[#121319] text-neutral-700 dark:text-neutral-300 border-neutral-200 dark:border-white/[0.08] hover:bg-neutral-100 dark:hover:bg-white/[0.05]"
+                        : "bg-white dark:bg-[#191919] text-neutral-700 dark:text-neutral-300 border-neutral-200 dark:border-white/[0.08] hover:bg-neutral-100 dark:hover:bg-white/[0.05]"
                     }`}
                   >
                     {selected && <Check size={11} className="stroke-[2.5]" />}
@@ -807,7 +807,7 @@ export const UserProfileMenu: React.FC<UserProfileMenuProps> = ({
               </div>
             )}
           </div>
-          <div className="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-emerald-500 border-2 border-white dark:border-[#0d0e12]" title="Active" />
+          <div className="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-emerald-500 border-2 border-white dark:border-[#121212]" title="Active" />
         </div>
 
         <p className="text-[13.5px] font-semibold text-neutral-900 dark:text-white truncate max-w-[240px]">
@@ -857,9 +857,9 @@ export const UserProfileMenu: React.FC<UserProfileMenuProps> = ({
             }
             if (onClose) onClose();
           }}
-          className="w-full py-1.5 px-3 rounded-xl border border-neutral-200 dark:border-white/[0.12] bg-neutral-50 dark:bg-[#121319] text-[11px] font-medium text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-white/[0.06] transition-all text-center cursor-pointer shadow-2xs hover:border-indigo-500/40 hover:text-indigo-600 dark:hover:text-indigo-400"
+          className="w-full py-1.5 px-3 rounded-xl border border-neutral-200 dark:border-white/[0.12] bg-neutral-50 dark:bg-[#191919] text-[11px] font-medium text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-white/[0.06] transition-all text-center cursor-pointer shadow-2xs hover:border-indigo-500/40 hover:text-indigo-600 dark:hover:text-indigo-400"
         >
-          Manage your AiVerse Profile
+          Manage your AiVerze Profile
         </button>
       </div>
 
@@ -997,7 +997,7 @@ export const UserProfileMenu: React.FC<UserProfileMenuProps> = ({
           className="w-full flex items-center justify-center gap-2 py-1.5 rounded-full border border-neutral-300 dark:border-white/20 text-xs font-medium text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-white/5 transition-all cursor-pointer"
         >
           <LogOut size={12} />
-          Sign out of AiVerse
+          Sign out of AiVerze
         </button>
 
         <div className="flex items-center justify-center gap-3 pt-1 text-[11px] text-neutral-400">

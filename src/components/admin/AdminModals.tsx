@@ -1,3 +1,4 @@
+import { EntryLogo } from "../EcosystemLogo";
 import React, { useState } from "react";
 import {
   AlertTriangle,
@@ -22,7 +23,7 @@ import {
 } from "lucide-react";
 import type { Entry } from "../../types";
 import type { ChatSession } from "../../lib/chats";
-import { TYPE_GLYPH, taskBadge, typeBadge, typeIcon, useTokens } from "../../lib/theme";
+import { taskBadge, typeBadge, useTokens } from "../../lib/theme";
 import type { AuditLogItem, EditingEntryState, UserProfile } from "./types";
 
 interface AdminModalsProps {
@@ -64,7 +65,7 @@ interface AdminModalsProps {
   deleteConfirmUser: UserProfile | null;
   onCloseDeleteConfirmUser: () => void;
   onConfirmDeleteUser: (profile: UserProfile) => Promise<void>;
-  // Direct Purge UID
+  // Direct Delete user by ID
   directDeleteModalOpen: boolean;
   directDeleteUidInput: string;
   onChangeDirectDeleteUid: (val: string) => void;
@@ -98,7 +99,7 @@ interface AdminModalsProps {
 const MODAL_OVERLAY =
   "fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-md animate-[fadeIn_0.15s_ease-out]";
 const MODAL_CARD =
-  "relative w-full rounded-2xl border border-neutral-200 dark:border-white/10 bg-white dark:bg-[#0d0e12] shadow-2xl";
+  "relative w-full rounded-2xl border border-neutral-200 dark:border-white/10 bg-white dark:bg-[#121212] shadow-2xl";
 
 export const AdminModals: React.FC<AdminModalsProps> = ({
   actioningId,
@@ -207,7 +208,7 @@ export const AdminModals: React.FC<AdminModalsProps> = ({
                 </span>
               </div>
               <div className="flex justify-between gap-2">
-                <span className="text-neutral-500 dark:text-neutral-400">Enterprise Role:</span>
+                <span className="text-neutral-500 dark:text-neutral-400">Role:</span>
                 <span className="capitalize font-semibold text-neutral-900 dark:text-white">
                   {inspectingUser.role}
                 </span>
@@ -418,14 +419,7 @@ export const AdminModals: React.FC<AdminModalsProps> = ({
             </button>
 
             <div className="flex items-center gap-3">
-              <div
-                className={`w-10 h-10 rounded-xl flex items-center justify-center font-bold text-base border ${typeIcon(
-                  reviewingEntry.type,
-                  t,
-                )}`}
-              >
-                {TYPE_GLYPH[reviewingEntry.type] ?? "◆"}
-              </div>
+              <EntryLogo entry={reviewingEntry} size={40} />
               <div>
                 <h3 className="text-lg font-semibold text-neutral-900 dark:text-white">
                   {reviewingEntry.name}
@@ -584,12 +578,12 @@ export const AdminModals: React.FC<AdminModalsProps> = ({
               <div>
                 <h3 className="text-base font-semibold text-neutral-900 dark:text-white">
                   {editingEntry.isNew
-                    ? "Create New AI Asset"
+                    ? "Add a resource"
                     : `Edit Specifications: ${editingEntry.name}`}
                 </h3>
                 <p className="text-xs text-neutral-500 dark:text-neutral-400">
                   {editingEntry.isNew
-                    ? "Publish a verified asset directly to the live catalog"
+                    ? "Publish a resource in the directory"
                     : "Update technical specifications, usage snippet, and benchmarks"}
                 </p>
               </div>
@@ -599,7 +593,7 @@ export const AdminModals: React.FC<AdminModalsProps> = ({
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block text-[10px] font-semibold text-neutral-500 uppercase tracking-wider mb-1">
-                    Asset Name
+                    Resource name
                   </label>
                   <input
                     type="text"
@@ -643,7 +637,7 @@ export const AdminModals: React.FC<AdminModalsProps> = ({
                         type: e.target.value as Entry["type"],
                       })
                     }
-                    className="w-full p-2.5 rounded-xl border border-neutral-200 dark:border-white/10 bg-white dark:bg-[#111319] text-xs text-neutral-900 dark:text-white outline-none cursor-pointer"
+                    className="w-full p-2.5 rounded-xl border border-neutral-200 dark:border-white/10 bg-white dark:bg-[#191919] text-xs text-neutral-900 dark:text-white outline-none cursor-pointer"
                   >
                     <option value="Model">Model</option>
                     <option value="Framework">Framework</option>
@@ -654,7 +648,7 @@ export const AdminModals: React.FC<AdminModalsProps> = ({
                 </div>
                 <div>
                   <label className="block text-[10px] font-semibold text-neutral-500 uppercase tracking-wider mb-1">
-                    Task Domain
+                    Task
                   </label>
                   <input
                     type="text"
@@ -830,7 +824,7 @@ export const AdminModals: React.FC<AdminModalsProps> = ({
                   className="rounded border-neutral-300 text-indigo-600 focus:ring-0 cursor-pointer"
                 />
                 <Star size={12} className="fill-amber-400 text-amber-400" />
-                Highlight as featured asset on home dashboard
+                Feature on the homepage
               </label>
 
               <div className="flex justify-end gap-2 pt-3 border-t border-neutral-200/80 dark:border-white/[0.08]">
@@ -849,7 +843,7 @@ export const AdminModals: React.FC<AdminModalsProps> = ({
                   {actioningId === editingEntry.name
                     ? "Saving..."
                     : editingEntry.isNew
-                    ? "Publish Asset"
+                    ? "Publish resource"
                     : "Save Changes"}
                 </button>
               </div>
@@ -877,7 +871,7 @@ export const AdminModals: React.FC<AdminModalsProps> = ({
                 <Trash2 size={20} />
               </div>
               <h3 className="text-base font-semibold text-neutral-900 dark:text-white">
-                Delete Catalog Asset
+                Delete resource
               </h3>
             </div>
             <p className="text-xs text-neutral-500 dark:text-neutral-400 leading-relaxed">
@@ -1276,7 +1270,7 @@ export const AdminModals: React.FC<AdminModalsProps> = ({
                         </button>
                       </div>
                       {chat.messages.length > 0 && (
-                        <div className="p-2.5 rounded-lg bg-white dark:bg-[#0c0d11] border border-neutral-200/70 dark:border-white/[0.06] text-[11px] text-neutral-500 line-clamp-2">
+                        <div className="p-2.5 rounded-lg bg-white dark:bg-[#121212] border border-neutral-200/70 dark:border-white/[0.06] text-[11px] text-neutral-500 line-clamp-2">
                           <strong className="text-neutral-900 dark:text-white">
                             {chat.messages[chat.messages.length - 1].role}:
                           </strong>{" "}
@@ -1486,10 +1480,10 @@ export const AdminModals: React.FC<AdminModalsProps> = ({
             <div className="p-3.5 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-xs text-indigo-800 dark:text-indigo-200 space-y-1.5">
               <div className="flex items-center gap-1.5 font-semibold">
                 <Info size={14} />
-                <span>Zero-Latency Hybrid Architecture</span>
+                <span>How resources load</span>
               </div>
               <p className="leading-relaxed">
-                AiVerse bundles verified entries statically in{" "}
+                AiVerze bundles verified entries statically in{" "}
                 <code className="font-mono">src/data.ts</code> for instant first paint, while live submissions and admin approvals persist directly in Supabase <code className="font-mono">public.entries</code>.
               </p>
             </div>
@@ -1500,7 +1494,7 @@ export const AdminModals: React.FC<AdminModalsProps> = ({
                   Live Directory
                 </span>
                 <p className="text-lg font-bold text-neutral-900 dark:text-white tabular-nums">
-                  {approvedCount} Assets
+                  {approvedCount} resources
                 </p>
                 <p className="text-[11px] text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
                   <CheckCircle2 size={12} /> RLS protected
@@ -1512,7 +1506,7 @@ export const AdminModals: React.FC<AdminModalsProps> = ({
                   Static Bundle
                 </span>
                 <p className="text-lg font-bold text-neutral-900 dark:text-white tabular-nums">
-                  {staticBundleCount} Assets
+                  {staticBundleCount} resources
                 </p>
                 <p className="text-[11px] text-indigo-600 dark:text-indigo-400 flex items-center gap-1">
                   <Sparkles size={12} /> Pre-compiled

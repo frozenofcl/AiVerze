@@ -1,3 +1,4 @@
+import { EntryLogo } from "../EcosystemLogo";
 import React, { useMemo, useState } from "react";
 import {
   ArrowRight,
@@ -17,7 +18,7 @@ import {
   type OnboardingProfile,
 } from "../../lib/onboarding";
 import { decodeHtmlEntities } from "../../lib/dashboard";
-import { TYPE_GLYPH, useTheme } from "../../lib/theme";
+import { useTheme } from "../../lib/theme";
 import type { Entry, EntryRatingSummary } from "../../types";
 
 interface DashboardPersonalHubProps {
@@ -121,7 +122,7 @@ export const DashboardPersonalHub: React.FC<DashboardPersonalHubProps> = ({
       aria-label="Personalized AI Workspace"
       className={`p-5 sm:p-6 rounded-2xl border transition-all text-left ${
         isAmoled
-          ? "bg-[#0c0d11] border-white/[0.08]"
+          ? "bg-[#121212] border-white/[0.08]"
           : "bg-white border-neutral-200/85 shadow-xs"
       }`}
     >
@@ -141,7 +142,7 @@ export const DashboardPersonalHub: React.FC<DashboardPersonalHubProps> = ({
           </div>
           <h3 className="text-base sm:text-lg font-bold tracking-tight text-neutral-900 dark:text-white">
             {onboardingProfile?.role
-              ? `Tuned for you: ${roleHeadline(onboardingProfile.role)}`
+              ? `Recommended for you · ${roleHeadline(onboardingProfile.role)}`
               : "Tailor Your AI Discovery Feed"}
           </h3>
         </div>
@@ -150,9 +151,9 @@ export const DashboardPersonalHub: React.FC<DashboardPersonalHubProps> = ({
           <div
             role="tablist"
             aria-label="Personal workspace tabs"
-            className={`inline-flex items-center p-1 rounded-xl border ${
+            className={`inline-flex max-w-full flex-wrap items-center p-1 rounded-xl border ${
               isAmoled
-                ? "bg-[#121319] border-white/[0.08]"
+                ? "bg-[#191919] border-white/[0.08]"
                 : "bg-neutral-100 border-neutral-200/80"
             }`}
           >
@@ -213,12 +214,12 @@ export const DashboardPersonalHub: React.FC<DashboardPersonalHubProps> = ({
             onClick={onOpenWizard}
             className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${
               isAmoled
-                ? "border-white/10 bg-[#121319] text-neutral-200 hover:border-indigo-500/40"
+                ? "border-white/10 bg-[#191919] text-neutral-200 hover:border-indigo-500/40"
                 : "border-neutral-200 bg-neutral-50 text-neutral-700 hover:bg-neutral-100"
             }`}
           >
             <SlidersHorizontal size={12} className="text-indigo-500" />
-            <span>Discovery Wizard</span>
+            <span>Tool finder</span>
           </button>
         </div>
       </div>
@@ -241,7 +242,7 @@ export const DashboardPersonalHub: React.FC<DashboardPersonalHubProps> = ({
                   selected
                     ? "bg-indigo-600 text-white border-indigo-600 shadow-2xs"
                     : isAmoled
-                    ? "border-white/[0.08] bg-[#121319] text-neutral-300 hover:border-white/20 hover:text-white"
+                    ? "border-white/[0.08] bg-[#191919] text-neutral-300 hover:border-white/20 hover:text-white"
                     : "border-neutral-200 bg-neutral-50 text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900"
                 }`}
               >
@@ -266,7 +267,7 @@ export const DashboardPersonalHub: React.FC<DashboardPersonalHubProps> = ({
         <div
           className={`mt-4 p-6 rounded-2xl border flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
             isAmoled
-              ? "bg-[#121319] border-white/[0.07]"
+              ? "bg-[#191919] border-white/[0.07]"
               : "bg-neutral-50/80 border-neutral-200/80"
           }`}
         >
@@ -275,7 +276,7 @@ export const DashboardPersonalHub: React.FC<DashboardPersonalHubProps> = ({
               Sync Your Saved AI Stack Across Devices
             </h4>
             <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-1">
-              Sign in to bookmark models, datasets, and frameworks into your persistent builder workspace.
+              Sign in to save models, datasets and tools here.
             </p>
           </div>
           <button
@@ -290,14 +291,14 @@ export const DashboardPersonalHub: React.FC<DashboardPersonalHubProps> = ({
         <div
           className={`mt-4 p-6 rounded-2xl border text-center ${
             isAmoled
-              ? "bg-[#121319] border-white/[0.07]"
+              ? "bg-[#191919] border-white/[0.07]"
               : "bg-neutral-50/80 border-neutral-200/80"
           }`}
         >
           <p className="text-xs font-medium text-neutral-600 dark:text-neutral-300">
             {activeTab === "saved"
-              ? "No bookmarked assets yet. Click the bookmark icon on any card to save it here."
-              : "No recently inspected tools yet. Click any asset in the showcase to track your history."}
+              ? "Select the bookmark icon on a resource to save it here."
+              : "Resources you open will appear here."}
           </p>
         </div>
       ) : (
@@ -313,22 +314,14 @@ export const DashboardPersonalHub: React.FC<DashboardPersonalHubProps> = ({
                 onClick={() => onSelectEntry(entry)}
                 className={`group p-4 rounded-2xl border flex flex-col justify-between gap-3 cursor-pointer transition-all hover:-translate-y-0.5 ${
                   isAmoled
-                    ? "bg-[#121319] border-white/[0.07] hover:border-indigo-500/35 hover:bg-[#161822]"
+                    ? "bg-[#191919] border-white/[0.07] hover:border-indigo-500/35 hover:bg-[#222222]"
                     : "bg-neutral-50/75 border-neutral-200/80 hover:bg-white hover:border-indigo-300 shadow-2xs"
                 }`}
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-2">
                     <div className="flex items-center gap-2 min-w-0">
-                      <span
-                        className={`w-6 h-6 rounded-lg flex items-center justify-center text-[11px] font-bold border shrink-0 ${
-                          isAmoled
-                            ? "bg-white/[0.05] border-white/10 text-indigo-300"
-                            : "bg-indigo-50 border-indigo-200/70 text-indigo-600"
-                        }`}
-                      >
-                        {TYPE_GLYPH[entry.type] ?? "◆"}
-                      </span>
+                      <EntryLogo entry={entry} size={32} />
                       <span className="text-[11px] font-medium text-neutral-500 dark:text-neutral-400 truncate">
                         {entry.org}
                       </span>
@@ -340,7 +333,7 @@ export const DashboardPersonalHub: React.FC<DashboardPersonalHubProps> = ({
                         e.stopPropagation();
                         onToggleBookmark(entry.name);
                       }}
-                      aria-label={isBookmarked ? "Remove bookmark" : "Bookmark asset"}
+                      aria-label={isBookmarked ? "Remove bookmark" : "Bookmark resource"}
                       className={`p-1 rounded-lg transition-colors cursor-pointer ${
                         isBookmarked
                           ? "text-indigo-500 bg-indigo-500/15"

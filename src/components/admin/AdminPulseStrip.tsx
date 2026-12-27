@@ -95,7 +95,7 @@ export const AdminPulseStrip: React.FC<AdminPulseStripProps> = ({
             key={card.id}
             type="button"
             onClick={() => onSelectSection(card.id)}
-            className={`group relative overflow-hidden rounded-2xl border p-4 text-left transition-all duration-200 cursor-pointer bg-white dark:bg-[#0c0d11] ${
+            className={`group relative overflow-hidden rounded-2xl border p-4 text-left transition-all duration-200 cursor-pointer bg-white dark:bg-[#121212] ${
               isCurrent
                 ? "border-indigo-500/50 dark:border-indigo-400/50 shadow-sm ring-1 ring-indigo-500/20"
                 : "border-neutral-200/80 dark:border-white/[0.07] hover:border-neutral-300 dark:hover:border-white/20 hover:-translate-y-0.5"

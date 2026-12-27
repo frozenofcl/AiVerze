@@ -1,22 +1,12 @@
-import { VoxLogo } from "./VoxLogo";
+import { EntryLogo } from "./EcosystemLogo";
+import { ArrowRight, Command, Compass, Search, Columns2, Trophy, X, MessageCircle } from "lucide-react";
 import React, { useMemo, useRef, useState } from "react";
-import {
-  ArrowRight,
-  ChevronDown,
-  Command,
-  Compass,
-  Search,
-  Sparkles,
-  Swords,
-  Trophy,
-  X,
-} from "lucide-react";
 import { searchCatalogQuickMatches } from "../lib/dashboard";
-import { TYPE_GLYPH, useTheme } from "../lib/theme";
+import { useTheme } from "../lib/theme";
 import type { Entry } from "../types";
 
 interface DashboardHeroProps {
-  totalEntries: number;
+  onSignup?: () => void;
   ecosystemsCount?: number;
   entries?: Entry[];
   onScrollToCatalog: () => void;
@@ -29,267 +19,22 @@ interface DashboardHeroProps {
   onNavigateChat?: () => void;
 }
 
-// Text wordmarks standing in for logos; each gets its own typographic voice and maps to a catalog lab
 const ECOSYSTEMS = [
-  { name: "DeepSeek", org: "DeepSeek AI", cls: "font-semibold tracking-tight" },
-  { name: "Gemini", org: "Google DeepMind", cls: "font-medium italic" },
-  { name: "Llama", org: "Meta AI", cls: "font-bold lowercase" },
-  { name: "Qwen", org: "Alibaba (Qwen)", cls: "font-semibold uppercase tracking-[0.18em] text-base" },
-  { name: "Claude", org: "Anthropic", cls: "font-serif" },
-  { name: "Mistral", org: "Mistral AI", cls: "font-medium tracking-[-0.04em]" },
-  { name: "GPT", org: "OpenAI", cls: "font-extrabold tracking-widest" },
-  { name: "Gemma", org: "Google DeepMind", cls: "font-serif italic" },
-  { name: "Grok", org: "xAI", cls: "font-mono font-semibold" },
-  { name: "Phi", org: "Microsoft", cls: "font-light text-2xl" },
-  { name: "Kimi", org: "Moonshot AI", cls: "font-bold tracking-tight" },
-  { name: "GLM", org: "Zhipu AI (THUDM)", cls: "font-mono tracking-[0.2em]" },
+  { name: "DeepSeek", org: "DeepSeek AI" },
+  { name: "Gemini", org: "Google DeepMind" },
+  { name: "Llama", org: "Meta AI" },
+  { name: "Qwen", org: "Alibaba (Qwen)" },
+  { name: "Claude", org: "Anthropic" },
+  { name: "Mistral", org: "Mistral AI" },
+  { name: "GPT", org: "OpenAI" },
+  { name: "Gemma", org: "Google DeepMind" },
+  { name: "Grok", org: "xAI" },
+  { name: "Phi", org: "Microsoft" },
+  { name: "Kimi", org: "Moonshot AI" },
+  { name: "GLM", org: "Zhipu AI (THUDM)" },
 ];
-
-const EDGE = "linear-gradient(to right, transparent, #000 12%, #000 88%, transparent)";
-
-const CSS = `
-.dh-fade{animation:dh-fade .4s ease-out both}
-.dh-marquee{animation:dh-marquee 50s linear infinite}
-.dh-marquee:hover{animation-play-state:paused}
-@keyframes dh-fade{from{opacity:0.6;transform:translateY(4px)}to{opacity:1;transform:none}}
-@keyframes dh-marquee{to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion:reduce){.dh-hero *,.dh-hero *::after{animation:none!important}}
-`;
-
-/* Artistic Halftone Field: cosmic soliton waves, galactic spiral curvature, and magnetic lens ripples */
-const Halftone: React.FC<{ dark: boolean }> = ({ dark }) => {
-  const ref = React.useRef<HTMLCanvasElement>(null);
-  const darkRef = React.useRef(dark);
-  const drawStaticRef = React.useRef<() => void>(() => {});
-
-  React.useEffect(() => {
-    darkRef.current = dark;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      drawStaticRef.current();
-    }
-  }, [dark]);
-
-  React.useEffect(() => {
-    const cv = ref.current;
-    if (!cv) return;
-    const ctx = cv.getContext("2d");
-    if (!ctx) return;
-
-    const host = cv.closest("section") ?? cv;
-    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let w = 0, h = 0, raf = 0, visible = true;
-    let mx = -9999, my = -9999, lastMx = -9999, lastMy = -9999, speed = 0;
-    let cvRect = cv.getBoundingClientRect();
-
-    let boxes: { cx: number; cy: number; hw: number; hh: number }[] = [];
-
-    const measureBoxes = () => {
-      cvRect = cv.getBoundingClientRect();
-      if (!host || cvRect.width === 0) return;
-
-      const els: Element[] = [];
-      const h1 = host.querySelector("h1");
-      if (h1) els.push(h1);
-      host.querySelectorAll("p").forEach((p) => els.push(p));
-      host.querySelectorAll(".dh-cutout").forEach((z) => els.push(z));
-      const btn = host.querySelector("button.dh-btn");
-      if (btn) els.push(btn);
-
-      boxes = els
-        .map((el) => {
-          const r = el.getBoundingClientRect();
-          if (r.width === 0 || r.height === 0) return null;
-          return {
-            cx: r.left + r.width / 2 - cvRect.left,
-            cy: r.top + r.height / 2 - cvRect.top,
-            hw: r.width / 2 + 12,
-            hh: r.height / 2 + 8,
-          };
-        })
-        .filter((b): b is { cx: number; cy: number; hw: number; hh: number } => b !== null);
-    };
-
-    const fit = () => {
-      cvRect = cv.getBoundingClientRect();
-      const d = Math.min(window.devicePixelRatio || 1, 2);
-      const newW = Math.max(cv.clientWidth || 0, Math.round(cvRect.width) || 0);
-      const newH = Math.max(cv.clientHeight || 0, Math.round(cvRect.height) || 0);
-      if (newW === 0 || newH === 0) return;
-      measureBoxes();
-      w = newW;
-      h = newH;
-      cv.width = w * d;
-      cv.height = h * d;
-      ctx.setTransform(d, 0, 0, d, 0, 0);
-    };
-
-    const draw = (ms: number) => {
-      if (w === 0 || h === 0) {
-        fit();
-        if (w === 0 || h === 0) return;
-      }
-
-      const isDark = darkRef.current;
-      const t = ms / 1000;
-      const s = w < 640 ? 18 : 13.5;
-      ctx.clearRect(0, 0, w, h);
-
-      ctx.fillStyle = isDark ? "#f0f0f0" : "#1a1a1a";
-      ctx.beginPath();
-
-      const numBoxes = boxes.length;
-      const breath = Math.sin(t * 0.18) * 0.12;
-
-      for (let y = s / 2, j = 0; y < h; y += s, j++) {
-        const v = y / h - 0.5;
-        const edgeFadeY = Math.min(1, (0.5 - Math.abs(v)) * 4.5);
-        if (edgeFadeY <= 0) continue;
-
-        const xOffset = (j % 2) * (s / 2);
-
-        for (let x = s / 2 + xOffset; x < w; x += s) {
-          const u = x / w - 0.5;
-          const edgeFadeX = Math.min(1, (0.5 - Math.abs(u)) * 5);
-          const edgeFade = edgeFadeX * edgeFadeY;
-          if (edgeFade < 0.02) continue;
-
-          let minD = 999;
-          for (let b = 0; b < numBoxes; b++) {
-            const box = boxes[b];
-            const qx = Math.max(0, Math.abs(x - box.cx) - box.hw);
-            const qy = Math.max(0, Math.abs(y - box.cy) - box.hh);
-            const d = Math.hypot(qx, qy);
-            if (d < minD) minD = d;
-          }
-
-          const textT = Math.min(1, minD / 48);
-          const textMod = 0.26 + 0.74 * (textT * textT * (3 - 2 * textT));
-
-          const uSym = Math.abs(u);
-          const w1 = Math.sin(uSym * 7.2 - t * 0.24 + v * 3.0);
-          const w2 = Math.sin((u * 4.8 - v * 5.2) * 1.1 + t * 0.18);
-          const distCenter = Math.hypot(u * 1.8, v * 1.4);
-          const angle = Math.atan2(v, u);
-          const w3 = Math.cos(distCenter * 6.2 - angle * 1.5 - t * 0.20 + breath);
-
-          const rawWave = w1 * 0.44 + w2 * 0.36 + w3 * 0.20;
-          const waveNorm = rawWave * 0.5 + 0.5;
-          const artisticCrest = Math.pow(waveNorm, 1.85);
-
-          let r = (0.45 + artisticCrest * 1.95 * textMod) * edgeFade;
-
-          if (mx > -9000) {
-            const dist = Math.hypot(x - mx, y - my);
-            if (dist < 170) {
-              const near = 1 - dist / 170;
-              const ripple = Math.sin(near * Math.PI);
-              const swell = near * near + ripple * 0.45 * (1 + speed * 0.4);
-              r = Math.min(s * 0.45, r + swell * 1.55 * textMod);
-            }
-          }
-
-          if (r > 0.35) {
-            ctx.moveTo(x + r, y);
-            ctx.arc(x, y, r, 0, 6.2832);
-          }
-        }
-      }
-      ctx.fill();
-    };
-
-    drawStaticRef.current = () => draw(2000);
-
-    const loop = (ms: number) => {
-      if (!visible) {
-        raf = 0;
-        return;
-      }
-      draw(ms);
-      raf = requestAnimationFrame(loop);
-    };
-
-    const move = (e: MouseEvent | PointerEvent) => {
-      cvRect = cv.getBoundingClientRect();
-      const newMx = e.clientX - cvRect.left;
-      const newMy = e.clientY - cvRect.top;
-      if (lastMx > -9000) {
-        const vx = newMx - lastMx;
-        const vy = newMy - lastMy;
-        speed = Math.min(1.5, Math.hypot(vx, vy) / 20);
-      }
-      lastMx = newMx;
-      lastMy = newMy;
-      mx = newMx;
-      my = newMy;
-    };
-
-    const leave = () => {
-      mx = -9999;
-      my = -9999;
-      lastMx = -9999;
-      lastMy = -9999;
-      speed = 0;
-    };
-
-    const onScrollOrResize = () => {
-      fit();
-      measureBoxes();
-    };
-
-    fit();
-    const settleTimer = window.setTimeout(measureBoxes, 150);
-
-    if (still) draw(2000);
-    else raf = requestAnimationFrame(loop);
-
-    const ro = new ResizeObserver(() => {
-      fit();
-      if (still) draw(2000);
-    });
-    const io = new IntersectionObserver(([e]) => {
-      visible = e.isIntersecting;
-      if (visible && !raf && !still) {
-        raf = requestAnimationFrame(loop);
-      }
-    });
-    ro.observe(cv);
-    io.observe(cv);
-
-    host.addEventListener("pointermove", move as EventListener, { passive: true });
-    host.addEventListener("pointerleave", leave);
-    window.addEventListener("scroll", onScrollOrResize, { passive: true });
-    window.addEventListener("resize", onScrollOrResize, { passive: true });
-
-    return () => {
-      window.clearTimeout(settleTimer);
-      cancelAnimationFrame(raf);
-      ro.disconnect();
-      io.disconnect();
-      host.removeEventListener("pointermove", move as EventListener);
-      host.removeEventListener("pointerleave", leave);
-      window.removeEventListener("scroll", onScrollOrResize);
-      window.removeEventListener("resize", onScrollOrResize);
-    };
-  }, []);
-
-  return (
-    <div
-      aria-hidden="true"
-      className="pointer-events-none absolute inset-x-0 top-0 h-full w-full"
-      style={{
-        maskImage:
-          "linear-gradient(to bottom, transparent, black 8%, black 85%, transparent 100%)",
-        WebkitMaskImage:
-          "linear-gradient(to bottom, transparent, black 8%, black 85%, transparent 100%)",
-      }}
-    >
-      <canvas ref={ref} className="h-full w-full opacity-35 [mask-image:radial-gradient(ellipse_at_center,transparent_26%,black_74%)]" />
-    </div>
-  );
-};
-
 export const DashboardHero: React.FC<DashboardHeroProps> = ({
-  totalEntries,
+  onSignup,
   ecosystemsCount = 200,
   entries = [],
   onScrollToCatalog,
@@ -303,7 +48,23 @@ export const DashboardHero: React.FC<DashboardHeroProps> = ({
 }) => {
   const { resolvedTheme } = useTheme();
   const isAmoled = resolvedTheme === "amoled";
-  const shown = totalEntries > 0 ? totalEntries : 766;
+  const { models, tools, datasets, latest } = useMemo(() => {
+    const models = entries.filter(e => e.type === "Model");
+    const datasets = entries.filter(e => e.type === "Dataset");
+    const tools = entries.filter(e => ["AI", "Framework", "Platform"].includes(e.type));
+    const latest = entries.reduce((timestamp, entry) =>
+      Math.max(timestamp, Date.parse(entry.created_at ?? "") || 0), 0);
+    return { models, tools, datasets, latest };
+  }, [entries]);
+
+  const featured = [
+    { label: "Model", items: models, pick: "GPT-5.5 Pro" },
+    { label: "Tool", items: tools, pick: "Aider" },
+    { label: "Dataset", items: datasets, pick: "BigCodeBench" },
+  ].map(({ label, items, pick }) => ({
+    label,
+    entry: items.find(e => e.name === pick) ?? items.find(e => e.popular) ?? items[0],
+  }));
 
   const [heroQuery, setHeroQuery] = useState("");
   const [dropdownOpen, setDropdownOpen] = useState(false);
@@ -346,58 +107,16 @@ export const DashboardHero: React.FC<DashboardHeroProps> = ({
   };
 
   return (
-    <section
-      className={`dh-hero relative flex min-h-[calc(100svh-4rem)] w-full flex-col overflow-hidden border-b text-neutral-950 transition-colors dark:text-white ${
-        isAmoled
-          ? "border-white/[0.08] bg-[#050507]"
-          : "border-neutral-200/80 bg-white dark:border-white/[0.08] dark:bg-[#050507]"
-      }`}
-    >
-      <style>{CSS}</style>
-      <Halftone dark={isAmoled} />
 
-      <div className="relative z-20 flex flex-1 flex-col items-center justify-center px-4 sm:px-6 py-8 sm:py-12 text-center">
-        {/* Live Telemetry Pill */}
-        <button
-          type="button"
-          onClick={onScrollToCatalog}
-          className={`dh-cutout dh-fade mb-5 inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-[11px] font-semibold tracking-tight transition-all cursor-pointer ${
-            isAmoled
-              ? "border-white/10 bg-[#0c0d11]/90 text-neutral-200 hover:border-indigo-400/40"
-              : "border-neutral-200/90 bg-white/90 text-neutral-700 hover:border-indigo-300 shadow-2xs"
-          }`}
-        >
-          <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" aria-hidden="true" />
-          <span>
-            Live Index · <span className="tabular-nums font-bold">{shown}</span> Assets ·{" "}
-            <span className="tabular-nums font-bold">{ecosystemsCount}</span> Labs
-          </span>
-          <ArrowRight size={12} className="text-indigo-500" />
-        </button>
-
-        <h1 className="max-w-4xl text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-medium leading-[1.12] sm:leading-[1.05] tracking-[-0.035em]">
-          <span className="block">Explore the AI universe.</span>
-          <span className="block text-indigo-600 dark:text-indigo-400">Find your next model.</span>
-        </h1>
-
-        <p
-          className="dh-fade mt-4 sm:mt-5 max-w-xl text-sm leading-relaxed text-neutral-600 sm:text-base dark:text-neutral-300"
-          style={{ animationDelay: "0.15s" }}
-        >
-          Search models, tools, and datasets. Compare benchmarks and explore the labs behind them.
-        </p>
-
-        {/* Hero Instant Command Search */}
-        <div
-          className="dh-cutout relative z-40 mt-6 sm:mt-7 w-full max-w-xl"
-        >
-          <div
-            className={`flex items-center gap-2.5 rounded-2xl border px-3.5 py-2.5 backdrop-blur-xl transition-all ${
-              isAmoled
-                ? "border-white/12 bg-[#0c0d11]/90 focus-within:border-indigo-500/60 focus-within:ring-2 focus-within:ring-indigo-500/20 shadow-[0_12px_40px_rgba(0,0,0,0.6)]"
-                : "border-neutral-200 bg-white/95 focus-within:border-indigo-500/60 focus-within:ring-2 focus-within:ring-indigo-500/15 shadow-[0_12px_36px_rgba(15,23,42,0.08)]"
-            }`}
-          >
+    <section className="border-b border-neutral-200 bg-white text-neutral-950 dark:border-white/10 dark:bg-neutral-950 dark:text-neutral-50">
+      <div className="mx-auto grid max-w-7xl gap-9 px-5 py-9 sm:px-8 lg:grid-cols-[1.45fr_1fr] lg:items-center lg:gap-16 lg:py-16">
+        <div className="min-w-0">
+          <h1 className="text-4xl font-semibold tracking-[-0.045em] sm:text-5xl">AI directory</h1>
+          <p className="mt-3 text-base text-neutral-600 dark:text-neutral-400">
+            {models.length} models · {tools.length} tools · {datasets.length} datasets · {ecosystemsCount} labs
+          </p>
+          <div className="relative z-30 mt-6">
+            <div className="flex items-center gap-3 rounded-lg border border-neutral-300 px-4 py-3 focus-within:border-indigo-500 focus-within:ring-2 focus-within:ring-indigo-500/15 dark:border-neutral-700">
             <Search size={16} className="text-neutral-400 shrink-0" />
             <input
               ref={searchInputRef}
@@ -411,8 +130,8 @@ export const DashboardHero: React.FC<DashboardHeroProps> = ({
               onFocus={() => setDropdownOpen(true)}
               onBlur={() => window.setTimeout(() => setDropdownOpen(false), 180)}
               onKeyDown={handleKeyDown}
-              placeholder={`Search ${shown}+ AI models, labs, datasets…`}
-              aria-label="Search AI catalog from dashboard hero"
+              placeholder={`Search ${entries.length} AI resources…`}
+              aria-label="Search AI resources"
               className="flex-1 min-w-0 bg-transparent text-sm text-neutral-900 dark:text-white placeholder:text-neutral-400 focus:outline-none"
             />
             {heroQuery && (
@@ -451,7 +170,7 @@ export const DashboardHero: React.FC<DashboardHeroProps> = ({
             <div
               className={`absolute left-0 right-0 top-[calc(100%+8px)] z-50 overflow-hidden rounded-2xl border text-left shadow-2xl backdrop-blur-2xl ${
                 isAmoled
-                  ? "border-white/12 bg-[#0d0e13]/95"
+                  ? "border-white/12 bg-[#121212]/95"
                   : "border-neutral-200 bg-white/98"
               }`}
             >
@@ -496,15 +215,7 @@ export const DashboardHero: React.FC<DashboardHeroProps> = ({
                             : "hover:bg-neutral-50"
                         }`}
                       >
-                        <span
-                          className={`w-8 h-8 rounded-xl flex items-center justify-center text-xs font-bold border shrink-0 ${
-                            isAmoled
-                              ? "bg-white/[0.05] border-white/10 text-indigo-300"
-                              : "bg-indigo-50 border-indigo-200/70 text-indigo-600"
-                          }`}
-                        >
-                          {TYPE_GLYPH[item.type] ?? "◆"}
-                        </span>
+                        <EntryLogo entry={item} size={28} />
                         <div className="min-w-0 flex-1">
                           <div className="flex items-center gap-2">
                             <span className="text-xs sm:text-sm font-semibold text-neutral-900 dark:text-white truncate">
@@ -542,11 +253,11 @@ export const DashboardHero: React.FC<DashboardHeroProps> = ({
                       }}
                       className={`w-full flex items-center justify-between px-4 py-2.5 text-xs font-semibold transition-colors cursor-pointer ${
                         isAmoled
-                          ? "bg-[#12131a] text-indigo-300 hover:bg-indigo-500/15"
+                          ? "bg-[#191919] text-indigo-300 hover:bg-indigo-500/15"
                           : "bg-neutral-50 text-indigo-600 hover:bg-indigo-50"
                       }`}
                     >
-                      <span>Search &ldquo;{heroQuery.trim()}&rdquo; across full directory</span>
+                      <span>Search &ldquo;{heroQuery.trim()}&rdquo; in the directory</span>
                       <ArrowRight size={13} />
                     </button>
                   )}
@@ -556,111 +267,55 @@ export const DashboardHero: React.FC<DashboardHeroProps> = ({
           )}
         </div>
 
-        {/* Primary CTA + Quick Action Launchers */}
-        <div
-          className="dh-cutout dh-fade relative z-10 mt-6 grid w-full max-w-sm grid-cols-2 gap-2 sm:flex sm:max-w-none sm:flex-wrap sm:items-center sm:justify-center sm:gap-2.5 [&>button]:justify-center"
-          style={{ animationDelay: "0.3s" }}
-        >
-          <button
-            type="button"
-            onClick={onScrollToCatalog}
-            className="dh-btn col-span-2 group relative inline-flex cursor-pointer items-center gap-2 rounded-full bg-neutral-950 px-5 py-2.5 text-xs sm:text-sm font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-500 dark:bg-white dark:text-neutral-950"
-          >
-            Explore dashboard
-            <ChevronDown size={15} className="transition-transform group-hover:translate-y-0.5" />
-          </button>
 
-          {onNavigateLeaderboard && (
-            <button
-              type="button"
-              onClick={onNavigateLeaderboard}
-              className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-2.5 text-xs font-semibold transition-all cursor-pointer ${
-                isAmoled
-                  ? "border-white/12 bg-[#0c0d11]/80 text-neutral-200 hover:border-amber-400/40 hover:text-white"
-                  : "border-neutral-200 bg-white/90 text-neutral-700 hover:border-neutral-300 hover:text-neutral-950 shadow-2xs"
-              }`}
-            >
-              <Trophy size={13} className="text-amber-500" />
-              <span>Leaderboard</span>
+          <div className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-sm font-medium text-neutral-700 dark:text-neutral-300 [&>button]:inline-flex [&>button]:items-center [&>button]:gap-1.5 [&>button]:py-2 [&>button:hover]:underline">
+            <button onClick={onNavigateLeaderboard}><Trophy size={15}/>Rankings</button>
+            <button onClick={() => onNavigateFeatures?.("compare")}><Columns2 size={15}/>Compare models</button>
+            <button onClick={() => onNavigateFeatures?.("wizard")}><Compass size={15}/>Tool finder</button>
+            <button onClick={onNavigateChat}><MessageCircle size={15}/>Ask Vox</button>
+          </div>
+          <div className="mt-6 flex flex-wrap items-center gap-5 text-sm font-medium">
+            <button onClick={() => onNavigateDirectory?.()} className="inline-flex items-center gap-3 rounded-md bg-neutral-950 px-4 py-2.5 text-white hover:bg-neutral-800 dark:bg-white dark:text-black">
+              Browse all resources <ArrowRight size={16}/>
             </button>
-          )}
-
-          {onNavigateFeatures && (
-            <>
-              <button
-                type="button"
-                onClick={() => onNavigateFeatures("compare")}
-                className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-2.5 text-xs font-semibold transition-all cursor-pointer ${
-                  isAmoled
-                    ? "border-white/12 bg-[#0c0d11]/80 text-neutral-200 hover:border-purple-400/40 hover:text-white"
-                    : "border-neutral-200 bg-white/90 text-neutral-700 hover:border-neutral-300 hover:text-neutral-950 shadow-2xs"
-                }`}
-              >
-                <Swords size={13} className="text-purple-500" />
-                <span>Compare Arena</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => onNavigateFeatures("wizard")}
-                className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-2.5 text-xs font-semibold transition-all cursor-pointer ${
-                  isAmoled
-                    ? "border-white/12 bg-[#0c0d11]/80 text-neutral-200 hover:border-indigo-400/40 hover:text-white"
-                    : "border-neutral-200 bg-white/90 text-neutral-700 hover:border-neutral-300 hover:text-neutral-950 shadow-2xs"
-                }`}
-              >
-                <Compass size={13} className="text-indigo-500" />
-                <span>Discovery Wizard</span>
-              </button>
-            </>
-          )}
-
-          {onNavigateChat && (
-            <button
-              type="button"
-              onClick={onNavigateChat}
-              className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-2.5 text-xs font-semibold transition-all cursor-pointer ${
-                isAmoled
-                  ? "border-white/12 bg-[#0c0d11]/80 text-neutral-200 hover:border-emerald-400/40 hover:text-white"
-                  : "border-neutral-200 bg-white/90 text-neutral-700 hover:border-neutral-300 hover:text-neutral-950 shadow-2xs"
-              }`}
-            >
-              <VoxLogo size={18} />
-              <span>Ask Vox</span>
-            </button>
-          )}
-        </div>
-      </div>
-
-      {/* Interactive Ecosystem marquee; bottom padding keeps it clear of floating controls */}
-      <div
-        className="dh-fade relative z-10 pb-20 pt-4 sm:pb-16"
-        style={{ animationDelay: "0.45s" }}
-        role="region"
-        aria-label="Model ecosystems"
-      >
-        <div className="mb-2 text-center">
-          <span className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-widest text-neutral-500 dark:text-neutral-400">
-            <Sparkles size={10} className="text-indigo-500" />
-            Click any lab to explore its ecosystem
-          </span>
-        </div>
-        <div className="overflow-hidden" style={{ WebkitMaskImage: EDGE, maskImage: EDGE }}>
-          <div className="dh-marquee flex w-max items-center">
-            {[...ECOSYSTEMS, ...ECOSYSTEMS].map((e, i) => (
-              <button
-                key={`${e.name}-${i}`}
-                type="button"
-                tabIndex={i >= ECOSYSTEMS.length ? -1 : 0}
-                aria-hidden={i >= ECOSYSTEMS.length}
-                onClick={() => onSelectEcosystem?.(e.org)}
-                className={`mx-6 whitespace-nowrap text-xl text-neutral-900/75 hover:text-indigo-600 dark:text-white/75 dark:hover:text-indigo-400 transition-colors cursor-pointer sm:mx-9 ${e.cls}`}
-              >
-                {e.name}
-              </button>
-            ))}
+            <button onClick={onScrollToCatalog} className="hover:underline">Your picks ↓</button>
           </div>
         </div>
+        <aside className="min-w-0">
+          <div className="flex items-center justify-between border-b border-neutral-200 pb-3 dark:border-white/15">
+            <h2 className="font-semibold">Featured resources</h2>
+            <button className="text-sm hover:underline" onClick={() => onNavigateDirectory?.()}>View all →</button>
+          </div>
+          {featured.map(({ entry, label }) => entry && (
+            <button key={label} onClick={() => onSelectEntry?.(entry)}
+              className="group flex w-full items-center gap-4 border-b border-neutral-200 py-4 text-left dark:border-white/10">
+              <EntryLogo entry={entry} size={30} />
+              <span className="min-w-0 flex-1">
+                <span className="block truncate font-medium group-hover:underline">{entry.name}</span>
+                <span className="block truncate text-sm text-neutral-500 dark:text-neutral-400">{entry.task}</span>
+              </span>
+              <span className="text-xs text-neutral-500 dark:text-neutral-400">{label}</span>
+              <ArrowRight size={14}/>
+            </button>
+          ))}
+        </aside>
+      </div>
+      <div className="mx-auto flex max-w-7xl flex-wrap items-baseline gap-x-5 gap-y-1 px-5 pb-6 text-sm sm:px-8">
+        <span className="font-semibold">Model families</span>
+        {ECOSYSTEMS.map(({name, org}) => (
+          <button key={name} onClick={() => onSelectEcosystem?.(org)} className="py-1 text-neutral-600 hover:underline dark:text-neutral-400">{name}</button>
+        ))}
+      </div>
+      <div className="mx-auto flex max-w-7xl flex-wrap justify-between gap-2 px-5 pb-5 text-xs text-neutral-500 sm:px-8 dark:text-neutral-400">
+            <div>
+              {latest > 0 && <>Last added {new Date(latest).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })} · </>}
+              <a href="https://artificialanalysis.ai/" target="_blank" rel="noreferrer" className="underline underline-offset-2">Leaderboard data from Artificial Analysis</a>
+              <span className="block">Admins review community submissions before publication.</span>
+            </div>
+            {onSignup && <button type="button" onClick={onSignup} className="cursor-pointer py-2 font-semibold text-indigo-700 hover:underline dark:text-indigo-300">
+              Sign up to sync bookmarks across devices →
+            </button>}
+
       </div>
     </section>
   );

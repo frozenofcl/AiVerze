@@ -483,7 +483,7 @@ export default function Learn() {
       <header>
         <div>
           <a className="learn-label" href={mapped ? "/academy/#phase/" + phaseOf(index + 8) : "/academy/"}>
-            <GraduationCap size={18} /> {mapped ? "Back to curriculum" : "AiVerse Academy"}
+            <GraduationCap size={18} /> {mapped ? "Back to curriculum" : "AiVerze Academy"}
           </a>
           <h1>Learn AI</h1>
         </div>

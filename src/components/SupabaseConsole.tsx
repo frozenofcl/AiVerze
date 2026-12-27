@@ -121,7 +121,7 @@ interface StorageFileInfo {
 type TableRowRecord = Record<string, unknown>;
 
 const SURFACE_CARD =
-  "rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#0c0d11]";
+  "rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#121212]";
 const SUBTLE_PANEL =
   "rounded-xl border border-neutral-200/70 dark:border-white/[0.07] bg-neutral-50/70 dark:bg-white/[0.02]";
 const MODAL_OVERLAY =
@@ -550,7 +550,7 @@ export const SupabaseConsole: React.FC<SupabaseConsoleProps> = ({
               showToast("success", "Supabase metrics re-synced.");
             }}
             disabled={pinging || loadingCounts}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium border border-neutral-200 dark:border-white/10 bg-white dark:bg-[#0c0d11] hover:bg-neutral-50 dark:hover:bg-white/[0.05] text-neutral-700 dark:text-neutral-200 cursor-pointer transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium border border-neutral-200 dark:border-white/10 bg-white dark:bg-[#121212] hover:bg-neutral-50 dark:hover:bg-white/[0.05] text-neutral-700 dark:text-neutral-200 cursor-pointer transition-colors"
           >
             <RefreshCw
               size={13}
@@ -594,7 +594,7 @@ export const SupabaseConsole: React.FC<SupabaseConsoleProps> = ({
               onClick={() => setActiveTab(tab.id)}
               className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-medium transition-all cursor-pointer ${
                 active
-                  ? "bg-white dark:bg-[#14161f] text-neutral-900 dark:text-white shadow-xs font-semibold"
+                  ? "bg-white dark:bg-[#191919] text-neutral-900 dark:text-white shadow-xs font-semibold"
                   : "text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white"
               }`}
             >
@@ -1134,7 +1134,7 @@ export const SupabaseConsole: React.FC<SupabaseConsoleProps> = ({
                 <select
                   value={selectedTable}
                   onChange={(e) => setSelectedTable(e.target.value)}
-                  className="px-3 py-1.5 rounded-xl border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-[#111319] text-xs font-mono font-medium outline-none cursor-pointer"
+                  className="px-3 py-1.5 rounded-xl border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-[#191919] text-xs font-mono font-medium outline-none cursor-pointer"
                 >
                   {SYSTEM_TABLES.map((tbl) => (
                     <option key={tbl.name} value={tbl.name}>
@@ -1170,7 +1170,7 @@ export const SupabaseConsole: React.FC<SupabaseConsoleProps> = ({
                 <select
                   value={rowsLimit}
                   onChange={(e) => setRowsLimit(Number(e.target.value))}
-                  className="px-2.5 py-1.5 rounded-xl border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-[#111319] text-xs font-mono outline-none cursor-pointer"
+                  className="px-2.5 py-1.5 rounded-xl border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-[#191919] text-xs font-mono outline-none cursor-pointer"
                 >
                   <option value={10}>10</option>
                   <option value={25}>25</option>
@@ -1245,7 +1245,7 @@ export const SupabaseConsole: React.FC<SupabaseConsoleProps> = ({
             ) : (
               <div className="overflow-x-auto max-h-[560px]">
                 <table className="w-full text-left border-collapse">
-                  <thead className="sticky top-0 bg-neutral-50/95 dark:bg-[#101218]/95 backdrop-blur-sm z-10 border-b border-neutral-200/80 dark:border-white/[0.07]">
+                  <thead className="sticky top-0 bg-neutral-50/95 dark:bg-[#121212]/95 backdrop-blur-sm z-10 border-b border-neutral-200/80 dark:border-white/[0.07]">
                     <tr className="text-[11px] font-semibold uppercase tracking-wider text-neutral-500">
                       <th className="px-3 py-2.5">#</th>
                       {tableColumns.map((col) => (
@@ -1253,7 +1253,7 @@ export const SupabaseConsole: React.FC<SupabaseConsoleProps> = ({
                           {col}
                         </th>
                       ))}
-                      <th className="px-3 py-2.5 text-right">Inspect</th>
+                      <th className="px-3 py-2.5 text-right">View details</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-neutral-100 dark:divide-white/[0.05] text-xs">
@@ -1474,7 +1474,7 @@ export const SupabaseConsole: React.FC<SupabaseConsoleProps> = ({
       {inspectingRow && (
         <div className={MODAL_OVERLAY} onClick={() => setInspectingRow(null)}>
           <div
-            className="relative w-full max-w-2xl max-h-[85vh] flex flex-col p-6 rounded-2xl bg-white dark:bg-[#0d0e12] border border-neutral-200 dark:border-white/10 shadow-2xl space-y-4"
+            className="relative w-full max-w-2xl max-h-[85vh] flex flex-col p-6 rounded-2xl bg-white dark:bg-[#121212] border border-neutral-200 dark:border-white/10 shadow-2xl space-y-4"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between border-b border-neutral-200/80 dark:border-white/[0.08] pb-3">
@@ -1528,7 +1528,7 @@ export const SupabaseConsole: React.FC<SupabaseConsoleProps> = ({
       {previewFile && (
         <div className={MODAL_OVERLAY} onClick={() => setPreviewFile(null)}>
           <div
-            className="relative w-full max-w-xl p-6 rounded-2xl bg-white dark:bg-[#0d0e12] border border-neutral-200 dark:border-white/10 shadow-2xl space-y-4"
+            className="relative w-full max-w-xl p-6 rounded-2xl bg-white dark:bg-[#121212] border border-neutral-200 dark:border-white/10 shadow-2xl space-y-4"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between border-b border-neutral-200/80 dark:border-white/[0.08] pb-3">
@@ -1594,7 +1594,7 @@ export const SupabaseConsole: React.FC<SupabaseConsoleProps> = ({
       {deletingFileName && (
         <div className={MODAL_OVERLAY} onClick={() => setDeletingFileName(null)}>
           <div
-            className="relative w-full max-w-md p-6 rounded-2xl bg-white dark:bg-[#0d0e12] border border-neutral-200 dark:border-white/10 shadow-2xl space-y-4"
+            className="relative w-full max-w-md p-6 rounded-2xl bg-white dark:bg-[#121212] border border-neutral-200 dark:border-white/10 shadow-2xl space-y-4"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center gap-3 text-rose-500">
@@ -1641,7 +1641,7 @@ export const SupabaseConsole: React.FC<SupabaseConsoleProps> = ({
       {newBucketModalOpen && (
         <div className={MODAL_OVERLAY} onClick={() => setNewBucketModalOpen(false)}>
           <div
-            className="relative w-full max-w-md p-6 rounded-2xl bg-white dark:bg-[#0d0e12] border border-neutral-200 dark:border-white/10 shadow-2xl space-y-4"
+            className="relative w-full max-w-md p-6 rounded-2xl bg-white dark:bg-[#121212] border border-neutral-200 dark:border-white/10 shadow-2xl space-y-4"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between border-b border-neutral-200/80 dark:border-white/[0.08] pb-3">

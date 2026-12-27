@@ -1,6 +1,7 @@
+import { EntryLogo } from "./EcosystemLogo";
 import React, { useRef, useState, useMemo } from "react";
 import { Search, X } from "lucide-react";
-import { useTokens, useTheme, typeBadge, TYPE_GLYPH, typeIcon } from "../lib/theme";
+import { useTokens, useTheme, typeBadge } from "../lib/theme";
 import type { Entry } from "../types";
 
 interface SearchBarProps {
@@ -153,9 +154,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
                     hover:${t.surfaceHover} border-b last:border-0 ${t.border}
                   `}
                 >
-                  <div className={`w-8 h-8 rounded-xl flex items-center justify-center text-sm font-bold shrink-0 ${typeIcon(e.type, t)}`}>
-                    {TYPE_GLYPH[e.type] ?? "◆"}
-                  </div>
+                  <EntryLogo entry={e} size={28} />
                   <div className="flex-1 min-w-0">
                     <p className={`text-[13px] font-semibold truncate ${t.textPrimary}`}>{e.name}</p>
                     <p className={`text-[11px] truncate ${t.textMuted}`}>

@@ -90,7 +90,7 @@ export const Sidebar = memo(function Sidebar({
   return (
     <aside className="w-full flex flex-col gap-4">
       {/* Control Plane Resource Filter Panel */}
-      <div className="rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white/90 dark:bg-[#0c0d11]/90 backdrop-blur-xl p-4 space-y-5 shadow-xs">
+      <div className="rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white/90 dark:bg-[#121212]/90 backdrop-blur-xl p-4 space-y-5 shadow-xs">
         {/* Panel Header */}
         <div className="flex items-center justify-between pb-3 border-b border-neutral-100 dark:border-white/[0.06]">
           <div className="flex items-center gap-2">
@@ -110,7 +110,7 @@ export const Sidebar = memo(function Sidebar({
           )}
         </div>
 
-        {/* Directory Explorer Mode Switcher: All Assets vs AI Labs & Ecosystems */}
+        {/* Directory Explorer Mode Switcher: All resources vs AI labs */}
         {onSelectDisplayMode && (
           <div className="space-y-1 pb-3 border-b border-neutral-100 dark:border-white/[0.06]">
             <p className="text-[10px] font-bold uppercase tracking-wider text-neutral-400 dark:text-neutral-500 mb-1.5 px-1">
@@ -126,7 +126,7 @@ export const Sidebar = memo(function Sidebar({
             >
               <div className="flex items-center gap-2">
                 <Box size={13} className={catalogDisplayMode === "assets" ? "text-white dark:text-indigo-400" : "opacity-70"} />
-                <span>All Assets & Models</span>
+                <span>All resources</span>
               </div>
               <span className={`text-[10px] tabular-nums font-semibold px-1.5 py-0.5 rounded-full ${
                 catalogDisplayMode === "assets" ? "bg-white/20 dark:bg-indigo-500/20 text-white dark:text-indigo-200" : "bg-neutral-100 dark:bg-white/[0.06] text-neutral-500 dark:text-neutral-400"
@@ -145,7 +145,7 @@ export const Sidebar = memo(function Sidebar({
             >
               <div className="flex items-center gap-2">
                 <Building2 size={13} className={catalogDisplayMode === "ecosystems" ? "text-white dark:text-indigo-400" : "text-indigo-500"} />
-                <span>AI Labs & Ecosystems</span>
+                <span>AI labs</span>
               </div>
               <span className={`text-[10px] tabular-nums font-semibold px-1.5 py-0.5 rounded-full ${
                 catalogDisplayMode === "ecosystems" ? "bg-white/20 dark:bg-indigo-500/20 text-white dark:text-indigo-200" : "bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20"
@@ -239,7 +239,7 @@ export const Sidebar = memo(function Sidebar({
           </div>
         </div>
 
-        {/* Task Domain Filter */}
+        {/* Task Filter */}
         <div>
           <p className="text-[10px] font-bold uppercase tracking-wider text-neutral-400 dark:text-neutral-500 mb-2 px-1">
             Domain / Task
@@ -276,7 +276,7 @@ export const Sidebar = memo(function Sidebar({
 
         {/* Status Footer */}
         <div className="pt-3 border-t border-neutral-100 dark:border-white/[0.06] text-[11px] text-neutral-400 dark:text-neutral-500 flex items-center justify-between px-1">
-          <span>Matching Assets</span>
+          <span>Matching resources</span>
           <span className="font-bold text-neutral-900 dark:text-white tabular-nums">
             {filteredCount} / {entries.length}
           </span>

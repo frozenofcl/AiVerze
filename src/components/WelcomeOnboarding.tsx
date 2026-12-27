@@ -414,8 +414,8 @@ export const WelcomeOnboarding: React.FC<WelcomeOnboardingProps> = ({
   };
 
   const stepTitle: Record<Step, string> = {
-    name: "Welcome to AiVerse",
-    profile: "Build your builder profile",
+    name: "Welcome to AiVerze",
+    profile: "Set up your profile",
     role: isEdit ? "Update your role" : "What best describes you?",
     interests: isEdit ? "Update your interests" : "What are you exploring?",
     referral: isEdit ? "How did you find us?" : "How did you find us?",
@@ -423,16 +423,16 @@ export const WelcomeOnboarding: React.FC<WelcomeOnboardingProps> = ({
 
   const stepSubtitle: Record<Step, string> = {
     name: "Your account is ready. What should we call you?",
-    profile: "Add your developer handles, bio, and social links.",
+    profile: "Add a short bio and links to your profiles.",
     role: isEdit
       ? "We'll refresh your recommendations based on this."
       : "We'll tailor recommendations to how you work with AI. You can skip this.",
     interests: isEdit
       ? "Select topics to personalize your catalog — leave empty to browse everything."
-      : "Pick one or more — we'll surface matching tools and models first. You can skip this.",
+      : "Choose topics to see related tools and models first. You can skip this step.",
     referral: isEdit
-      ? "Helps us understand where builders discover AiVerse."
-      : "Helps us understand where builders discover AiVerse. You can skip this.",
+      ? "This helps us learn how people find AiVerze."
+      : "This helps us learn how people find AiVerze. You can skip this.",
   };
 
   const primaryLabel = isUpdating
@@ -463,8 +463,8 @@ export const WelcomeOnboarding: React.FC<WelcomeOnboardingProps> = ({
       <div
         className={`relative flex flex-col shadow-2xl overflow-hidden ${
           isEdit
-            ? `fixed top-14 sm:top-15 right-0 z-[101] flex flex-col w-full sm:max-w-md max-h-[calc(100dvh-3.5rem)] sm:max-h-[calc(100dvh-3.75rem)] border-l-0 sm:border-l border-neutral-200/80 dark:border-white/[0.1] bg-white dark:bg-[#0d0e12] rounded-none sm:rounded-l-2xl animate-slide-in-right`
-            : "w-full max-w-lg rounded-2xl bg-white dark:bg-[#0d0e12] border border-neutral-200/90 dark:border-white/[0.1]"
+            ? `fixed top-14 sm:top-15 right-0 z-[101] flex flex-col w-full sm:max-w-md max-h-[calc(100dvh-3.5rem)] sm:max-h-[calc(100dvh-3.75rem)] border-l-0 sm:border-l border-neutral-200/80 dark:border-white/[0.1] bg-white dark:bg-[#121212] rounded-none sm:rounded-l-2xl animate-slide-in-right`
+            : "w-full max-w-[480px] max-h-[calc(100dvh-2rem)] rounded-2xl bg-white dark:bg-[#121212] border border-neutral-200/90 dark:border-white/[0.1]"
         }`}
         onClick={(e) => e.stopPropagation()}
       >
@@ -472,7 +472,7 @@ export const WelcomeOnboarding: React.FC<WelcomeOnboardingProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="absolute top-4 right-4 z-20 w-8 h-8 rounded-xl flex items-center justify-center hover:bg-neutral-100 dark:hover:bg-white/10 text-neutral-500 hover:text-neutral-800 dark:hover:text-white transition-colors cursor-pointer"
+            className="absolute top-4 right-4 z-20 w-8 h-8 rounded-lg flex items-center justify-center hover:bg-neutral-100 dark:hover:bg-white/10 text-neutral-500 hover:text-neutral-800 dark:hover:text-white transition-colors cursor-pointer"
             aria-label="Close"
           >
             <X size={16} />
@@ -480,16 +480,16 @@ export const WelcomeOnboarding: React.FC<WelcomeOnboardingProps> = ({
         )}
 
         {/* Stepper Progress Bar */}
-        <div className="absolute top-0 left-0 right-0 h-1 bg-neutral-200/70 dark:bg-white/[0.08] z-10">
+        <div className="absolute top-0 left-0 right-0 h-0.5 bg-neutral-200/70 dark:bg-white/[0.08] z-10">
           <div
-            className="h-full bg-indigo-600 dark:bg-indigo-500 transition-all duration-300"
+            className="h-full bg-neutral-950 dark:bg-neutral-100 transition-all duration-300"
             style={{ width: `${progress}%` }}
           />
         </div>
 
         <div
           className={`p-6 sm:p-8 pt-8 flex flex-col min-h-0 ${
-            isEdit ? "overflow-y-auto flex-1 items-stretch text-left" : ""
+            isEdit ? "overflow-y-auto flex-1 items-stretch text-left" : "overflow-y-auto"
           }`}
         >
           {isEdit ? (
@@ -514,24 +514,16 @@ export const WelcomeOnboarding: React.FC<WelcomeOnboardingProps> = ({
               </p>
             </header>
           ) : (
-            <div className="text-center mb-6">
-              <div className="mb-3 flex items-center justify-center">
-                <div className="w-12 h-12 rounded-2xl bg-indigo-500/10 flex items-center justify-center border border-indigo-500/20">
-                  <Logo className="w-7 h-7 text-indigo-600 dark:text-indigo-400" />
+            <header className="mb-6" aria-live="polite">
+              <div className="mb-6 flex items-center justify-between">
+                <div className="flex items-center gap-2 text-lg font-semibold tracking-tight text-neutral-950 dark:text-white">
+                  <Logo className="size-8 scale-150" /> AiVerze
                 </div>
+                <span className="text-xs text-neutral-600 dark:text-neutral-400">Step {stepIndex + 1} of {steps.length}</span>
               </div>
-              <div>
-                <span className="text-[11px] font-semibold px-3 py-0.5 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 border border-indigo-500/20 inline-block mb-2">
-                  {`Step ${stepIndex + 1} of ${steps.length}`}
-                </span>
-              </div>
-              <h2 className="text-2xl font-bold tracking-tight text-neutral-900 dark:text-white mb-1.5">
-                {stepTitle[step]}
-              </h2>
-              <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed max-w-sm mx-auto">
-                {stepSubtitle[step]}
-              </p>
-            </div>
+              <h2 className="text-2xl font-semibold tracking-tight text-neutral-950 dark:text-white">{stepTitle[step]}</h2>
+              <p className="mt-2 text-sm leading-6 text-neutral-600 dark:text-neutral-400">{stepSubtitle[step]}</p>
+            </header>
           )}
 
           {step === "name" && (
@@ -545,7 +537,7 @@ export const WelcomeOnboarding: React.FC<WelcomeOnboardingProps> = ({
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Jane Doe"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-200 dark:border-white/[0.1] text-sm font-normal text-neutral-900 dark:text-white bg-white dark:bg-[#121319] outline-hidden focus:border-indigo-500/60 focus:ring-2 focus:ring-indigo-500/20 transition-all placeholder:text-neutral-400"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-neutral-200 dark:border-white/[0.1] text-sm font-normal text-neutral-900 dark:text-white bg-white dark:bg-[#191919] outline-hidden focus:border-indigo-500/60 focus:ring-2 focus:ring-indigo-500/20 transition-all placeholder:text-neutral-400"
                   autoFocus
                   maxLength={50}
                   onKeyDown={(e) => e.key === "Enter" && canContinue() && handlePrimary()}
@@ -561,12 +553,12 @@ export const WelcomeOnboarding: React.FC<WelcomeOnboardingProps> = ({
                     value={username}
                     onChange={(e) => setUsername(normalizeUsernameInput(e.target.value))}
                     placeholder="@username"
-                    className={`w-full px-3.5 py-2.5 rounded-xl border text-sm font-normal outline-hidden transition-all pr-10 ${
+                    className={`w-full px-3.5 py-2.5 rounded-lg border text-sm font-normal outline-hidden transition-all pr-10 ${
                       usernameStatus === "taken" 
                         ? "border-rose-400 focus:ring-2 focus:ring-rose-400/20 text-rose-600 dark:text-rose-400 bg-rose-50/30 dark:bg-rose-500/10" 
                         : usernameStatus === "available"
                         ? "border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 text-neutral-900 dark:text-white bg-emerald-50/20 dark:bg-emerald-500/10"
-                        : "border-neutral-200 dark:border-white/[0.1] text-neutral-900 dark:text-white bg-white dark:bg-[#121319] focus:border-indigo-500/60 focus:ring-2 focus:ring-indigo-500/20"
+                        : "border-neutral-200 dark:border-white/[0.1] text-neutral-900 dark:text-white bg-white dark:bg-[#191919] focus:border-indigo-500/60 focus:ring-2 focus:ring-indigo-500/20"
                     }`}
                     maxLength={30}
                     onKeyDown={(e) => e.key === "Enter" && canContinue() && handlePrimary()}
@@ -613,15 +605,15 @@ export const WelcomeOnboarding: React.FC<WelcomeOnboardingProps> = ({
             >
               <div>
                 <label className="text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1.5 block">
-                  Bio / Overview
+                  About you
                 </label>
                 <textarea
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
-                  placeholder="Tell other builders about yourself..."
+                  placeholder="Tell us a little about yourself"
                   rows={2}
                   maxLength={160}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-200 dark:border-white/[0.1] text-xs font-normal text-neutral-900 dark:text-white bg-white dark:bg-[#121319] outline-hidden focus:border-indigo-500/60 focus:ring-2 focus:ring-indigo-500/20 transition-all resize-none placeholder:text-neutral-400"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-neutral-200 dark:border-white/[0.1] text-xs font-normal text-neutral-900 dark:text-white bg-white dark:bg-[#191919] outline-hidden focus:border-indigo-500/60 focus:ring-2 focus:ring-indigo-500/20 transition-all resize-none placeholder:text-neutral-400"
                 />
               </div>
 
@@ -631,7 +623,7 @@ export const WelcomeOnboarding: React.FC<WelcomeOnboardingProps> = ({
                 </label>
                 <div className={treeNested}>
                   {/* GitHub */}
-                  <div className="group flex items-center gap-2.5 px-3 py-2 rounded-xl border border-neutral-200/80 dark:border-white/[0.1] bg-white dark:bg-[#121319] focus-within:border-indigo-500/60 focus-within:ring-2 focus-within:ring-indigo-500/20 transition-all">
+                  <div className="group flex items-center gap-2.5 px-3 py-2 rounded-lg border border-neutral-200/80 dark:border-white/[0.1] bg-white dark:bg-[#191919] focus-within:border-indigo-500/60 focus-within:ring-2 focus-within:ring-indigo-500/20 transition-all">
                     <GithubLogo />
                     <input
                       type="url"
@@ -643,7 +635,7 @@ export const WelcomeOnboarding: React.FC<WelcomeOnboardingProps> = ({
                   </div>
 
                   {/* LinkedIn */}
-                  <div className="group flex items-center gap-2.5 px-3 py-2 rounded-xl border border-neutral-200/80 dark:border-white/[0.1] bg-white dark:bg-[#121319] focus-within:border-[#0a66c2] focus-within:ring-2 focus-within:ring-[#0a66c2]/20 transition-all">
+                  <div className="group flex items-center gap-2.5 px-3 py-2 rounded-lg border border-neutral-200/80 dark:border-white/[0.1] bg-white dark:bg-[#191919] focus-within:border-[#0a66c2] focus-within:ring-2 focus-within:ring-[#0a66c2]/20 transition-all">
                     <LinkedinLogo />
                     <input
                       type="url"
@@ -655,7 +647,7 @@ export const WelcomeOnboarding: React.FC<WelcomeOnboardingProps> = ({
                   </div>
 
                   {/* Medium */}
-                  <div className="group flex items-center gap-2.5 px-3 py-2 rounded-xl border border-neutral-200/80 dark:border-white/[0.1] bg-white dark:bg-[#121319] focus-within:border-indigo-500/60 focus-within:ring-2 focus-within:ring-indigo-500/20 transition-all">
+                  <div className="group flex items-center gap-2.5 px-3 py-2 rounded-lg border border-neutral-200/80 dark:border-white/[0.1] bg-white dark:bg-[#191919] focus-within:border-indigo-500/60 focus-within:ring-2 focus-within:ring-indigo-500/20 transition-all">
                     <MediumLogo />
                     <input
                       type="url"
@@ -667,7 +659,7 @@ export const WelcomeOnboarding: React.FC<WelcomeOnboardingProps> = ({
                   </div>
 
                   {/* Dev.to */}
-                  <div className="group flex items-center gap-2.5 px-3 py-2 rounded-xl border border-neutral-200/80 dark:border-white/[0.1] bg-white dark:bg-[#121319] focus-within:border-indigo-500/60 focus-within:ring-2 focus-within:ring-indigo-500/20 transition-all">
+                  <div className="group flex items-center gap-2.5 px-3 py-2 rounded-lg border border-neutral-200/80 dark:border-white/[0.1] bg-white dark:bg-[#191919] focus-within:border-indigo-500/60 focus-within:ring-2 focus-within:ring-indigo-500/20 transition-all">
                     <DevToLogo />
                     <input
                       type="url"
@@ -679,7 +671,7 @@ export const WelcomeOnboarding: React.FC<WelcomeOnboardingProps> = ({
                   </div>
 
                   {/* Portfolio */}
-                  <div className="group flex items-center gap-2.5 px-3 py-2 rounded-xl border border-neutral-200/80 dark:border-white/[0.1] bg-white dark:bg-[#121319] focus-within:border-indigo-500/60 focus-within:ring-2 focus-within:ring-indigo-500/20 transition-all">
+                  <div className="group flex items-center gap-2.5 px-3 py-2 rounded-lg border border-neutral-200/80 dark:border-white/[0.1] bg-white dark:bg-[#191919] focus-within:border-indigo-500/60 focus-within:ring-2 focus-within:ring-indigo-500/20 transition-all">
                     <PortfolioLogo />
                     <input
                       type="url"
@@ -723,19 +715,20 @@ export const WelcomeOnboarding: React.FC<WelcomeOnboardingProps> = ({
                   <button
                     key={item.id}
                     type="button"
+                    aria-pressed={selected}
                     onClick={() => toggleInterest(item.id)}
-                    className={`text-left p-3 rounded-xl border transition-all cursor-pointer ${
+                    className={`text-left p-3 rounded-lg border transition-all cursor-pointer ${
                       selected
-                        ? "border-indigo-500/60 bg-indigo-500/10 text-indigo-700 dark:text-indigo-200 shadow-2xs"
-                        : "border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#121319] hover:bg-neutral-50 dark:hover:bg-[#161822] text-neutral-700 dark:text-neutral-300"
+                        ? "border-neutral-900 bg-neutral-100 text-neutral-950 dark:border-neutral-400 dark:bg-white/10 dark:text-white"
+                        : "border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#191919] hover:bg-neutral-50 dark:hover:bg-[#222222] text-neutral-700 dark:text-neutral-300"
                     }`}
                   >
                     <div className="flex items-start justify-between gap-2">
-                      <span className={`text-[13px] font-medium ${selected ? "text-indigo-700 dark:text-indigo-200" : "text-neutral-900 dark:text-white"}`}>
+                      <span className={`text-[13px] font-medium ${selected ? "text-neutral-900 dark:text-white" : "text-neutral-900 dark:text-white"}`}>
                         {item.label}
                       </span>
                       {selected && (
-                        <span className="w-4.5 h-4.5 rounded-full bg-indigo-600 dark:bg-indigo-500 flex items-center justify-center shrink-0">
+                        <span className="w-4.5 h-4.5 rounded-full bg-neutral-900 dark:bg-neutral-600 flex items-center justify-center shrink-0">
                           <Check size={11} className="text-white stroke-[2.5px]" />
                         </span>
                       )}
@@ -780,7 +773,7 @@ export const WelcomeOnboarding: React.FC<WelcomeOnboardingProps> = ({
                   type="button"
                   onClick={goBack}
                   disabled={isUpdating}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl font-medium text-xs border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#121319] text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-white/[0.06] transition-all cursor-pointer disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 px-2 py-2 rounded-lg font-medium text-xs border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#191919] text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-white/[0.06] transition-all cursor-pointer disabled:opacity-50"
                 >
                   <ArrowLeft size={14} />
                   Back
@@ -801,7 +794,7 @@ export const WelcomeOnboarding: React.FC<WelcomeOnboardingProps> = ({
                     }
                   }}
                   disabled={isUpdating}
-                  className="px-4 py-2 rounded-xl font-medium text-xs text-neutral-500 hover:text-neutral-800 dark:hover:text-white transition-all cursor-pointer"
+                  className="px-2 py-2 rounded-lg font-medium text-xs text-neutral-500 hover:text-neutral-800 dark:hover:text-white transition-all cursor-pointer"
                 >
                   Skip
                 </button>
@@ -811,7 +804,7 @@ export const WelcomeOnboarding: React.FC<WelcomeOnboardingProps> = ({
                 type="button"
                 onClick={handlePrimary}
                 disabled={isUpdating || !canContinue()}
-                className="inline-flex items-center gap-1.5 px-6 py-2.5 rounded-xl font-semibold text-xs bg-indigo-600 hover:bg-indigo-500 text-white shadow-sm shadow-indigo-500/20 active:scale-[0.98] transition-all cursor-pointer disabled:opacity-40 disabled:pointer-events-none"
+                className="account-primary"
               >
                 {primaryLabel}
                 {showPrimaryArrow && <ArrowRight size={14} />}
@@ -838,20 +831,21 @@ function OptionButton({
     <button
       type="button"
       onClick={onClick}
-      className={`flex items-center justify-between w-full px-4 py-3 rounded-xl border text-left text-xs font-medium transition-all cursor-pointer ${
+      aria-pressed={selected}
+      className={`flex items-center justify-between w-full px-4 py-3 rounded-lg border text-left text-xs font-medium transition-all cursor-pointer ${
         selected
-          ? "border-indigo-500/70 bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 ring-1 ring-indigo-500/30"
-          : "border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#121319] text-neutral-800 dark:text-neutral-200 hover:bg-neutral-50 dark:hover:bg-[#161822]"
+          ? "border-neutral-900 bg-neutral-100 text-neutral-950 dark:border-neutral-400 dark:bg-white/10 dark:text-white"
+          : "border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#191919] text-neutral-800 dark:text-neutral-200 hover:bg-neutral-50 dark:hover:bg-[#222222]"
       }`}
     >
       <span>{label}</span>
       <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center transition-all ${
         selected
-          ? "border-indigo-600 dark:border-indigo-400 bg-white dark:bg-[#0d0e12]"
+          ? "border-neutral-950 dark:border-white bg-white dark:bg-[#121212]"
           : "border-neutral-300 dark:border-white/20"
       }`}>
         {selected && (
-          <div className="w-2.5 h-2.5 rounded-full bg-indigo-600 dark:bg-indigo-400" />
+          <div className="w-2.5 h-2.5 rounded-full bg-neutral-950 dark:bg-white" />
         )}
       </div>
     </button>

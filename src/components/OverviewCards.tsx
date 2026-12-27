@@ -1,5 +1,4 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { ArrowUpRight, Award, Building2, Database, ShieldCheck } from "lucide-react";
 import {
   computeLicenseMix,
   fetchDashboardRadarBundle,
@@ -7,7 +6,6 @@ import {
   type DashboardRadarBundle,
   type DashboardStats,
 } from "../lib/dashboard";
-import { useTheme } from "../lib/theme";
 import type { Entry, EntryRatingSummary } from "../types";
 
 interface OverviewCardsProps {
@@ -29,8 +27,6 @@ export const OverviewCards: React.FC<OverviewCardsProps> = ({
   onViewEcosystems,
   onScrollToRadar,
 }) => {
-  const { resolvedTheme } = useTheme();
-  const isAmoled = resolvedTheme === "amoled";
 
   const [stats, setStats] = useState<DashboardStats>({
     totalEntries: entries.length || 538,
@@ -143,136 +139,40 @@ export const OverviewCards: React.FC<OverviewCardsProps> = ({
 
   const cards = [
     {
-      label: "Verified Assets",
+      label: "Reviewed resources",
       value: displayEntries.toLocaleString(),
-      hint: `+${displayNewEntries} in ${currentYear} · ${popularCount} flagships`,
-      badge: "Catalog",
-      icon: Database,
-      accent: isAmoled
-        ? "from-indigo-500/20 via-violet-500/5 to-transparent"
-        : "from-indigo-500/10 via-violet-500/5 to-transparent",
-      iconColor: isAmoled
-        ? "bg-indigo-500/15 border-indigo-500/25 text-indigo-300"
-        : "bg-indigo-50 border-indigo-200/80 text-indigo-600",
+      hint: `+${displayNewEntries} in ${currentYear} · ${popularCount} popular`,
       onClick: onViewAllEntries,
     },
     {
-      label: "Pioneer AI Labs",
+      label: "AI labs",
       value: ecosystemsCount.toLocaleString(),
       hint: "Organizations & research teams",
-      badge: "Ecosystems",
-      icon: Building2,
-      accent: isAmoled
-        ? "from-sky-500/20 via-cyan-500/5 to-transparent"
-        : "from-sky-500/10 via-cyan-500/5 to-transparent",
-      iconColor: isAmoled
-        ? "bg-sky-500/15 border-sky-500/25 text-sky-300"
-        : "bg-sky-50 border-sky-200/80 text-sky-600",
       onClick: onViewEcosystems,
     },
     {
-      label: "Open Ecosystem",
+      label: "Open source or open weights",
       value: `${openShare.pct}%`,
       hint: `${openShare.count.toLocaleString()} open-source & open-weights`,
-      badge: "Permissive",
-      icon: ShieldCheck,
-      accent: isAmoled
-        ? "from-emerald-500/20 via-teal-500/5 to-transparent"
-        : "from-emerald-500/10 via-teal-500/5 to-transparent",
-      iconColor: isAmoled
-        ? "bg-emerald-500/15 border-emerald-500/25 text-emerald-300"
-        : "bg-emerald-50 border-emerald-200/80 text-emerald-600",
-      progress: openShare.pct,
       onClick: onViewAllEntries,
     },
     {
-      label: "Community & Pulse",
+      label: "Average rating",
       value: `${displayAvgRating}★`,
-      hint: `${displayRatingCount} reviews · ${stats.totalUsers} builders · ${healthPct}% link health`,
-      badge: linksHealth ? `${linksHealth.healthy}/${linksHealth.checked} URLs` : "Verified",
-      icon: Award,
-      accent: isAmoled
-        ? "from-amber-500/20 via-orange-500/5 to-transparent"
-        : "from-amber-500/10 via-orange-500/5 to-transparent",
-      iconColor: isAmoled
-        ? "bg-amber-500/15 border-amber-500/25 text-amber-300"
-        : "bg-amber-50 border-amber-200/80 text-amber-600",
+      hint: `${displayRatingCount} reviews · ${stats.totalUsers} users · ${healthPct}% link health`,
       onClick: onScrollToRadar,
     },
   ];
 
   return (
-    <section aria-label="Platform Telemetry KPIs" className="w-full">
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-        {cards.map((card) => {
-          const Icon = card.icon;
-          const InteractiveTag = card.onClick ? "button" : "div";
-          return (
-            <InteractiveTag
-              key={card.label}
-              type={card.onClick ? "button" : undefined}
-              onClick={card.onClick}
-              className={`group relative overflow-hidden rounded-2xl border p-5 text-left transition-all duration-200 ${
-                card.onClick ? "cursor-pointer hover:-translate-y-0.5" : ""
-              } ${
-                isAmoled
-                  ? "bg-[#0c0d11] border-white/[0.08] hover:border-indigo-500/35"
-                  : "bg-white border-neutral-200/85 hover:border-indigo-300 shadow-2xs hover:shadow-xs"
-              }`}
-            >
-              <div
-                className={`pointer-events-none absolute inset-0 bg-gradient-to-br opacity-75 ${card.accent}`}
-              />
-              <div className="relative flex items-start justify-between gap-3">
-                <div className="space-y-1.5 min-w-0">
-                  <div className="flex items-center flex-wrap gap-2">
-                    <span className="text-[11px] font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400 whitespace-nowrap">
-                      {card.label}
-                    </span>
-                    <span
-                      className={`text-[10px] font-semibold px-2 py-0.5 rounded-full border whitespace-nowrap shrink-0 ${
-                        isAmoled
-                          ? "border-white/10 bg-white/[0.04] text-neutral-300"
-                          : "border-neutral-200/80 bg-white text-neutral-600"
-                      }`}
-                    >
-                      {card.badge}
-                    </span>
-                  </div>
-                  <div className="text-2xl sm:text-3xl font-bold tracking-tight tabular-nums text-neutral-900 dark:text-white">
-                    {card.value}
-                  </div>
-                </div>
-
-                <div
-                  className={`w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 transition-transform group-hover:scale-105 ${card.iconColor}`}
-                >
-                  <Icon size={17} />
-                </div>
-              </div>
-
-              {card.progress !== undefined && (
-                <div className="relative mt-3 h-1.5 w-full rounded-full bg-neutral-200/80 dark:bg-white/[0.07] overflow-hidden">
-                  <div
-                    className="h-full rounded-full bg-gradient-to-r from-emerald-500 to-teal-400 transition-all duration-500"
-                    style={{ width: `${card.progress}%` }}
-                  />
-                </div>
-              )}
-
-              <div className="relative mt-3 flex items-center justify-between gap-2 text-[11px] text-neutral-500 dark:text-neutral-400">
-                <span className="truncate">{card.hint}</span>
-                {card.onClick && (
-                  <ArrowUpRight
-                    size={13}
-                    className="shrink-0 opacity-40 group-hover:opacity-100 group-hover:text-indigo-500 transition-all"
-                  />
-                )}
-              </div>
-            </InteractiveTag>
-          );
-        })}
-      </div>
+    <section aria-label="Directory summary" className="grid grid-cols-2 gap-5 border-b border-neutral-200 pb-6 dark:border-white/10 lg:grid-cols-4">
+      {cards.map(card => (
+        <button key={card.label} onClick={card.onClick} className="group text-left">
+          <span className="block text-sm text-neutral-600 group-hover:underline dark:text-neutral-400">{card.label}</span>
+          <strong className="my-1 block text-2xl font-semibold tracking-tight tabular-nums">{card.value}</strong>
+          <span className="block text-xs text-neutral-500 dark:text-neutral-400">{card.hint}</span>
+        </button>
+      ))}
     </section>
   );
 };

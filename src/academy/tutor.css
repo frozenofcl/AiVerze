@@ -1,9 +1,9 @@
 .vox-tutor {
   border-radius: 16px;
-  border: 1px solid #dedbe9;
-  background: #faf9ff;
+  border: 1px solid light-dark(#dedbe9, #2b2b2b);
+  background: light-dark(#faf9ff, #121212);
   padding: 16px 18px;
-  color: #252338;
+  color: light-dark(#252338, #fafafa);
   margin: 22px 0;
   line-height: 1.55;
 }
@@ -13,7 +13,7 @@
   gap: 9px;
   cursor: pointer;
   font-weight: 600;
-  color: #5943b8;
+  color: light-dark(#5943b8, color-mix(in srgb, #5943b8 55%, white));
 }
 .vox-tutor summary:after {
   content: "+";
@@ -24,7 +24,7 @@
 }
 .vox-tutor small {
   display: block;
-  color: #655d79;
+  color: light-dark(#655d79, #b5b5b5);
   margin: 10px 0;
   font-size: 13px;
 }
@@ -40,11 +40,11 @@
 .vox-tutor form input {
   flex: 1;
   min-width: 0;
-  border: 1px solid #dedbe9;
-  background: white;
+  border: 1px solid light-dark(#dedbe9, #2b2b2b);
+  background: light-dark(white, #121212);
   border-radius: 12px;
   padding: 12px;
-  color: #252338;
+  color: light-dark(#252338, #fafafa);
   font: inherit;
 }
 .vox-tutor form button {

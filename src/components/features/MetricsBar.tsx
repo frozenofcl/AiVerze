@@ -16,7 +16,7 @@ export const MetricsBar: React.FC<MetricsBarProps> = ({ entries, typeCounts }) =
     {
       val: entries.length,
       label: "Registered Entities",
-      desc: "Tracked ecosystem assets",
+      desc: "Resources in the directory",
       icon: Database,
       accent: "text-indigo-600 dark:text-indigo-400",
       bg: "bg-indigo-500/10",
@@ -39,7 +39,7 @@ export const MetricsBar: React.FC<MetricsBarProps> = ({ entries, typeCounts }) =
     },
     {
       val: typeCounts.Popular,
-      label: "Highly Rated Assets",
+      label: "Top-rated resources",
       desc: "Verified community picks",
       icon: Star,
       accent: "text-amber-500",
@@ -54,7 +54,7 @@ export const MetricsBar: React.FC<MetricsBarProps> = ({ entries, typeCounts }) =
         return (
           <div
             key={i}
-            className="p-4 rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#0c0d11] shadow-xs flex items-center justify-between gap-3 transition-all hover:border-indigo-300 dark:hover:border-indigo-500/35"
+            className="p-4 rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#121212] shadow-xs flex items-center justify-between gap-3 transition-all hover:border-indigo-300 dark:hover:border-indigo-500/35"
           >
             <div className="flex flex-col text-left min-w-0">
               <span className="text-xl sm:text-2xl font-bold tracking-tight text-neutral-900 dark:text-white tabular-nums">

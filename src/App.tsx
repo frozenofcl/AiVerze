@@ -1,3 +1,4 @@
+import { Logo } from "./components/Logo";
 import { VoxLauncherLabel } from "./components/VoxLogo";
 import React, { useState, useMemo, useEffect, useCallback, useRef, lazy, Suspense } from "react";
 import { Filter, X, Check, Sparkles, ArrowLeft, AlertTriangle, Building2, Box, ChevronLeft, ChevronRight, ArrowRight, ShieldAlert, RefreshCw } from "lucide-react";
@@ -250,7 +251,7 @@ const Inner: React.FC = () => {
   const [onboardingProfile, setOnboardingProfile] = useState<OnboardingProfile | null>(null);
   const [showOnboarding, setShowOnboarding] = useState(false);
 
-  // FeaturesSuite Quiz Wizard and Compare Arena States
+  // FeaturesSuite Quiz Wizard and Compare models States
   const [compareToolA, setCompareToolA] = useState<string>("GPT-4o");
   const [compareToolB, setCompareToolB] = useState<string>("Claude 3.5 Sonnet");
   const [wizardStep, setWizardStep] = useState<number>(0);
@@ -828,11 +829,11 @@ const Inner: React.FC = () => {
   // Sync document body and meta tags for an orderly global theme switch
   useEffect(() => {
     if (resolvedTheme === "amoled") {
-      document.documentElement.style.backgroundColor = "#131417";
-      document.body.style.backgroundColor = "#131417";
+      document.documentElement.style.backgroundColor = "#0a0a0a";
+      document.body.style.backgroundColor = "#0a0a0a";
       document.documentElement.classList.remove("light");
       document.documentElement.classList.add("dark");
-      document.querySelector('meta[name="theme-color"]')?.setAttribute("content", "#131417");
+      document.querySelector('meta[name="theme-color"]')?.setAttribute("content", "#0a0a0a");
     } else {
       document.documentElement.style.backgroundColor = "#ffffff";
       document.body.style.backgroundColor = "#ffffff";
@@ -919,12 +920,12 @@ const Inner: React.FC = () => {
     const isDark = resolvedTheme === "amoled";
     const skeletonBg = isDark ? "bg-white/[0.07]" : "bg-neutral-200/80";
     const skeletonBorder = isDark ? "border-white/[0.08]" : "border-neutral-200/80";
-    const pageBg = isDark ? "bg-[#050507] text-white" : "bg-neutral-50 text-neutral-900";
+    const pageBg = isDark ? "bg-[#0a0a0a] text-white" : "bg-neutral-50 text-neutral-900";
 
     return (
       <div className={`min-h-screen flex flex-col font-sans transition-colors duration-300 ${pageBg}`}>
         {/* 1. Navbar Skeleton */}
-        <div className={`sticky top-0 z-40 h-14 sm:h-15 border-b backdrop-blur-xl flex items-center justify-between px-4 sm:px-6 xl:px-12 ${skeletonBorder} ${isDark ? "bg-[#090a0e]/85" : "bg-white/85"}`}>
+        <div className={`sticky top-0 z-40 h-14 sm:h-15 border-b backdrop-blur-xl flex items-center justify-between px-4 sm:px-6 xl:px-12 ${skeletonBorder} ${isDark ? "bg-[#0a0a0a]/85" : "bg-white/85"}`}>
           {/* Brand Logo & Asset Pill */}
           <div className="flex items-center gap-3">
             <div className={`w-28 h-6 rounded-md animate-pulse ${skeletonBg}`} />
@@ -1106,7 +1107,7 @@ const Inner: React.FC = () => {
               Account Temporarily Suspended
             </h2>
             <p className={`text-xs leading-relaxed font-light ${t.textSecondary}`}>
-              Your AiVerse builder profile has been temporarily blocked by an administrator for violating community guidelines or terms of service.
+              Your AiVerze builder profile has been temporarily blocked by an administrator for violating community guidelines or terms of service.
             </p>
           </div>
 
@@ -1395,7 +1396,7 @@ const Inner: React.FC = () => {
           />
         ) : (
           <div className="min-h-[70vh] flex items-center justify-center p-6">
-            <div className="max-w-md w-full p-8 rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#0c0d11] text-center space-y-4 shadow-2xl">
+            <div className="max-w-md w-full p-8 rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#121212] text-center space-y-4 shadow-2xl">
               <div className="w-14 h-14 rounded-2xl bg-rose-500/10 text-rose-500 flex items-center justify-center mx-auto border border-rose-500/20">
                 <ShieldAlert size={28} />
               </div>
@@ -1412,9 +1413,9 @@ const Inner: React.FC = () => {
                   onClick={() => {
                     navigate("/dashboard");
                   }}
-                  className="w-full py-2.5 rounded-xl text-xs font-semibold border border-neutral-200 dark:border-white/[0.1] bg-neutral-50 dark:bg-[#121319] hover:bg-neutral-100 dark:hover:bg-white/[0.06] text-neutral-700 dark:text-neutral-200 transition-colors cursor-pointer"
+                  className="w-full py-2.5 rounded-xl text-xs font-semibold border border-neutral-200 dark:border-white/[0.1] bg-neutral-50 dark:bg-[#191919] hover:bg-neutral-100 dark:hover:bg-white/[0.06] text-neutral-700 dark:text-neutral-200 transition-colors cursor-pointer"
                 >
-                  Return to AiVerse
+                  Return to AiVerze
                 </button>
               </div>
             </div>
@@ -1440,10 +1441,10 @@ const Inner: React.FC = () => {
           }}
         />
       ) : activeView === "landing" ? (
-        <div className="w-full flex flex-col animate-[fadeUp_0.4s_ease-out]">
-          {/* 1. Full-Bleed First Page Hero (Edge-to-Edge & 100vh fold) */}
+        <div className="home-directory w-full flex flex-col">
+          {/* 1. Hero and featured catalog entries */}
           <DashboardHero
-            totalEntries={entries.length > 0 ? entries.length : staticEntries.length}
+            onSignup={user ? undefined : () => openAuthModal("signup")}
             ecosystemsCount={ecosystemsCount}
             entries={entries}
             onScrollToCatalog={scrollToCatalog}
@@ -1451,7 +1452,7 @@ const Inner: React.FC = () => {
             onSelectEcosystem={handleViewEcosystem}
             onOpenCommandPalette={() => setCommandPaletteOpen(true)}
             onNavigateDirectory={(query) => {
-              if (query) setSearchInput(query);
+              setSearchInput(query ?? "");
               setCatalogDisplayMode("assets");
               setCurrentPage(1);
               navigate("/entries");
@@ -1474,7 +1475,7 @@ const Inner: React.FC = () => {
           {/* 2. Content Sections Below the Fold */}
           <div
             ref={catalogSectionRef}
-            className="scroll-mt-20 w-full max-w-[1880px] 2xl:max-w-[2040px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 py-10 sm:py-14 flex flex-col gap-10 sm:gap-14"
+            className="scroll-mt-20 w-full max-w-7xl mx-auto px-5 sm:px-8 py-7 flex flex-col gap-9"
           >
             {/* Live Platform Telemetry KPI Strip */}
             <OverviewCards
@@ -1634,12 +1635,12 @@ const Inner: React.FC = () => {
                     <span className="opacity-40">/</span>
                     <span>Resource Directory</span>
                     <span className="opacity-40">/</span>
-                    <span className="font-semibold text-neutral-900 dark:text-white">Explorer</span>
+                    <span className="font-semibold text-neutral-900 dark:text-white">Browse</span>
                   </div>
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 w-full">
                     <div className="flex items-center gap-3">
                       <h1 className="text-2xl font-bold tracking-tight text-neutral-900 dark:text-white">
-                        {catalogDisplayMode === "ecosystems" ? "AI Labs & Ecosystems" : "AI Resource Directory"}
+                        {catalogDisplayMode === "ecosystems" ? "AI labs" : "AI Resource Directory"}
                       </h1>
                       <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-neutral-100 dark:bg-white/[0.06] text-neutral-600 dark:text-neutral-300 border border-neutral-200 dark:border-white/[0.08] tabular-nums">
                         {catalogDisplayMode === "ecosystems" ? `${ecosystemsCount} Ecosystem Portfolios` : `${filtered.length} of ${entries.length} items`}
@@ -1648,7 +1649,7 @@ const Inner: React.FC = () => {
 
                     <div className="flex flex-wrap items-center gap-3">
                       {/* View Switcher: Individual vs By Lab */}
-                      <div className="flex items-center p-1 rounded-xl bg-neutral-100 dark:bg-[#0c0d11] border border-neutral-200/80 dark:border-white/[0.08] w-full sm:w-auto justify-between sm:justify-start">
+                      <div className="flex items-center p-1 rounded-xl bg-neutral-100 dark:bg-[#121212] border border-neutral-200/80 dark:border-white/[0.08] w-full sm:w-auto justify-between sm:justify-start">
                         <button
                           onClick={() => {
                             setCatalogDisplayMode("assets");
@@ -1661,7 +1662,7 @@ const Inner: React.FC = () => {
                           }`}
                         >
                           <Box size={13} />
-                          <span><span className="hidden sm:inline">All </span>Assets</span>
+                          <span><span className="hidden sm:inline">All </span>Resources</span>
                           <span className={`text-[10px] tabular-nums font-semibold px-1.5 py-0.5 rounded-full ${
                             catalogDisplayMode === "assets" ? "bg-white/20 dark:bg-indigo-500/20 text-white dark:text-indigo-200" : "bg-neutral-200/60 dark:bg-white/[0.08]"
                           }`}>
@@ -1680,7 +1681,7 @@ const Inner: React.FC = () => {
                           }`}
                         >
                           <Building2 size={13} className={catalogDisplayMode === "ecosystems" ? "text-white dark:text-indigo-400" : "text-indigo-500"} />
-                          <span><span className="hidden sm:inline">AI </span>Ecosystems</span>
+                          <span><span className="hidden sm:inline">AI </span>Labs</span>
                           <span className={`text-[10px] tabular-nums font-semibold px-1.5 py-0.5 rounded-full ${
                             catalogDisplayMode === "ecosystems" ? "bg-white/20 dark:bg-indigo-500/20 text-white dark:text-indigo-200" : "bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20"
                           }`}>
@@ -1764,7 +1765,7 @@ const Inner: React.FC = () => {
                   <div className="flex mb-4 lg:hidden">
                     <button
                       onClick={() => setShowMobileSidebar(true)}
-                      className="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold border border-neutral-200 dark:border-white/[0.08] bg-white dark:bg-[#121319] text-neutral-900 dark:text-white shadow-xs cursor-pointer"
+                      className="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold border border-neutral-200 dark:border-white/[0.08] bg-white dark:bg-[#191919] text-neutral-900 dark:text-white shadow-xs cursor-pointer"
                     >
                       <Filter size={13} />
                       Filter Resources
@@ -1783,7 +1784,7 @@ const Inner: React.FC = () => {
                       <div>
                         <div className="flex items-center gap-2">
                           <h3 className="text-xs font-bold text-neutral-900 dark:text-white uppercase tracking-wider">
-                            Explore AI Labs & Ecosystems
+                            Explore AI labs
                           </h3>
                           <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
                             {ecosystemsCount} AI Organizations
@@ -1803,7 +1804,7 @@ const Inner: React.FC = () => {
                       className="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white transition-all cursor-pointer shadow-sm shadow-indigo-500/20"
                     >
                       <Building2 size={13} />
-                      <span>View AI Ecosystems</span>
+                      <span>View AI labs</span>
                       <ArrowRight size={12} />
                     </button>
                   </div>
@@ -1811,10 +1812,10 @@ const Inner: React.FC = () => {
                   {filtered.length === 0 ? (
                     <div className="p-12 text-center rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-neutral-50/50 dark:bg-white/[0.01] flex flex-col items-center justify-center my-6">
                       <p className="text-base font-semibold text-neutral-900 dark:text-white mb-2">
-                        No resources matched your criteria
+                        No results found
                       </p>
                       <p className="text-xs text-neutral-500 dark:text-neutral-400 mb-4 max-w-sm">
-                        No assets found for the selected category or keywords. Try expanding your search or resetting filters.
+                        Try a different search or clear your filters.
                       </p>
                       <button
                         onClick={() => {
@@ -1927,7 +1928,7 @@ const Inner: React.FC = () => {
                                 window.scrollTo({ top: 0, behavior: navigationMotion() });
                               }}
                               disabled={currentPage === 1}
-                              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-medium border border-neutral-200 dark:border-white/[0.08] bg-white dark:bg-[#121319] text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-white/[0.05] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-all shadow-xs"
+                              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-medium border border-neutral-200 dark:border-white/[0.08] bg-white dark:bg-[#191919] text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-white/[0.05] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-all shadow-xs"
                             >
                               <ChevronLeft size={13} />
                               <span>Previous</span>
@@ -1960,7 +1961,7 @@ const Inner: React.FC = () => {
                                     className={`min-w-8 h-8 flex items-center justify-center rounded-xl text-xs font-semibold transition-all cursor-pointer ${
                                       isCurrent
                                         ? "bg-indigo-600 text-white dark:bg-indigo-500/15 dark:text-indigo-300 dark:border dark:border-indigo-500/30 shadow-xs"
-                                        : "border border-neutral-200 dark:border-white/[0.08] bg-white dark:bg-[#121319] text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-white/[0.05]"
+                                        : "border border-neutral-200 dark:border-white/[0.08] bg-white dark:bg-[#191919] text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-white/[0.05]"
                                     }`}
                                   >
                                     {pageNum}
@@ -1975,7 +1976,7 @@ const Inner: React.FC = () => {
                                 window.scrollTo({ top: 0, behavior: navigationMotion() });
                               }}
                               disabled={currentPage === totalPages}
-                              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-medium border border-neutral-200 dark:border-white/[0.08] bg-white dark:bg-[#121319] text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-white/[0.05] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-all shadow-xs"
+                              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-medium border border-neutral-200 dark:border-white/[0.08] bg-white dark:bg-[#191919] text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-white/[0.05] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-all shadow-xs"
                             >
                               <span>Next</span>
                               <ChevronRight size={13} />
@@ -1994,329 +1995,46 @@ const Inner: React.FC = () => {
         </Suspense>
       </main>
 
-      {/* ─── Global Footer ─── */}
-      <footer className={`relative z-10 border-t ${
-        resolvedTheme === 'amoled' 
-          ? 'border-white/[0.08] bg-[#090a0e] text-neutral-300' 
-          : 'border-neutral-200/80 bg-white text-neutral-700'
-      }`}>
-        {/* Tier 1: Status & Directory Strip */}
-        <div className={`px-4 sm:px-8 xl:px-12 py-3 border-b ${
-          resolvedTheme === 'amoled' 
-            ? 'border-white/[0.08] bg-[#050507] text-neutral-400' 
-            : 'border-neutral-200/80 bg-neutral-50 text-neutral-600'
-        } text-xs flex flex-wrap items-center justify-between gap-3`}>
-          <div className="flex items-center gap-2">
-            <span className="font-semibold text-neutral-800 dark:text-neutral-200">Global AI Directory</span>
-            <span className="opacity-30">•</span>
-            <span>Worldwide index of AI foundation models, frameworks & tooling</span>
-          </div>
-          <div className="flex items-center gap-4 text-[11px]">
-            <div className="flex items-center gap-1.5 font-semibold text-emerald-700 dark:text-emerald-400">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-              Systems Operational ({entries.length > 0 ? entries.length : staticEntries.length} Assets Verified)
-            </div>
-            <span className="opacity-30 inline">•</span>
-            <SiteSecurityBadge variant="inline" />
-          </div>
-        </div>
-
-        {/* Tier 2: Multi-Column Navigation */}
-        <div className="w-full px-4 sm:px-8 xl:px-12 py-10 lg:py-14">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-12">
-            
-            {/* Column 1: Brand & Overview (Col span 2) */}
-            <div className="lg:col-span-2 flex flex-col items-start gap-4">
-              <a
-                href="/"
-                onClick={(e) => {
-                  e.preventDefault();
-                  navigate("/dashboard");
-                  window.scrollTo({ top: 0, behavior: navigationMotion() });
-                }}
-                className="flex items-center gap-3 text-neutral-900 dark:text-white hover:opacity-85 transition-opacity"
-              >
-                <span 
-                  className="inline-flex items-center text-neutral-900 dark:text-white tracking-tight"
-                  style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 700, fontSize: "1.45rem", lineHeight: 1, letterSpacing: "-0.02em" }}
-                >
-                  <span className="inline-block transform rotate-180 relative leading-none" style={{ top: "-0.75px" }}>V</span>
-                  <span className="leading-none">iVerse</span>
-                </span>
-                <span className="text-[10px] tracking-wide uppercase font-semibold px-2 py-0.5 rounded-md bg-neutral-200/80 dark:bg-white/10 text-neutral-700 dark:text-neutral-300">
-                  Open Directory
-                </span>
+      <footer className="border-t border-neutral-200 bg-white text-neutral-950 dark:border-white/10 dark:bg-neutral-950 dark:text-neutral-50">
+        <div className="mx-auto max-w-[1680px] px-5 pt-12 pb-24 sm:px-8 lg:px-[4%] lg:pt-16 lg:pb-10">
+          <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4 lg:grid-cols-[2fr_repeat(4,1fr)]">
+            <div className="col-span-full lg:col-span-1">
+              <a href="/dashboard" className="inline-flex items-center gap-2 text-2xl font-bold tracking-tight">
+                <Logo className="size-9 scale-150" /> AiVerze
               </a>
-
-              <p className="text-[13px] leading-relaxed max-w-sm text-neutral-600 dark:text-neutral-400 font-normal">
-                Your authoritative, citation-backed compendium for the artificial intelligence universe. Explore verified architectures, benchmark evaluations, licenses, and ecosystem telemetry.
+              <p className="mt-5 max-w-60 text-sm leading-6 text-neutral-600 dark:text-neutral-400">
+                Explore {entries.length.toLocaleString()} AI resources and find tools for your next project.
               </p>
-
-              <div className="flex flex-wrap items-center gap-2.5 pt-1">
-                <button
-                  onClick={() => setIsAdding(true)}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium bg-neutral-900 hover:bg-neutral-800 text-white dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-100 transition-all shadow-xs cursor-pointer"
-                >
-                  + Submit AI Tool
-                </button>
-                <a
-                  href="https://github.com/frozenofcl/AiVerse"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium border border-neutral-300 dark:border-white/15 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-200/50 dark:hover:bg-white/[0.06] transition-all"
-                >
-                  GitHub Repository
-                </a>
-              </div>
             </div>
-
-            {/* Column 2: Platform Products */}
-            <div className="flex flex-col gap-3.5">
-              <h4 className="text-xs font-semibold text-neutral-900 dark:text-neutral-200 tracking-wide uppercase">
-                Platform
-              </h4>
-              <ul className="flex flex-col gap-2.5 text-[13px] text-neutral-600 dark:text-neutral-400">
-                <li>
-                  <button 
-                    onClick={() => { 
-                      navigate("/entries");
-                      window.scrollTo({ top: 0, behavior: navigationMotion() });
-                    }} 
-                    className="hover:underline hover:text-neutral-900 dark:hover:text-white cursor-pointer text-left transition-colors"
-                  >
-                    AI Directory
-                  </button>
-                </li>
-                <li>
-                  <button 
-                    onClick={() => { 
-                      navigate("/entries?view=ecosystems");
-                      window.scrollTo({ top: 0, behavior: navigationMotion() });
-                    }} 
-                    className="hover:underline hover:text-neutral-900 dark:hover:text-white cursor-pointer text-left transition-colors"
-                  >
-                    AI Labs & Ecosystems
-                  </button>
-                </li>
-                <li>
-                  <button 
-                    onClick={() => { 
-                      navigate("/features/compare");
-                      window.scrollTo({ top: 0, behavior: navigationMotion() });
-                    }} 
-                    className="hover:underline hover:text-neutral-900 dark:hover:text-white cursor-pointer text-left transition-colors"
-                  >
-                    Compare Arena
-                  </button>
-                </li>
-                <li>
-                  <button 
-                    onClick={() => { 
-                      navigate("/features/wizard");
-                      window.scrollTo({ top: 0, behavior: navigationMotion() });
-                    }} 
-                    className="hover:underline hover:text-neutral-900 dark:hover:text-white cursor-pointer text-left transition-colors"
-                  >
-                    Wizard Finder
-                  </button>
-                </li>
-                <li>
-                  <button 
-                    onClick={() => { 
-                      navigate("/features/playground");
-                      window.scrollTo({ top: 0, behavior: navigationMotion() });
-                    }} 
-                    className="hover:underline hover:text-neutral-900 dark:hover:text-white cursor-pointer text-left transition-colors"
-                  >
-                    Model Playground
-                  </button>
-                </li>
-                <li>
-                  <button 
-                    onClick={() => { 
-                      navigate("/features");
-                      window.scrollTo({ top: 0, behavior: navigationMotion() });
-                    }} 
-                    className="hover:underline hover:text-neutral-900 dark:hover:text-white cursor-pointer text-left transition-colors"
-                  >
-                    Features Suite
-                  </button>
-                </li>
-              </ul>
-            </div>
-
-            {/* Column 3: Resources & Community */}
-            <div className="flex flex-col gap-3.5">
-              <h4 className="text-xs font-semibold text-neutral-900 dark:text-neutral-200 tracking-wide uppercase">
-                Resources
-              </h4>
-              <ul className="flex flex-col gap-2.5 text-[13px] text-neutral-600 dark:text-neutral-400">
-                <li>
-                  <button 
-                    onClick={() => setIsAdding(true)} 
-                    className="hover:underline hover:text-neutral-900 dark:hover:text-white cursor-pointer text-left transition-colors"
-                  >
-                    Submit a Tool
-                  </button>
-                </li>
-                <li>
-                  <a 
-                    href="https://github.com/frozenofcl/AiVerse/blob/main/Contributing.md" 
-                    target="_blank" 
-                    rel="noopener noreferrer" 
-                    className="hover:underline hover:text-neutral-900 dark:hover:text-white transition-colors"
-                  >
-                    Contributing Guide
-                  </a>
-                </li>
-                <li>
-                  <a 
-                    href="https://github.com/frozenofcl/AiVerse/issues" 
-                    target="_blank" 
-                    rel="noopener noreferrer" 
-                    className="hover:underline hover:text-neutral-900 dark:hover:text-white transition-colors"
-                  >
-                    Report an Issue
-                  </a>
-                </li>
-                <li>
-                  <a 
-                    href="https://github.com/frozenofcl/AiVerse" 
-                    target="_blank" 
-                    rel="noopener noreferrer" 
-                    className="hover:underline hover:text-neutral-900 dark:hover:text-white transition-colors"
-                  >
-                    Open Source Code
-                  </a>
-                </li>
-              </ul>
-            </div>
-
-            {/* Column 4: Legal & Policy */}
-            <div className="flex flex-col gap-3.5">
-              <h4 className="text-xs font-semibold text-neutral-900 dark:text-neutral-200 tracking-wide uppercase">
-                Legal
-              </h4>
-              <ul className="flex flex-col gap-2.5 text-[13px] text-neutral-600 dark:text-neutral-400">
-                <li>
-                  <button 
-                    onClick={() => { 
-                      navigate("/privacy");
-                      window.scrollTo({ top: 0, behavior: navigationMotion() });
-                    }} 
-                    className="hover:underline hover:text-neutral-900 dark:hover:text-white cursor-pointer text-left transition-colors"
-                  >
-                    Privacy Policy
-                  </button>
-                </li>
-                <li>
-                  <button 
-                    onClick={() => { 
-                      navigate("/terms");
-                      window.scrollTo({ top: 0, behavior: navigationMotion() });
-                    }} 
-                    className="hover:underline hover:text-neutral-900 dark:hover:text-white cursor-pointer text-left transition-colors"
-                  >
-                    Terms of Service
-                  </button>
-                </li>
-                <li>
-                  <a 
-                    href="https://github.com/frozenofcl/AiVerse/blob/main/LICENSE" 
-                    target="_blank" 
-                    rel="noopener noreferrer" 
-                    className="hover:underline hover:text-neutral-900 dark:hover:text-white transition-colors"
-                  >
-                    MIT License
-                  </a>
-                </li>
-                <li>
-                  <a 
-                    href="mailto:frozennheart47@gmail.com" 
-                    className="hover:underline hover:text-neutral-900 dark:hover:text-white transition-colors"
-                  >
-                    Contact Maintainer
-                  </a>
-                </li>
-              </ul>
-            </div>
-
+            {footerGroups.map(([heading, links]) => (
+              <nav key={heading} aria-label={heading}>
+                <h2 className="mb-4 text-sm font-medium text-neutral-500 dark:text-neutral-400">{heading}</h2>
+                <ul className="space-y-3 text-sm">
+                  {links.map(([label, href]) => (
+                    <li key={label}>
+                      {href ? (
+                        <a className="hover:underline underline-offset-4" href={href}
+                          onClick={event => {
+                            if (!href.startsWith("/") || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+                            event.preventDefault();
+                            handleSelectEntry(null);
+                            navigate(href);
+                            window.scrollTo(0, 0);
+                          }}>{label}</a>
+                      ) : <button onClick={handleAddClick} className="hover:underline underline-offset-4">{label}</button>}
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            ))}
           </div>
-        </div>
-
-        {/* Tier 3: Iconic Google Bottom Bar */}
-        <div className={`px-4 sm:px-8 xl:px-12 py-3.5 border-t ${
-          resolvedTheme === 'amoled' 
-            ? 'border-white/10 bg-[#121212]' 
-            : 'border-neutral-200 bg-[#f2f2f2]'
-        }`}>
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-[13px] text-neutral-700 dark:text-neutral-300">
-            {/* Left: Google-style Copyright & Core Links */}
-            <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-6 gap-y-2">
-              <span className="text-neutral-800 dark:text-neutral-200 font-medium">
-                © {new Date().getFullYear()} AiVerse
-              </span>
-              <button
-                onClick={() => {
-                  navigate("/features");
-                  window.scrollTo({ top: 0, behavior: navigationMotion() });
-                }}
-                className="hover:underline text-neutral-700 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white cursor-pointer transition-colors"
-              >
-                About
-              </button>
-              <button
-                onClick={() => setIsAdding(true)}
-                className="hover:underline text-neutral-700 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white cursor-pointer transition-colors"
-              >
-                Submit Tool
-              </button>
-              <a
-                href="https://github.com/frozenofcl/AiVerse"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:underline text-neutral-700 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white transition-colors"
-              >
-                GitHub
-              </a>
-              <a
-                href="mailto:frozennheart47@gmail.com"
-                className="hover:underline text-neutral-700 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white transition-colors"
-              >
-                Contact
-              </a>
-            </div>
-
-            {/* Right: Google-style Privacy / Terms / Theme Toggle (with clearance for floating controls) */}
-            <div className="flex flex-wrap items-center justify-center sm:justify-end gap-x-6 gap-y-2 sm:pr-36">
-              <button
-                onClick={() => {
-                  navigate("/privacy");
-                  window.scrollTo({ top: 0, behavior: navigationMotion() });
-                }}
-                className="hover:underline text-neutral-700 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white cursor-pointer transition-colors"
-              >
-                Privacy
-              </button>
-              <button
-                onClick={() => {
-                  navigate("/terms");
-                  window.scrollTo({ top: 0, behavior: navigationMotion() });
-                }}
-                className="hover:underline text-neutral-700 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white cursor-pointer transition-colors"
-              >
-                Terms
-              </button>
-              <button
-                onClick={() => {
-                  setTheme(resolvedTheme === "amoled" ? "light" : "amoled");
-                }}
-                className="hover:underline text-neutral-700 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white cursor-pointer transition-colors flex items-center gap-1.5"
-                title="Toggle Light/Dark Theme"
-              >
-                <span>Theme: {resolvedTheme === "amoled" ? "Dark" : "Light"}</span>
-              </button>
-            </div>
+          <div className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-4 text-sm text-neutral-600 dark:text-neutral-400 lg:pr-32">
+            <span>© {new Date().getFullYear()} AiVerze</span>
+            <SiteSecurityBadge variant="inline" />
+            <button className="rounded-full border border-neutral-200 px-4 py-2 hover:bg-neutral-100 sm:ml-auto dark:border-white/15 dark:hover:bg-white/5"
+              onClick={() => setTheme(resolvedTheme === "amoled" ? "light" : "amoled")}>
+              {resolvedTheme === "amoled" ? "Switch to light mode" : "Switch to dark mode"}
+            </button>
           </div>
         </div>
       </footer>
@@ -2539,7 +2257,7 @@ const App: React.FC = () => {
       const saved = localStorage.getItem(THEME_KEY) as Theme | null;
       if (saved === "amoled" || saved === "light" || saved === "system") return saved;
     } catch {}
-    return "system";
+    return "amoled";
   });
 
   const [resolvedTheme, setResolvedTheme] = useState<"amoled" | "light">(() =>
@@ -2613,3 +2331,25 @@ const App: React.FC = () => {
 };
 
 export default App;
+
+
+const repository = "https://github.com/frozenofcl/AiVerse";
+const footerGroups = [
+  ["Explore", [
+    ["Catalog", "/entries"], ["AI labs", "/entries?view=ecosystems"],
+    ["Rankings", "/leaderboard"], ["Learn", "/learn"],
+  ]],
+  ["Tools", [
+    ["Playground", "/features/playground"], ["Compare models", "/features/compare"],
+    ["Tool finder", "/features/wizard"], ["Ask Vox", "/chat"], ["All features", "/features"],
+  ]],
+  ["Community", [
+    ["Submit a resource", null], ["GitHub", repository],
+    ["How to contribute", repository + "/blob/main/Contributing.md"],
+    ["Report an issue", repository + "/issues"],
+  ]],
+  ["Legal", [
+    ["Privacy policy", "/privacy"], ["Terms of service", "/terms"],
+    ["MIT license", repository + "/blob/main/LICENSE"], ["Contact", "mailto:frozennheart47@gmail.com"],
+  ]],
+] as const;

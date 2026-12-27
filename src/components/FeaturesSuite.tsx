@@ -47,7 +47,7 @@ interface FeaturesSuiteProps {
   setWizardCustomLicense: (l: string) => void;
   wizardRecommendations: Entry[];
 
-  // Compare Arena Props
+  // Compare models Props
   compareToolA: string;
   setCompareToolA: (t: string) => void;
   compareToolB: string;
@@ -99,9 +99,9 @@ export const FeaturesSuite: React.FC<FeaturesSuiteProps> = (props) => {
   }, []);
 
   const tabs = [
-    { id: "overview", label: "Ecosystem Overview", icon: LayoutGrid },
-    { id: "wizard", label: "Discovery Wizard", icon: Sparkles },
-    { id: "arena", label: "Comparison Arena", icon: ArrowLeftRight },
+    { id: "overview", label: "Overview", icon: LayoutGrid },
+    { id: "wizard", label: "Tool finder", icon: Sparkles },
+    { id: "arena", label: "Compare models", icon: ArrowLeftRight },
     { id: "playground", label: "Model Playground", icon: Terminal },
   ] as const;
 
@@ -110,7 +110,7 @@ export const FeaturesSuite: React.FC<FeaturesSuiteProps> = (props) => {
       <FeatureHeader onBackToHome={props.onBackToHome} />
 
       {/* Control Plane Segmented Tab Controller */}
-      <div className="p-1 rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-neutral-100/90 dark:bg-[#0c0d11] shadow-xs flex items-center gap-1 overflow-x-auto no-scrollbar max-w-full w-fit sm:w-auto">
+      <div className="p-1 rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-neutral-100/90 dark:bg-[#121212] shadow-xs flex items-center gap-1 overflow-x-auto no-scrollbar max-w-full w-fit sm:w-auto">
         {tabs.map((tab) => {
           const Icon = tab.icon;
           const isActive = activeTab === tab.id;

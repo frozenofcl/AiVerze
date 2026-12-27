@@ -111,7 +111,7 @@ export const AdminCommandPalette: React.FC<AdminCommandPaletteProps> = ({
         id: "nav-directory",
         group: "Navigation",
         title: "Live Catalog Directory",
-        subtitle: `Browse, feature, edit, or delete ${approvedEntries.length} published assets`,
+        subtitle: `Browse, feature, edit, or delete ${approvedEntries.length} published resources`,
         keywords: "catalog directory entries models frameworks datasets",
         badge: `${approvedEntries.length}`,
         icon: <Layers size={15} className="text-violet-500" />,
@@ -138,7 +138,7 @@ export const AdminCommandPalette: React.FC<AdminCommandPaletteProps> = ({
       {
         id: "nav-announcements",
         group: "Navigation",
-        title: "Site-Wide Broadcast Studio",
+        title: "Site announcements",
         subtitle: "Configure global announcement banner and call-to-action link",
         keywords: "announcement broadcast banner alert notice",
         icon: <Megaphone size={15} className="text-fuchsia-500" />,
@@ -159,7 +159,7 @@ export const AdminCommandPalette: React.FC<AdminCommandPaletteProps> = ({
       {
         id: "act-add-asset",
         group: "Quick Actions",
-        title: "Create New AI Asset",
+        title: "Add a resource",
         subtitle: "Publish a verified model, framework, dataset, or platform",
         keywords: "add new create publish asset entry",
         icon: <Plus size={15} className="text-emerald-500" />,
@@ -352,7 +352,7 @@ export const AdminCommandPalette: React.FC<AdminCommandPaletteProps> = ({
       }}
     >
       <div
-        className="w-full max-w-2xl rounded-2xl border border-neutral-200 dark:border-white/10 bg-white dark:bg-[#0d0e12] shadow-2xl overflow-hidden"
+        className="w-full max-w-2xl rounded-2xl border border-neutral-200 dark:border-white/10 bg-white dark:bg-[#121212] shadow-2xl overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Search Input */}
@@ -367,7 +367,7 @@ export const AdminCommandPalette: React.FC<AdminCommandPaletteProps> = ({
               setActiveIndex(0);
             }}
             onKeyDown={handleKeyDown}
-            placeholder="Jump to section, run admin action, or inspect builder / asset..."
+            placeholder="Search pages, actions, users or resources…"
             className="w-full bg-transparent text-sm text-neutral-900 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-neutral-500 outline-none"
           />
           {query && (
@@ -469,7 +469,7 @@ export const AdminCommandPalette: React.FC<AdminCommandPaletteProps> = ({
               Execute
             </span>
           </div>
-          <span className="font-mono text-[10px]">AiVerse Command Palette</span>
+          <span className="font-mono text-[10px]">AiVerze Command Palette</span>
         </div>
       </div>
     </div>

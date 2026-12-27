@@ -4,6 +4,7 @@ import React, { useState, useEffect, useRef, useMemo } from "react";
 import { createPortal } from "react-dom";
 import { SignedIn, SignedOut, useAuth } from "./AuthContext";
 import {
+  ChevronDown,
   Plus,
   Moon,
   Sun,
@@ -20,7 +21,6 @@ import {
   Wand2,
   Layers,
   Search,
-  ArrowUpRight,
   ArrowRight,
 } from "lucide-react";
 import { useTokens, useTheme } from "../lib/theme";
@@ -64,30 +64,6 @@ interface NavbarProps {
   ) => Promise<void>;
 }
 
-/** 3x3 9-dot Studio Apps launcher waffle glyph */
-const StudioAppsGridIcon: React.FC<{ size?: number; className?: string }> = ({
-  size = 18,
-  className = "",
-}) => (
-  <svg
-    width={size}
-    height={size}
-    viewBox="0 0 24 24"
-    fill="currentColor"
-    className={className}
-    aria-hidden="true"
-  >
-    <circle cx="5" cy="5" r="2" />
-    <circle cx="12" cy="5" r="2" />
-    <circle cx="19" cy="5" r="2" />
-    <circle cx="5" cy="12" r="2" />
-    <circle cx="12" cy="12" r="2" />
-    <circle cx="19" cy="12" r="2" />
-    <circle cx="5" cy="19" r="2" />
-    <circle cx="12" cy="19" r="2" />
-    <circle cx="19" cy="19" r="2" />
-  </svg>
-);
 
 export const Navbar: React.FC<NavbarProps> = ({
   onAddEntry,
@@ -179,7 +155,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [onSearchClick, currentRoute?.type]);
 
-  // Click outside for 9-dot Apps launcher
+  // Click outside for the tools menu
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
       if (
@@ -198,7 +174,10 @@ export const Navbar: React.FC<NavbarProps> = ({
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        if (isAppsOpen) setIsAppsOpen(false);
+        if (isAppsOpen) {
+          if (appsRef.current?.contains(document.activeElement)) appsRef.current.querySelector("button")?.focus();
+          setIsAppsOpen(false);
+        }
         if (isDropdownOpen) setIsDropdownOpen(false);
         if (isMobileMenuOpen) setIsMobileMenuOpen(false);
       }
@@ -277,33 +256,26 @@ export const Navbar: React.FC<NavbarProps> = ({
     };
   }, [isDropdownOpen]);
 
-  // AiVerse Indigo Tonal Active vs Subtle Neutral Hover Classes
-  const navActiveClass = isAmoled
-    ? "bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 font-semibold"
-    : "bg-indigo-50 text-indigo-600 border border-indigo-200/70 font-semibold";
-
-  const navInactiveClass = isAmoled
-    ? "border border-transparent text-neutral-300 hover:text-white hover:bg-white/[0.06] font-medium"
-    : "border border-transparent text-neutral-600 hover:text-neutral-950 hover:bg-neutral-100/80 font-medium";
+  // AiVerze Indigo Tonal Active vs Subtle Neutral Hover Classes
+  const navActiveClass = "font-semibold text-neutral-950 dark:text-white";
+  const navInactiveClass = "font-medium text-neutral-600 hover:text-black dark:text-neutral-300 dark:hover:text-white";
 
   const shortcutHint = isMac ? "⌘K" : "Ctrl K";
 
   return (
     <nav
       aria-label="Primary navigation"
-      className={`sticky top-0 z-40 border-b backdrop-blur-2xl transition-all duration-200 ${
+      className={`sticky top-0 z-40 border-b transition-colors ${
         isScrolled
           ? isAmoled
-            ? "bg-[#090a0e]/95 border-white/[0.1] shadow-[0_8px_30px_rgba(0,0,0,0.6)]"
-            : "bg-white/95 border-neutral-200/90 shadow-[0_4px_24px_rgba(15,23,42,0.06)]"
+            ? "bg-[#0a0a0a]/95 border-white/[0.1]"
+            : "bg-white/95 border-neutral-200/90"
           : isAmoled
-          ? "bg-[#090a0e]/85 border-white/[0.08]"
-          : "bg-white/85 border-neutral-200/80"
+          ? "bg-neutral-950 border-white/[0.08]"
+          : "bg-white border-neutral-200/80"
       }`}
     >
-      <div className="w-full max-w-[1960px] mx-auto px-3 sm:px-5 xl:px-8 h-15 sm:h-16 flex items-center justify-between gap-2">
-        {/* ── Left Zone: Signature Morph Brand + AiVerse Tonal Nav Links ── */}
-        <div className="flex items-center gap-1.5 lg:gap-3 min-w-0 shrink-0">
+      <div className="mx-auto flex h-15 w-full max-w-[1680px] items-center justify-between gap-2 px-3 sm:h-16 sm:px-6 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:px-[3%]">
           <a
             href="/dashboard"
             onClick={(e) => {
@@ -312,108 +284,30 @@ export const Navbar: React.FC<NavbarProps> = ({
                 onHomeClick();
               }
             }}
-            aria-label="AiVerse Home Dashboard"
-            className={`flex items-center shrink-0 ${t.textPrimary} hover:opacity-85 transition-opacity`}
-            style={{
-              fontFamily: "'Poppins', sans-serif",
-              fontWeight: 700,
-              fontSize: "1.35rem",
-              lineHeight: 1,
-              letterSpacing: "-0.02em",
-            }}
+            aria-label="AiVerze Home Dashboard"
+            className="nav-brand flex h-11 w-24 shrink-0 items-center justify-start text-neutral-950 dark:text-white lg:col-start-2 lg:row-start-1 lg:justify-center"
           >
-            <span
-              className="inline-block transform rotate-180 relative"
-              style={{ top: "-0.75px", marginRight: isScrolled ? "-3px" : "0" }}
-            >
-              V
-            </span>
-            <span
-              className="overflow-hidden whitespace-nowrap transition-all duration-75 flex items-center justify-center"
-              style={{
-                maxWidth: isScrolled ? "0px" : "14px",
-                opacity: isScrolled ? 0 : 1,
-                margin: isScrolled ? "0" : "0 1px",
-                transitionDelay: isScrolled ? "300ms" : "0ms",
-              }}
-            >
-              i
-            </span>
-            <span className="relative">V</span>
-            <span className="flex items-center">
-              <span
-                className="overflow-hidden transition-all duration-75"
-                style={{
-                  maxWidth: isScrolled ? "0px" : "20px",
-                  opacity: isScrolled ? 0 : 1,
-                  transitionDelay: isScrolled ? "225ms" : "75ms",
-                }}
-              >
-                e
-              </span>
-              <span
-                className="overflow-hidden transition-all duration-75"
-                style={{
-                  maxWidth: isScrolled ? "0px" : "20px",
-                  opacity: isScrolled ? 0 : 1,
-                  transitionDelay: isScrolled ? "150ms" : "150ms",
-                }}
-              >
-                r
-              </span>
-              <span
-                className="overflow-hidden transition-all duration-75"
-                style={{
-                  maxWidth: isScrolled ? "0px" : "20px",
-                  opacity: isScrolled ? 0 : 1,
-                  transitionDelay: isScrolled ? "75ms" : "225ms",
-                }}
-              >
-                s
-              </span>
-              <span
-                className="overflow-hidden transition-all duration-75"
-                style={{
-                  maxWidth: isScrolled ? "0px" : "20px",
-                  opacity: isScrolled ? 0 : 1,
-                  transitionDelay: isScrolled ? "0ms" : "300ms",
-                }}
-              >
-                e
-              </span>
+            <span aria-hidden="true" className="flex items-center text-[1.35rem] leading-none font-bold tracking-tight">
+              <span className="-translate-y-px rotate-180">V</span>
+              <span className="nav-letter" style={{ "--step": 0 } as React.CSSProperties}>i</span>
+              <span>V</span>
+              {Array.from("erze", (letter, i) => (
+                <span key={i} className="nav-letter" style={{ "--step": i + 1 } as React.CSSProperties}>{letter}</span>
+              ))}
             </span>
           </a>
-
-          {onBrowseAll && (
-            <button
-              type="button"
-              onClick={onBrowseAll}
-              title={`Browse all ${entryCount} verified AI assets`}
-              className={`hidden 2xl:inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-0.5 rounded-full border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                isAmoled
-                  ? "bg-white/[0.04] text-neutral-300 border-white/[0.08] hover:border-indigo-500/40 hover:text-white"
-                  : "bg-neutral-100/90 text-neutral-700 border-neutral-200/80 hover:border-indigo-300 hover:bg-indigo-50/70"
-              }`}
-            >
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-              <span className="tabular-nums">{entryCount} assets</span>
-            </button>
-          )}
-
-          {/* Primary Navigation Links (Google AI Studio structure, AiVerse Indigo tokens) */}
-          <div className="hidden lg:flex items-center gap-0.5 xl:gap-1 pl-2 xl:pl-3 border-l border-neutral-200/80 dark:border-white/[0.08]">
+          <div className="hidden items-center gap-1 lg:col-start-1 lg:row-start-1 lg:flex xl:gap-3">
             {onHomeClick && (
               <button
                 type="button"
                 onClick={onHomeClick}
                 aria-current={isDashboardActive ? "page" : undefined}
-                className={`flex items-center gap-1.5 px-2.5 xl:px-3 py-1.5 rounded-full text-xs transition-all cursor-pointer whitespace-nowrap shrink-0 ${
+                className={`flex items-center gap-1.5 px-1.5 xl:px-2 py-2 text-sm transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                   isDashboardActive ? navActiveClass : navInactiveClass
                 }`}
-                title="AiVerse Intelligence Dashboard"
+                title="Home"
               >
-                <Home size={14} className="shrink-0" />
-                <span>Dashboard</span>
+                <span>Home</span>
               </button>
             )}
 
@@ -422,12 +316,11 @@ export const Navbar: React.FC<NavbarProps> = ({
                 type="button"
                 onClick={onBrowseAll}
                 aria-current={isAllEntriesActive ? "page" : undefined}
-                className={`flex items-center gap-1.5 px-2.5 xl:px-3 py-1.5 rounded-full text-xs transition-all cursor-pointer whitespace-nowrap shrink-0 ${
+                className={`flex items-center gap-1.5 px-1.5 xl:px-2 py-2 text-sm transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                   isAllEntriesActive ? navActiveClass : navInactiveClass
                 }`}
                 title="Browse full AI catalog"
               >
-                <LayoutGrid size={14} className="shrink-0" />
                 <span>Catalog</span>
               </button>
             )}
@@ -437,28 +330,13 @@ export const Navbar: React.FC<NavbarProps> = ({
                 type="button"
                 onClick={onViewEcosystems}
                 aria-current={isEcosystemsActive ? "page" : undefined}
-                className={`flex items-center gap-1.5 px-2.5 xl:px-3 py-1.5 rounded-full text-xs transition-all cursor-pointer whitespace-nowrap shrink-0 ${
+                className={`flex items-center gap-1.5 px-1.5 xl:px-2 py-2 text-sm transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                   isEcosystemsActive ? navActiveClass : navInactiveClass
                 }`}
-                title="Explore AI Labs & Ecosystems"
+                title="Explore AI labs"
               >
-                <Building2 size={14} className={`shrink-0 ${isEcosystemsActive ? "" : "text-sky-500"}`} />
                 <span>Labs</span>
-                {ecosystemsCount && (
-                  <span
-                    className={`hidden 2xl:inline-flex text-[10px] tabular-nums font-semibold px-1.5 py-0.2 rounded-full border ${
-                      isEcosystemsActive
-                        ? isAmoled
-                          ? "bg-indigo-500/20 text-indigo-200 border-indigo-400/30"
-                          : "bg-white/90 text-indigo-700 border-indigo-200"
-                        : isAmoled
-                        ? "bg-white/[0.05] text-neutral-300 border-white/[0.08]"
-                        : "bg-neutral-100 text-neutral-600 border-neutral-200/80"
-                    }`}
-                  >
-                    {ecosystemsCount}
-                  </span>
-                )}
+
               </button>
             )}
 
@@ -467,13 +345,12 @@ export const Navbar: React.FC<NavbarProps> = ({
                 type="button"
                 onClick={onViewLeaderboard}
                 aria-current={isLeaderboardActive ? "page" : undefined}
-                className={`flex items-center gap-1.5 px-2.5 xl:px-3 py-1.5 rounded-full text-xs transition-all cursor-pointer whitespace-nowrap shrink-0 ${
+                className={`flex items-center gap-1.5 px-1.5 xl:px-2 py-2 text-sm transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                   isLeaderboardActive ? navActiveClass : navInactiveClass
                 }`}
-                title="Frontier AI Benchmarks & Performance Leaderboard"
+                title="Model rankings"
               >
-                <Trophy size={14} className={`shrink-0 ${isLeaderboardActive ? "" : "text-amber-500"}`} />
-                <span>Leaderboard</span>
+                <span>Rankings</span>
               </button>
             )}
             {onLearn && (
@@ -481,12 +358,11 @@ export const Navbar: React.FC<NavbarProps> = ({
                 type="button"
                 onClick={onLearn}
                 aria-current={isLearnActive ? "page" : undefined}
-                className={`flex items-center gap-1.5 px-2.5 xl:px-3 py-1.5 rounded-full text-xs transition-all cursor-pointer whitespace-nowrap shrink-0 ${
+                className={`flex items-center gap-1.5 px-1.5 xl:px-2 py-2 text-sm transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                   isLearnActive ? navActiveClass : navInactiveClass
                 }`}
                 title="Learn AI"
               >
-                <LearnIcon size={14} className={`shrink-0 ${isLearnActive ? "" : "text-indigo-500"}`} />
                 <span>Learn</span>
               </button>
             )}
@@ -496,20 +372,16 @@ export const Navbar: React.FC<NavbarProps> = ({
                 type="button"
                 onClick={onViewChat}
                 aria-current={isChatActive ? "page" : undefined}
-                className={`flex items-center gap-1.5 px-2.5 xl:px-3 py-1.5 rounded-full text-xs transition-all cursor-pointer whitespace-nowrap shrink-0 ${
+                className={`flex items-center gap-1.5 px-1.5 xl:px-2 py-2 text-sm transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                   isChatActive ? navActiveClass : navInactiveClass
                 }`}
                 title="Vox AI Assistant"
               >
-                <VoxLogo size={18} />
                 <span>Vox</span>
               </button>
             )}
           </div>
-        </div>
-
-        {/* ── Right Zone: Utility Cluster (Quick Search, Theme, Bookmarks, 9-Dot Studio Launcher, Account) ── */}
-        <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
+        <div className="flex shrink-0 items-center gap-1 sm:gap-1.5 lg:col-start-3 lg:row-start-1 lg:justify-self-end">
           {/* Compact Search Trigger Button (opens Command Palette / Ctrl+K) */}
           {onSearchClick && (
             <button
@@ -533,7 +405,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             onClick={() => setTheme(isAmoled ? "light" : "amoled")}
             className={`hidden sm:inline-flex items-center justify-center w-9 h-9 rounded-full transition-colors cursor-pointer shrink-0 ${
               isAmoled
-                ? "text-amber-300 hover:bg-white/[0.06]"
+                ? "text-neutral-300 hover:bg-white/[0.06]"
                 : "text-neutral-600 hover:text-neutral-950 hover:bg-neutral-100"
             }`}
             title={isAmoled ? "Switch to Light Theme" : "Switch to AMOLED Dark Theme"}
@@ -573,7 +445,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               onClick={onAddEntry}
               className={`hidden sm:inline-flex items-center gap-1 h-9 px-3 rounded-full text-xs font-semibold border transition-colors cursor-pointer shrink-0 whitespace-nowrap ${
                 isAmoled
-                  ? "border-white/12 bg-[#121319] text-neutral-200 hover:bg-white/[0.06] hover:border-indigo-500/40"
+                  ? "border-white/12 bg-[#191919] text-neutral-200 hover:bg-white/[0.06] hover:border-indigo-500/40"
                   : "border-neutral-200/90 bg-white text-neutral-700 hover:bg-neutral-100 hover:border-indigo-300"
               }`}
               title="Submit a new AI model or tool"
@@ -583,11 +455,14 @@ export const Navbar: React.FC<NavbarProps> = ({
             </button>
           </SignedIn>
 
-          {/* 9-Dot Studio Apps Launcher */}
+          {/* Tools menu */}
           {onViewFeatures && (
             <div
               className="relative hidden sm:block shrink-0"
               ref={appsRef}
+              onBlur={event => {
+                if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setIsAppsOpen(false);
+              }}
               onMouseEnter={handleMouseEnterApps}
               onMouseLeave={handleMouseLeaveApps}
             >
@@ -600,10 +475,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                   setIsAppsOpen((prev) => !prev);
                 }}
                 aria-expanded={isAppsOpen}
-                aria-haspopup="true"
-                aria-label="AiVerse Studio Apps Launcher"
-                title="AiVerse Studio Apps"
-                className={`flex items-center justify-center w-9 h-9 rounded-full transition-colors cursor-pointer ${
+                aria-controls={isAppsOpen ? "tools-panel" : undefined}
+                aria-label="Tools"
+                title="Tools"
+                className={`flex items-center justify-center gap-1 px-2 h-9 rounded-lg text-sm font-medium transition-colors cursor-pointer ${
                   isAppsOpen || isFeaturesActive
                     ? isAmoled
                       ? "bg-indigo-500/20 text-indigo-300"
@@ -613,233 +488,38 @@ export const Navbar: React.FC<NavbarProps> = ({
                     : "text-neutral-600 hover:text-neutral-950 hover:bg-neutral-100"
                 }`}
               >
-                <StudioAppsGridIcon size={18} />
+                Tools <ChevronDown size={14} className={isAppsOpen ? "rotate-180" : ""} />
               </button>
 
               {isAppsOpen && (
-                <div
-                  className={`absolute right-0 top-full mt-2.5 w-[336px] rounded-[28px] p-2.5 z-50 border shadow-2xl animate-[fadeIn_0.15s_ease-out] ${
-                    isAmoled
-                      ? "bg-[#121319] border-white/[0.1] text-white"
-                      : "bg-neutral-100/95 border-neutral-200/90 text-neutral-900"
-                  }`}
-                  style={{
-                    boxShadow: isAmoled
-                      ? "0 20px 50px rgba(0,0,0,0.75)"
-                      : "0 16px 40px rgba(15,23,42,0.14)",
-                  }}
-                >
-                  <div
-                    className={`rounded-[22px] p-2.5 border ${
-                      isAmoled
-                        ? "bg-[#0c0d11] border-white/[0.06]"
-                        : "bg-white border-neutral-200/60"
-                    }`}
-                  >
-                    <div className="flex items-center justify-between px-2 pb-2 mb-2 border-b border-neutral-200/70 dark:border-white/[0.06]">
-                      <span className="text-[11px] font-semibold tracking-tight text-neutral-500 dark:text-neutral-400">
-                        AiVerse Studio Apps
-                      </span>
-                      <span
-                        className={`text-[10px] font-semibold px-2 py-0.5 rounded-full border ${
-                          isAmoled
-                            ? "bg-indigo-500/15 text-indigo-300 border-indigo-500/25"
-                            : "bg-indigo-50 text-indigo-600 border-indigo-200/70"
-                        }`}
-                      >
-                        Suite
-                      </span>
-                    </div>
-
-                    <div className="grid grid-cols-3 gap-1.5">
-                      {/* 1. Playground */}
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setIsAppsOpen(false);
-                          onViewFeatures("playground");
-                        }}
-                        className={`flex flex-col items-center gap-1.5 p-2.5 rounded-2xl text-center transition-colors cursor-pointer ${
-                          activeFeatureSubpage === "playground"
-                            ? isAmoled
-                              ? "bg-indigo-500/15"
-                              : "bg-indigo-50"
-                            : isAmoled
-                            ? "hover:bg-white/[0.05]"
-                            : "hover:bg-neutral-100/80"
-                        }`}
-                      >
-                        <div className="w-10 h-10 rounded-2xl bg-emerald-500/12 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
-                          <Terminal size={19} />
+                <div id="tools-panel" className="absolute right-0 top-full z-50 w-56 pt-2">
+                  <div className="max-h-[calc(100dvh-5rem)] overflow-y-auto rounded-xl border border-neutral-200 bg-white p-1.5 text-sm text-neutral-800 shadow-lg dark:border-white/10 dark:bg-[#121212] dark:text-neutral-100">
+                    {([
+                      [Terminal, "Playground", () => onViewFeatures("playground")],
+                      [Swords, "Compare models", () => onViewFeatures("compare")],
+                      [Wand2, "Tool finder", () => onViewFeatures("wizard")],
+                      [Trophy, "Rankings", onViewLeaderboard, true],
+                      [LearnIcon, "Learn", onLearn, true],
+                      [VoxLogo, "Ask Vox", onViewChat, true],
+                      [Layers, "All features", () => onViewFeatures("overview")],
+                    ] as const).map(([Icon, label, action, compactOnly]) => {
+                      if (!action) return null;
+                      return (
+                        <div key={label} className={compactOnly ? "lg:hidden" : "last:mt-1 last:border-t last:border-neutral-200 last:pt-1 dark:last:border-white/10"}>
+                          <button type="button" className="flex w-full items-center gap-3 rounded-md px-3 py-2.5 text-left hover:bg-neutral-100 dark:hover:bg-white/10"
+                            onClick={() => { setIsAppsOpen(false); action(); }}>
+                            <Icon size={16} />{label}
+                          </button>
                         </div>
-                        <span className="text-[11px] font-medium leading-tight">Playground</span>
-                      </button>
-
-                      {/* 2. Compare Arena */}
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setIsAppsOpen(false);
-                          onViewFeatures("compare");
-                        }}
-                        className={`flex flex-col items-center gap-1.5 p-2.5 rounded-2xl text-center transition-colors cursor-pointer ${
-                          activeFeatureSubpage === "compare"
-                            ? isAmoled
-                              ? "bg-indigo-500/15"
-                              : "bg-indigo-50"
-                            : isAmoled
-                            ? "hover:bg-white/[0.05]"
-                            : "hover:bg-neutral-100/80"
-                        }`}
-                      >
-                        <div className="w-10 h-10 rounded-2xl bg-purple-500/12 border border-purple-500/20 text-purple-600 dark:text-purple-400 flex items-center justify-center">
-                          <Swords size={19} />
-                        </div>
-                        <span className="text-[11px] font-medium leading-tight">Compare</span>
-                      </button>
-
-                      {/* 3. Discovery Wizard */}
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setIsAppsOpen(false);
-                          onViewFeatures("wizard");
-                        }}
-                        className={`flex flex-col items-center gap-1.5 p-2.5 rounded-2xl text-center transition-colors cursor-pointer ${
-                          activeFeatureSubpage === "wizard"
-                            ? isAmoled
-                              ? "bg-indigo-500/15"
-                              : "bg-indigo-50"
-                            : isAmoled
-                            ? "hover:bg-white/[0.05]"
-                            : "hover:bg-neutral-100/80"
-                        }`}
-                      >
-                        <div className="w-10 h-10 rounded-2xl bg-amber-500/12 border border-amber-500/20 text-amber-600 dark:text-amber-400 flex items-center justify-center">
-                          <Wand2 size={19} />
-                        </div>
-                        <span className="text-[11px] font-medium leading-tight">Wizard</span>
-                      </button>
-
-                      {/* 4. Feature Suite */}
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setIsAppsOpen(false);
-                          onViewFeatures("overview");
-                        }}
-                        className={`flex flex-col items-center gap-1.5 p-2.5 rounded-2xl text-center transition-colors cursor-pointer ${
-                          activeFeatureSubpage === "overview"
-                            ? isAmoled
-                              ? "bg-indigo-500/15"
-                              : "bg-indigo-50"
-                            : isAmoled
-                            ? "hover:bg-white/[0.05]"
-                            : "hover:bg-neutral-100/80"
-                        }`}
-                      >
-                        <div className="w-10 h-10 rounded-2xl bg-indigo-500/12 border border-indigo-500/20 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
-                          <Layers size={19} />
-                        </div>
-                        <span className="text-[11px] font-medium leading-tight">Suite</span>
-                      </button>
-
-                      {/* 5. Leaderboard */}
-                      {onViewLeaderboard && (
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setIsAppsOpen(false);
-                            onViewLeaderboard();
-                          }}
-                          className={`flex flex-col items-center gap-1.5 p-2.5 rounded-2xl text-center transition-colors cursor-pointer ${
-                            isLeaderboardActive
-                              ? isAmoled
-                                ? "bg-indigo-500/15"
-                                : "bg-indigo-50"
-                              : isAmoled
-                              ? "hover:bg-white/[0.05]"
-                              : "hover:bg-neutral-100/80"
-                          }`}
-                        >
-                          <div className="w-10 h-10 rounded-2xl bg-sky-500/12 border border-sky-500/20 text-sky-600 dark:text-sky-400 flex items-center justify-center">
-                            <Trophy size={19} />
-                          </div>
-                          <span className="text-[11px] font-medium leading-tight">Rankings</span>
-                        </button>
-                      )}
-                      {onLearn && (
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setIsAppsOpen(false);
-                            onLearn();
-                          }}
-                          className={`flex flex-col items-center gap-1.5 p-2.5 rounded-2xl text-center transition-colors cursor-pointer ${
-                            isLearnActive
-                              ? isAmoled
-                                ? "bg-indigo-500/15"
-                                : "bg-indigo-50"
-                              : isAmoled
-                              ? "hover:bg-white/[0.05]"
-                              : "hover:bg-neutral-100/80"
-                          }`}
-                        >
-                          <div className="w-10 h-10 rounded-2xl bg-sky-500/12 border border-sky-500/20 text-sky-600 dark:text-sky-400 flex items-center justify-center">
-                            <LearnIcon size={19} />
-                          </div>
-                          <span className="text-[11px] font-medium leading-tight">Learn</span>
-                        </button>
-                      )}
-
-                      {/* 6. Vox Chat */}
-                      {onViewChat && (
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setIsAppsOpen(false);
-                            onViewChat();
-                          }}
-                          className={`flex flex-col items-center gap-1.5 p-2.5 rounded-2xl text-center transition-colors cursor-pointer ${
-                            isChatActive
-                              ? isAmoled
-                                ? "bg-indigo-500/15"
-                                : "bg-indigo-50"
-                              : isAmoled
-                              ? "hover:bg-white/[0.05]"
-                              : "hover:bg-neutral-100/80"
-                          }`}
-                        >
-                          <div className="w-10 h-10 rounded-2xl bg-violet-500/12 border border-violet-500/20 text-violet-600 dark:text-violet-400 flex items-center justify-center">
-                            <VoxLogo size={18} />
-                          </div>
-                          <span className="text-[11px] font-medium leading-tight">Vox Chat</span>
-                        </button>
-                      )}
-                    </div>
+                      );
+                    })}
                   </div>
-
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setIsAppsOpen(false);
-                      onViewFeatures("overview");
-                    }}
-                    className={`mt-2 w-full flex items-center justify-center gap-1.5 py-2 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
-                      isAmoled
-                        ? "text-indigo-300 hover:bg-white/[0.06]"
-                        : "text-indigo-600 hover:bg-white"
-                    }`}
-                  >
-                    <span>Explore all platform capabilities</span>
-                    <ArrowUpRight size={13} />
-                  </button>
                 </div>
               )}
             </div>
           )}
 
-          {/* Signed-In Account Avatar with AiVerse Indigo-Violet-Emerald Ring */}
+          {/* Account menu */}
           <SignedIn>
             <div className="relative flex items-center shrink-0">
               {showGreeting && (
@@ -851,11 +531,11 @@ export const Navbar: React.FC<NavbarProps> = ({
                 ref={avatarButtonRef}
                 type="button"
                 onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-                className="relative flex items-center justify-center w-9 h-9 rounded-full p-[2px] bg-gradient-to-tr from-indigo-500 via-violet-500 to-emerald-400 hover:shadow-md transition-all focus:outline-hidden cursor-pointer shrink-0"
+                className="relative flex items-center justify-center w-9 h-9 rounded-full p-[2px] bg-neutral-300 dark:bg-neutral-700 hover:shadow-md transition-all focus:outline-hidden cursor-pointer shrink-0"
                 aria-label="User profile menu"
                 aria-expanded={isDropdownOpen}
               >
-                <div className="w-full h-full rounded-full overflow-hidden bg-white dark:bg-[#090a0e] p-[1.5px]">
+                <div className="w-full h-full rounded-full overflow-hidden bg-white dark:bg-[#0a0a0a] p-[1.5px]">
                   {effectiveAvatar ? (
                     <img
                       src={effectiveAvatar}
@@ -908,7 +588,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             />
           </SignedIn>
 
-          {/* Signed-Out AiVerse Indigo Action Buttons */}
+          {/* Account actions */}
           <SignedOut>
             <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
               <button
@@ -925,7 +605,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               <button
                 type="button"
                 onClick={() => openAuthModal("signup")}
-                className="inline-flex items-center h-9 px-3.5 sm:px-4.5 rounded-full text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white shadow-sm shadow-indigo-500/20 transition-all cursor-pointer shrink-0 whitespace-nowrap"
+                className="hidden min-[400px]:inline-flex items-center h-9 px-3.5 sm:px-4.5 rounded-full text-xs font-semibold bg-neutral-950 text-white hover:bg-neutral-800 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200 transition-all cursor-pointer shrink-0 whitespace-nowrap"
               >
                 <span>Get started</span>
               </button>
@@ -966,14 +646,14 @@ export const Navbar: React.FC<NavbarProps> = ({
             />
 
             {/* Drawer Sheet */}
-            <div className="relative w-[85%] max-w-sm h-full bg-white dark:bg-[#090a0e] border-l border-neutral-200/90 dark:border-white/[0.08] shadow-2xl p-5 flex flex-col justify-between overflow-y-auto no-scrollbar z-50 animate-[slideInRight_0.25s_ease-out]">
+            <div className="relative w-[85%] max-w-sm h-full bg-white dark:bg-[#0a0a0a] border-l border-neutral-200/90 dark:border-white/[0.08] shadow-2xl p-5 flex flex-col justify-between overflow-y-auto no-scrollbar z-50 animate-[slideInRight_0.25s_ease-out]">
               <div className="flex flex-col gap-4">
                 <div className="flex items-center justify-between pb-3.5 border-b border-neutral-200/80 dark:border-white/[0.08]">
                   <div className="flex items-center gap-2">
-                    <span className="font-bold text-lg text-neutral-900 dark:text-white">AiVerse</span>
+                    <span className="font-bold text-lg text-neutral-900 dark:text-white">AiVerze</span>
                     <span className="inline-flex items-center gap-1.5 text-[10.5px] font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-600 border border-indigo-200/70 dark:bg-indigo-500/15 dark:text-indigo-300 dark:border-indigo-500/30">
                       <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                      {entryCount} Assets
+                      {entryCount} resources
                     </span>
                   </div>
                   <button
@@ -1019,7 +699,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     >
                       <div className="flex items-center gap-3">
                         <LayoutGrid size={17} />
-                        <span>All Entries & Models</span>
+                        <span>All resources</span>
                       </div>
                       <span className="text-xs font-medium px-2 py-0.5 rounded-full bg-neutral-100 dark:bg-white/[0.06] text-neutral-600 dark:text-neutral-300 tabular-nums">
                         {entryCount}
@@ -1041,7 +721,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     >
                       <div className="flex items-center gap-3">
                         <Building2 size={17} className={isEcosystemsActive ? "" : "text-sky-500"} />
-                        <span>AI Labs & Ecosystems</span>
+                        <span>AI labs</span>
                       </div>
                       {ecosystemsCount && (
                         <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 tabular-nums">
@@ -1065,7 +745,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     >
                       <div className="flex items-center gap-3">
                         <Trophy size={17} className={isLeaderboardActive ? "" : "text-amber-500"} />
-                        <span>Frontier Leaderboard</span>
+                        <span>Model rankings</span>
                       </div>
                     </button>
                   )}
@@ -1091,7 +771,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   {onViewFeatures && (
                     <div className="pt-2.5 mt-1.5 border-t border-neutral-200/80 dark:border-white/[0.08] flex flex-col gap-1">
                       <span className="px-4 text-[10px] font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400 mb-0.5">
-                        AiVerse Studio Apps
+                        Tools
                       </span>
 
                       <button
@@ -1127,7 +807,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                       >
                         <div className="flex items-center gap-3">
                           <Swords size={17} className="text-purple-500" />
-                          <span>Comparison Arena</span>
+                          <span>Compare models</span>
                         </div>
                       </button>
 
@@ -1144,7 +824,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                       >
                         <div className="flex items-center gap-3">
                           <Wand2 size={17} className="text-amber-500" />
-                          <span>Discovery Wizard</span>
+                          <span>Tool finder</span>
                         </div>
                       </button>
 
@@ -1161,7 +841,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                       >
                         <div className="flex items-center gap-3">
                           <Layers size={15} />
-                          <span>All Platform Capabilities</span>
+                          <span>All features</span>
                         </div>
                         <ArrowRight size={13} className="opacity-65" />
                       </button>
@@ -1254,7 +934,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                       className="w-full flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-full text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white shadow-sm shadow-indigo-500/20 cursor-pointer"
                     >
                       <Plus size={14} />
-                      <span>Submit AI Asset</span>
+                      <span>Submit a resource</span>
                     </button>
                     <button
                       type="button"

@@ -8,8 +8,7 @@
   --color-secondary: #8d96a0;
   --color-muted: #484f58;
   
-  /* Overrides the default Tailwind font to use Poppins */
-  --font-sans: "Poppins", sans-serif;
+  --font-sans: system-ui, "Segoe UI", sans-serif;
 
   --animate-fade-in-up: fadeInUp 0.6s ease-out forwards;
 
@@ -185,11 +184,13 @@ article, main, p, span, h1, h2, h3, h4, h5, h6, pre, code, blockquote, li, table
 }
 
 h1, h2 { text-wrap: balance; }
-.dh-hero p { text-wrap: pretty; }
-.dh-hero {
-  background-image: radial-gradient(ellipse at 50% 40%, rgb(99 102 241 / 7%), transparent 65%);
+.home-directory {
+  --radius-xl: 0.5rem;
+  --radius-2xl: 0.625rem;
+  --radius-3xl: 0.75rem;
+  --shadow-sm: none;
+  --shadow-md: none;
 }
-.dh-marquee:focus-within { animation-play-state: paused; }
 
 .glow-card, .glass-search {
   position: relative;
@@ -199,7 +200,7 @@ h1, h2 { text-wrap: balance; }
   transition: border-color 180ms ease, box-shadow 180ms ease;
 }
 .dark :is(.glow-card, .glass-search) {
-  background: #0c0d11;
+  background: #121212;
   border-color: rgb(255 255 255 / 12%);
 }
 .glass-search:focus-within, .dark .glass-search:focus-within {
@@ -283,41 +284,56 @@ h1, h2 { text-wrap: balance; }
   display: flex;
   align-items: center;
   gap: .5rem;
-  padding: .65rem 1.15rem .65rem .8rem;
-  border-radius: 2rem;
-  background: #141526;
-  color: white;
-  box-shadow: 0 5px 18px #16173530, inset 0 0 0 1px #ffffff26;
-  transition: transform 180ms ease, box-shadow 180ms ease;
+  @apply min-h-11 rounded-full border border-neutral-200 bg-white px-4 text-neutral-950 shadow-sm transition-colors hover:bg-neutral-100 dark:border-white/15 dark:bg-[#121212] dark:text-white dark:hover:bg-neutral-800;
 }
 .vox-thread {
   overscroll-behavior: contain;
   overflow-wrap: anywhere;
-  background-image: radial-gradient(ellipse at top, #6366f10d, transparent 65%);
+  background-image: none;
 }
 .vox-prompt {
   display: grid;
-  grid-template-columns: 2.25rem minmax(0,1fr) 1rem;
-  column-gap: .75rem;
+  grid-template-columns: 1.25rem minmax(0, 1fr) 1rem;
+  column-gap: .875rem;
   align-items: center;
   text-align: left;
-  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+  transition: background-color 150ms ease;
 }
-.vox-topic, .vox-next { grid-row: 1 / 3; }
-.vox-topic {
-  box-sizing: content-box;
-  padding: .55rem;
-  border-radius: .8rem;
-  color: #6366f1;
-  background: #6366f11a;
+.vox-topic, .vox-next {
+  grid-row: 1 / 3;
+  @apply text-neutral-600 dark:text-neutral-400;
 }
-.vox-prompt:nth-child(2) .vox-topic { color: #0d9488; background: #14b8a61a; }
-.vox-prompt:nth-child(3) .vox-topic { color: #a855f7; background: #a855f71a; }
-.vox-prompt:nth-child(4) .vox-topic { color: #d97706; background: #f59e0b1a; }
-.vox-next { grid-column: 3; color: #9294a5; }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  :is(.vox-launcher, .vox-prompt):hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px #4338ca1a;
+.vox-next { grid-column: 3; }
+
+.nav-brand .nav-letter {
+  max-width: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-width 75ms ease, opacity 75ms ease;
+  transition-delay: calc((4 - var(--step)) * 75ms);
+}
+.nav-brand:is(:hover, :focus-visible) .nav-letter {
+  max-width: 1em;
+  opacity: 1;
+  transition-delay: calc(var(--step) * 75ms);
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-brand .nav-letter { transition: none; }
+}
+
+.account-label {
+  @apply block min-w-0 text-[13px] font-medium text-neutral-700 dark:text-neutral-300;
+}
+.account-label input { @apply mt-1.5 font-normal; }
+.account-label[for] { @apply mb-1.5; }
+.account-primary {
+  @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-md bg-neutral-950 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-neutral-800 disabled:cursor-not-allowed disabled:opacity-45 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .submit-overlay { transition: background-color 200ms ease; }
+  .submit-overlay[data-closing="true"] { background-color: transparent; }
+  @starting-style {
+    .submit-overlay { background-color: transparent; }
   }
 }

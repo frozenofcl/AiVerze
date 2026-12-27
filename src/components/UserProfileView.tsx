@@ -1,3 +1,4 @@
+import { EntryLogo } from "./EcosystemLogo";
 import React, { useState, useEffect, useMemo } from "react";
 import {
   ArrowLeft,
@@ -427,7 +428,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
   const roleStyle = profile ? getRoleConfig(profile.role, isDark) : getRoleConfig("developer", isDark);
 
   return (
-    <div className="w-full flex-1 flex flex-col bg-neutral-50 dark:bg-[#050507] text-neutral-900 dark:text-neutral-100 transition-colors min-h-[calc(100vh-60px)] animate-fade-in relative">
+    <div className="w-full flex-1 flex flex-col bg-neutral-50 dark:bg-[#0a0a0a] text-neutral-900 dark:text-neutral-100 transition-colors min-h-[calc(100vh-60px)] animate-fade-in relative">
       {/* Success Toast */}
       {saveSuccessToast && (
         <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2 px-4 py-3 rounded-2xl bg-emerald-600 text-white shadow-xl text-xs font-semibold animate-fade-in">
@@ -437,11 +438,11 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
       )}
 
       {/* ── 1. Top Breadcrumbs Sub-Header ─────────────────────────────── */}
-      <header className="sticky top-14 sm:top-15 z-20 px-4 sm:px-6 xl:px-12 h-14 border-b border-neutral-200/80 dark:border-white/[0.08] bg-white/90 dark:bg-[#090a0e]/90 backdrop-blur-xl flex items-center justify-between gap-3">
+      <header className="sticky top-14 sm:top-15 z-20 px-4 sm:px-6 xl:px-12 h-14 border-b border-neutral-200/80 dark:border-white/[0.08] bg-white/90 dark:bg-[#0a0a0a]/90 backdrop-blur-xl flex items-center justify-between gap-3">
         <div className="flex items-center gap-2 sm:gap-3 min-w-0">
           <button
             onClick={onBackToHome}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#121319] text-indigo-600 dark:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-500/15 hover:border-indigo-500/30 transition-colors cursor-pointer shrink-0 shadow-2xs"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#191919] text-indigo-600 dark:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-500/15 hover:border-indigo-500/30 transition-colors cursor-pointer shrink-0 shadow-2xs"
             title="Return to Directory (Esc)"
           >
             <ArrowLeft size={14} />
@@ -452,7 +453,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
           <div className="h-4 w-px bg-neutral-200 dark:bg-white/[0.08] hidden sm:block" />
 
           <nav aria-label="Breadcrumb" className="hidden sm:flex items-center gap-1.5 text-xs text-neutral-500 dark:text-neutral-400 font-medium truncate">
-            <span className="text-neutral-600 dark:text-neutral-300">AiVerse Builders</span>
+            <span className="text-neutral-600 dark:text-neutral-300">AiVerze Builders</span>
             <span className="opacity-40">/</span>
             <span className="font-semibold text-neutral-900 dark:text-white truncate">
               {profile?.displayName || username}
@@ -467,7 +468,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
             className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer shadow-2xs ${
               copiedLink
                 ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-600 dark:text-emerald-400"
-                : "border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#121319] text-neutral-700 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-white/[0.06]"
+                : "border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#191919] text-neutral-700 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-white/[0.06]"
             }`}
             title="Share profile link"
           >
@@ -493,17 +494,17 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
         {/* Loading Skeleton */}
         {loading && (
           <div className="w-full space-y-6 animate-pulse">
-            <div className="h-48 sm:h-56 rounded-2xl bg-neutral-200/80 dark:bg-[#0c0d11] border border-neutral-200/60 dark:border-white/[0.06]" />
+            <div className="h-48 sm:h-56 rounded-2xl bg-neutral-200/80 dark:bg-[#121212] border border-neutral-200/60 dark:border-white/[0.06]" />
             <div className="flex items-center gap-4 px-4">
-              <div className="w-24 h-24 rounded-2xl bg-neutral-300 dark:bg-[#121319]" />
+              <div className="w-24 h-24 rounded-2xl bg-neutral-300 dark:bg-[#191919]" />
               <div className="space-y-2 flex-1">
-                <div className="h-6 w-48 rounded-lg bg-neutral-300 dark:bg-[#121319]" />
-                <div className="h-4 w-32 rounded-lg bg-neutral-200 dark:bg-[#0c0d11]" />
+                <div className="h-6 w-48 rounded-lg bg-neutral-300 dark:bg-[#191919]" />
+                <div className="h-4 w-32 rounded-lg bg-neutral-200 dark:bg-[#121212]" />
               </div>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
               {[...Array(4)].map((_, i) => (
-                <div key={i} className="h-24 rounded-2xl bg-neutral-200/80 dark:bg-[#0c0d11] border border-neutral-200/60 dark:border-white/[0.06]" />
+                <div key={i} className="h-24 rounded-2xl bg-neutral-200/80 dark:bg-[#121212] border border-neutral-200/60 dark:border-white/[0.06]" />
               ))}
             </div>
           </div>
@@ -517,7 +518,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
             </div>
             <h2 className="text-2xl font-bold text-neutral-900 dark:text-white">Profile Not Found</h2>
             <p className="text-sm text-neutral-500 dark:text-neutral-400 mt-2 max-w-md">
-              {error || `The user @${username.replace(/^@/, "")} could not be located in the AiVerse directory.`}
+              {error || `The user @${username.replace(/^@/, "")} could not be located in the AiVerze directory.`}
             </p>
             <div className="flex items-center gap-3 mt-6">
               <button
@@ -529,7 +530,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
               {onExploreCatalog && (
                 <button
                   onClick={onExploreCatalog}
-                  className="px-5 py-2.5 rounded-xl text-xs font-semibold border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#121319] text-neutral-700 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-white/[0.06] transition-all cursor-pointer"
+                  className="px-5 py-2.5 rounded-xl text-xs font-semibold border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#191919] text-neutral-700 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-white/[0.06] transition-all cursor-pointer"
                 >
                   Explore Catalog
                 </button>
@@ -542,12 +543,12 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
         {!loading && profile && (
           <>
             {/* ── Hero Banner & Identity Card ────────────────────────── */}
-            <div className="w-full rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#0c0d11] shadow-sm overflow-hidden transition-all">
+            <div className="w-full rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#121212] shadow-sm overflow-hidden transition-all">
               {/* Cover Gradient Mesh */}
               <div className="h-44 sm:h-52 w-full relative overflow-hidden bg-linear-to-br from-indigo-600/15 via-violet-600/10 to-cyan-600/15 dark:from-indigo-600/20 dark:via-violet-600/15 dark:to-cyan-500/15 border-b border-neutral-200/60 dark:border-white/[0.06]">
                 <div className="absolute inset-0 bg-[radial-gradient(#6366f1_1px,transparent_1px)] [background-size:16px_16px] opacity-25" />
                 <div className="absolute top-4 right-4 sm:top-6 sm:right-6 flex items-center gap-2">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-white/85 dark:bg-[#090a0e]/85 backdrop-blur-md text-neutral-800 dark:text-neutral-200 border border-black/5 dark:border-white/[0.1] shadow-2xs">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-white/85 dark:bg-[#0a0a0a]/85 backdrop-blur-md text-neutral-800 dark:text-neutral-200 border border-black/5 dark:border-white/[0.1] shadow-2xs">
                     <ShieldCheck size={13} className="text-indigo-600 dark:text-indigo-400" />
                     Verified Builder Directory
                   </span>
@@ -560,7 +561,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                   {/* Left: Avatar & Primary Info */}
                   <div className="flex flex-col sm:flex-row sm:items-end gap-5">
                     {/* Big Avatar with robust onError fallback */}
-                    <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl ring-4 ring-white dark:ring-[#0c0d11] shadow-xl overflow-hidden shrink-0 bg-[#121319] relative z-10 flex items-center justify-center">
+                    <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl ring-4 ring-white dark:ring-[#121212] shadow-xl overflow-hidden shrink-0 bg-[#191919] relative z-10 flex items-center justify-center">
                       {profile.avatarUrl && !avatarFailed ? (
                         <img
                           src={profile.avatarUrl}
@@ -635,7 +636,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                 {/* Bio */}
                 <div className="max-w-3xl pt-2">
                   <p className="text-sm sm:text-base text-neutral-700 dark:text-neutral-300 leading-relaxed font-normal">
-                    {profile.description || "AiVerse community builder and contributor. Creating, evaluating, and sharing frontier AI intelligence models and frameworks."}
+                    {profile.description || "AiVerze community builder and contributor. Creating, evaluating, and sharing frontier AI intelligence models and frameworks."}
                   </p>
                 </div>
 
@@ -648,7 +649,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                     {profile.interests.map((interest) => (
                       <span
                         key={interest}
-                        className="text-xs font-medium px-3 py-1 rounded-full bg-neutral-100 dark:bg-[#121319] text-neutral-700 dark:text-neutral-300 border border-neutral-200/80 dark:border-white/[0.08] hover:border-indigo-500/30 transition-colors"
+                        className="text-xs font-medium px-3 py-1 rounded-full bg-neutral-100 dark:bg-[#191919] text-neutral-700 dark:text-neutral-300 border border-neutral-200/80 dark:border-white/[0.08] hover:border-indigo-500/30 transition-colors"
                       >
                         #{interest}
                       </span>
@@ -660,7 +661,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
 
             {/* ── 3. Proportional Stats Grid ─────────────────────────── */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-              <div className="p-4 sm:p-5 rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#0c0d11] shadow-2xs flex flex-col justify-between">
+              <div className="p-4 sm:p-5 rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#121212] shadow-2xs flex flex-col justify-between">
                 <div className="flex items-center justify-between text-neutral-400">
                   <span className="text-xs font-semibold">Submissions</span>
                   <LayoutGrid size={16} className="text-indigo-500 dark:text-indigo-400" />
@@ -673,7 +674,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                 </div>
               </div>
 
-              <div className="p-4 sm:p-5 rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#0c0d11] shadow-2xs flex flex-col justify-between">
+              <div className="p-4 sm:p-5 rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#121212] shadow-2xs flex flex-col justify-between">
                 <div className="flex items-center justify-between text-neutral-400">
                   <span className="text-xs font-semibold">Saved Library</span>
                   <Bookmark size={16} className="text-amber-500" />
@@ -686,9 +687,9 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                 </div>
               </div>
 
-              <div className="p-4 sm:p-5 rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#0c0d11] shadow-2xs flex flex-col justify-between">
+              <div className="p-4 sm:p-5 rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#121212] shadow-2xs flex flex-col justify-between">
                 <div className="flex items-center justify-between text-neutral-400">
-                  <span className="text-xs font-semibold">Connected Web</span>
+                  <span className="text-xs font-semibold">Linked accounts</span>
                   <Globe size={16} className="text-emerald-500" />
                 </div>
                 <div className="mt-3">
@@ -699,7 +700,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                 </div>
               </div>
 
-              <div className="p-4 sm:p-5 rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#0c0d11] shadow-2xs flex flex-col justify-between">
+              <div className="p-4 sm:p-5 rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#121212] shadow-2xs flex flex-col justify-between">
                 <div className="flex items-center justify-between text-neutral-400">
                   <span className="text-xs font-semibold">Builder Status</span>
                   <div className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
@@ -708,7 +709,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                   <div className="text-lg sm:text-xl font-bold text-neutral-900 dark:text-white truncate">
                     Verified
                   </div>
-                  <span className="text-[11px] text-emerald-600 dark:text-emerald-400 font-medium">AiVerse Contributor</span>
+                  <span className="text-[11px] text-emerald-600 dark:text-emerald-400 font-medium">AiVerze Contributor</span>
                 </div>
               </div>
             </div>
@@ -718,7 +719,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
               {/* Left Sidebar: About & Web Connections */}
               <div className="space-y-6 lg:col-span-1">
                 {/* Connected Accounts Card */}
-                <div className="p-5 rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#0c0d11] shadow-2xs space-y-4">
+                <div className="p-5 rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#121212] shadow-2xs space-y-4">
                   <div className="flex items-center justify-between">
                     <h3 className="text-sm font-bold text-neutral-900 dark:text-white flex items-center gap-2">
                       <Globe size={15} className="text-indigo-500 dark:text-indigo-400" />
@@ -740,7 +741,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                             href={link.url.startsWith("http") ? link.url : `https://${link.url}`}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="p-3 rounded-xl border border-neutral-200/70 dark:border-white/[0.06] bg-neutral-50/70 dark:bg-[#121319] hover:border-indigo-500/40 hover:bg-white dark:hover:bg-[#161822] transition-all flex items-center justify-between group cursor-pointer"
+                            className="p-3 rounded-xl border border-neutral-200/70 dark:border-white/[0.06] bg-neutral-50/70 dark:bg-[#191919] hover:border-indigo-500/40 hover:bg-white dark:hover:bg-[#222222] transition-all flex items-center justify-between group cursor-pointer"
                           >
                             <div className="flex items-center gap-3 min-w-0 pr-2">
                               <div className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${link.colorCls}`}>
@@ -775,15 +776,15 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                   )}
                 </div>
 
-                {/* AiVerse Credentials & Recognition Card */}
-                <div className="p-5 rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#0c0d11] shadow-2xs space-y-4">
+                {/* AiVerze Credentials & Recognition Card */}
+                <div className="p-5 rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#121212] shadow-2xs space-y-4">
                   <h3 className="text-sm font-bold text-neutral-900 dark:text-white flex items-center gap-2">
                     <Award size={15} className="text-amber-500" />
                     Builder Credentials
                   </h3>
 
                   <div className="space-y-3">
-                    <div className="flex items-center gap-3 p-3 rounded-xl border border-neutral-100 dark:border-white/[0.06] bg-neutral-50/60 dark:bg-[#121319]">
+                    <div className="flex items-center gap-3 p-3 rounded-xl border border-neutral-100 dark:border-white/[0.06] bg-neutral-50/60 dark:bg-[#191919]">
                       <div className="w-8 h-8 rounded-lg bg-indigo-500/10 text-indigo-500 dark:text-indigo-400 flex items-center justify-center shrink-0">
                         <CheckCircle2 size={16} />
                       </div>
@@ -793,7 +794,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-3 p-3 rounded-xl border border-neutral-100 dark:border-white/[0.06] bg-neutral-50/60 dark:bg-[#121319]">
+                    <div className="flex items-center gap-3 p-3 rounded-xl border border-neutral-100 dark:border-white/[0.06] bg-neutral-50/60 dark:bg-[#191919]">
                       <div className="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-500 flex items-center justify-center shrink-0">
                         <FolderGit2 size={16} />
                       </div>
@@ -809,12 +810,12 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
               {/* Right Content Column: Tabs & Cards */}
               <div className="space-y-6 lg:col-span-2">
                 {/* Segmented Tab Bar */}
-                <div className="p-1.5 rounded-2xl flex gap-1 border border-neutral-200/80 dark:border-white/[0.08] bg-neutral-200/60 dark:bg-[#121319]">
+                <div className="p-1.5 rounded-2xl flex gap-1 border border-neutral-200/80 dark:border-white/[0.08] bg-neutral-200/60 dark:bg-[#191919]">
                   <button
                     onClick={() => setActiveTab("submissions")}
                     className={`flex-1 flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs font-semibold transition-all cursor-pointer border ${
                       activeTab === "submissions"
-                        ? "bg-white dark:bg-[#0c0d11] text-indigo-600 dark:text-indigo-300 border-neutral-200/80 dark:border-white/[0.08] shadow-xs"
+                        ? "bg-white dark:bg-[#121212] text-indigo-600 dark:text-indigo-300 border-neutral-200/80 dark:border-white/[0.08] shadow-xs"
                         : "border-transparent text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white"
                     }`}
                   >
@@ -829,7 +830,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                     onClick={() => setActiveTab("bookmarks")}
                     className={`flex-1 flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs font-semibold transition-all cursor-pointer border ${
                       activeTab === "bookmarks"
-                        ? "bg-white dark:bg-[#0c0d11] text-indigo-600 dark:text-indigo-300 border-neutral-200/80 dark:border-white/[0.08] shadow-xs"
+                        ? "bg-white dark:bg-[#121212] text-indigo-600 dark:text-indigo-300 border-neutral-200/80 dark:border-white/[0.08] shadow-xs"
                         : "border-transparent text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white"
                     }`}
                   >
@@ -844,7 +845,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                     onClick={() => setActiveTab("about")}
                     className={`flex-1 flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs font-semibold transition-all cursor-pointer border ${
                       activeTab === "about"
-                        ? "bg-white dark:bg-[#0c0d11] text-indigo-600 dark:text-indigo-300 border-neutral-200/80 dark:border-white/[0.08] shadow-xs"
+                        ? "bg-white dark:bg-[#121212] text-indigo-600 dark:text-indigo-300 border-neutral-200/80 dark:border-white/[0.08] shadow-xs"
                         : "border-transparent text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white"
                     }`}
                   >
@@ -864,7 +865,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                             <div
                               key={entry.name}
                               onClick={() => !isLoading && handleSelectEntry(entry)}
-                              className="p-5 rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#0c0d11] hover:border-indigo-500/40 hover:shadow-md transition-all flex flex-col justify-between group cursor-pointer"
+                              className="p-5 rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#121212] hover:border-indigo-500/40 hover:shadow-md transition-all flex flex-col justify-between group cursor-pointer"
                             >
                               <div>
                                 <div className="flex items-center justify-between gap-2 mb-2">
@@ -882,7 +883,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                                   )}
                                 </div>
                                 <h4 className="text-base font-bold text-neutral-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
-                                  {entry.name}
+                                  <EntryLogo entry={entry} size={20} /> {entry.name}
                                 </h4>
                                 <p className="text-xs text-neutral-600 dark:text-neutral-400 line-clamp-2 sm:line-clamp-3 mt-1.5 leading-relaxed">
                                   {entry.description || entry.summary}
@@ -892,7 +893,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                               <div className="flex items-center justify-between pt-4 mt-4 border-t border-neutral-100 dark:border-white/[0.06] text-xs text-neutral-500">
                                 <span className="font-medium">{entry.task}</span>
                                 <div className="flex items-center gap-1 text-indigo-600 dark:text-indigo-400 font-semibold group-hover:translate-x-0.5 transition-transform">
-                                  {isLoading ? <Loader2 size={13} className="animate-spin" /> : <span>Inspect Specs →</span>}
+                                  {isLoading ? <Loader2 size={13} className="animate-spin" /> : <span>View details →</span>}
                                 </div>
                               </div>
                             </div>
@@ -901,7 +902,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                       </div>
                     ) : (
                       /* Expansive Empty State */
-                      <div className="py-16 px-6 text-center rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#0c0d11] shadow-2xs">
+                      <div className="py-16 px-6 text-center rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#121212] shadow-2xs">
                         <div className="w-16 h-16 rounded-2xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mx-auto mb-4 border border-indigo-500/20 shadow-xs">
                           <Rocket size={28} />
                         </div>
@@ -909,7 +910,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                           No Public Submissions Yet
                         </h3>
                         <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 mt-2 max-w-md mx-auto leading-relaxed">
-                          This builder hasn't published any tools, foundational models, or benchmarks to the AiVerse directory yet.
+                          This builder hasn't published any tools, foundational models, or benchmarks to the AiVerze directory yet.
                         </p>
 
                         {onExploreCatalog && (
@@ -939,17 +940,17 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                             <div
                               key={entry.name}
                               onClick={() => !isLoading && handleSelectEntry(entry)}
-                              className="p-5 rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#0c0d11] hover:border-indigo-500/40 hover:shadow-md transition-all flex flex-col justify-between group cursor-pointer"
+                              className="p-5 rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#121212] hover:border-indigo-500/40 hover:shadow-md transition-all flex flex-col justify-between group cursor-pointer"
                             >
                               <div>
                                 <div className="flex items-center justify-between gap-2 mb-2">
-                                  <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-neutral-100 dark:bg-[#121319] text-neutral-700 dark:text-neutral-300 border border-neutral-200/80 dark:border-white/[0.08]">
+                                  <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-neutral-100 dark:bg-[#191919] text-neutral-700 dark:text-neutral-300 border border-neutral-200/80 dark:border-white/[0.08]">
                                     {entry.type}
                                   </span>
                                   <Bookmark size={14} className="text-amber-500 fill-amber-500" />
                                 </div>
                                 <h4 className="text-base font-bold text-neutral-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
-                                  {entry.name}
+                                  <EntryLogo entry={entry} size={20} /> {entry.name}
                                 </h4>
                                 <p className="text-xs text-neutral-600 dark:text-neutral-400 line-clamp-2 sm:line-clamp-3 mt-1.5 leading-relaxed">
                                   {entry.description || entry.summary}
@@ -967,7 +968,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                         })}
                       </div>
                     ) : (
-                      <div className="py-16 px-6 text-center rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#0c0d11] shadow-2xs">
+                      <div className="py-16 px-6 text-center rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#121212] shadow-2xs">
                         <div className="w-16 h-16 rounded-2xl bg-amber-500/10 text-amber-500 flex items-center justify-center mx-auto mb-4 border border-amber-500/20 shadow-xs">
                           <Bookmark size={28} />
                         </div>
@@ -993,13 +994,13 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
 
                 {/* Tab 3: About & Focus Areas */}
                 {activeTab === "about" && (
-                  <div className="p-6 sm:p-8 rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#0c0d11] shadow-2xs space-y-6">
+                  <div className="p-6 sm:p-8 rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#121212] shadow-2xs space-y-6">
                     <div>
                       <h3 className="text-base font-bold text-neutral-900 dark:text-white mb-2">
                         About {profile.displayName}
                       </h3>
                       <p className="text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed font-normal">
-                        {profile.description || "Active community contributor participating in open benchmark comparisons, model evaluations, and open-source tooling on the AiVerse index."}
+                        {profile.description || "Active community contributor participating in open benchmark comparisons, model evaluations, and open-source tooling on the AiVerze index."}
                       </p>
                     </div>
 
@@ -1012,7 +1013,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                           profile.interests.map((tag) => (
                             <span
                               key={tag}
-                              className="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-neutral-100 dark:bg-[#121319] text-neutral-800 dark:text-neutral-200 border border-neutral-200/80 dark:border-white/[0.08]"
+                              className="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-neutral-100 dark:bg-[#191919] text-neutral-800 dark:text-neutral-200 border border-neutral-200/80 dark:border-white/[0.08]"
                             >
                               {tag}
                             </span>
@@ -1024,7 +1025,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                     </div>
 
                     <div className="pt-6 border-t border-neutral-100 dark:border-white/[0.06] flex items-center justify-between text-xs text-neutral-400">
-                      <span>AiVerse Builder Network</span>
+                      <span>AiVerze Builder Network</span>
                       <span>Verified Profile</span>
                     </div>
                   </div>
@@ -1043,9 +1044,9 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
             if (e.target === e.currentTarget) setIsEditing(false);
           }}
         >
-          <div className="relative w-full max-w-lg rounded-2xl bg-white dark:bg-[#0d0e12] border border-neutral-200/90 dark:border-white/[0.1] shadow-2xl overflow-hidden my-8">
+          <div className="relative w-full max-w-lg rounded-2xl bg-white dark:bg-[#121212] border border-neutral-200/90 dark:border-white/[0.1] shadow-2xl overflow-hidden my-8">
             {/* Modal Header */}
-            <div className="px-6 py-4 border-b border-neutral-200/80 dark:border-white/[0.08] bg-neutral-50/90 dark:bg-[#090a0e] flex items-center justify-between">
+            <div className="px-6 py-4 border-b border-neutral-200/80 dark:border-white/[0.08] bg-neutral-50/90 dark:bg-[#0a0a0a] flex items-center justify-between">
               <div className="flex items-center gap-2.5">
                 <div className="w-8 h-8 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20 flex items-center justify-center">
                   <Edit3 size={15} />
@@ -1088,7 +1089,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                     onChange={(e) => setEditName(e.target.value)}
                     maxLength={50}
                     placeholder="Your name or organization"
-                    className="w-full pl-9 pr-3.5 py-2.5 rounded-xl text-xs border border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#121319] text-neutral-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500/50 transition-all"
+                    className="w-full pl-9 pr-3.5 py-2.5 rounded-xl text-xs border border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#191919] text-neutral-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500/50 transition-all"
                   />
                 </div>
               </div>
@@ -1107,7 +1108,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                     disabled
                     readOnly
                     value={profile?.username || username}
-                    className="w-full pl-9 pr-3.5 py-2.5 rounded-xl text-xs border border-neutral-200 dark:border-white/[0.06] bg-neutral-100 dark:bg-[#121319]/60 text-neutral-500 dark:text-neutral-400 cursor-not-allowed opacity-80"
+                    className="w-full pl-9 pr-3.5 py-2.5 rounded-xl text-xs border border-neutral-200 dark:border-white/[0.06] bg-neutral-100 dark:bg-[#191919]/60 text-neutral-500 dark:text-neutral-400 cursor-not-allowed opacity-80"
                   />
                 </div>
                 <p className="text-[10px] text-neutral-400">Handle is verified and tied to your account</p>
@@ -1121,7 +1122,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                 <select
                   value={editRole}
                   onChange={(e) => setEditRole(e.target.value as UserRole)}
-                  className="w-full px-3.5 py-2.5 rounded-xl text-xs border border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#121319] text-neutral-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500/50 transition-all"
+                  className="w-full px-3.5 py-2.5 rounded-xl text-xs border border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#191919] text-neutral-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500/50 transition-all"
                 >
                   {ROLE_OPTIONS.map((r) => (
                     <option key={r.id} value={r.id}>
@@ -1147,7 +1148,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                   onChange={(e) => setEditBio(e.target.value)}
                   maxLength={160}
                   placeholder="Tell other builders about your background, models you train, or frameworks you build..."
-                  className="w-full px-3.5 py-2.5 rounded-xl text-xs border border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#121319] text-neutral-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500/50 resize-none transition-all"
+                  className="w-full px-3.5 py-2.5 rounded-xl text-xs border border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#191919] text-neutral-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500/50 resize-none transition-all"
                 />
               </div>
 
@@ -1167,7 +1168,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                         className={`px-3 py-1.5 rounded-xl text-xs font-medium border transition-all cursor-pointer ${
                           isSelected
                             ? "bg-indigo-600 text-white border-indigo-500 shadow-sm shadow-indigo-500/20 font-semibold"
-                            : "border-neutral-200/80 dark:border-white/[0.08] bg-neutral-50 dark:bg-[#121319] text-neutral-700 dark:text-neutral-300 hover:border-indigo-500/40"
+                            : "border-neutral-200/80 dark:border-white/[0.08] bg-neutral-50 dark:bg-[#191919] text-neutral-700 dark:text-neutral-300 hover:border-indigo-500/40"
                         }`}
                       >
                         {opt.label}
@@ -1177,15 +1178,15 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                 </div>
               </div>
 
-              {/* Connected Web Profiles */}
+              {/* Linked accounts Profiles */}
               <div className="space-y-2.5 pt-2 border-t border-neutral-200/80 dark:border-white/[0.08]">
                 <span className="block text-xs font-bold text-neutral-700 dark:text-neutral-300">
-                  Connected Web Profiles
+                  Linked accounts Profiles
                 </span>
 
                 {/* GitHub */}
                 <div className="flex items-center gap-2">
-                  <div className="w-8 h-8 rounded-lg bg-neutral-900 dark:bg-[#121319] border border-neutral-800 dark:border-white/10 text-white flex items-center justify-center shrink-0">
+                  <div className="w-8 h-8 rounded-lg bg-neutral-900 dark:bg-[#191919] border border-neutral-800 dark:border-white/10 text-white flex items-center justify-center shrink-0">
                     <GithubLogo className="w-4 h-4" />
                   </div>
                   <input
@@ -1193,7 +1194,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                     value={editGithub}
                     onChange={(e) => setEditGithub(e.target.value)}
                     placeholder="https://github.com/your-username"
-                    className="flex-1 px-3 py-2 rounded-xl text-xs border border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#121319] text-neutral-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500/50 transition-all"
+                    className="flex-1 px-3 py-2 rounded-xl text-xs border border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#191919] text-neutral-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500/50 transition-all"
                   />
                 </div>
 
@@ -1207,7 +1208,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                     value={editLinkedin}
                     onChange={(e) => setEditLinkedin(e.target.value)}
                     placeholder="https://linkedin.com/in/your-profile"
-                    className="flex-1 px-3 py-2 rounded-xl text-xs border border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#121319] text-neutral-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500/50 transition-all"
+                    className="flex-1 px-3 py-2 rounded-xl text-xs border border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#191919] text-neutral-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500/50 transition-all"
                   />
                 </div>
 
@@ -1221,13 +1222,13 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                     value={editPortfolio}
                     onChange={(e) => setEditPortfolio(e.target.value)}
                     placeholder="https://yourportfolio.dev"
-                    className="flex-1 px-3 py-2 rounded-xl text-xs border border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#121319] text-neutral-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500/50 transition-all"
+                    className="flex-1 px-3 py-2 rounded-xl text-xs border border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#191919] text-neutral-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500/50 transition-all"
                   />
                 </div>
 
                 {/* Dev.to */}
                 <div className="flex items-center gap-2">
-                  <div className="w-8 h-8 rounded-lg bg-neutral-800 dark:bg-[#121319] border border-neutral-700 dark:border-white/10 text-white flex items-center justify-center shrink-0">
+                  <div className="w-8 h-8 rounded-lg bg-neutral-800 dark:bg-[#191919] border border-neutral-700 dark:border-white/10 text-white flex items-center justify-center shrink-0">
                     <DevToLogo className="w-4 h-4" />
                   </div>
                   <input
@@ -1235,13 +1236,13 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                     value={editDevto}
                     onChange={(e) => setEditDevto(e.target.value)}
                     placeholder="https://dev.to/your-username"
-                    className="flex-1 px-3 py-2 rounded-xl text-xs border border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#121319] text-neutral-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500/50 transition-all"
+                    className="flex-1 px-3 py-2 rounded-xl text-xs border border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#191919] text-neutral-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500/50 transition-all"
                   />
                 </div>
 
                 {/* Medium */}
                 <div className="flex items-center gap-2">
-                  <div className="w-8 h-8 rounded-lg bg-neutral-900 dark:bg-[#121319] border border-neutral-800 dark:border-white/10 text-white flex items-center justify-center shrink-0">
+                  <div className="w-8 h-8 rounded-lg bg-neutral-900 dark:bg-[#191919] border border-neutral-800 dark:border-white/10 text-white flex items-center justify-center shrink-0">
                     <MediumLogo className="w-4 h-4" />
                   </div>
                   <input
@@ -1249,7 +1250,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                     value={editMedium}
                     onChange={(e) => setEditMedium(e.target.value)}
                     placeholder="https://medium.com/@your-username"
-                    className="flex-1 px-3 py-2 rounded-xl text-xs border border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#121319] text-neutral-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500/50 transition-all"
+                    className="flex-1 px-3 py-2 rounded-xl text-xs border border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#191919] text-neutral-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500/50 transition-all"
                   />
                 </div>
               </div>
@@ -1259,7 +1260,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsEditing(false)}
-                  className="px-4 py-2 rounded-xl text-xs font-semibold border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#121319] hover:bg-neutral-100 dark:hover:bg-white/[0.06] text-neutral-700 dark:text-neutral-300 transition-colors cursor-pointer"
+                  className="px-4 py-2 rounded-xl text-xs font-semibold border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#191919] hover:bg-neutral-100 dark:hover:bg-white/[0.06] text-neutral-700 dark:text-neutral-300 transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
