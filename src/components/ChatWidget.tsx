@@ -53,6 +53,17 @@ import {
   saveLocalSessions,
   clearLocalSessions,
 } from '../lib/chats';
+import {
+  IDLE_SPEECH_STATE,
+  RealtimeSpeechPlayer,
+  isSpeechSynthesisSupported,
+  loadSpeechPreferences,
+  rankVoices,
+  saveSpeechPreferences,
+  type SpeechPlaybackState,
+  type SpeechPreferences,
+} from '../lib/tts';
+import { LiveReadingBar, SpeechSettingsPopover } from './SpeechControls';
 
 export type { ChatMode, Message, ChatSession };
 
@@ -209,7 +220,11 @@ export const ChatWidget: React.FC<ChatWidgetProps> = ({
   const [showModeDropdown, setShowModeDropdown] = useState(false);
   const [isListening, setIsListening] = useState(false);
   const [speechSupported, setSpeechSupported] = useState(false);
-  const [currentlySpeakingIdx, setCurrentlySpeakingIdx] = useState<number | null>(null);
+  const [ttsSupported, setTtsSupported] = useState(false);
+  const [speechPrefs, setSpeechPrefs] = useState<SpeechPreferences>(() => loadSpeechPreferences());
+  const [speechState, setSpeechState] = useState<SpeechPlaybackState>(IDLE_SPEECH_STATE);
+  const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
+  const [showSpeechSettings, setShowSpeechSettings] = useState(false);
   const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
   const [copiedCodeText, setCopiedCodeText] = useState<string | null>(null);
   const [expandedReasoning, setExpandedReasoning] = useState<Record<number, boolean>>({});
@@ -268,6 +283,53 @@ export const ChatWidget: React.FC<ChatWidgetProps> = ({
   const miniTextareaRef = useRef<HTMLTextAreaElement>(null);
   const recognitionRef = useRef<any>(null);
   const abortControllerRef = useRef<AbortController | null>(null);
+  const speechPlayerRef = useRef<RealtimeSpeechPlayer | null>(null);
+  const rankedVoices = useMemo(() => rankVoices(voices), [voices]);
+  const currentlySpeakingIdx = speechState.status !== 'idle' ? speechState.messageIdx : null;
+
+  const stopSpeaking = useCallback(() => {
+    speechPlayerRef.current?.stop();
+  }, []);
+
+  const handleUpdateSpeechPrefs = useCallback((patch: Partial<SpeechPreferences>) => {
+    setSpeechPrefs((prev) => {
+      const next = { ...prev, ...patch };
+      saveSpeechPreferences(next);
+      speechPlayerRef.current?.updatePreferences(
+        next,
+        patch.voiceURI !== undefined || patch.rate !== undefined
+      );
+      return next;
+    });
+  }, []);
+
+  // Initialize real-time streaming speech player & load available browser voices
+  useEffect(() => {
+    if (!isSpeechSynthesisSupported()) {
+      setTtsSupported(false);
+      return;
+    }
+    setTtsSupported(true);
+
+    const player = new RealtimeSpeechPlayer(loadSpeechPreferences());
+    speechPlayerRef.current = player;
+    const unsubscribe = player.subscribe(setSpeechState);
+
+    const syncVoices = () => {
+      const loaded = window.speechSynthesis.getVoices() || [];
+      setVoices(loaded);
+      player.setVoices(loaded);
+    };
+    syncVoices();
+    window.speechSynthesis.addEventListener?.('voiceschanged', syncVoices);
+
+    return () => {
+      unsubscribe();
+      window.speechSynthesis.removeEventListener?.('voiceschanged', syncVoices);
+      player.stop();
+      speechPlayerRef.current = null;
+    };
+  }, []);
 
   // Transition tracking refs so opening chat starts fresh, while expanding/minimizing preserves state
   const isExpandingFromMiniRef = useRef(false);
@@ -298,13 +360,12 @@ export const ChatWidget: React.FC<ChatWidgetProps> = ({
     setSessions((prev) => [newSession, ...prev]);
     setCurrentSessionId(newId);
     setInput('');
-    if (window.speechSynthesis) window.speechSynthesis.cancel();
-    setCurrentlySpeakingIdx(null);
+    stopSpeaking();
     if (currentUserKey) {
       saveUserChat(currentUserKey, newSession);
     }
     return newId;
-  }, [currentMode, currentUserKey, isStreaming, userName]);
+  }, [currentMode, currentUserKey, isStreaming, stopSpeaking, userName]);
 
   // Ensure fresh new session whenever opening chat
   const ensureNewSessionOnOpen = useCallback(() => {
@@ -312,8 +373,7 @@ export const ChatWidget: React.FC<ChatWidgetProps> = ({
       abortControllerRef.current.abort();
     }
     setInput('');
-    if (window.speechSynthesis) window.speechSynthesis.cancel();
-    setCurrentlySpeakingIdx(null);
+    stopSpeaking();
 
     setSessions((prev) => {
       // 1. If active session is already fresh and empty (no user messages), keep it
@@ -351,7 +411,32 @@ export const ChatWidget: React.FC<ChatWidgetProps> = ({
       }
       return [newSession, ...prev];
     });
-  }, [currentMode, currentSessionId, currentUserKey, isStreaming, userName]);
+  }, [currentMode, currentSessionId, currentUserKey, isStreaming, stopSpeaking, userName]);
+
+  // Stop speech when switching sessions or closing both chat views
+  useEffect(() => {
+    stopSpeaking();
+  }, [currentSessionId, stopSpeaking]);
+
+  useEffect(() => {
+    if (!isChatRoute && !isMiniOpen) {
+      stopSpeaking();
+      setShowSpeechSettings(false);
+    }
+  }, [isChatRoute, isMiniOpen, stopSpeaking]);
+
+  // Keep live speech player fed as tokens stream into the active message
+  useEffect(() => {
+    const idx = speechState.messageIdx;
+    if (idx === null || speechState.status === 'idle') return;
+    const target = activeSession?.messages[idx];
+    if (!target || target.role === 'error') {
+      speechPlayerRef.current?.stop();
+      return;
+    }
+    const { content } = parseContentAndReasoning(target.content, target.reasoning);
+    speechPlayerRef.current?.feed(idx, content, !target.isStreaming);
+  }, [activeSession?.messages, speechState.messageIdx, speechState.status]);
 
   // Check speech recognition support
   useEffect(() => {
@@ -577,6 +662,17 @@ export const ChatWidget: React.FC<ChatWidgetProps> = ({
     if (abortControllerRef.current) {
       abortControllerRef.current.abort();
       setIsStreaming(false);
+      setSessions((prev) =>
+        prev.map((s) => {
+          if (s.id !== currentSessionId) return s;
+          const next = [...s.messages];
+          const lastIdx = next.length - 1;
+          if (lastIdx >= 0 && next[lastIdx].role === 'assistant' && next[lastIdx].isStreaming) {
+            next[lastIdx] = { ...next[lastIdx], isStreaming: false };
+          }
+          return { ...s, messages: next };
+        })
+      );
     }
   };
 
@@ -615,31 +711,22 @@ export const ChatWidget: React.FC<ChatWidgetProps> = ({
     }
   };
 
-  // Text to speech
-  const speakMessage = (content: string, index: number) => {
-    if (typeof window === 'undefined' || !window.speechSynthesis) return;
+  // Real-time streaming text-to-speech
+  const speakMessage = useCallback(
+    (content: string, index: number, isStreamingMsg = false) => {
+      if (!ttsSupported) return;
+      const player = speechPlayerRef.current;
+      if (!player) return;
 
-    if (currentlySpeakingIdx === index) {
-      window.speechSynthesis.cancel();
-      setCurrentlySpeakingIdx(null);
-      return;
-    }
+      if (speechState.messageIdx === index && speechState.status !== 'idle') {
+        player.stop();
+        return;
+      }
 
-    window.speechSynthesis.cancel();
-    const cleanText = content
-      .replace(/```[\s\S]*?```/g, 'Code block omitted.')
-      .replace(/[#*`_~[\]()]/g, '')
-      .trim();
-
-    const utterance = new SpeechSynthesisUtterance(cleanText);
-    utterance.rate = 1.05;
-    utterance.pitch = 1.0;
-    utterance.onend = () => setCurrentlySpeakingIdx(null);
-    utterance.onerror = () => setCurrentlySpeakingIdx(null);
-
-    setCurrentlySpeakingIdx(index);
-    window.speechSynthesis.speak(utterance);
-  };
+      player.start(index, content, !isStreamingMsg);
+    },
+    [speechState.messageIdx, speechState.status, ttsSupported]
+  );
 
   // Export current chat
   const handleExport = () => {
@@ -910,6 +997,7 @@ export const ChatWidget: React.FC<ChatWidgetProps> = ({
 
     const userMessage: Message = { role: 'user', content: text.trim() };
     const initialAssistantMessage: Message = { role: 'assistant', content: '', isStreaming: true };
+    const assistantMsgIdx = messages.length + 1;
 
     const newMessages = [...messages, userMessage, initialAssistantMessage];
 
@@ -945,6 +1033,9 @@ export const ChatWidget: React.FC<ChatWidgetProps> = ({
       miniTextareaRef.current.style.height = 'auto';
     }
     setIsStreaming(true);
+    if (speechPrefs.autoRead && ttsSupported) {
+      speechPlayerRef.current?.start(assistantMsgIdx, '', false);
+    }
 
     const controller = new AbortController();
     abortControllerRef.current = controller;
@@ -1358,6 +1449,32 @@ export const ChatWidget: React.FC<ChatWidgetProps> = ({
                 </div>
               )}
 
+              <div className="relative">
+                <button
+                  type="button"
+                  onClick={() => setShowSpeechSettings((prev) => !prev)}
+                  className={`p-2 rounded-lg transition-colors cursor-pointer ${
+                    speechPrefs.autoRead || speechState.status === 'speaking'
+                      ? 'bg-indigo-500/15 text-indigo-600 dark:text-indigo-400'
+                      : 'hover:bg-neutral-100 dark:hover:bg-white/[0.08] hover:text-neutral-900 dark:hover:text-white'
+                  }`}
+                  title={speechPrefs.autoRead ? 'Voice reading (Auto-read on)' : 'Voice reading settings'}
+                  aria-label="Voice reading settings"
+                  aria-expanded={showSpeechSettings}
+                >
+                  <Volume2 size={16} className={speechState.status === 'speaking' ? 'animate-pulse' : ''} />
+                </button>
+                <SpeechSettingsPopover
+                  open={showSpeechSettings}
+                  onClose={() => setShowSpeechSettings(false)}
+                  prefs={speechPrefs}
+                  rankedVoices={rankedVoices}
+                  supported={ttsSupported}
+                  onUpdatePrefs={handleUpdateSpeechPrefs}
+                  onPreview={() => speechPlayerRef.current?.previewVoice(speechPrefs.voiceURI, speechPrefs.rate)}
+                />
+              </div>
+
               <button
                 onClick={handleExport}
                 className="p-2 rounded-lg hover:bg-neutral-100 dark:hover:bg-white/[0.08] hover:text-neutral-900 dark:hover:text-white transition-colors cursor-pointer"
@@ -1509,6 +1626,29 @@ export const ChatWidget: React.FC<ChatWidgetProps> = ({
                               )}
                             </div>
 
+                            {currentlySpeakingIdx === idx && (
+                              <LiveReadingBar
+                                state={speechState}
+                                onPause={() => speechPlayerRef.current?.pause()}
+                                onResume={() => speechPlayerRef.current?.resume()}
+                                onStop={stopSpeaking}
+                              />
+                            )}
+
+                            {msg.isStreaming && ttsSupported && displayContent && currentlySpeakingIdx !== idx && (
+                              <div className="mt-2.5 flex items-center gap-2 text-neutral-400">
+                                <button
+                                  type="button"
+                                  onClick={() => speakMessage(displayContent, idx, true)}
+                                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#121212] hover:text-indigo-600 dark:hover:text-indigo-400 hover:border-indigo-400/50 transition-colors cursor-pointer"
+                                  title="Read aloud live while streaming"
+                                >
+                                  <Volume2 size={13} />
+                                  <span>Read live</span>
+                                </button>
+                              </div>
+                            )}
+
                             {/* Referenced AiVerze Tool Cards */}
                             {referenced.length > 0 && !msg.isStreaming && (
                               <div className="mt-4 pt-3 border-t border-neutral-200/60 dark:border-white/[0.06] flex items-center gap-2 flex-wrap">
@@ -1545,7 +1685,7 @@ export const ChatWidget: React.FC<ChatWidgetProps> = ({
                                 </button>
 
                                 <button
-                                  onClick={() => speakMessage(displayContent || msg.content, idx)}
+                                  onClick={() => speakMessage(displayContent || msg.content, idx, false)}
                                   className={`p-1.5 rounded-lg hover:bg-neutral-100 dark:hover:bg-white/[0.08] transition-colors cursor-pointer ${
                                     currentlySpeakingIdx === idx ? 'text-indigo-600 dark:text-indigo-400' : 'hover:text-neutral-900 dark:hover:text-white'
                                   }`}
@@ -1716,8 +1856,35 @@ export const ChatWidget: React.FC<ChatWidgetProps> = ({
               </div>
             </div>
 
-            {/* Header controls: Open in /chat, New Chat, Close */}
+            {/* Header controls: Voice, Open in /chat, New Chat, Close */}
             <div className="flex items-center gap-0.5 text-neutral-400">
+              <div className="relative">
+                <button
+                  type="button"
+                  onClick={() => setShowSpeechSettings((prev) => !prev)}
+                  className={`p-1 rounded-md transition-colors cursor-pointer ${
+                    speechPrefs.autoRead || speechState.status === 'speaking'
+                      ? 'bg-indigo-500/15 text-indigo-600 dark:text-indigo-400'
+                      : 'hover:bg-neutral-200/60 dark:hover:bg-white/10 hover:text-neutral-900 dark:hover:text-white'
+                  }`}
+                  title={speechPrefs.autoRead ? 'Voice reading (Auto-read on)' : 'Voice reading settings'}
+                  aria-label="Voice reading settings"
+                  aria-expanded={showSpeechSettings}
+                >
+                  <Volume2 size={13} className={speechState.status === 'speaking' ? 'animate-pulse' : ''} />
+                </button>
+                <SpeechSettingsPopover
+                  open={showSpeechSettings}
+                  onClose={() => setShowSpeechSettings(false)}
+                  prefs={speechPrefs}
+                  rankedVoices={rankedVoices}
+                  supported={ttsSupported}
+                  onUpdatePrefs={handleUpdateSpeechPrefs}
+                  onPreview={() => speechPlayerRef.current?.previewVoice(speechPrefs.voiceURI, speechPrefs.rate)}
+                  compact
+                />
+              </div>
+
               {/* Expand to Fullscreen /chat Studio */}
               <button
                 onClick={() => {
@@ -1853,6 +2020,30 @@ export const ChatWidget: React.FC<ChatWidgetProps> = ({
                           )}
                         </div>
 
+                        {currentlySpeakingIdx === idx && (
+                          <LiveReadingBar
+                            state={speechState}
+                            onPause={() => speechPlayerRef.current?.pause()}
+                            onResume={() => speechPlayerRef.current?.resume()}
+                            onStop={stopSpeaking}
+                            compact
+                          />
+                        )}
+
+                        {msg.isStreaming && ttsSupported && displayContent && currentlySpeakingIdx !== idx && (
+                          <div className="mt-2 flex items-center gap-1 text-[10px] text-neutral-400">
+                            <button
+                              type="button"
+                              onClick={() => speakMessage(displayContent, idx, true)}
+                              className="p-1 rounded hover:bg-neutral-100 dark:hover:bg-white/10 transition-colors cursor-pointer flex items-center gap-1 hover:text-indigo-600 dark:hover:text-indigo-400"
+                              title="Read aloud live while streaming"
+                            >
+                              <Volume2 size={10} />
+                              <span>Read live</span>
+                            </button>
+                          </div>
+                        )}
+
                         {/* Interactive AiVerze Specs Tags */}
                         {referenced.length > 0 && !msg.isStreaming && (
                           <div className="mt-2.5 pt-2 border-t border-neutral-100 dark:border-white/[0.06] flex items-center gap-1.5 flex-wrap">
@@ -1891,7 +2082,7 @@ export const ChatWidget: React.FC<ChatWidgetProps> = ({
                               </button>
 
                               <button
-                                onClick={() => speakMessage(displayContent || msg.content, idx)}
+                                onClick={() => speakMessage(displayContent || msg.content, idx, false)}
                                 className={`p-1 rounded transition-colors cursor-pointer flex items-center gap-0.5 ${
                                   currentlySpeakingIdx === idx ? 'text-indigo-600 dark:text-indigo-400' : 'hover:bg-neutral-100 dark:hover:bg-white/10'
                                 }`}
