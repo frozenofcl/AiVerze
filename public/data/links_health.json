@@ -1,22 +1,17 @@
 {
-  "timestamp": "2026-12-26T22:35:00.332Z",
+  "timestamp": "2026-12-27T03:51:40.804Z",
   "checked": 25,
-  "healthy": 22,
-  "broken": 3,
+  "healthy": 23,
+  "broken": 2,
   "issues": [
     {
-      "name": "Perplexity",
-      "url": "https://www.perplexity.ai",
+      "name": "Lovable.dev",
+      "url": "https://lovable.dev",
       "status": 403
     },
     {
-      "name": "Pi",
-      "url": "https://pi.ai",
-      "status": 403
-    },
-    {
-      "name": "Phind",
-      "url": "https://www.phind.com",
+      "name": "Midjourney v6",
+      "url": "https://www.midjourney.com/",
       "status": 403
     }
   ]

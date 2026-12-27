@@ -1,5 +1,48 @@
 [
   {
+    "id": "action_1798343546314_xlme6",
+    "created_at": "2026-12-27T03:52:26.314Z",
+    "timestamp": "2026-12-27T03:52:26.314Z",
+    "workflow": "AI Radar & Ecosystem Sync",
+    "action": "AI_RADAR_SYNC",
+    "status": "success",
+    "actor_email": "github-actions[bot]",
+    "summary": "AI Radar pulse executed: 1047 entries audited, 3 new asset(s) queued",
+    "details": "Ingested 3 asset(s): GPT-4o (2024-11-20), NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16, gpqa. Checked health for 25 links (2 broken). Trending: 10 models, 5 papers. Security score: 100%. Duration: 47622ms.",
+    "metadata": {
+      "totalCatalogEntries": 1047,
+      "newlyIngestedCount": 3,
+      "newlyIngested": [
+        {
+          "name": "GPT-4o (2024-11-20)",
+          "type": "Model",
+          "org": "OpenAI"
+        },
+        {
+          "name": "NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
+          "type": "Model",
+          "org": "NVIDIA"
+        },
+        {
+          "name": "gpqa",
+          "type": "Dataset",
+          "org": "Idavidrein"
+        }
+      ],
+      "brokenLinks": 2,
+      "trendingModels": 10,
+      "trendingPapers": 5,
+      "trendingCount": 15,
+      "securityScore": 100,
+      "durationMs": 47622,
+      "runId": "52053038342",
+      "runNumber": "232",
+      "sha": "49bfd66",
+      "ref": "refs/heads/main",
+      "workflow": "AI Radar & Ecosystem Sync"
+    }
+  },
+  {
     "id": "action_1798324540081_rusee",
     "created_at": "2026-12-26T22:35:40.081Z",
     "timestamp": "2026-12-26T22:35:40.081Z",
@@ -3810,27 +3853,6 @@
       "sha": "8756e97",
       "ref": "refs/heads/main",
       "workflow": "AI Radar & Ecosystem Sync"
-    }
-  },
-  {
-    "id": "action_1795869157615_l2hsx",
-    "created_at": "2026-11-28T12:32:37.615Z",
-    "timestamp": "2026-11-28T12:32:37.615Z",
-    "workflow": "Leaderboard Sync",
-    "action": "LEADERBOARD_SYNC",
-    "status": "success",
-    "actor_email": "github-actions[bot]",
-    "summary": "Leaderboard Sync completed: 292 benchmarked frontier models active",
-    "details": "Ingested live flight data from Artificial Analysis and OpenRouter. Compiled into src/data/leaderboardData.ts in 421ms.",
-    "metadata": {
-      "totalModels": 292,
-      "durationMs": 421,
-      "targetFile": "src/data/leaderboardData.ts",
-      "runId": "46145094952",
-      "runNumber": "15",
-      "sha": "2580202",
-      "ref": "refs/heads/main",
-      "workflow": "Leaderboard Sync"
     }
   }
 ]

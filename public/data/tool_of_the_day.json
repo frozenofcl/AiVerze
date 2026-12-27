@@ -1,31 +1,31 @@
 {
-  "date": "2026-12-26",
+  "date": "2026-12-27",
   "tool": {
-    "name": "SiYuan",
-    "org": "B3log",
-    "type": "Platform",
-    "task": "Productivity",
-    "license": "AGPL-3.0",
-    "year": 2020,
-    "size": "Local Knowledge App",
-    "summary": "Privacy-first, self-hosted personal knowledge workspace combining block-based note-taking, bidirectional graphs, and AI agent integration.",
-    "architecture": "Local-first Markdown/JSON block database with cross-platform desktop/mobile clients and AI plugins.",
-    "usage": "Download from https://b3log.org/siyuan or run Docker server",
-    "benchmarks": "GitHub Stars: 47,748, Forks: 3,169",
-    "limitations": "End-to-end cloud sync features require S3 or SiYuan sync account.",
-    "url": "https://b3log.org/siyuan",
+    "name": "DeepTutor",
+    "org": "HKUDS",
+    "type": "AI",
+    "task": "Education",
+    "license": "Apache-2.0",
+    "year": 2025,
+    "size": "Interactive Tutor",
+    "summary": "Open-source personalized AI tutoring system built for lifelong learning, interactive concept breakdowns, adaptive problem sets, and knowledge-grounded study.",
+    "architecture": "Multi-agent RAG tutoring platform combining Socratic dialogue, adaptive diagnostics, and visual study aids.",
+    "usage": "git clone https://github.com/HKUDS/DeepTutor",
+    "benchmarks": "GitHub Stars: 68,246",
+    "limitations": "Requires configured LLM and embedding API keys.",
+    "url": "https://deeptutor.info",
     "popular": true,
     "citations": [
       {
-        "text": "SiYuan Official Site",
-        "url": "https://b3log.org/siyuan"
+        "text": "DeepTutor Official Site",
+        "url": "https://deeptutor.info"
       },
       {
-        "text": "siyuan-note/siyuan on GitHub",
-        "url": "https://github.com/siyuan-note/siyuan"
+        "text": "HKUDS/DeepTutor on GitHub",
+        "url": "https://github.com/HKUDS/DeepTutor"
       }
     ],
     "approved": true,
-    "description": "Privacy-first, self-hosted personal knowledge workspace combining block-based note-taking, bidirectional graphs, and AI agent integration."
+    "description": "Open-source personalized AI tutoring system built for lifelong learning, interactive concept breakdowns, adaptive problem sets, and knowledge-grounded study."
   }
 }

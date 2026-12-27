@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-26T22:35:00.114Z",
+  "timestamp": "2026-12-27T03:51:40.565Z",
   "models": [
     {
       "id": "JT-35B-Flash",
@@ -58,34 +58,34 @@
     {
       "id": "meta-models/Muse-Glimmer-1.5-30B",
       "author": "Meta AI",
-      "likes": 2022,
+      "likes": 2059,
       "downloads": 74938,
       "pipeline_tag": "image-text-to-text",
       "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
       "source": "Hugging Face"
     },
     {
-      "id": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
-      "author": "Mistral AI",
-      "likes": 2841,
-      "downloads": 49818,
-      "pipeline_tag": "image-text-to-text",
-      "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
-      "source": "Hugging Face"
-    },
-    {
       "id": "zai-org/GLM-5.4",
       "author": "Zhipu AI (THUDM)",
-      "likes": 938,
+      "likes": 978,
       "downloads": 11852,
       "pipeline_tag": "text-generation",
       "url": "https://huggingface.co/zai-org/GLM-5.4",
       "source": "Hugging Face"
     },
     {
+      "id": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "author": "Mistral AI",
+      "likes": 2865,
+      "downloads": 49818,
+      "pipeline_tag": "image-text-to-text",
+      "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "source": "Hugging Face"
+    },
+    {
       "id": "Qwen/Qwen4-35B-A3B",
       "author": "Alibaba (Qwen)",
-      "likes": 11822,
+      "likes": 11857,
       "downloads": 552260,
       "pipeline_tag": "image-text-to-text",
       "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
@@ -120,7 +120,7 @@
     {
       "title": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
       "summary": "A benchmark tests whether language-model agents can recursively revise their own harnesses and whether those improvements generalize to held-out tasks, revealing model-dependent and uneven transfer.",
-      "upvotes": 180,
+      "upvotes": 181,
       "arxiv_id": "2612.41450",
       "url": "https://huggingface.co/papers/2612.41450",
       "githubRepo": "https://github.com/AgentExams/RSIBench"

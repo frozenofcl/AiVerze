@@ -1,5 +1,83 @@
 [
   {
+    "name": "gpqa",
+    "type": "Dataset",
+    "summary": "NLP dataset curated by Idavidrein for benchmarking and foundation model training.",
+    "task": "NLP",
+    "license": "CC-BY-4.0",
+    "year": 2026,
+    "org": "Idavidrein",
+    "size": "1K<n<10K",
+    "architecture": "Parquet / Arrow structured tabular & tokenized dataset.",
+    "usage": "from datasets import load_dataset\n\ndataset = load_dataset(\"Idavidrein/gpqa\")",
+    "benchmarks": "Hugging Face Likes: 1,287, Downloads: 123,969",
+    "limitations": "Subject to licensing compliance and dataset-specific terms of use.",
+    "popular": false,
+    "approved": false,
+    "submitted_by": "daily-pulse-bot",
+    "url": "https://huggingface.co/datasets/Idavidrein/gpqa",
+    "citations": [
+      {
+        "text": "Idavidrein/gpqa on Hugging Face Datasets",
+        "url": "https://huggingface.co/datasets/Idavidrein/gpqa"
+      }
+    ],
+    "description": "NLP dataset curated by Idavidrein for benchmarking and foundation model training.",
+    "created_at": "2026-12-27T03:51:40.496Z"
+  },
+  {
+    "name": "NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
+    "type": "Model",
+    "summary": "Open-weights NLP model developed by NVIDIA (4B params).",
+    "task": "NLP",
+    "license": "Open Weights",
+    "year": 2026,
+    "org": "NVIDIA",
+    "size": "4B params",
+    "architecture": "NVIDIA text generation architecture with open weights.",
+    "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\n\nmodel = AutoModelForCausalLM.from_pretrained(\"nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16\", device_map=\"auto\")\ntokenizer = AutoTokenizer.from_pretrained(\"nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16\")",
+    "benchmarks": "Hugging Face Likes: 273, Downloads: 5,417",
+    "limitations": "Requires GPU VRAM or quantization for efficient local deployment.",
+    "popular": false,
+    "approved": false,
+    "submitted_by": "daily-pulse-bot",
+    "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
+    "citations": [
+      {
+        "text": "nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16 on Hugging Face",
+        "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16"
+      }
+    ],
+    "description": "Open-weights NLP model developed by NVIDIA (4B params).",
+    "created_at": "2026-12-27T03:51:40.496Z"
+  },
+  {
+    "name": "GPT-4o (2024-11-20)",
+    "type": "Model",
+    "summary": "The 2024-11-20 version of GPT-4o offers a leveled-up creative writing ability with more natural, engaging, and tailored writing to improve relevance & readability.",
+    "task": "NLP",
+    "license": "Proprietary",
+    "year": 2026,
+    "org": "OpenAI",
+    "size": "128k Context · Available via API",
+    "architecture": "Modern foundation model hosted on OpenRouter with native 128k Context support and structured output generation.",
+    "usage": "import OpenAI from \"openai\";\nconst openai = new OpenAI({\n  baseURL: \"https://openrouter.ai/api/v1\",\n  apiKey: process.env.OPENROUTER_API_KEY\n});\nconst response = await openai.chat.completions.create({\n  model: \"openai/gpt-4o-2024-11-20\",\n  messages: [{ role: \"user\", content: \"Hello!\" }]\n});",
+    "benchmarks": "Context Window: 128k Context, Available across global OpenRouter inference nodes.",
+    "limitations": "Requires OpenRouter API key and token credits.",
+    "popular": false,
+    "approved": false,
+    "submitted_by": "daily-pulse-bot",
+    "url": "https://openrouter.ai/openai/gpt-4o-2024-11-20",
+    "citations": [
+      {
+        "text": "GPT-4o (2024-11-20) on OpenRouter",
+        "url": "https://openrouter.ai/openai/gpt-4o-2024-11-20"
+      }
+    ],
+    "description": "The 2024-11-20 version of GPT-4o offers a leveled-up creative writing ability with more natural, engaging, and tailored writing to improve relevance & readability.",
+    "created_at": "2026-12-27T03:51:40.495Z"
+  },
+  {
     "name": "Nova Micro 1.0",
     "type": "Model",
     "summary": "Amazon Nova Micro 1.0 is a text-only model that delivers the lowest latency responses in the Amazon Nova family of models at a very low cost.",

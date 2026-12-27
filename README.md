@@ -51,16 +51,16 @@ The artificial intelligence landscape moves at breakneck speed. Generic link dir
 ## ⚡ AiVerse Daily AI Radar
 
 <!-- AI_RADAR:START -->
-### ⚡ AiVerse AI Radar (2026-12-26)
+### ⚡ AiVerse AI Radar (2026-12-27)
 | Metric | Status / Count |
 | :--- | :--- |
-| 📥 **Queued for Review** | **Nova Micro 1.0** (`Model`) |
-| 🌟 **Tool of the Day** | **SiYuan** (B3log) — [Explore](https://b3log.org/siyuan) |
+| 📥 **Queued for Review** | **GPT-4o (2024-11-20)** (`Model`), **NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16** (`Model`), **gpqa** (`Dataset`) |
+| 🌟 **Tool of the Day** | **DeepTutor** (HKUDS) — [Explore](https://deeptutor.info) |
 | 🗄️ **Catalog Entries** | **1047** AI assets tracked (378 featured) |
 | 🔥 **Top Trending Model** | [JT-35B-Flash](https://artificialanalysis.ai/models/jt-35b-flash) |
 | 📜 **Top Daily Paper** | [PhysBarrier-WM: Division-Free Polytope Control Bar...](https://huggingface.co/papers/2612.41052) |
-| 🛡️ **Catalog Links Checked** | **22/25** operational |
-| 🕒 **Last Synchronized** | `Sat, 26 Dec 2026 22:35:40 GMT` |
+| 🛡️ **Catalog Links Checked** | **23/25** operational |
+| 🕒 **Last Synchronized** | `Sun, 27 Dec 2026 03:52:26 GMT` |
 
 *Full intelligence metrics and paper summaries available in [AI_RADAR.md](AI_RADAR.md).*
 <!-- AI_RADAR:END -->
