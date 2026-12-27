@@ -1,5 +1,59 @@
 [
   {
+    "id": "action_1798371221879_40ga2",
+    "created_at": "2026-12-27T11:33:41.879Z",
+    "timestamp": "2026-12-27T11:33:41.879Z",
+    "workflow": "AI Radar & Ecosystem Sync",
+    "action": "AI_RADAR_SYNC",
+    "status": "success",
+    "actor_email": "github-actions[bot]",
+    "summary": "AI Radar pulse executed: 1047 entries audited, 1 new asset(s) queued",
+    "details": "Ingested 1 asset(s): Qwen2.5 Coder 32B Instruct. Checked health for 25 links (0 broken). Trending: 10 models, 5 papers. Security score: 100%. Duration: 58123ms.",
+    "metadata": {
+      "totalCatalogEntries": 1047,
+      "newlyIngestedCount": 1,
+      "newlyIngested": [
+        {
+          "name": "Qwen2.5 Coder 32B Instruct",
+          "type": "Model",
+          "org": "Alibaba (Qwen)"
+        }
+      ],
+      "brokenLinks": 0,
+      "trendingModels": 10,
+      "trendingPapers": 5,
+      "trendingCount": 15,
+      "securityScore": 100,
+      "durationMs": 58123,
+      "runId": "52102125818",
+      "runNumber": "233",
+      "sha": "94e4182",
+      "ref": "refs/heads/main",
+      "workflow": "AI Radar & Ecosystem Sync"
+    }
+  },
+  {
+    "id": "action_1798368434431_xi6fu",
+    "created_at": "2026-12-27T10:47:14.431Z",
+    "timestamp": "2026-12-27T10:47:14.431Z",
+    "workflow": "Leaderboard Sync",
+    "action": "LEADERBOARD_SYNC",
+    "status": "success",
+    "actor_email": "github-actions[bot]",
+    "summary": "Leaderboard Sync completed: 315 benchmarked frontier models active",
+    "details": "Ingested live flight data from Artificial Analysis and OpenRouter. Compiled into src/data/leaderboardData.ts in 354ms.",
+    "metadata": {
+      "totalModels": 315,
+      "durationMs": 354,
+      "targetFile": "src/data/leaderboardData.ts",
+      "runId": "52097027155",
+      "runNumber": "43",
+      "sha": "9df6707",
+      "ref": "refs/heads/main",
+      "workflow": "Leaderboard Sync"
+    }
+  },
+  {
     "id": "action_1798343546314_xlme6",
     "created_at": "2026-12-27T03:52:26.314Z",
     "timestamp": "2026-12-27T03:52:26.314Z",
@@ -3765,92 +3819,6 @@
       "runId": "46217242845",
       "runNumber": "162",
       "sha": "a4d543f",
-      "ref": "refs/heads/main",
-      "workflow": "AI Radar & Ecosystem Sync"
-    }
-  },
-  {
-    "id": "action_1795901375713_z1ybk",
-    "created_at": "2026-11-28T21:29:35.713Z",
-    "timestamp": "2026-11-28T21:29:35.713Z",
-    "workflow": "AI Radar & Ecosystem Sync",
-    "action": "AI_RADAR_SYNC",
-    "status": "success",
-    "actor_email": "github-actions[bot]",
-    "summary": "AI Radar pulse executed: 538 entries audited, 3 new asset(s) queued",
-    "details": "Ingested 3 asset(s): Qwen3.5 4B, Ricursive: Ripple 65B Preview, GigaChat4-708B-A41B. Checked health for 25 links (3 broken). Trending: 10 models, 5 papers. Security score: 100%. Duration: 57411ms.",
-    "metadata": {
-      "totalCatalogEntries": 538,
-      "newlyIngestedCount": 3,
-      "newlyIngested": [
-        {
-          "name": "Qwen3.5 4B",
-          "type": "Model",
-          "org": "Alibaba (Qwen)"
-        },
-        {
-          "name": "Ricursive: Ripple 65B Preview",
-          "type": "Model",
-          "org": "Ricursive AI"
-        },
-        {
-          "name": "GigaChat4-708B-A41B",
-          "type": "Model",
-          "org": "ai-sage"
-        }
-      ],
-      "brokenLinks": 3,
-      "trendingModels": 10,
-      "trendingPapers": 5,
-      "trendingCount": 15,
-      "securityScore": 100,
-      "durationMs": 57411,
-      "runId": "46191758754",
-      "runNumber": "161",
-      "sha": "d258849",
-      "ref": "refs/heads/main",
-      "workflow": "AI Radar & Ecosystem Sync"
-    }
-  },
-  {
-    "id": "action_1795873760216_4p6hk",
-    "created_at": "2026-11-28T13:49:20.216Z",
-    "timestamp": "2026-11-28T13:49:20.216Z",
-    "workflow": "AI Radar & Ecosystem Sync",
-    "action": "AI_RADAR_SYNC",
-    "status": "success",
-    "actor_email": "github-actions[bot]",
-    "summary": "AI Radar pulse executed: 538 entries audited, 3 new asset(s) queued",
-    "details": "Ingested 3 asset(s): G9v3-3B, Gemini Omni 1.1 Flash, Sulphur-3. Checked health for 25 links (3 broken). Trending: 10 models, 5 papers. Security score: 100%. Duration: 46503ms.",
-    "metadata": {
-      "totalCatalogEntries": 538,
-      "newlyIngestedCount": 3,
-      "newlyIngested": [
-        {
-          "name": "G9v3-3B",
-          "type": "Model",
-          "org": "AI9Stars"
-        },
-        {
-          "name": "Gemini Omni 1.1 Flash",
-          "type": "Model",
-          "org": "Google DeepMind"
-        },
-        {
-          "name": "Sulphur-3",
-          "type": "Model",
-          "org": "SulphurAI"
-        }
-      ],
-      "brokenLinks": 3,
-      "trendingModels": 10,
-      "trendingPapers": 5,
-      "trendingCount": 15,
-      "securityScore": 100,
-      "durationMs": 46503,
-      "runId": "46151437944",
-      "runNumber": "160",
-      "sha": "8756e97",
       "ref": "refs/heads/main",
       "workflow": "AI Radar & Ecosystem Sync"
     }

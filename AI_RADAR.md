@@ -2,34 +2,20 @@
 
 > Continuous multi-platform intelligence and ecosystem radar syncing top models, platforms, frameworks, research papers, catalog metrics, and repository health across Artificial Analysis, OpenRouter, Hugging Face, and GitHub.
 
-*Last Synchronized: `Sun, 27 Dec 2026 03:52:26 GMT`*
+*Last Synchronized: `Sun, 27 Dec 2026 11:33:41 GMT`*
 
 ---
 
-## 📥 Newly Queued Assets for Review (3)
+## 📥 Newly Queued Assets for Review (1)
 
 > Discovered automatically by Daily Pulse and queued in the Request List for manual administrator verification before public release.
 
-### **GPT-4o (2024-11-20)** (`Model` • *OpenAI*)
-> The 2024-11-20 version of GPT-4o offers a leveled-up creative writing ability with more natural, engaging, and tailored writing to improve relevance & readability.
+### **Qwen2.5 Coder 32B Instruct** (`Model` • *Alibaba (Qwen)*)
+> Qwen2.5-Coder is the latest series of Code-Specific Qwen large language models (formerly known as CodeQwen).
 
-- 🏷️ **Domain & License**: `NLP` • `Proprietary` (2026)
-- ⚡ **Metrics**: `Context Window: 128k Context, Available across global OpenRouter inference nodes.`
-- 🔗 **Resource Link**: [https://openrouter.ai/openai/gpt-4o-2024-11-20](https://openrouter.ai/openai/gpt-4o-2024-11-20)
-
-### **NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16** (`Model` • *NVIDIA*)
-> Open-weights NLP model developed by NVIDIA (4B params).
-
-- 🏷️ **Domain & License**: `NLP` • `Open Weights` (2026)
-- ⚡ **Metrics**: `Hugging Face Likes: 273, Downloads: 5,417`
-- 🔗 **Resource Link**: [https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16](https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16)
-
-### **gpqa** (`Dataset` • *Idavidrein*)
-> NLP dataset curated by Idavidrein for benchmarking and foundation model training.
-
-- 🏷️ **Domain & License**: `NLP` • `CC-BY-4.0` (2026)
-- ⚡ **Metrics**: `Hugging Face Likes: 1,287, Downloads: 123,969`
-- 🔗 **Resource Link**: [https://huggingface.co/datasets/Idavidrein/gpqa](https://huggingface.co/datasets/Idavidrein/gpqa)
+- 🏷️ **Domain & License**: `AI Coding` • `Proprietary` (2026)
+- ⚡ **Metrics**: `Context Window: 33k Context, Available across global OpenRouter inference nodes.`
+- 🔗 **Resource Link**: [https://openrouter.ai/qwen/qwen-2.5-coder-32b-instruct](https://openrouter.ai/qwen/qwen-2.5-coder-32b-instruct)
 
 ---
 
@@ -54,10 +40,10 @@
 | **Kimi K3.2 Flash** | `OpenRouter` | Moonshot AI (Cloud Model API) | ❤️ 120 · 📥 1,048,576 | [View](https://openrouter.ai/moonshotai/kimi-k3.2-flash) |
 | **Hy4.1 flash** | `OpenRouter` | Tencent (Cloud Model API) | ❤️ 120 · 📥 1,048,576 | [View](https://openrouter.ai/tencent/hy4.1-flash) |
 | **GPT-6.2 Cyber** | `OpenRouter` | OpenAI (Cloud Model API) | ❤️ 120 · 📥 1,050,000 | [View](https://openrouter.ai/openai/gpt-6.2-cyber) |
-| **meta-models/Muse-Glimmer-1.5-30B** | `Hugging Face` | Meta AI (image-text-to-text) | ❤️ 2,059 · 📥 74,938 | [View](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B) |
-| **zai-org/GLM-5.4** | `Hugging Face` | Zhipu AI (THUDM) (text-generation) | ❤️ 978 · 📥 11,852 | [View](https://huggingface.co/zai-org/GLM-5.4) |
-| **mistralai/NemoChonk-Nano-95B-A7B-Preview** | `Hugging Face` | Mistral AI (image-text-to-text) | ❤️ 2,865 · 📥 49,818 | [View](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview) |
-| **Qwen/Qwen4-35B-A3B** | `Hugging Face` | Alibaba (Qwen) (image-text-to-text) | ❤️ 11,857 · 📥 552,260 | [View](https://huggingface.co/Qwen/Qwen4-35B-A3B) |
+| **meta-models/Muse-Glimmer-1.5-30B** | `Hugging Face` | Meta AI (image-text-to-text) | ❤️ 2,090 · 📥 74,938 | [View](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B) |
+| **zai-org/GLM-5.4** | `Hugging Face` | Zhipu AI (THUDM) (text-generation) | ❤️ 998 · 📥 11,852 | [View](https://huggingface.co/zai-org/GLM-5.4) |
+| **mistralai/NemoChonk-Nano-95B-A7B-Preview** | `Hugging Face` | Mistral AI (image-text-to-text) | ❤️ 2,884 · 📥 49,818 | [View](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview) |
+| **Qwen/Qwen4-35B-A3B** | `Hugging Face` | Alibaba (Qwen) (image-text-to-text) | ❤️ 11,888 · 📥 552,260 | [View](https://huggingface.co/Qwen/Qwen4-35B-A3B) |
 
 
 ---
@@ -84,7 +70,7 @@
 ---
 
 ## 🛡️ System & Ecosystem Health
-- **Sample Link Health Check**: `23/25` healthy verified (`2` flagged / timed out)
+- **Sample Link Health Check**: `25/25` healthy verified (`0` flagged / timed out)
 - **Dependency Security**: `44` advisories flagged across `579` dependencies (`3` critical, `26` high)
 
 ---

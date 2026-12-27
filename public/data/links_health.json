@@ -1,18 +1,7 @@
 {
-  "timestamp": "2026-12-27T03:51:40.804Z",
+  "timestamp": "2026-12-27T11:32:45.223Z",
   "checked": 25,
-  "healthy": 23,
-  "broken": 2,
-  "issues": [
-    {
-      "name": "Lovable.dev",
-      "url": "https://lovable.dev",
-      "status": 403
-    },
-    {
-      "name": "Midjourney v6",
-      "url": "https://www.midjourney.com/",
-      "status": 403
-    }
-  ]
+  "healthy": 25,
+  "broken": 0,
+  "issues": []
 }
