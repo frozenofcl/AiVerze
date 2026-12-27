@@ -1367,7 +1367,7 @@ export const ChatWidget: React.FC<ChatWidgetProps> = ({
         {/* ──── MAIN CHAT WORKSPACE ──── */}
         <main className="flex-1 flex flex-col h-full overflow-hidden bg-neutral-50 dark:bg-[#0a0a0a] relative">
           {/* Top Navigation Bar */}
-          <header className="h-14 px-4 flex items-center justify-between border-b border-neutral-200/80 dark:border-white/[0.08] shrink-0 bg-white/90 dark:bg-[#0a0a0a]/90 backdrop-blur-xl z-10">
+          <header className="relative h-14 px-4 flex items-center justify-between border-b border-neutral-200/80 dark:border-white/[0.08] shrink-0 bg-white/95 dark:bg-[#0a0a0a]/95 backdrop-blur-xl z-30">
             <div className="flex items-center gap-3">
               {!sidebarOpen && (
                 <button
@@ -1452,6 +1452,7 @@ export const ChatWidget: React.FC<ChatWidgetProps> = ({
               <div className="relative">
                 <button
                   type="button"
+                  data-speech-settings-trigger="true"
                   onClick={() => setShowSpeechSettings((prev) => !prev)}
                   className={`p-2 rounded-lg transition-colors cursor-pointer ${
                     speechPrefs.autoRead || speechState.status === 'speaking'
@@ -1516,7 +1517,7 @@ export const ChatWidget: React.FC<ChatWidgetProps> = ({
           </header>
 
           {/* Centered Conversation Area */}
-          <div className="vox-thread flex-1 overflow-y-auto px-4 sm:px-6 py-6 no-scrollbar flex flex-col justify-between">
+          <div className="vox-thread relative z-0 flex-1 overflow-y-auto px-4 sm:px-6 py-6 no-scrollbar flex flex-col justify-between">
             {/* Empty / Welcome State ("What would you like to explore?") */}
             {isInitialEmpty ? (
               <div className="max-w-2xl mx-auto w-full my-auto flex flex-col items-center text-center animate-[fadeUp_0.25s_ease-out]">
@@ -1838,7 +1839,7 @@ export const ChatWidget: React.FC<ChatWidgetProps> = ({
       {isMiniOpen && (
         <div className="fixed bottom-3 right-3 sm:bottom-6 sm:right-6 z-50 w-[calc(100vw-24px)] sm:w-[400px] h-[560px] max-h-[calc(100dvh-24px)] rounded-2xl shadow-[0_20px_60px_rgba(0,0,0,0.25)] dark:shadow-[0_24px_70px_rgba(0,0,0,0.75)] bg-white dark:bg-[#0a0a0a] border border-neutral-200/90 dark:border-white/[0.08] flex flex-col overflow-hidden backdrop-blur-2xl animate-[fadeUp_0.2s_ease-out]">
           {/* Mini Header */}
-          <div className="px-3.5 py-2.5 border-b border-neutral-200/80 dark:border-white/[0.08] bg-neutral-50/90 dark:bg-[#0a0a0a]/90 backdrop-blur-xl flex items-center justify-between shrink-0">
+          <div className="relative z-30 px-3.5 py-2.5 border-b border-neutral-200/80 dark:border-white/[0.08] bg-neutral-50/95 dark:bg-[#0a0a0a]/95 backdrop-blur-xl flex items-center justify-between shrink-0">
             <div className="flex items-center gap-2">
               <div className="relative">
                 <VoxLogo size={22} variant="current" />
@@ -1858,32 +1859,21 @@ export const ChatWidget: React.FC<ChatWidgetProps> = ({
 
             {/* Header controls: Voice, Open in /chat, New Chat, Close */}
             <div className="flex items-center gap-0.5 text-neutral-400">
-              <div className="relative">
-                <button
-                  type="button"
-                  onClick={() => setShowSpeechSettings((prev) => !prev)}
-                  className={`p-1 rounded-md transition-colors cursor-pointer ${
-                    speechPrefs.autoRead || speechState.status === 'speaking'
-                      ? 'bg-indigo-500/15 text-indigo-600 dark:text-indigo-400'
-                      : 'hover:bg-neutral-200/60 dark:hover:bg-white/10 hover:text-neutral-900 dark:hover:text-white'
-                  }`}
-                  title={speechPrefs.autoRead ? 'Voice reading (Auto-read on)' : 'Voice reading settings'}
-                  aria-label="Voice reading settings"
-                  aria-expanded={showSpeechSettings}
-                >
-                  <Volume2 size={13} className={speechState.status === 'speaking' ? 'animate-pulse' : ''} />
-                </button>
-                <SpeechSettingsPopover
-                  open={showSpeechSettings}
-                  onClose={() => setShowSpeechSettings(false)}
-                  prefs={speechPrefs}
-                  rankedVoices={rankedVoices}
-                  supported={ttsSupported}
-                  onUpdatePrefs={handleUpdateSpeechPrefs}
-                  onPreview={() => speechPlayerRef.current?.previewVoice(speechPrefs.voiceURI, speechPrefs.rate)}
-                  compact
-                />
-              </div>
+              <button
+                type="button"
+                data-speech-settings-trigger="true"
+                onClick={() => setShowSpeechSettings((prev) => !prev)}
+                className={`p-1 rounded-md transition-colors cursor-pointer ${
+                  speechPrefs.autoRead || speechState.status === 'speaking'
+                    ? 'bg-indigo-500/15 text-indigo-600 dark:text-indigo-400'
+                    : 'hover:bg-neutral-200/60 dark:hover:bg-white/10 hover:text-neutral-900 dark:hover:text-white'
+                }`}
+                title={speechPrefs.autoRead ? 'Voice reading (Auto-read on)' : 'Voice reading settings'}
+                aria-label="Voice reading settings"
+                aria-expanded={showSpeechSettings}
+              >
+                <Volume2 size={13} className={speechState.status === 'speaking' ? 'animate-pulse' : ''} />
+              </button>
 
               {/* Expand to Fullscreen /chat Studio */}
               <button
@@ -1915,10 +1905,21 @@ export const ChatWidget: React.FC<ChatWidgetProps> = ({
                 <X size={15} />
               </button>
             </div>
+
+            <SpeechSettingsPopover
+              open={showSpeechSettings}
+              onClose={() => setShowSpeechSettings(false)}
+              prefs={speechPrefs}
+              rankedVoices={rankedVoices}
+              supported={ttsSupported}
+              onUpdatePrefs={handleUpdateSpeechPrefs}
+              onPreview={() => speechPlayerRef.current?.previewVoice(speechPrefs.voiceURI, speechPrefs.rate)}
+              compact
+            />
           </div>
 
           {/* Mini Message Thread */}
-          <div className="vox-thread flex-1 overflow-y-auto px-4 py-4 flex flex-col gap-4 text-sm no-scrollbar bg-white dark:bg-[#0a0a0a]">
+          <div className="vox-thread relative z-0 flex-1 overflow-y-auto px-4 py-4 flex flex-col gap-4 text-sm no-scrollbar bg-white dark:bg-[#0a0a0a]">
             {isInitialEmpty && (
               <div className="my-auto py-2 flex flex-col gap-5 animate-[fadeUp_0.15s_ease-out]">
                 <div>

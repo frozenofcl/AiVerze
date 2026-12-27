@@ -33,7 +33,9 @@ export const SpeechSettingsPopover: React.FC<SpeechSettingsPopoverProps> = ({
   useEffect(() => {
     if (!open) return;
     const handlePointerDown = (e: PointerEvent) => {
-      if (ref.current && !ref.current.contains(e.target as Node)) {
+      const target = e.target as Element | null;
+      if (target?.closest?.('[data-speech-settings-trigger="true"]')) return;
+      if (ref.current && !ref.current.contains(target as Node)) {
         onClose();
       }
     };
@@ -60,8 +62,8 @@ export const SpeechSettingsPopover: React.FC<SpeechSettingsPopoverProps> = ({
       ref={ref}
       role="dialog"
       aria-label="Voice reading settings"
-      className={`absolute right-0 top-full mt-2 z-50 rounded-2xl border border-neutral-200/90 dark:border-white/[0.1] bg-white dark:bg-[#121212] shadow-2xl p-3.5 text-left animate-[fadeUp_0.15s_ease-out] ${
-        compact ? 'w-[264px]' : 'w-[292px]'
+      className={`absolute z-50 rounded-2xl border border-neutral-200/90 dark:border-white/[0.12] bg-white dark:bg-[#141414] shadow-[0_18px_50px_rgba(0,0,0,0.28)] dark:shadow-[0_20px_60px_rgba(0,0,0,0.85)] p-3.5 text-left animate-[fadeUp_0.15s_ease-out] max-w-[calc(100vw-2.5rem)] ${
+        compact ? 'right-3 top-full mt-1.5 w-[280px]' : 'right-0 top-full mt-2 w-[296px]'
       }`}
     >
       <div className="flex items-center justify-between mb-3">
@@ -88,8 +90,11 @@ export const SpeechSettingsPopover: React.FC<SpeechSettingsPopoverProps> = ({
       ) : (
         <div className="space-y-3">
           {/* Auto-read live toggle */}
-          <label className="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-neutral-50 dark:bg-[#191919] border border-neutral-200/70 dark:border-white/[0.06] cursor-pointer">
-            <div>
+          <div
+            onClick={() => onUpdatePrefs({ autoRead: !prefs.autoRead })}
+            className="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-neutral-50 dark:bg-[#1c1c1c] border border-neutral-200/70 dark:border-white/[0.08] cursor-pointer select-none"
+          >
+            <div className="min-w-0">
               <div className="text-xs font-medium text-neutral-900 dark:text-white">
                 Auto-read replies live
               </div>
@@ -97,13 +102,28 @@ export const SpeechSettingsPopover: React.FC<SpeechSettingsPopoverProps> = ({
                 Speaks sentence by sentence as Vox streams
               </div>
             </div>
-            <input
-              type="checkbox"
-              checked={prefs.autoRead}
-              onChange={(e) => onUpdatePrefs({ autoRead: e.target.checked })}
-              className="h-4 w-4 rounded accent-indigo-600 cursor-pointer shrink-0"
-            />
-          </label>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={prefs.autoRead}
+              aria-label="Auto-read replies live"
+              onClick={(e) => {
+                e.stopPropagation();
+                onUpdatePrefs({ autoRead: !prefs.autoRead });
+              }}
+              className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full border transition-colors cursor-pointer ${
+                prefs.autoRead
+                  ? 'bg-indigo-600 border-indigo-500'
+                  : 'bg-neutral-300 dark:bg-neutral-700 border-neutral-300 dark:border-neutral-600'
+              }`}
+            >
+              <span
+                className={`inline-block h-3.5 w-3.5 rounded-full bg-white shadow-xs transition-transform ${
+                  prefs.autoRead ? 'translate-x-[18px]' : 'translate-x-0.5'
+                }`}
+              />
+            </button>
+          </div>
 
           {/* Voice picker */}
           <div>
@@ -159,7 +179,7 @@ export const SpeechSettingsPopover: React.FC<SpeechSettingsPopoverProps> = ({
 
           {rankedVoices.length > 0 && rankedVoices[0].quality === 'Standard' && (
             <p className="text-[10.5px] text-neutral-500 dark:text-neutral-400 leading-snug">
-              Tip: Microsoft Edge or Chrome desktop provide higher-quality Natural/Neural voices.
+              Only standard system voices are available in this browser. Microsoft Edge desktop offers built-in Natural voices.
             </p>
           )}
         </div>
