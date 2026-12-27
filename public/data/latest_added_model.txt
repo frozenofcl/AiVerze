@@ -1,1 +1,1 @@
-Qwen2.5 Coder 32B Instruct
+Llama 3.2 3B Instruct

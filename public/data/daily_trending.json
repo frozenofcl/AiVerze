@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-27T11:32:45.039Z",
+  "timestamp": "2026-12-27T17:41:51.990Z",
   "models": [
     {
       "id": "JT-35B-Flash",
@@ -56,28 +56,28 @@
       "source": "OpenRouter"
     },
     {
-      "id": "meta-models/Muse-Glimmer-1.5-30B",
-      "author": "Meta AI",
-      "likes": 2090,
-      "downloads": 74938,
-      "pipeline_tag": "image-text-to-text",
-      "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
-      "source": "Hugging Face"
-    },
-    {
       "id": "zai-org/GLM-5.4",
       "author": "Zhipu AI (THUDM)",
-      "likes": 998,
-      "downloads": 11852,
+      "likes": 1017,
+      "downloads": 14124,
       "pipeline_tag": "text-generation",
       "url": "https://huggingface.co/zai-org/GLM-5.4",
       "source": "Hugging Face"
     },
     {
+      "id": "meta-models/Muse-Glimmer-1.5-30B",
+      "author": "Meta AI",
+      "likes": 2123,
+      "downloads": 83905,
+      "pipeline_tag": "image-text-to-text",
+      "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+      "source": "Hugging Face"
+    },
+    {
       "id": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
       "author": "Mistral AI",
-      "likes": 2884,
-      "downloads": 49818,
+      "likes": 2909,
+      "downloads": 52407,
       "pipeline_tag": "image-text-to-text",
       "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
       "source": "Hugging Face"
@@ -85,8 +85,8 @@
     {
       "id": "Qwen/Qwen4-35B-A3B",
       "author": "Alibaba (Qwen)",
-      "likes": 11888,
-      "downloads": 552260,
+      "likes": 11923,
+      "downloads": 567520,
       "pipeline_tag": "image-text-to-text",
       "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
       "source": "Hugging Face"
@@ -120,7 +120,7 @@
     {
       "title": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
       "summary": "A benchmark tests whether language-model agents can recursively revise their own harnesses and whether those improvements generalize to held-out tasks, revealing model-dependent and uneven transfer.",
-      "upvotes": 181,
+      "upvotes": 186,
       "arxiv_id": "2612.41450",
       "url": "https://huggingface.co/papers/2612.41450",
       "githubRepo": "https://github.com/AgentExams/RSIBench"

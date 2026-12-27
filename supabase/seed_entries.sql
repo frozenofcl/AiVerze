@@ -3928,7 +3928,7 @@ ON CONFLICT (name) DO UPDATE SET
 INSERT INTO entries (name, org, type, task, license, year, size, summary, architecture, usage, benchmarks, limitations, url, citations, popular, approved)
 VALUES ('Kokoro-82M', 'Hexgrad', 'Model', 'Audio', 'Apache-2.0', 2025, '82M params', 'Hexgrad''s open-weights 82M parameter text-to-speech model producing studio-quality English and multilingual voice audio in real time on CPUs.', 'StyleTTS 2 architecture with ISTFT vocoder.', 'from kokoro import KPipeline
 pipeline = KPipeline(lang_code=''a'')
-generator = pipeline("Hello, welcome to AiVerse!", voice=''af_heart'', speed=1.0)', 'Real-time factor < 0.1 on modern consumer CPUs; highly ranked on TTS Arena.', 'Trained primarily on English and select Romance languages.', 'https://huggingface.co/hexgrad/Kokoro-82M', '[{"url":"https://huggingface.co/hexgrad/Kokoro-82M","text":"Kokoro Model Card"}]'::jsonb, true, true)
+generator = pipeline("Hello, welcome to AiVerze!", voice=''af_heart'', speed=1.0)', 'Real-time factor < 0.1 on modern consumer CPUs; highly ranked on TTS Arena.', 'Trained primarily on English and select Romance languages.', 'https://huggingface.co/hexgrad/Kokoro-82M', '[{"url":"https://huggingface.co/hexgrad/Kokoro-82M","text":"Kokoro Model Card"}]'::jsonb, true, true)
 ON CONFLICT (name) DO UPDATE SET
   org = EXCLUDED.org,
   type = EXCLUDED.type,
@@ -21472,7 +21472,7 @@ ON CONFLICT (name) DO UPDATE SET
 
 INSERT INTO entries (name, org, type, task, license, year, size, summary, architecture, usage, benchmarks, limitations, url, citations, popular, approved)
 VALUES ('Transformers', 'Hugging Face', 'Framework', 'NLP', 'Apache-2.0', 2018, 'Python Library', 'Industry-standard model-definition framework providing unified APIs and pretrained weights for text, vision, audio, and multimodal foundation models across PyTorch and JAX.', 'Modular Python framework offering AutoModel/AutoTokenizer abstractions, pipeline runners, and quantized device mapping.', 'pip install transformers
-python -c "from transformers import pipeline; print(pipeline(''sentiment-analysis'')(''AiVerse is awesome''))"', '150k+ GitHub Stars, standard backend for Hugging Face Hub', 'Large foundation models require local GPU VRAM or remote inference offloading.', 'https://huggingface.co/docs/transformers', '[{"text":"Transformers Official Site","url":"https://huggingface.co/docs/transformers"},{"text":"huggingface/transformers on GitHub","url":"https://github.com/huggingface/transformers"}]'::jsonb, true, true)
+python -c "from transformers import pipeline; print(pipeline(''sentiment-analysis'')(''AiVerze is awesome''))"', '150k+ GitHub Stars, standard backend for Hugging Face Hub', 'Large foundation models require local GPU VRAM or remote inference offloading.', 'https://huggingface.co/docs/transformers', '[{"text":"Transformers Official Site","url":"https://huggingface.co/docs/transformers"},{"text":"huggingface/transformers on GitHub","url":"https://github.com/huggingface/transformers"}]'::jsonb, true, true)
 ON CONFLICT (name) DO UPDATE SET
   org = EXCLUDED.org,
   type = EXCLUDED.type,
