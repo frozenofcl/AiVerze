@@ -1,5 +1,31 @@
 [
   {
+    "name": "GPT-4o (2024-08-06)",
+    "type": "Model",
+    "summary": "The 2024-08-06 version of GPT-4o offers improved performance in structured outputs, with the ability to supply a JSON schema in the respone_format. Read more here.",
+    "task": "NLP",
+    "license": "Proprietary",
+    "year": 2026,
+    "org": "OpenAI",
+    "size": "128k Context · Available via API",
+    "architecture": "Modern foundation model hosted on OpenRouter with native 128k Context support and structured output generation.",
+    "usage": "import OpenAI from \"openai\";\nconst openai = new OpenAI({\n  baseURL: \"https://openrouter.ai/api/v1\",\n  apiKey: process.env.OPENROUTER_API_KEY\n});\nconst response = await openai.chat.completions.create({\n  model: \"openai/gpt-4o-2024-08-06\",\n  messages: [{ role: \"user\", content: \"Hello!\" }]\n});",
+    "benchmarks": "Context Window: 128k Context, Available across global OpenRouter inference nodes.",
+    "limitations": "Requires OpenRouter API key and token credits.",
+    "popular": false,
+    "approved": false,
+    "submitted_by": "daily-pulse-bot",
+    "url": "https://openrouter.ai/openai/gpt-4o-2024-08-06",
+    "citations": [
+      {
+        "text": "GPT-4o (2024-08-06) on OpenRouter",
+        "url": "https://openrouter.ai/openai/gpt-4o-2024-08-06"
+      }
+    ],
+    "description": "The 2024-08-06 version of GPT-4o offers improved performance in structured outputs, with the ability to supply a JSON schema in the respone_format. Read more here.",
+    "created_at": "2026-12-28T04:16:52.339Z"
+  },
+  {
     "name": "bing-chat-sydney",
     "type": "Dataset",
     "summary": "Bing Chat (\"Sydney\") Conversations (Nov 2022 – Mar 2024) This dataset contains 4,567 deduplicated conversations (24,475 messages; 12,717 turn rows; 11,210 complete input-output pairs) from Microsoft Bing Chat (\"Sydney\") and early Microsoft Copilot captured between November 2022 and March 2024, paired with 7,478 local source screenshots. Every record preserves verbatim user prompts and assistant replies, Unicode emojis, search queries, citation lists, follow-up suggestions… See the full description on the dataset page:.",
