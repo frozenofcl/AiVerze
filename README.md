@@ -54,13 +54,13 @@ The artificial intelligence landscape moves at breakneck speed. Generic link dir
 ### ⚡ AiVerse AI Radar (2026-12-28)
 | Metric | Status / Count |
 | :--- | :--- |
-| 📥 **Queued for Review** | **0** pending (56 approved & synced on `2026-12-28`) |
+| 📥 **Queued for Review** | **Beam 1.0** (`Model`), **Subquadratic: SubQ Savant 1.5** (`Model`), **Muse-Glimmer-1.5-30B** (`Model`), **OpenFrontier-10K** (`Dataset`) |
 | 🌟 **Tool of the Day** | **Hello-Agents** (Datawhale) — [Explore](https://github.com/datawhalechina/hello-agents) |
 | 🗄️ **Catalog Entries** | **1103** AI assets tracked (408 featured) |
 | 🔥 **Top Trending Model** | [JT-35B-Flash](https://artificialanalysis.ai/models/jt-35b-flash) |
-| 📜 **Top Daily Paper** | [Speak, Plan, Switch: A Benchmark and Interactive A...](https://huggingface.co/papers/2612.37610) |
-| 🛡️ **Catalog Links Checked** | **25/25** operational |
-| 🕒 **Last Synchronized** | `Mon, 28 Dec 2026 04:17:31 GMT` |
+| 📜 **Top Daily Paper** | [Towards Everyday Egocentric Assistants: Benchmarki...](https://huggingface.co/papers/2612.32646) |
+| 🛡️ **Catalog Links Checked** | **23/25** operational |
+| 🕒 **Last Synchronized** | `Mon, 28 Dec 2026 13:51:43 GMT` |
 
 *Full intelligence metrics and paper summaries available in [AI_RADAR.md](AI_RADAR.md).*
 <!-- AI_RADAR:END -->

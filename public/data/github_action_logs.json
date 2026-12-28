@@ -1,5 +1,53 @@
 [
   {
+    "id": "action_1798465903110_w177f",
+    "created_at": "2026-12-28T13:51:43.110Z",
+    "timestamp": "2026-12-28T13:51:43.110Z",
+    "workflow": "AI Radar & Ecosystem Sync",
+    "action": "AI_RADAR_SYNC",
+    "status": "success",
+    "actor_email": "github-actions[bot]",
+    "summary": "AI Radar pulse executed: 1103 entries audited, 4 new asset(s) queued",
+    "details": "Ingested 4 asset(s): Beam 1.0, Subquadratic: SubQ Savant 1.5, Muse-Glimmer-1.5-30B, OpenFrontier-10K. Checked health for 25 links (2 broken). Trending: 10 models, 5 papers. Security score: 100%. Duration: 64250ms.",
+    "metadata": {
+      "totalCatalogEntries": 1103,
+      "newlyIngestedCount": 4,
+      "newlyIngested": [
+        {
+          "name": "Beam 1.0",
+          "type": "Model",
+          "org": "Reflection AI"
+        },
+        {
+          "name": "Subquadratic: SubQ Savant 1.5",
+          "type": "Model",
+          "org": "subquadratic"
+        },
+        {
+          "name": "Muse-Glimmer-1.5-30B",
+          "type": "Model",
+          "org": "Meta AI"
+        },
+        {
+          "name": "OpenFrontier-10K",
+          "type": "Dataset",
+          "org": "aimar00"
+        }
+      ],
+      "brokenLinks": 2,
+      "trendingModels": 10,
+      "trendingPapers": 5,
+      "trendingCount": 15,
+      "securityScore": 100,
+      "durationMs": 64250,
+      "runId": "52308618482",
+      "runNumber": "237",
+      "sha": "9b4ca96",
+      "ref": "refs/heads/main",
+      "workflow": "AI Radar & Ecosystem Sync"
+    }
+  },
+  {
     "id": "action_1798461442225_z6a9v",
     "created_at": "2026-12-28T12:37:22.224Z",
     "timestamp": "2026-12-28T12:37:22.224Z",
@@ -3753,49 +3801,6 @@
       "sha": "f25bb6d",
       "ref": "refs/heads/main",
       "workflow": "Leaderboard Sync"
-    }
-  },
-  {
-    "id": "action_1796007883483_de5k1",
-    "created_at": "2026-11-30T03:04:43.483Z",
-    "timestamp": "2026-11-30T03:04:43.483Z",
-    "workflow": "AI Radar & Ecosystem Sync",
-    "action": "AI_RADAR_SYNC",
-    "status": "success",
-    "actor_email": "github-actions[bot]",
-    "summary": "AI Radar pulse executed: 538 entries audited, 3 new asset(s) queued",
-    "details": "Ingested 3 asset(s): HyperNova 60B 2605, Particle AI: Particle-1, GigaAM-v4. Checked health for 25 links (1 broken). Trending: 10 models, 5 papers. Security score: 100%. Duration: 45172ms.",
-    "metadata": {
-      "totalCatalogEntries": 538,
-      "newlyIngestedCount": 3,
-      "newlyIngested": [
-        {
-          "name": "HyperNova 60B 2605",
-          "type": "Model",
-          "org": "Multiverse Computing"
-        },
-        {
-          "name": "Particle AI: Particle-1",
-          "type": "Model",
-          "org": "particle-ai"
-        },
-        {
-          "name": "GigaAM-v4",
-          "type": "Model",
-          "org": "ai-sage"
-        }
-      ],
-      "brokenLinks": 1,
-      "trendingModels": 10,
-      "trendingPapers": 5,
-      "trendingCount": 15,
-      "securityScore": 100,
-      "durationMs": 45172,
-      "runId": "46344675082",
-      "runNumber": "165",
-      "sha": "6a39c60",
-      "ref": "refs/heads/main",
-      "workflow": "AI Radar & Ecosystem Sync"
     }
   }
 ]

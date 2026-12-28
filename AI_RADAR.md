@@ -2,13 +2,41 @@
 
 > Continuous multi-platform intelligence and ecosystem radar syncing top models, platforms, frameworks, research papers, catalog metrics, and repository health across Artificial Analysis, OpenRouter, Hugging Face, and GitHub.
 
-*Last Synchronized: `Mon, 28 Dec 2026 04:17:31 GMT`*
+*Last Synchronized: `Mon, 28 Dec 2026 13:51:43 GMT`*
 
 ---
 
-## 📥 Newly Queued Assets for Review (0)
+## 📥 Newly Queued Assets for Review (4)
 
-> Pending review queue is clean. **56** new verified entries were approved and synced into the catalog and Supabase on `2026-12-28`, and duplicate/noise items (including `GPT-4o (2024-08-06)`, `Qwen2.5 72B Instruct`, and `Llama 3.2 3B Instruct`) were pruned.
+> Discovered automatically by Daily Pulse and queued in the Request List for manual administrator verification before public release.
+
+### **Beam 1.0** (`Model` • *Reflection AI*)
+> Frontier Research model by Reflection AI benchmarked on Artificial Analysis with an Intelligence Index of 15.4 and a verified 1049k Context window.
+
+- 🏷️ **Domain & License**: `Research` • `Open Weights` (2026)
+- ⚡ **Metrics**: `Context Window: 1049k Context, Intelligence Index: 15.4, Benchmarked on Artificial Analysis Leaderboard`
+- 🔗 **Resource Link**: [https://artificialanalysis.ai/models/reflection-beam](https://artificialanalysis.ai/models/reflection-beam)
+
+### **Subquadratic: SubQ Savant 1.5** (`Model` • *subquadratic*)
+> SubQ Savant 1.5 is a long-context reasoning model from Subquadratic.
+
+- 🏷️ **Domain & License**: `NLP` • `Proprietary` (2026)
+- ⚡ **Metrics**: `Context Window: 4194k Context, Available across global OpenRouter inference nodes.`
+- 🔗 **Resource Link**: [https://openrouter.ai/subquadratic/subq-savant-1.5](https://openrouter.ai/subquadratic/subq-savant-1.5)
+
+### **Muse-Glimmer-1.5-30B** (`Model` • *Meta AI*)
+> Open-weights Multimodal model developed by Meta AI (30B params).
+
+- 🏷️ **Domain & License**: `Multimodal` • `Apache-2.0` (2026)
+- ⚡ **Metrics**: `Hugging Face Likes: 2,238, Downloads: 90,848`
+- 🔗 **Resource Link**: [https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B)
+
+### **OpenFrontier-10K** (`Dataset` • *aimar00*)
+> OpenFrontier-10K is an open, verified, multi-teacher reasoning and reinforcement-learning dataset built specifically for open AI research and post-training of small, open-weights AI models — and for researchers who want to inspect how frontier models think, reason, verify, and abstain across hard technical domains. Examples in the main split pair frontier-hard tasks with programmatically verified final solutions for teacher-to-student distillation and… See the full description on the dataset page:.
+
+- 🏷️ **Domain & License**: `NLP` • `MIT` (2026)
+- ⚡ **Metrics**: `Hugging Face Likes: 677, Downloads: 4,090`
+- 🔗 **Resource Link**: [https://huggingface.co/datasets/aimar00/OpenFrontier-10K](https://huggingface.co/datasets/aimar00/OpenFrontier-10K)
 
 ---
 
@@ -33,10 +61,10 @@
 | **Kimi K3.2 Flash** | `OpenRouter` | Moonshot AI (Cloud Model API) | ❤️ 120 · 📥 1,048,576 | [View](https://openrouter.ai/moonshotai/kimi-k3.2-flash) |
 | **Hy4.1 flash** | `OpenRouter` | Tencent (Cloud Model API) | ❤️ 120 · 📥 1,048,576 | [View](https://openrouter.ai/tencent/hy4.1-flash) |
 | **GPT-6.2 Cyber** | `OpenRouter` | OpenAI (Cloud Model API) | ❤️ 120 · 📥 1,050,000 | [View](https://openrouter.ai/openai/gpt-6.2-cyber) |
-| **zai-org/GLM-5.4** | `Hugging Face` | Zhipu AI (THUDM) (text-generation) | ❤️ 1,086 · 📥 14,124 | [View](https://huggingface.co/zai-org/GLM-5.4) |
-| **meta-models/Muse-Glimmer-1.5-30B** | `Hugging Face` | Meta AI (image-text-to-text) | ❤️ 2,199 · 📥 83,905 | [View](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B) |
-| **mistralai/NemoChonk-Nano-95B-A7B-Preview** | `Hugging Face` | Mistral AI (image-text-to-text) | ❤️ 2,979 · 📥 52,407 | [View](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview) |
-| **Qwen/Qwen4-35B-A3B** | `Hugging Face` | Alibaba (Qwen) (image-text-to-text) | ❤️ 11,998 · 📥 567,520 | [View](https://huggingface.co/Qwen/Qwen4-35B-A3B) |
+| **zai-org/GLM-5.4** | `Hugging Face` | Zhipu AI (THUDM) (text-generation) | ❤️ 1,139 · 📥 16,497 | [View](https://huggingface.co/zai-org/GLM-5.4) |
+| **meta-models/Muse-Glimmer-1.5-30B** | `Hugging Face` | Meta AI (image-text-to-text) | ❤️ 2,238 · 📥 90,848 | [View](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B) |
+| **TelegramMessenger/TinyASR** | `Hugging Face` | TelegramMessenger (automatic-speech-recognition) | ❤️ 887 · 📥 0 | [View](https://huggingface.co/TelegramMessenger/TinyASR) |
+| **mistralai/NemoChonk-Nano-95B-A7B-Preview** | `Hugging Face` | Mistral AI (image-text-to-text) | ❤️ 3,009 · 📥 55,069 | [View](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview) |
 
 
 ---
@@ -46,11 +74,11 @@
 
 | Paper | Upvotes | Summary | Link |
 | :--- | :--- | :--- | :--- |
-| **Speak, Plan, Switch: A Benchmark and Interactive Agent Harness for Acting on Evolving User Intent** | 👍 3 | Talk2Switch and SHINE let robots respond to spoken task revisions without resetting the environment, using shared scene memory and self-improvement to raise instruction and interaction success. | [Read](https://huggingface.co/papers/2612.37610) |
-| **One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction** | 👍 1 | Uspace is a native multimodal large language model that unifies streaming spatial reasoning and 3D reconstruction by decoding per-frame depth and camera pose from hidden states while answering spatial questions and deciding when to respond, aided by a temporal vision encoder called StreamLink. | [Read](https://huggingface.co/papers/2612.41456) |
-| **Angle-Scheduled Muon: Replacing Implicit Step Decay with an Explicit Schedule** | 👍 23 | Angle-Scheduled Muon replaces Muon's implicit step decay with an explicit angular-step schedule that scales updates relative to current weight norms, improving language modeling and image classification with minimal overhead. | [Read](https://huggingface.co/papers/2612.34357) |
-| **TRACER: Temporal Response-Aware Calibration for Error Reduction in Quantized Causal World Models** | 👍 1 | TRACER, a post-quantization K/V calibration method guided by causal attention sensitivity, reduces temporal error in quantized causal world models, improving visual quality while lowering latency and memory. | [Read](https://huggingface.co/papers/2612.35525) |
-| **Don't Just Flag Errors, Show Models a Way Forward - SteerGen: Steering LLM agents with data-temporal policies** | 👍 10 | A declarative temporal policy language with precomputed checks and corrective feedback steers LLM agents toward policy-compliant task completion, improving accuracy on benchmarks. | [Read](https://huggingface.co/papers/2612.39241) |
+| **Towards Everyday Egocentric Assistants: Benchmarking Memory Across Recurring Daily Experiences** | 👍 3 | EgoSandbox and EgoDays provide a scalable benchmark for testing whether memory methods in multimodal egocentric assistants can distinguish similar daily routines and recall the correct experiences, revealing that current methods perform poorly. | [Read](https://huggingface.co/papers/2612.32646) |
+| **BenchSage: Building Executable Agent Benchmarks from Plain-Language Requests** | 👍 2 | BenchSage is an autonomous pipeline that converts plain-language requests into verified agent benchmarks by distilling existing benchmarks into reusable skills and using independent agents to plan, review, construct, and verify tasks, improving discrimination and revealing failure modes in coding and scientific discovery. | [Read](https://huggingface.co/papers/2612.40707) |
+| **Motion World Models for Robot Control** | 👍 3 | We introduce Motion World Models (MWMs), a framework for language-conditioned robot control that jointly predicts future RGB frames, dense pixel motion, and rel... | [Read](https://huggingface.co/papers/2612.41448) |
+| **UniLatent: Scalable Latent Alignment Across Heterogeneous Image and Video VAEs** | 👍 2 | Visual generative models rely on incompatible VAEs, trapping decoders, super-resolvers, editors, and diffusion transformers in single-tokenizer silos. We presen... | [Read](https://huggingface.co/papers/2612.40750) |
+| **Basil 1B: Building a Reasoning Diffusion Language Model with Resource-Efficient Training** | 👍 5 | Basil 1B is a compute-efficient block diffusion language model that matches larger diffusion models and outperforms same-size autoregressive models on reasoning tasks while generating tokens rapidly. | [Read](https://huggingface.co/papers/2612.37545) |
 
 
 ---
@@ -63,7 +91,7 @@
 ---
 
 ## 🛡️ System & Ecosystem Health
-- **Sample Link Health Check**: `25/25` healthy verified (`0` flagged / timed out)
+- **Sample Link Health Check**: `23/25` healthy verified (`2` flagged / timed out)
 - **Dependency Security**: `44` advisories flagged across `579` dependencies (`3` critical, `26` high)
 
 ---

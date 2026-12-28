@@ -1,11 +1,11 @@
 {
-  "timestamp": "2026-12-28T08:17:20.191Z",
+  "timestamp": "2026-12-28T13:50:40.555Z",
   "totalEntries": 1103,
   "popularEntries": 408,
   "totalUsers": 10,
   "averageRating": 4.38,
   "totalRatings": 8,
-  "newEntriesCount": 792,
+  "newEntriesCount": 753,
   "byType": {
     "Dataset": 149,
     "AI": 116,
@@ -91,31 +91,27 @@
     "zlib": 1
   },
   "toolOfTheDay": {
-    "name": "DeepTutor",
-    "org": "HKUDS",
+    "name": "Hello-Agents",
+    "org": "Datawhale",
     "type": "AI",
     "task": "Education",
-    "license": "Apache-2.0",
+    "license": "Source Available",
     "year": 2025,
-    "size": "Interactive Tutor",
-    "summary": "Open-source personalized AI tutoring system built for lifelong learning, interactive concept breakdowns, adaptive problem sets, and knowledge-grounded study.",
-    "architecture": "Multi-agent RAG tutoring platform combining Socratic dialogue, adaptive diagnostics, and visual study aids.",
-    "usage": "git clone https://github.com/HKUDS/DeepTutor",
-    "benchmarks": "GitHub Stars: 68,246",
-    "limitations": "Requires configured LLM and embedding API keys.",
-    "url": "https://deeptutor.info",
+    "size": "Interactive Curriculum",
+    "summary": "Open-source AI agent engineering curriculum and hands-on learning toolkit teaching ReAct, tool use, memory, and multi-agent systems from first principles.",
+    "architecture": "Progressive chapter-by-chapter Python agent implementations and interactive learning guides.",
+    "usage": "git clone https://github.com/datawhalechina/hello-agents",
+    "benchmarks": "GitHub Stars: 90,226",
+    "limitations": "Educational codebase primarily authored in Chinese with code examples.",
+    "url": "https://github.com/datawhalechina/hello-agents",
     "popular": true,
     "citations": [
       {
-        "text": "DeepTutor Official Site",
-        "url": "https://deeptutor.info"
-      },
-      {
-        "text": "HKUDS/DeepTutor on GitHub",
-        "url": "https://github.com/HKUDS/DeepTutor"
+        "text": "Hello-Agents Official Site",
+        "url": "https://github.com/datawhalechina/hello-agents"
       }
     ],
     "approved": true,
-    "description": "Open-source personalized AI tutoring system built for lifelong learning, interactive concept breakdowns, adaptive problem sets, and knowledge-grounded study."
+    "description": "Open-source AI agent engineering curriculum and hands-on learning toolkit teaching ReAct, tool use, memory, and multi-agent systems from first principles."
   }
 }
