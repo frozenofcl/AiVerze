@@ -1,68 +1,52 @@
 import React from "react";
 import { Sparkles, Cpu, Layers } from "lucide-react";
-import { useTheme } from "../../lib/theme";
 
 export const ValueProps: React.FC = () => {
-  const { resolvedTheme } = useTheme();
-  const isAmoled = resolvedTheme === "amoled";
-
   const props = [
     {
       title: "Model details",
-      desc: "Check how models work, which licenses they use and where the information comes from.",
+      desc: "Check how models work, which licenses they use, and where the information comes from.",
       icon: Sparkles,
     },
     {
       title: "Ask Vox",
-      desc: "Ask Vox to compare models, explain scores or help with code.",
+      desc: "Ask Vox to compare models, explain scores, or help with code.",
       icon: Cpu,
     },
     {
       title: "Community contributions",
-      desc: "Rate models, save bookmarks and suggest new resources.",
+      desc: "Rate models, save bookmarks, and suggest new resources.",
       icon: Layers,
     },
   ];
 
   return (
-    <div className={`p-6 sm:p-7 rounded-3xl border transition-all duration-200 ${
-      isAmoled
-        ? "bg-neutral-900/40 border-white/[0.08]"
-        : "bg-neutral-50/70 border-neutral-200/80 shadow-2xs"
-    }`}>
-      <div className="flex items-center justify-between mb-5 pb-3 border-b border-neutral-200/60 dark:border-white/[0.06]">
-        <div className="flex items-center gap-2.5">
-          <span className="w-2 h-2 rounded-full bg-indigo-500" />
-          <h3 className="text-xs font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
-            Platform Guarantees & Standards
-          </h3>
-        </div>
-        <span className="text-xs font-medium text-neutral-500 dark:text-neutral-400">
+    <section className="rounded-lg border border-neutral-200 dark:border-white/10 bg-white dark:bg-[#121212] overflow-hidden text-left">
+      <div className="px-5 py-3.5 border-b border-neutral-200 dark:border-white/10 flex items-center justify-between">
+        <h3 className="text-xs font-semibold text-neutral-950 dark:text-white">
+          Platform standards
+        </h3>
+        <span className="text-xs text-neutral-500 dark:text-neutral-400">
           Open AI Standards
         </span>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
-        {props.map((prop, i) => {
+      <div className="grid grid-cols-1 md:grid-cols-3 bg-neutral-200 dark:bg-white/10 gap-px">
+        {props.map((prop) => {
           const Icon = prop.icon;
           return (
-            <div key={i} className={`p-4.5 rounded-2xl border flex items-start gap-4 transition-all duration-150 ${
-              isAmoled
-                ? "bg-white/[0.02] border-white/[0.06] hover:bg-white/[0.04]"
-                : "bg-white border-neutral-200/70 shadow-2xs hover:shadow-xs"
-            }`}>
-              <div className={`w-9 h-9 rounded-xl flex items-center justify-center border shrink-0 mt-0.5 ${
-                isAmoled
-                  ? "bg-white/[0.05] border-white/10 text-neutral-300"
-                  : "bg-neutral-100 border-neutral-200 text-neutral-700 shadow-2xs"
-              }`}>
+            <div
+              key={prop.title}
+              className="p-5 bg-white dark:bg-[#121212] flex items-start gap-3.5"
+            >
+              <div className="w-8 h-8 rounded-md flex items-center justify-center border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-[#191919] text-neutral-700 dark:text-neutral-300 shrink-0 mt-0.5">
                 <Icon size={15} />
               </div>
               <div>
-                <h4 className="text-sm font-semibold text-neutral-900 dark:text-white leading-tight">
+                <h4 className="text-sm font-semibold text-neutral-950 dark:text-white leading-tight">
                   {prop.title}
                 </h4>
-                <p className="text-xs text-neutral-500 dark:text-neutral-400 font-normal leading-relaxed mt-1.5">
+                <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed mt-1">
                   {prop.desc}
                 </p>
               </div>
@@ -70,8 +54,6 @@ export const ValueProps: React.FC = () => {
           );
         })}
       </div>
-    </div>
+    </section>
   );
 };
-
-

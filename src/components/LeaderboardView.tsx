@@ -1,17 +1,17 @@
 import React, { useState, useMemo } from "react";
-import { 
-  Trophy, 
-  Sparkles, 
-  ExternalLink, 
-  ChevronUp, 
-  ChevronDown, 
-  BarChart3, 
-  Layers, 
+import {
+  Trophy,
+  ExternalLink,
+  ChevronUp,
+  ChevronDown,
+  BarChart3,
+  Layers,
   RotateCcw,
   ArrowRight,
-  ArrowLeft
+  ArrowLeft,
+  Search,
+  X,
 } from "lucide-react";
-import { useTheme } from "../lib/theme";
 import { LEADERBOARD_MODELS, type LeaderboardModel } from "../data/leaderboardData";
 import { LabLogo } from "./LabLogo";
 
@@ -55,12 +55,12 @@ interface LeaderboardViewProps {
   onSelectEntryByName?: (name: string) => void;
 }
 
-type SortField = 
-  | "name" 
-  | "intelligenceIndex" 
-  | "costPerTask" 
-  | "timePerTaskMinutes" 
-  | "timeToFirstAnswerToken" 
+type SortField =
+  | "name"
+  | "intelligenceIndex"
+  | "costPerTask"
+  | "timePerTaskMinutes"
+  | "timeToFirstAnswerToken"
   | "contextTokens"
   | "briefcaseElo"
   | "accuracy"
@@ -85,31 +85,23 @@ interface ReleaseGroup {
   bestVariant: LeaderboardModel;
 }
 
-export const LeaderboardView: React.FC<LeaderboardViewProps> = ({ onBackToHome, onSelectEntryByName }) => {
-  const { resolvedTheme } = useTheme();
-  const isAmoled = resolvedTheme === "amoled";
-
-  // Filter & Search states
+export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
+  onBackToHome,
+  onSelectEntryByName,
+}) => {
   const [searchQuery, setSearchQuery] = useState("");
-  const [weightsFilter, setWeightsFilter] = useState<string>("All"); // All | Open | Proprietary
-  const [sizeFilter, setSizeFilter] = useState<string>("All"); // All | Large | Medium | Small
-  const [priceFilter, setPriceFilter] = useState<string>("All"); // All | < $2 | $2 - $10 | > $10
-  const [reasoningFilter, setReasoningFilter] = useState<string>("All"); // All | Reasoning | Non-reasoning
-  const [statusFilter, setStatusFilter] = useState<string>("Current"); // Current | Deprecated | All
+  const [weightsFilter, setWeightsFilter] = useState<string>("All");
+  const [sizeFilter, setSizeFilter] = useState<string>("All");
+  const [priceFilter, setPriceFilter] = useState<string>("All");
+  const [reasoningFilter, setReasoningFilter] = useState<string>("All");
+  const [statusFilter, setStatusFilter] = useState<string>("Current");
 
-  // Sorting states
   const [sortField, setSortField] = useState<SortField>("intelligenceIndex");
   const [sortOrder, setSortOrder] = useState<SortOrder>("desc");
 
-  // Expanded releases (initially close everything)
-  const [expandedReleases, setExpandedReleases] = useState<Set<string>>(
-    () => new Set()
-  );
+  const [expandedReleases, setExpandedReleases] = useState<Set<string>>(() => new Set());
 
-  // Column expansion toggle
   const [expandColumns, setExpandColumns] = useState<boolean>(false);
-
-  // Secondary views
   const [showMatrix, setShowMatrix] = useState<boolean>(false);
   const [showPodium, setShowPodium] = useState<boolean>(false);
   const [selectedModel, setSelectedModel] = useState<LeaderboardModel | null>(null);
@@ -131,7 +123,6 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({ onBackToHome, 
       setSortOrder(sortOrder === "asc" ? "desc" : "asc");
     } else {
       setSortField(field);
-      // Default to ascending for cost, latency, time, input/output prices (lower is better)
       if (
         field === "costPerTask" ||
         field === "timePerTaskMinutes" ||
@@ -151,16 +142,14 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({ onBackToHome, 
       return <span className="opacity-30 text-[10px] ml-1">↑↓</span>;
     }
     return sortOrder === "asc" ? (
-      <span className="text-blue-500 font-bold ml-1 text-xs">↑</span>
+      <span className="text-neutral-950 dark:text-white font-semibold ml-1 text-xs">↑</span>
     ) : (
-      <span className="text-blue-500 font-bold ml-1 text-xs">↓</span>
+      <span className="text-neutral-950 dark:text-white font-semibold ml-1 text-xs">↓</span>
     );
   };
 
-  // 1. Filter models
   const filteredModels = useMemo(() => {
     return LEADERBOARD_MODELS.filter((m) => {
-      // Search
       if (searchQuery.trim()) {
         const q = searchQuery.toLowerCase();
         const matchesName = m.name?.toLowerCase().includes(q);
@@ -170,27 +159,33 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({ onBackToHome, 
         if (!matchesName && !matchesRelease && !matchesCreator && !matchesSuffix) return false;
       }
 
-      // Weights filter
       if (weightsFilter === "Open" && m.license !== "Open") return false;
       if (weightsFilter === "Proprietary" && m.license !== "Proprietary") return false;
 
-      // Size filter
       if (sizeFilter !== "All") {
         const pClass = m.paramClass?.toLowerCase() || "";
         const nameLower = m.name.toLowerCase();
         if (sizeFilter === "Large") {
-          const isLarge = pClass === "large" || (m.contextTokens && m.contextTokens >= 500000) || nameLower.includes("large") || nameLower.includes("max");
+          const isLarge =
+            pClass === "large" ||
+            (m.contextTokens && m.contextTokens >= 500000) ||
+            nameLower.includes("large") ||
+            nameLower.includes("max");
           if (!isLarge) return false;
         } else if (sizeFilter === "Medium") {
           const isMedium = pClass === "medium" || nameLower.includes("medium");
           if (!isMedium) return false;
         } else if (sizeFilter === "Small") {
-          const isSmall = pClass === "small" || nameLower.includes("small") || nameLower.includes("mini") || nameLower.includes("flash") || nameLower.includes("low");
+          const isSmall =
+            pClass === "small" ||
+            nameLower.includes("small") ||
+            nameLower.includes("mini") ||
+            nameLower.includes("flash") ||
+            nameLower.includes("low");
           if (!isSmall) return false;
         }
       }
 
-      // Price filter
       if (priceFilter !== "All") {
         if (m.costPerTask === null) return false;
         if (priceFilter === "< $2" && m.costPerTask >= 2) return false;
@@ -198,11 +193,9 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({ onBackToHome, 
         if (priceFilter === "> $10" && m.costPerTask <= 10) return false;
       }
 
-      // Reasoning filter
       if (reasoningFilter === "Reasoning" && !m.isReasoning) return false;
       if (reasoningFilter === "Non-reasoning" && m.isReasoning) return false;
 
-      // Status filter
       if (statusFilter === "Current" && m.deprecated) return false;
       if (statusFilter === "Deprecated" && !m.deprecated) return false;
 
@@ -210,7 +203,6 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({ onBackToHome, 
     });
   }, [searchQuery, weightsFilter, sizeFilter, priceFilter, reasoningFilter, statusFilter]);
 
-  // 2. Group into Release Families
   const groupedReleases = useMemo<ReleaseGroup[]>(() => {
     const groupMap = new Map<string, LeaderboardModel[]>();
 
@@ -225,7 +217,6 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({ onBackToHome, 
     const groups: ReleaseGroup[] = [];
 
     groupMap.forEach((variants, slug) => {
-      // Sort variants within the group
       variants.sort((a, b) => {
         const valA = a[sortField];
         const valB = b[sortField];
@@ -238,14 +229,11 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({ onBackToHome, 
       });
 
       const top = variants[0];
-      const relName = top.releaseName || top.name;
-      const creatorColor = top.creatorColor || getCreatorColor(top.creator);
-
       groups.push({
         releaseSlug: slug,
-        releaseName: relName,
+        releaseName: top.releaseName || top.name,
         creator: top.creator,
-        creatorColor,
+        creatorColor: top.creatorColor || getCreatorColor(top.creator),
         contextWindow: top.contextWindow,
         contextTokens: top.contextTokens || 128000,
         modelUrl: top.modelUrl,
@@ -255,7 +243,6 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({ onBackToHome, 
       });
     });
 
-    // Sort the groups by their best variant
     groups.sort((a, b) => {
       if (sortField === "name") {
         return sortOrder === "asc"
@@ -281,7 +268,6 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({ onBackToHome, 
     return groups;
   }, [filteredModels, sortField, sortOrder]);
 
-  // Top 3 Podium
   const podiumModels = useMemo(() => {
     return [...LEADERBOARD_MODELS]
       .filter((m) => m.intelligenceIndex !== null)
@@ -289,7 +275,7 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({ onBackToHome, 
       .slice(0, 3);
   }, []);
 
-  const hasActiveFilters = 
+  const hasActiveFilters =
     searchQuery !== "" ||
     weightsFilter !== "All" ||
     sizeFilter !== "All" ||
@@ -306,934 +292,842 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({ onBackToHome, 
     setStatusFilter("Current");
   };
 
+  const selectClass =
+    "appearance-none pl-3 pr-7 py-1.5 rounded-md text-xs font-medium border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#191919] text-neutral-800 dark:text-neutral-200 focus:outline-none focus:border-indigo-500 cursor-pointer hover:border-neutral-400 dark:hover:border-white/25 transition-colors";
+
   return (
-    <div className="flex flex-col gap-6 w-full max-w-[1920px] mx-auto px-3 sm:px-6 lg:px-8 py-6 text-left animate-fade-in font-sans">
-      
-      {/* ── 1. Page Header ── */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b border-neutral-200/80 dark:border-white/[0.08]">
-        <div>
-          <div className="flex items-center gap-2 mb-1.5">
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
-              <Trophy size={11} />
-              Verified AI Benchmark Index
-            </span>
-            <span className="text-xs text-neutral-400">•</span>
-            <span className="text-xs text-neutral-500 dark:text-neutral-400 font-mono">
-              Artificial Analysis Flight Data
-            </span>
-          </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-neutral-900 dark:text-white">
-            AI Model rankings
-          </h1>
-          <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 mt-1 max-w-2xl">
-            Independent evaluation of frontier intelligence index, agentic reasoning, generation speed, real-world latency, and pricing.
-          </p>
-        </div>
-
-        {/* Header Action Buttons */}
-        <div className="flex items-center gap-2 shrink-0 flex-wrap">
-          <button
-            onClick={() => setShowPodium(!showPodium)}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${
-              showPodium
-                ? "bg-amber-500 text-white border-amber-400 shadow-xs"
-                : "border-neutral-200 dark:border-white/10 hover:bg-neutral-100 dark:hover:bg-white/[0.05] text-neutral-700 dark:text-neutral-300"
-            }`}
-          >
-            <Trophy size={13} />
-            <span>{showPodium ? "Hide Podium" : "Show Podium"}</span>
-          </button>
-
-          <button
-            onClick={() => setShowMatrix(!showMatrix)}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${
-              showMatrix
-                ? "bg-indigo-600 text-white border-indigo-500 shadow-sm shadow-indigo-500/20"
-                : "border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#191919] hover:bg-neutral-100 dark:hover:bg-white/[0.06] text-neutral-700 dark:text-neutral-300"
-            }`}
-          >
-            <BarChart3 size={13} />
-            <span>{showMatrix ? "Hide Matrix" : "Value Matrix"}</span>
-          </button>
-
-          {onBackToHome && (
-            <button
-              onClick={onBackToHome}
-              className="px-3 py-1.5 rounded-xl text-xs font-semibold border border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#191919] hover:bg-neutral-100 dark:hover:bg-white/[0.06] text-neutral-700 dark:text-neutral-300 transition-all cursor-pointer"
-            >
-              Back to Home
-            </button>
-          )}
-        </div>
-      </div>
-
-      {/* ── Optional: Top 3 Podium Showcase ── */}
-      {showPodium && (
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 animate-fade-in">
-          {podiumModels.map((model, idx) => {
-            const rankColors = [
-              {
-                border: "border-amber-400/40 dark:border-amber-500/30",
-                badge: "bg-amber-400/10 text-amber-600 dark:text-amber-400 border-amber-400/30",
-                rank: "1st Place",
-              },
-              {
-                border: "border-neutral-300 dark:border-white/20",
-                badge: "bg-neutral-200/50 dark:bg-white/10 text-neutral-700 dark:text-neutral-300 border-neutral-300 dark:border-white/20",
-                rank: "2nd Place",
-              },
-              {
-                border: "border-amber-700/30 dark:border-amber-600/20",
-                badge: "bg-amber-700/10 text-amber-700 dark:text-amber-500 border-amber-700/20",
-                rank: "3rd Place",
-              },
-            ][idx];
-
-            return (
-              <div
-                key={model.id}
-                onClick={() => setSelectedModel(model)}
-                className={`p-4 rounded-2xl border transition-all cursor-pointer ${rankColors.border} ${
-                  isAmoled
-                    ? "bg-[#121212] hover:bg-[#191919]"
-                    : "bg-white hover:bg-neutral-50 shadow-xs"
-                }`}
-              >
-                <div className="flex items-center justify-between gap-2 mb-2">
-                  <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider border ${rankColors.badge}`}>
-                    {rankColors.rank}
-                  </span>
-                  <div className="flex items-center gap-1.5">
-                    <LabLogo creator={model.creator} size={14} />
-                    <span className="text-xs font-mono text-neutral-400">{model.creator}</span>
-                  </div>
-                </div>
-                <h3 className="text-base font-bold text-neutral-900 dark:text-white truncate">
-                  {model.name}
-                </h3>
-                <div className="flex items-baseline justify-between mt-3 pt-2 border-t border-neutral-100 dark:border-white/[0.06]">
-                  <div>
-                    <span className="text-[10px] uppercase font-bold text-neutral-400">Intelligence</span>
-                    <p className="text-xl font-black text-neutral-900 dark:text-white">{model.intelligenceIndex} <span className="text-xs font-normal text-neutral-400">pts</span></p>
-                  </div>
-                  <div className="text-right">
-                    <span className="text-[10px] uppercase font-bold text-neutral-400">Cost/Task</span>
-                    <p className="text-sm font-mono font-bold text-neutral-800 dark:text-neutral-200">${model.costPerTask?.toFixed(2) ?? "--"}</p>
-                  </div>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      )}
-
-      {/* ── Optional: Pareto Value Matrix ── */}
-      {showMatrix && (
-        <div className={`p-5 rounded-2xl border transition-all animate-fade-in ${
-          isAmoled ? "bg-[#121212] border-white/[0.08]" : "bg-white border-neutral-200/80 shadow-xs"
-        }`}>
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
-            <div>
-              <h3 className="text-sm font-bold text-neutral-900 dark:text-white flex items-center gap-1.5">
-                <Sparkles size={14} className="text-indigo-500 dark:text-indigo-400" />
-                Value Frontier Matrix (Intelligence vs. Cost per Task)
-              </h3>
-              <p className="text-[11px] text-neutral-500 dark:text-neutral-400">
-                Top-left represents maximum cost efficiency (High Intelligence, Low Cost).
-              </p>
-            </div>
-            <div className="flex flex-wrap items-center gap-2 text-[11px] text-neutral-400">
-              <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-[#111827] dark:bg-white" /> OpenAI</span>
-              <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-[#cc785c]" /> Anthropic</span>
-              <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-[#34a853]" /> Google</span>
-              <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-[#0066ff]" /> DeepSeek</span>
-            </div>
-          </div>
-
-          <div className="relative h-60 w-full border border-neutral-200/80 dark:border-white/[0.08] rounded-xl p-3 bg-neutral-50/70 dark:bg-[#0a0a0a] overflow-hidden">
-            <span className="absolute top-2 left-3 text-[9px] font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider">
-              ✦ Optimal Value (High Intel, Low Cost)
-            </span>
-            <span className="absolute top-2 right-3 text-[9px] font-bold text-neutral-400 uppercase tracking-wider">
-              Frontier Peak (Premium Cost)
-            </span>
-            <span className="absolute bottom-2 left-3 text-[9px] font-bold text-neutral-400 uppercase tracking-wider">
-              Budget / Lightweight
-            </span>
-
-            <div className="relative w-full h-full">
-              {LEADERBOARD_MODELS.filter((m) => m.intelligenceIndex !== null && m.costPerTask !== null).map((m) => {
-                const xPercent = Math.min(94, Math.max(6, ((m.costPerTask || 0) / 28) * 88 + 6));
-                const yPercent = Math.min(90, Math.max(10, 100 - ((m.intelligenceIndex || 0) / 68) * 80));
-                const dotColor = getCreatorColor(m.creator);
-
-                return (
+    <div className="w-full bg-white text-neutral-950 dark:bg-neutral-950 dark:text-neutral-50 min-h-[calc(100vh-4rem)]">
+      <div className="flex flex-col gap-6 w-full max-w-[1680px] mx-auto px-5 sm:px-8 py-8 sm:py-10 text-left animate-[fadeUp_0.2s_ease-out]">
+        {/* Header */}
+        <header className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-neutral-200 dark:border-white/10">
+          <div>
+            <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-neutral-500 dark:text-neutral-400 mb-2">
+              {onBackToHome && (
+                <>
                   <button
-                    key={m.id}
-                    onClick={() => setSelectedModel(m)}
-                    style={{ left: `${xPercent}%`, top: `${yPercent}%`, backgroundColor: dotColor }}
-                    className="absolute -translate-x-1/2 -translate-y-1/2 w-3 h-3 rounded-full hover:scale-150 transition-transform cursor-pointer border border-white dark:border-black shadow-xs group"
-                    title={`${m.name}: ${m.intelligenceIndex} pts, $${m.costPerTask?.toFixed(2)}`}
+                    type="button"
+                    onClick={onBackToHome}
+                    className="hover:text-neutral-950 dark:hover:text-white hover:underline underline-offset-2 cursor-pointer transition-colors"
                   >
-                    <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1 hidden group-hover:block px-2 py-0.5 rounded-md text-[10px] font-semibold bg-neutral-900 text-white whitespace-nowrap z-30 pointer-events-none shadow-md">
-                      {m.name}: {m.intelligenceIndex} pts · ${m.costPerTask?.toFixed(2)}
-                    </span>
+                    Home
                   </button>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      )}
+                  <span aria-hidden="true" className="text-neutral-300 dark:text-neutral-700">/</span>
+                </>
+              )}
+              <span className="font-medium text-neutral-900 dark:text-neutral-200">Rankings</span>
+            </nav>
 
-      {/* ── 2. Filters & Search Toolbar ── */}
-      <div className="flex flex-col gap-3">
-        {/* Search Input Row */}
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-          <div className="relative w-full sm:w-80">
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Filter, e.g. GPT, Meta"
-              className="w-full px-3.5 py-2 rounded-xl text-xs border border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#191919] text-neutral-900 dark:text-white placeholder:text-neutral-400 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 shadow-2xs transition-all"
-            />
-            {searchQuery && (
-              <button
-                onClick={() => setSearchQuery("")}
-                className="absolute right-2.5 top-2 text-xs text-neutral-400 hover:text-neutral-700 dark:hover:text-white cursor-pointer"
+            <h1 className="text-3xl sm:text-4xl font-semibold tracking-[-0.04em] text-neutral-950 dark:text-white">
+              AI rankings
+            </h1>
+            <p className="text-sm text-neutral-600 dark:text-neutral-400 mt-1.5 max-w-2xl">
+              Independent benchmark evaluation of intelligence, cost per task, speed, latency, and context window. Data from{" "}
+              <a
+                href="https://artificialanalysis.ai/"
+                target="_blank"
+                rel="noreferrer"
+                className="underline underline-offset-2 hover:text-neutral-950 dark:hover:text-white"
               >
-                ✕
+                Artificial Analysis
+              </a>
+              .
+            </p>
+          </div>
+
+          <div className="flex items-center gap-2 shrink-0 flex-wrap">
+            <button
+              type="button"
+              onClick={() => setShowPodium(!showPodium)}
+              className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-md text-xs font-medium border transition-colors cursor-pointer ${
+                showPodium
+                  ? "bg-neutral-950 text-white border-neutral-950 dark:bg-white dark:text-neutral-950 dark:border-white font-semibold"
+                  : "border-neutral-300 dark:border-white/15 bg-white dark:bg-[#121212] hover:bg-neutral-50 dark:hover:bg-white/[0.06] text-neutral-800 dark:text-neutral-200"
+              }`}
+            >
+              <Trophy size={13} />
+              <span>{showPodium ? "Hide podium" : "Show podium"}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setShowMatrix(!showMatrix)}
+              className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-md text-xs font-medium border transition-colors cursor-pointer ${
+                showMatrix
+                  ? "bg-neutral-950 text-white border-neutral-950 dark:bg-white dark:text-neutral-950 dark:border-white font-semibold"
+                  : "border-neutral-300 dark:border-white/15 bg-white dark:bg-[#121212] hover:bg-neutral-50 dark:hover:bg-white/[0.06] text-neutral-800 dark:text-neutral-200"
+              }`}
+            >
+              <BarChart3 size={13} />
+              <span>{showMatrix ? "Hide matrix" : "Value matrix"}</span>
+            </button>
+
+            {onBackToHome && (
+              <button
+                type="button"
+                onClick={onBackToHome}
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md text-xs font-medium border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#121212] hover:bg-neutral-50 dark:hover:bg-white/[0.06] text-neutral-800 dark:text-neutral-200 transition-colors cursor-pointer"
+              >
+                <ArrowLeft size={13} />
+                <span>Home</span>
               </button>
             )}
           </div>
+        </header>
 
-          {/* Expand Columns Button */}
-          <div className="flex items-center justify-end gap-2">
+        {/* Optional Podium */}
+        {showPodium && (
+          <div className="grid grid-cols-1 md:grid-cols-3 border border-neutral-200 dark:border-white/10 rounded-lg overflow-hidden bg-neutral-200 dark:bg-white/10 gap-px animate-[fadeIn_0.15s_ease-out]">
+            {podiumModels.map((model, idx) => {
+              const rankLabel = ["#1", "#2", "#3"][idx];
+              return (
+                <button
+                  key={model.id}
+                  type="button"
+                  onClick={() => setSelectedModel(model)}
+                  className="p-5 bg-white dark:bg-[#121212] hover:bg-neutral-50 dark:hover:bg-[#191919] transition-colors text-left cursor-pointer"
+                >
+                  <div className="flex items-center justify-between gap-2 mb-3">
+                    <span
+                      className={`text-xs font-mono font-semibold px-2 py-0.5 rounded-md border ${
+                        idx === 0
+                          ? "border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-300"
+                          : "border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-[#191919] text-neutral-600 dark:text-neutral-300"
+                      }`}
+                    >
+                      {rankLabel}
+                    </span>
+                    <div className="flex items-center gap-1.5 min-w-0">
+                      <LabLogo creator={model.creator} size={14} />
+                      <span className="text-xs text-neutral-500 dark:text-neutral-400 truncate">
+                        {model.creator}
+                      </span>
+                    </div>
+                  </div>
+                  <h3 className="text-base font-semibold tracking-[-0.02em] text-neutral-950 dark:text-white truncate">
+                    {model.name}
+                  </h3>
+                  <div className="flex items-baseline justify-between mt-4 pt-3 border-t border-neutral-100 dark:border-white/[0.08]">
+                    <div>
+                      <span className="text-[11px] text-neutral-500 dark:text-neutral-400">Intelligence</span>
+                      <p className="text-xl font-semibold text-neutral-950 dark:text-white tabular-nums mt-0.5">
+                        {model.intelligenceIndex}
+                        <span className="text-xs font-normal text-neutral-400 ml-1">pts</span>
+                      </p>
+                    </div>
+                    <div className="text-right">
+                      <span className="text-[11px] text-neutral-500 dark:text-neutral-400">Cost / task</span>
+                      <p className="text-sm font-mono font-medium text-neutral-900 dark:text-neutral-100 tabular-nums mt-1">
+                        ${model.costPerTask?.toFixed(2) ?? "--"}
+                      </p>
+                    </div>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        )}
+
+        {/* Optional Value Matrix */}
+        {showMatrix && (
+          <div className="p-5 rounded-lg border border-neutral-200 dark:border-white/10 bg-white dark:bg-[#121212] animate-[fadeIn_0.15s_ease-out]">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-4">
+              <div>
+                <h2 className="text-sm font-semibold text-neutral-950 dark:text-white">
+                  Value frontier (intelligence vs. cost per task)
+                </h2>
+                <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
+                  Top-left represents higher intelligence at lower cost per task.
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-3 text-[11px] text-neutral-500 dark:text-neutral-400">
+                <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-[#111827] dark:bg-white" /> OpenAI</span>
+                <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-[#cc785c]" /> Anthropic</span>
+                <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-[#34a853]" /> Google</span>
+                <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-[#0066ff]" /> DeepSeek</span>
+              </div>
+            </div>
+
+            <div className="relative h-64 w-full border border-neutral-200 dark:border-white/10 rounded-md p-3 bg-neutral-50/70 dark:bg-[#0a0a0a] overflow-hidden">
+              <span className="absolute top-2.5 left-3 text-[10px] font-medium text-emerald-700 dark:text-emerald-400">
+                Optimal value
+              </span>
+              <span className="absolute top-2.5 right-3 text-[10px] font-medium text-neutral-500 dark:text-neutral-400">
+                Frontier peak
+              </span>
+              <span className="absolute bottom-2.5 left-3 text-[10px] font-medium text-neutral-500 dark:text-neutral-400">
+                Budget / lightweight
+              </span>
+
+              <div className="relative w-full h-full">
+                {LEADERBOARD_MODELS.filter((m) => m.intelligenceIndex !== null && m.costPerTask !== null).map((m) => {
+                  const xPercent = Math.min(94, Math.max(6, ((m.costPerTask || 0) / 28) * 88 + 6));
+                  const yPercent = Math.min(90, Math.max(10, 100 - ((m.intelligenceIndex || 0) / 68) * 80));
+                  const dotColor = getCreatorColor(m.creator);
+
+                  return (
+                    <button
+                      key={m.id}
+                      type="button"
+                      onClick={() => setSelectedModel(m)}
+                      style={{ left: `${xPercent}%`, top: `${yPercent}%`, backgroundColor: dotColor }}
+                      className="absolute -translate-x-1/2 -translate-y-1/2 w-3 h-3 rounded-full hover:scale-150 transition-transform cursor-pointer border border-white dark:border-neutral-950 group"
+                      title={`${m.name}: ${m.intelligenceIndex} pts, $${m.costPerTask?.toFixed(2)}`}
+                    >
+                      <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 hidden group-hover:block px-2 py-1 rounded-md text-[10px] font-medium bg-neutral-950 text-white dark:bg-white dark:text-neutral-950 whitespace-nowrap z-30 pointer-events-none shadow-lg">
+                        {m.name}: {m.intelligenceIndex} pts · ${m.costPerTask?.toFixed(2)}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Filters & Search Toolbar */}
+        <div className="flex flex-col gap-3">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+            <div className="relative w-full sm:w-80">
+              <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400 pointer-events-none" />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Filter models, labs..."
+                className="w-full pl-9 pr-8 py-2 rounded-md text-xs border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#121212] text-neutral-950 dark:text-white placeholder:text-neutral-400 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15 transition-colors"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery("")}
+                  aria-label="Clear filter"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-neutral-950 dark:hover:text-white cursor-pointer"
+                >
+                  <X size={13} />
+                </button>
+              )}
+            </div>
+
             <button
+              type="button"
               onClick={() => setExpandColumns(!expandColumns)}
-              className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium border border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#191919] hover:bg-neutral-50 dark:hover:bg-white/[0.06] text-neutral-800 dark:text-neutral-200 transition-colors shadow-2xs cursor-pointer whitespace-nowrap"
+              className="self-start sm:self-auto inline-flex items-center gap-1.5 px-3 py-2 rounded-md text-xs font-medium border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#121212] hover:bg-neutral-50 dark:hover:bg-white/[0.06] text-neutral-800 dark:text-neutral-200 transition-colors cursor-pointer whitespace-nowrap"
             >
               <span>{expandColumns ? "Collapse columns" : "Expand columns"}</span>
               {expandColumns ? <ArrowLeft size={13} /> : <ArrowRight size={13} />}
             </button>
           </div>
-        </div>
 
-        {/* Filter Pills Toolbar */}
-        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar flex-wrap pt-0.5">
-          {/* Weights Filter */}
-          <div className="relative">
-            <select
-              value={weightsFilter}
-              onChange={(e) => setWeightsFilter(e.target.value)}
-              className="appearance-none pl-3 pr-7 py-1.5 rounded-xl text-xs font-medium border border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#191919] text-neutral-800 dark:text-neutral-200 focus:outline-none focus:border-indigo-500 cursor-pointer hover:border-neutral-300 dark:hover:border-white/20 shadow-2xs"
-            >
-              <option value="All">Weights: All</option>
-              <option value="Open">Weights: Open</option>
-              <option value="Proprietary">Weights: Proprietary</option>
-            </select>
-            <ChevronDown size={12} className="absolute right-2 top-2.5 text-neutral-500 pointer-events-none" />
-          </div>
+          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar flex-wrap">
+            <div className="relative">
+              <select value={weightsFilter} onChange={(e) => setWeightsFilter(e.target.value)} className={selectClass}>
+                <option value="All">Weights: All</option>
+                <option value="Open">Weights: Open</option>
+                <option value="Proprietary">Weights: Proprietary</option>
+              </select>
+              <ChevronDown size={12} className="absolute right-2 top-1/2 -translate-y-1/2 text-neutral-500 pointer-events-none" />
+            </div>
 
-          {/* Size Filter */}
-          <div className="relative">
-            <select
-              value={sizeFilter}
-              onChange={(e) => setSizeFilter(e.target.value)}
-              className="appearance-none pl-3 pr-7 py-1.5 rounded-xl text-xs font-medium border border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#191919] text-neutral-800 dark:text-neutral-200 focus:outline-none focus:border-indigo-500 cursor-pointer hover:border-neutral-300 dark:hover:border-white/20 shadow-2xs"
-            >
-              <option value="All">Size: All</option>
-              <option value="Large">Size: Large</option>
-              <option value="Medium">Size: Medium</option>
-              <option value="Small">Size: Small</option>
-            </select>
-            <ChevronDown size={12} className="absolute right-2 top-2.5 text-neutral-500 pointer-events-none" />
-          </div>
+            <div className="relative">
+              <select value={sizeFilter} onChange={(e) => setSizeFilter(e.target.value)} className={selectClass}>
+                <option value="All">Size: All</option>
+                <option value="Large">Size: Large</option>
+                <option value="Medium">Size: Medium</option>
+                <option value="Small">Size: Small</option>
+              </select>
+              <ChevronDown size={12} className="absolute right-2 top-1/2 -translate-y-1/2 text-neutral-500 pointer-events-none" />
+            </div>
 
-          {/* Price Filter */}
-          <div className="relative">
-            <select
-              value={priceFilter}
-              onChange={(e) => setPriceFilter(e.target.value)}
-              className="appearance-none pl-3 pr-7 py-1.5 rounded-xl text-xs font-medium border border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#191919] text-neutral-800 dark:text-neutral-200 focus:outline-none focus:border-indigo-500 cursor-pointer hover:border-neutral-300 dark:hover:border-white/20 shadow-2xs"
-            >
-              <option value="All">Price: All</option>
-              <option value="< $2">Price: &lt; $2</option>
-              <option value="$2 - $10">Price: $2 - $10</option>
-              <option value="> $10">Price: &gt; $10</option>
-            </select>
-            <ChevronDown size={12} className="absolute right-2 top-2.5 text-neutral-500 pointer-events-none" />
-          </div>
+            <div className="relative">
+              <select value={priceFilter} onChange={(e) => setPriceFilter(e.target.value)} className={selectClass}>
+                <option value="All">Price: All</option>
+                <option value="< $2">Price: &lt; $2</option>
+                <option value="$2 - $10">Price: $2 - $10</option>
+                <option value="> $10">Price: &gt; $10</option>
+              </select>
+              <ChevronDown size={12} className="absolute right-2 top-1/2 -translate-y-1/2 text-neutral-500 pointer-events-none" />
+            </div>
 
-          {/* Reasoning Filter */}
-          <div className="relative">
-            <select
-              value={reasoningFilter}
-              onChange={(e) => setReasoningFilter(e.target.value)}
-              className="appearance-none pl-3 pr-7 py-1.5 rounded-xl text-xs font-medium border border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#191919] text-neutral-800 dark:text-neutral-200 focus:outline-none focus:border-indigo-500 cursor-pointer hover:border-neutral-300 dark:hover:border-white/20 shadow-2xs"
-            >
-              <option value="All">Reasoning: All</option>
-              <option value="Reasoning">Reasoning: Reasoning</option>
-              <option value="Non-reasoning">Reasoning: Non-reasoning</option>
-            </select>
-            <ChevronDown size={12} className="absolute right-2 top-2.5 text-neutral-500 pointer-events-none" />
-          </div>
+            <div className="relative">
+              <select value={reasoningFilter} onChange={(e) => setReasoningFilter(e.target.value)} className={selectClass}>
+                <option value="All">Reasoning: All</option>
+                <option value="Reasoning">Reasoning: Reasoning</option>
+                <option value="Non-reasoning">Reasoning: Non-reasoning</option>
+              </select>
+              <ChevronDown size={12} className="absolute right-2 top-1/2 -translate-y-1/2 text-neutral-500 pointer-events-none" />
+            </div>
 
-          {/* Status Filter */}
-          <div className="relative">
-            <select
-              value={statusFilter}
-              onChange={(e) => setStatusFilter(e.target.value)}
-              className="appearance-none pl-3 pr-7 py-1.5 rounded-xl text-xs font-medium border border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#191919] text-neutral-800 dark:text-neutral-200 focus:outline-none focus:border-indigo-500 cursor-pointer hover:border-neutral-300 dark:hover:border-white/20 shadow-2xs"
-            >
-              <option value="Current">Status: Current</option>
-              <option value="Deprecated">Status: Deprecated</option>
-              <option value="All">Status: All</option>
-            </select>
-            <ChevronDown size={12} className="absolute right-2 top-2.5 text-neutral-500 pointer-events-none" />
-          </div>
+            <div className="relative">
+              <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className={selectClass}>
+                <option value="Current">Status: Current</option>
+                <option value="Deprecated">Status: Deprecated</option>
+                <option value="All">Status: All</option>
+              </select>
+              <ChevronDown size={12} className="absolute right-2 top-1/2 -translate-y-1/2 text-neutral-500 pointer-events-none" />
+            </div>
 
-          {/* Reset Filters button */}
-          {hasActiveFilters && (
-            <button
-              onClick={resetFilters}
-              className="flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium text-neutral-500 hover:text-neutral-900 dark:hover:text-white cursor-pointer transition-colors"
-              title="Reset all filters"
-            >
-              <RotateCcw size={11} />
-              <span>Reset</span>
-            </button>
-          )}
+            {hasActiveFilters && (
+              <button
+                type="button"
+                onClick={resetFilters}
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium text-neutral-500 hover:text-neutral-950 dark:hover:text-white cursor-pointer transition-colors"
+              >
+                <RotateCcw size={11} />
+                <span>Reset</span>
+              </button>
+            )}
 
-          <div className="ml-auto text-xs text-neutral-400 font-mono hidden md:flex items-center gap-3">
-            <button
-              onClick={() => {
-                if (expandedReleases.size > 0) {
-                  setExpandedReleases(new Set());
-                } else {
-                  setExpandedReleases(new Set(groupedReleases.filter(g => g.variants.length > 1).map(g => g.releaseSlug)));
-                }
-              }}
-              className="text-[11px] text-neutral-500 hover:text-neutral-900 dark:hover:text-white underline cursor-pointer transition-colors"
-            >
-              {expandedReleases.size > 0 ? "Collapse all" : "Expand all"}
-            </button>
-            <span>•</span>
-            <span>{groupedReleases.length} releases ({filteredModels.length} variants)</span>
+            <div className="ml-auto text-xs text-neutral-500 dark:text-neutral-400 font-mono hidden md:flex items-center gap-3 tabular-nums">
+              <button
+                type="button"
+                onClick={() => {
+                  if (expandedReleases.size > 0) {
+                    setExpandedReleases(new Set());
+                  } else {
+                    setExpandedReleases(
+                      new Set(groupedReleases.filter((g) => g.variants.length > 1).map((g) => g.releaseSlug))
+                    );
+                  }
+                }}
+                className="text-[11px] font-sans text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white underline underline-offset-2 cursor-pointer transition-colors"
+              >
+                {expandedReleases.size > 0 ? "Collapse all" : "Expand all"}
+              </button>
+              <span aria-hidden="true">·</span>
+              <span>{groupedReleases.length} releases ({filteredModels.length} variants)</span>
+            </div>
           </div>
         </div>
-      </div>
 
-      {/* ── 3. High-Fidelity 2-Tier Leaderboard Table ── */}
-      <div className={`rounded-2xl border overflow-hidden ${
-        isAmoled ? "border-white/[0.08] bg-[#121212]" : "border-neutral-200/80 bg-white shadow-2xs"
-      }`}>
-        <div className="overflow-x-auto no-scrollbar">
-          <table className="w-full text-left border-collapse text-xs">
-            <thead>
-              {/* ── Header Tier 1: Category Groups ── */}
-              <tr className={`border-b text-neutral-700 dark:text-neutral-300 ${
-                isAmoled ? "bg-[#191919] border-white/[0.08]" : "bg-neutral-50/90 border-neutral-200/80"
-              }`}>
-                {/* Model Column Header */}
-                <th
-                  rowSpan={2}
-                  onClick={() => handleSort("name")}
-                  className="py-2.5 px-4 font-semibold text-xs border-r border-neutral-200/60 dark:border-white/[0.06] cursor-pointer hover:text-neutral-900 dark:hover:text-white select-none whitespace-nowrap min-w-[280px]"
-                >
-                  <div className="flex items-center justify-between">
-                    <span>Model</span>
-                    {renderSortIndicator("name")}
-                  </div>
-                </th>
-
-                {/* Intelligence Category */}
-                <th
-                  colSpan={expandColumns ? 5 : 1}
-                  className="py-2 px-3 font-semibold text-xs text-center border-r border-neutral-200/60 dark:border-white/[0.06]"
-                >
-                  <div className="flex items-center justify-center gap-1 text-neutral-700 dark:text-neutral-300">
-                    <span>Intelligence</span>
-                    <span className="text-[10px] opacity-40">|&rarr;</span>
-                  </div>
-                </th>
-
-                {/* Price Category */}
-                <th
-                  colSpan={expandColumns ? 3 : 1}
-                  className="py-2 px-3 font-semibold text-xs text-center border-r border-neutral-200/60 dark:border-white/[0.06]"
-                >
-                  <div className="flex items-center justify-center gap-1 text-neutral-700 dark:text-neutral-300">
-                    <span>Price</span>
-                    <span className="text-[10px] opacity-40">|&rarr;</span>
-                  </div>
-                </th>
-
-                {/* Speed Category */}
-                <th
-                  colSpan={expandColumns ? 2 : 1}
-                  className="py-2 px-3 font-semibold text-xs text-center border-r border-neutral-200/60 dark:border-white/[0.06]"
-                >
-                  <div className="flex items-center justify-center gap-1 text-neutral-700 dark:text-neutral-300">
-                    <span>Speed</span>
-                    <span className="text-[10px] opacity-40">|&rarr;</span>
-                  </div>
-                </th>
-
-                {/* Latency Category */}
-                <th
-                  className="py-2 px-3 font-semibold text-xs text-center border-r border-neutral-200/60 dark:border-white/[0.06]"
-                >
-                  <div className="flex items-center justify-center gap-1 text-neutral-700 dark:text-neutral-300">
-                    <span>Latency</span>
-                    <span className="text-[10px] opacity-40">|&rarr;</span>
-                  </div>
-                </th>
-
-                {/* Features Category */}
-                <th
-                  className="py-2 px-3 font-semibold text-xs text-center border-r border-neutral-200/60 dark:border-white/[0.06]"
-                >
-                  <div className="flex items-center justify-center gap-1 text-neutral-700 dark:text-neutral-300">
-                    <span>Features</span>
-                    <span className="text-[10px] opacity-40">|&rarr;</span>
-                  </div>
-                </th>
-
-                {/* Further Analysis */}
-                <th
-                  rowSpan={2}
-                  className="py-2.5 px-4 font-semibold text-xs text-center select-none whitespace-nowrap min-w-[160px]"
-                >
-                  Further Analysis
-                </th>
-              </tr>
-
-              {/* ── Header Tier 2: Specific Metric Subheaders ── */}
-              <tr className={`border-b text-[11px] text-neutral-600 dark:text-neutral-400 ${
-                isAmoled ? "bg-white/[0.02] border-white/10" : "bg-neutral-50/50 border-neutral-200"
-              }`}>
-                {/* Intelligence Metrics */}
-                <th
-                  onClick={() => handleSort("intelligenceIndex")}
-                  className="py-2 px-3 font-medium cursor-pointer hover:text-neutral-900 dark:hover:text-white border-r border-neutral-200/60 dark:border-white/[0.06] text-center select-none whitespace-nowrap"
-                >
-                  Artificial Analysis Intelligence Index {renderSortIndicator("intelligenceIndex")}
-                </th>
-
-                {expandColumns && (
-                  <>
-                    <th
-                      onClick={() => handleSort("briefcaseElo")}
-                      className="py-2 px-3 font-medium cursor-pointer hover:text-neutral-900 dark:hover:text-white border-r border-neutral-200/60 dark:border-white/[0.06] text-center select-none whitespace-nowrap"
-                    >
-                      Briefcase Elo {renderSortIndicator("briefcaseElo")}
-                    </th>
-                    <th
-                      onClick={() => handleSort("accuracy")}
-                      className="py-2 px-3 font-medium cursor-pointer hover:text-neutral-900 dark:hover:text-white border-r border-neutral-200/60 dark:border-white/[0.06] text-center select-none whitespace-nowrap"
-                    >
-                      Accuracy {renderSortIndicator("accuracy")}
-                    </th>
-                    <th
-                      onClick={() => handleSort("nonHallucination")}
-                      className="py-2 px-3 font-medium cursor-pointer hover:text-neutral-900 dark:hover:text-white border-r border-neutral-200/60 dark:border-white/[0.06] text-center select-none whitespace-nowrap"
-                    >
-                      Non-Halluc. {renderSortIndicator("nonHallucination")}
-                    </th>
-                    <th
-                      onClick={() => handleSort("frontierCode")}
-                      className="py-2 px-3 font-medium cursor-pointer hover:text-neutral-900 dark:hover:text-white border-r border-neutral-200/60 dark:border-white/[0.06] text-center select-none whitespace-nowrap"
-                    >
-                      FrontierCode {renderSortIndicator("frontierCode")}
-                    </th>
-                  </>
-                )}
-
-                {/* Price Metrics */}
-                <th
-                  onClick={() => handleSort("costPerTask")}
-                  className="py-2 px-3 font-medium cursor-pointer hover:text-neutral-900 dark:hover:text-white border-r border-neutral-200/60 dark:border-white/[0.06] text-center select-none whitespace-nowrap"
-                >
-                  Cost per Task USD {renderSortIndicator("costPerTask")}
-                </th>
-
-                {expandColumns && (
-                  <>
-                    <th
-                      onClick={() => handleSort("inputPrice")}
-                      className="py-2 px-3 font-medium cursor-pointer hover:text-neutral-900 dark:hover:text-white border-r border-neutral-200/60 dark:border-white/[0.06] text-center select-none whitespace-nowrap"
-                    >
-                      Input $/1M {renderSortIndicator("inputPrice")}
-                    </th>
-                    <th
-                      onClick={() => handleSort("outputPrice")}
-                      className="py-2 px-3 font-medium cursor-pointer hover:text-neutral-900 dark:hover:text-white border-r border-neutral-200/60 dark:border-white/[0.06] text-center select-none whitespace-nowrap"
-                    >
-                      Output $/1M {renderSortIndicator("outputPrice")}
-                    </th>
-                  </>
-                )}
-
-                {/* Speed Metrics */}
-                <th
-                  onClick={() => handleSort("timePerTaskMinutes")}
-                  className="py-2 px-3 font-medium cursor-pointer hover:text-neutral-900 dark:hover:text-white border-r border-neutral-200/60 dark:border-white/[0.06] text-center select-none whitespace-nowrap"
-                >
-                  Time per Task Minutes {renderSortIndicator("timePerTaskMinutes")}
-                </th>
-
-                {expandColumns && (
+        {/* 2-Tier Leaderboard Table */}
+        <div className="rounded-lg border border-neutral-200 dark:border-white/10 overflow-hidden bg-white dark:bg-[#121212]">
+          <div className="overflow-x-auto no-scrollbar">
+            <table className="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr className="border-b border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-[#191919] text-neutral-700 dark:text-neutral-300">
                   <th
-                    onClick={() => handleSort("speedMedian")}
-                    className="py-2 px-3 font-medium cursor-pointer hover:text-neutral-900 dark:hover:text-white border-r border-neutral-200/60 dark:border-white/[0.06] text-center select-none whitespace-nowrap"
+                    rowSpan={2}
+                    onClick={() => handleSort("name")}
+                    className="py-2.5 px-4 font-semibold text-xs border-r border-neutral-200 dark:border-white/[0.08] cursor-pointer hover:text-neutral-950 dark:hover:text-white select-none whitespace-nowrap min-w-[270px]"
                   >
-                    Speed (tok/s) {renderSortIndicator("speedMedian")}
+                    <div className="flex items-center justify-between">
+                      <span>Model</span>
+                      {renderSortIndicator("name")}
+                    </div>
                   </th>
-                )}
 
-                {/* Latency Metric */}
-                <th
-                  onClick={() => handleSort("timeToFirstAnswerToken")}
-                  className="py-2 px-3 font-medium cursor-pointer hover:text-neutral-900 dark:hover:text-white border-r border-neutral-200/60 dark:border-white/[0.06] text-center select-none whitespace-nowrap"
-                >
-                  First Answer Token (s) {renderSortIndicator("timeToFirstAnswerToken")}
-                </th>
+                  <th
+                    colSpan={expandColumns ? 5 : 1}
+                    className="py-2 px-3 font-semibold text-xs text-center border-r border-neutral-200 dark:border-white/[0.08]"
+                  >
+                    Intelligence
+                  </th>
 
-                {/* Features Metric */}
-                <th
-                  onClick={() => handleSort("contextTokens")}
-                  className="py-2 px-3 font-medium cursor-pointer hover:text-neutral-900 dark:hover:text-white border-r border-neutral-200/60 dark:border-white/[0.06] text-center select-none whitespace-nowrap"
-                >
-                  Context Window {renderSortIndicator("contextTokens")}
-                </th>
-              </tr>
-            </thead>
+                  <th
+                    colSpan={expandColumns ? 3 : 1}
+                    className="py-2 px-3 font-semibold text-xs text-center border-r border-neutral-200 dark:border-white/[0.08]"
+                  >
+                    Price
+                  </th>
 
-            <tbody className="divide-y divide-neutral-100 dark:divide-white/[0.05]">
-              {groupedReleases.map((group) => {
-                const isExpanded = expandedReleases.has(group.releaseSlug);
-                const hasMultiple = group.variants.length > 1;
+                  <th
+                    colSpan={expandColumns ? 2 : 1}
+                    className="py-2 px-3 font-semibold text-xs text-center border-r border-neutral-200 dark:border-white/[0.08]"
+                  >
+                    Speed
+                  </th>
 
-                if (isExpanded && hasMultiple) {
-                  // ── EXPANDED RELEASE GROUP ──
-                  const totalMetricCols = 4 + (expandColumns ? 7 : 0);
+                  <th className="py-2 px-3 font-semibold text-xs text-center border-r border-neutral-200 dark:border-white/[0.08]">
+                    Latency
+                  </th>
 
-                  return (
-                    <React.Fragment key={group.releaseSlug}>
-                      {/* Family Header Row */}
-                      <tr
-                        onClick={() => toggleExpand(group.releaseSlug)}
-                        className={`group cursor-pointer transition-colors ${
-                          isAmoled ? "bg-white/[0.015] hover:bg-white/[0.03]" : "bg-neutral-50/40 hover:bg-neutral-50/80"
-                        }`}
+                  <th className="py-2 px-3 font-semibold text-xs text-center border-r border-neutral-200 dark:border-white/[0.08]">
+                    Features
+                  </th>
+
+                  <th rowSpan={2} className="py-2.5 px-4 font-semibold text-xs text-center select-none whitespace-nowrap min-w-[150px]">
+                    Links
+                  </th>
+                </tr>
+
+                <tr className="border-b border-neutral-200 dark:border-white/10 text-[11px] text-neutral-500 dark:text-neutral-400 bg-neutral-50/50 dark:bg-[#151515]">
+                  <th
+                    onClick={() => handleSort("intelligenceIndex")}
+                    className="py-2 px-3 font-medium cursor-pointer hover:text-neutral-950 dark:hover:text-white border-r border-neutral-200 dark:border-white/[0.08] text-center select-none whitespace-nowrap"
+                  >
+                    Intelligence Index {renderSortIndicator("intelligenceIndex")}
+                  </th>
+
+                  {expandColumns && (
+                    <>
+                      <th
+                        onClick={() => handleSort("briefcaseElo")}
+                        className="py-2 px-3 font-medium cursor-pointer hover:text-neutral-950 dark:hover:text-white border-r border-neutral-200 dark:border-white/[0.08] text-center select-none whitespace-nowrap"
                       >
-                        <td className="py-2.5 px-3 border-r border-neutral-100 dark:border-white/[0.04]">
-                          <div className="flex items-center gap-2">
-                            {/* Color Accent Bar */}
-                            <span
-                              style={{ backgroundColor: group.creatorColor }}
-                              className="w-1 h-4 rounded-full shrink-0"
-                            />
-                            {/* Creator Logo */}
-                            <LabLogo creator={group.creator} size={15} />
-                            {/* Model Family Name */}
-                            <span className="font-bold text-neutral-900 dark:text-white text-xs">
-                              {group.releaseName}
-                            </span>
-                            {/* Collapse Icon */}
-                            <ChevronUp size={13} className="text-neutral-400 group-hover:text-neutral-700 dark:group-hover:text-neutral-200 ml-0.5" />
-                          </div>
-                        </td>
+                        Briefcase Elo {renderSortIndicator("briefcaseElo")}
+                      </th>
+                      <th
+                        onClick={() => handleSort("accuracy")}
+                        className="py-2 px-3 font-medium cursor-pointer hover:text-neutral-950 dark:hover:text-white border-r border-neutral-200 dark:border-white/[0.08] text-center select-none whitespace-nowrap"
+                      >
+                        Accuracy {renderSortIndicator("accuracy")}
+                      </th>
+                      <th
+                        onClick={() => handleSort("nonHallucination")}
+                        className="py-2 px-3 font-medium cursor-pointer hover:text-neutral-950 dark:hover:text-white border-r border-neutral-200 dark:border-white/[0.08] text-center select-none whitespace-nowrap"
+                      >
+                        Non-Halluc. {renderSortIndicator("nonHallucination")}
+                      </th>
+                      <th
+                        onClick={() => handleSort("frontierCode")}
+                        className="py-2 px-3 font-medium cursor-pointer hover:text-neutral-950 dark:hover:text-white border-r border-neutral-200 dark:border-white/[0.08] text-center select-none whitespace-nowrap"
+                      >
+                        FrontierCode {renderSortIndicator("frontierCode")}
+                      </th>
+                    </>
+                  )}
 
-                        {/* Blank cells for header line metrics */}
-                        {Array.from({ length: totalMetricCols }).map((_, idx) => (
-                          <td key={idx} className="border-r border-neutral-100 dark:border-white/[0.04]" />
-                        ))}
+                  <th
+                    onClick={() => handleSort("costPerTask")}
+                    className="py-2 px-3 font-medium cursor-pointer hover:text-neutral-950 dark:hover:text-white border-r border-neutral-200 dark:border-white/[0.08] text-center select-none whitespace-nowrap"
+                  >
+                    Cost / Task {renderSortIndicator("costPerTask")}
+                  </th>
 
-                        {/* Features (Context Window) */}
-                        <td
-                          rowSpan={group.variants.length + 1}
-                          className="py-3 px-3 text-center align-middle font-mono font-medium text-neutral-700 dark:text-neutral-300 border-r border-neutral-100 dark:border-white/[0.04]"
-                        >
-                          {group.contextWindow}
-                        </td>
+                  {expandColumns && (
+                    <>
+                      <th
+                        onClick={() => handleSort("inputPrice")}
+                        className="py-2 px-3 font-medium cursor-pointer hover:text-neutral-950 dark:hover:text-white border-r border-neutral-200 dark:border-white/[0.08] text-center select-none whitespace-nowrap"
+                      >
+                        Input $/1M {renderSortIndicator("inputPrice")}
+                      </th>
+                      <th
+                        onClick={() => handleSort("outputPrice")}
+                        className="py-2 px-3 font-medium cursor-pointer hover:text-neutral-950 dark:hover:text-white border-r border-neutral-200 dark:border-white/[0.08] text-center select-none whitespace-nowrap"
+                      >
+                        Output $/1M {renderSortIndicator("outputPrice")}
+                      </th>
+                    </>
+                  )}
 
-                        {/* Further Analysis */}
-                        <td
-                          rowSpan={group.variants.length + 1}
-                          className="py-3 px-4 text-center align-middle"
-                        >
-                          <div className="flex items-center justify-center gap-3 text-xs">
-                            <a
-                              href={group.modelUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              onClick={(e) => e.stopPropagation()}
-                              className="inline-flex items-center gap-0.5 font-medium text-neutral-800 dark:text-neutral-200 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
-                            >
-                              <span>Model</span>
-                              <ExternalLink size={10} className="inline opacity-60" />
-                            </a>
-                            <a
-                              href={group.providersUrl || `${group.modelUrl}/providers`}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              onClick={(e) => e.stopPropagation()}
-                              className="inline-flex items-center gap-0.5 font-medium text-neutral-800 dark:text-neutral-200 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
-                            >
-                              <span>Providers</span>
-                              <ExternalLink size={10} className="inline opacity-60" />
-                            </a>
-                          </div>
-                        </td>
-                      </tr>
+                  <th
+                    onClick={() => handleSort("timePerTaskMinutes")}
+                    className="py-2 px-3 font-medium cursor-pointer hover:text-neutral-950 dark:hover:text-white border-r border-neutral-200 dark:border-white/[0.08] text-center select-none whitespace-nowrap"
+                  >
+                    Time / Task (m) {renderSortIndicator("timePerTaskMinutes")}
+                  </th>
 
-                      {/* Variant Sub-rows */}
-                      {group.variants.map((v) => (
+                  {expandColumns && (
+                    <th
+                      onClick={() => handleSort("speedMedian")}
+                      className="py-2 px-3 font-medium cursor-pointer hover:text-neutral-950 dark:hover:text-white border-r border-neutral-200 dark:border-white/[0.08] text-center select-none whitespace-nowrap"
+                    >
+                      Speed (tok/s) {renderSortIndicator("speedMedian")}
+                    </th>
+                  )}
+
+                  <th
+                    onClick={() => handleSort("timeToFirstAnswerToken")}
+                    className="py-2 px-3 font-medium cursor-pointer hover:text-neutral-950 dark:hover:text-white border-r border-neutral-200 dark:border-white/[0.08] text-center select-none whitespace-nowrap"
+                  >
+                    First token (s) {renderSortIndicator("timeToFirstAnswerToken")}
+                  </th>
+
+                  <th
+                    onClick={() => handleSort("contextTokens")}
+                    className="py-2 px-3 font-medium cursor-pointer hover:text-neutral-950 dark:hover:text-white border-r border-neutral-200 dark:border-white/[0.08] text-center select-none whitespace-nowrap"
+                  >
+                    Context {renderSortIndicator("contextTokens")}
+                  </th>
+                </tr>
+              </thead>
+
+              <tbody className="divide-y divide-neutral-100 dark:divide-white/[0.06]">
+                {groupedReleases.map((group) => {
+                  const isExpanded = expandedReleases.has(group.releaseSlug);
+                  const hasMultiple = group.variants.length > 1;
+
+                  if (isExpanded && hasMultiple) {
+                    const totalMetricCols = 4 + (expandColumns ? 7 : 0);
+
+                    return (
+                      <React.Fragment key={group.releaseSlug}>
                         <tr
-                          key={v.id}
-                          onClick={() => setSelectedModel(v)}
-                          className={`cursor-pointer transition-colors ${
-                            selectedModel?.id === v.id
-                              ? "bg-indigo-50/80 dark:bg-indigo-500/15"
-                              : isAmoled
-                              ? "hover:bg-white/[0.03]"
-                              : "hover:bg-neutral-50/70"
-                          }`}
+                          onClick={() => toggleExpand(group.releaseSlug)}
+                          className="group cursor-pointer transition-colors bg-neutral-50/70 dark:bg-white/[0.025] hover:bg-neutral-100/70 dark:hover:bg-white/[0.04]"
                         >
-                          {/* Indented Variant Suffix */}
-                          <td className="py-2 pl-9 pr-3 border-r border-neutral-100 dark:border-white/[0.04]">
-                            <span className="text-neutral-500 dark:text-neutral-400 text-xs">
-                              {v.suffix || v.name}
-                            </span>
+                          <td className="py-2.5 px-3 border-r border-neutral-100 dark:border-white/[0.06]">
+                            <div className="flex items-center gap-2">
+                              <span
+                                style={{ backgroundColor: group.creatorColor }}
+                                className="w-1 h-4 rounded-full shrink-0"
+                              />
+                              <LabLogo creator={group.creator} size={15} />
+                              <span className="font-semibold text-neutral-950 dark:text-white text-xs">
+                                {group.releaseName}
+                              </span>
+                              <ChevronUp size={13} className="text-neutral-400 group-hover:text-neutral-900 dark:group-hover:text-white ml-0.5" />
+                            </div>
                           </td>
 
-                          {/* Intelligence Index */}
-                          <td className="py-2 px-3 text-center tabular-nums font-semibold text-neutral-800 dark:text-neutral-200 border-r border-neutral-100 dark:border-white/[0.04]">
-                            {v.intelligenceIndex ?? "--"}
+                          {Array.from({ length: totalMetricCols }).map((_, idx) => (
+                            <td key={idx} className="border-r border-neutral-100 dark:border-white/[0.06]" />
+                          ))}
+
+                          <td
+                            rowSpan={group.variants.length + 1}
+                            className="py-3 px-3 text-center align-middle font-mono text-neutral-700 dark:text-neutral-300 border-r border-neutral-100 dark:border-white/[0.06]"
+                          >
+                            {group.contextWindow}
                           </td>
 
-                          {expandColumns && (
-                            <>
-                              <td className="py-2 px-3 text-center tabular-nums font-mono text-neutral-600 dark:text-neutral-400 border-r border-neutral-100 dark:border-white/[0.04]">
-                                {v.briefcaseElo ?? "--"}
-                              </td>
-                              <td className="py-2 px-3 text-center tabular-nums font-mono text-neutral-600 dark:text-neutral-400 border-r border-neutral-100 dark:border-white/[0.04]">
-                                {v.accuracy != null ? `${v.accuracy}%` : "--"}
-                              </td>
-                              <td className="py-2 px-3 text-center tabular-nums font-mono text-neutral-600 dark:text-neutral-400 border-r border-neutral-100 dark:border-white/[0.04]">
-                                {v.nonHallucination != null ? `${v.nonHallucination}%` : "--"}
-                              </td>
-                              <td className="py-2 px-3 text-center tabular-nums font-mono text-neutral-600 dark:text-neutral-400 border-r border-neutral-100 dark:border-white/[0.04]">
-                                {v.frontierCode != null ? `${v.frontierCode}%` : "--"}
-                              </td>
-                            </>
-                          )}
-
-                          {/* Cost per Task */}
-                          <td className="py-2 px-3 text-center tabular-nums font-mono text-neutral-800 dark:text-neutral-200 border-r border-neutral-100 dark:border-white/[0.04]">
-                            {formatCost(v.costPerTask)}
-                          </td>
-
-                          {expandColumns && (
-                            <>
-                              <td className="py-2 px-3 text-center tabular-nums font-mono text-neutral-600 dark:text-neutral-400 border-r border-neutral-100 dark:border-white/[0.04]">
-                                {formatCost(v.inputPrice)}
-                              </td>
-                              <td className="py-2 px-3 text-center tabular-nums font-mono text-neutral-600 dark:text-neutral-400 border-r border-neutral-100 dark:border-white/[0.04]">
-                                {formatCost(v.outputPrice)}
-                              </td>
-                            </>
-                          )}
-
-                          {/* Time per Task Minutes */}
-                          <td className="py-2 px-3 text-center tabular-nums font-mono text-neutral-700 dark:text-neutral-300 border-r border-neutral-100 dark:border-white/[0.04]">
-                            {formatTime(v.timePerTaskMinutes)}
-                          </td>
-
-                          {expandColumns && (
-                            <td className="py-2 px-3 text-center tabular-nums font-mono text-neutral-600 dark:text-neutral-400 border-r border-neutral-100 dark:border-white/[0.04]">
-                              {v.speedMedian != null ? `${v.speedMedian}` : "--"}
-                            </td>
-                          )}
-
-                          {/* First Answer Token */}
-                          <td className="py-2 px-3 text-center tabular-nums font-mono text-neutral-700 dark:text-neutral-300 border-r border-neutral-100 dark:border-white/[0.04]">
-                            {formatLatency(v.timeToFirstAnswerToken ?? v.latencyFirstChunk)}
+                          <td rowSpan={group.variants.length + 1} className="py-3 px-4 text-center align-middle">
+                            <div className="flex items-center justify-center gap-3 text-xs">
+                              <a
+                                href={group.modelUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                onClick={(e) => e.stopPropagation()}
+                                className="inline-flex items-center gap-0.5 font-medium text-neutral-800 dark:text-neutral-200 hover:underline underline-offset-2"
+                              >
+                                <span>Model</span>
+                                <ExternalLink size={10} className="opacity-60" />
+                              </a>
+                              <a
+                                href={group.providersUrl || `${group.modelUrl}/providers`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                onClick={(e) => e.stopPropagation()}
+                                className="inline-flex items-center gap-0.5 font-medium text-neutral-800 dark:text-neutral-200 hover:underline underline-offset-2"
+                              >
+                                <span>Providers</span>
+                                <ExternalLink size={10} className="opacity-60" />
+                              </a>
+                            </div>
                           </td>
                         </tr>
-                      ))}
-                    </React.Fragment>
-                  );
-                }
 
-                // ── COLLAPSED OR SINGLE VARIANT ROW ──
-                const top = group.bestVariant;
-
-                return (
-                  <tr
-                    key={group.releaseSlug}
-                    onClick={() => {
-                      if (hasMultiple) {
-                        toggleExpand(group.releaseSlug);
-                      } else {
-                        setSelectedModel(top);
-                      }
-                    }}
-                    className={`cursor-pointer transition-colors ${
-                      selectedModel?.id === top.id
-                        ? "bg-indigo-50/80 dark:bg-indigo-500/15"
-                        : isAmoled
-                        ? "hover:bg-white/[0.03]"
-                        : "hover:bg-neutral-50/70"
-                    }`}
-                  >
-                    {/* Model Cell */}
-                    <td className="py-2.5 px-3 border-r border-neutral-100 dark:border-white/[0.04]">
-                      <div className="flex items-center gap-2">
-                        {/* Color Accent Bar */}
-                        <span
-                          style={{ backgroundColor: group.creatorColor }}
-                          className="w-1 h-4 rounded-full shrink-0"
-                        />
-                        {/* Creator Logo */}
-                        <LabLogo creator={group.creator} size={15} />
-                        {/* Model Name + Suffix */}
-                        <span className="font-bold text-neutral-900 dark:text-white text-xs">
-                          {group.releaseName}
-                        </span>
-                        {hasMultiple && top.suffix && (
-                          <span className="text-neutral-500 dark:text-neutral-400 text-xs font-normal">
-                            {top.suffix}
-                          </span>
-                        )}
-                        {/* Chevron if expandable */}
-                        {hasMultiple && (
-                          <button
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              toggleExpand(group.releaseSlug);
-                            }}
-                            className="text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200"
-                            title="Expand variants"
+                        {group.variants.map((v) => (
+                          <tr
+                            key={v.id}
+                            onClick={() => setSelectedModel(v)}
+                            className={`cursor-pointer transition-colors ${
+                              selectedModel?.id === v.id
+                                ? "bg-neutral-100 dark:bg-white/[0.08]"
+                                : "hover:bg-neutral-50 dark:hover:bg-white/[0.03]"
+                            }`}
                           >
-                            <ChevronDown size={13} />
-                          </button>
-                        )}
-                      </div>
-                    </td>
+                            <td className="py-2 pl-9 pr-3 border-r border-neutral-100 dark:border-white/[0.06]">
+                              <span className="text-neutral-600 dark:text-neutral-400 text-xs">
+                                {v.suffix || v.name}
+                              </span>
+                            </td>
 
-                    {/* Intelligence Index */}
-                    <td className="py-2 px-3 text-center tabular-nums font-semibold text-neutral-800 dark:text-neutral-200 border-r border-neutral-100 dark:border-white/[0.04]">
-                      {top.intelligenceIndex ?? "--"}
-                    </td>
+                            <td className="py-2 px-3 text-center tabular-nums font-semibold text-neutral-900 dark:text-neutral-100 border-r border-neutral-100 dark:border-white/[0.06]">
+                              {v.intelligenceIndex ?? "--"}
+                            </td>
 
-                    {expandColumns && (
-                      <>
-                        <td className="py-2 px-3 text-center tabular-nums font-mono text-neutral-600 dark:text-neutral-400 border-r border-neutral-100 dark:border-white/[0.04]">
-                          {top.briefcaseElo ?? "--"}
-                        </td>
-                        <td className="py-2 px-3 text-center tabular-nums font-mono text-neutral-600 dark:text-neutral-400 border-r border-neutral-100 dark:border-white/[0.04]">
-                          {top.accuracy != null ? `${top.accuracy}%` : "--"}
-                        </td>
-                        <td className="py-2 px-3 text-center tabular-nums font-mono text-neutral-600 dark:text-neutral-400 border-r border-neutral-100 dark:border-white/[0.04]">
-                          {top.nonHallucination != null ? `${top.nonHallucination}%` : "--"}
-                        </td>
-                        <td className="py-2 px-3 text-center tabular-nums font-mono text-neutral-600 dark:text-neutral-400 border-r border-neutral-100 dark:border-white/[0.04]">
-                          {top.frontierCode != null ? `${top.frontierCode}%` : "--"}
-                        </td>
-                      </>
-                    )}
+                            {expandColumns && (
+                              <>
+                                <td className="py-2 px-3 text-center tabular-nums font-mono text-neutral-600 dark:text-neutral-400 border-r border-neutral-100 dark:border-white/[0.06]">
+                                  {v.briefcaseElo ?? "--"}
+                                </td>
+                                <td className="py-2 px-3 text-center tabular-nums font-mono text-neutral-600 dark:text-neutral-400 border-r border-neutral-100 dark:border-white/[0.06]">
+                                  {v.accuracy != null ? `${v.accuracy}%` : "--"}
+                                </td>
+                                <td className="py-2 px-3 text-center tabular-nums font-mono text-neutral-600 dark:text-neutral-400 border-r border-neutral-100 dark:border-white/[0.06]">
+                                  {v.nonHallucination != null ? `${v.nonHallucination}%` : "--"}
+                                </td>
+                                <td className="py-2 px-3 text-center tabular-nums font-mono text-neutral-600 dark:text-neutral-400 border-r border-neutral-100 dark:border-white/[0.06]">
+                                  {v.frontierCode != null ? `${v.frontierCode}%` : "--"}
+                                </td>
+                              </>
+                            )}
 
-                    {/* Cost per Task */}
-                    <td className="py-2 px-3 text-center tabular-nums font-mono text-neutral-800 dark:text-neutral-200 border-r border-neutral-100 dark:border-white/[0.04]">
-                      {formatCost(top.costPerTask)}
-                    </td>
+                            <td className="py-2 px-3 text-center tabular-nums font-mono text-neutral-800 dark:text-neutral-200 border-r border-neutral-100 dark:border-white/[0.06]">
+                              {formatCost(v.costPerTask)}
+                            </td>
 
-                    {expandColumns && (
-                      <>
-                        <td className="py-2 px-3 text-center tabular-nums font-mono text-neutral-600 dark:text-neutral-400 border-r border-neutral-100 dark:border-white/[0.04]">
-                          {formatCost(top.inputPrice)}
-                        </td>
-                        <td className="py-2 px-3 text-center tabular-nums font-mono text-neutral-600 dark:text-neutral-400 border-r border-neutral-100 dark:border-white/[0.04]">
-                          {formatCost(top.outputPrice)}
-                        </td>
-                      </>
-                    )}
+                            {expandColumns && (
+                              <>
+                                <td className="py-2 px-3 text-center tabular-nums font-mono text-neutral-600 dark:text-neutral-400 border-r border-neutral-100 dark:border-white/[0.06]">
+                                  {formatCost(v.inputPrice)}
+                                </td>
+                                <td className="py-2 px-3 text-center tabular-nums font-mono text-neutral-600 dark:text-neutral-400 border-r border-neutral-100 dark:border-white/[0.06]">
+                                  {formatCost(v.outputPrice)}
+                                </td>
+                              </>
+                            )}
 
-                    {/* Time per Task Minutes */}
-                    <td className="py-2 px-3 text-center tabular-nums font-mono text-neutral-700 dark:text-neutral-300 border-r border-neutral-100 dark:border-white/[0.04]">
-                      {formatTime(top.timePerTaskMinutes)}
-                    </td>
+                            <td className="py-2 px-3 text-center tabular-nums font-mono text-neutral-700 dark:text-neutral-300 border-r border-neutral-100 dark:border-white/[0.06]">
+                              {formatTime(v.timePerTaskMinutes)}
+                            </td>
 
-                    {expandColumns && (
-                      <td className="py-2 px-3 text-center tabular-nums font-mono text-neutral-600 dark:text-neutral-400 border-r border-neutral-100 dark:border-white/[0.04]">
-                        {top.speedMedian != null ? `${top.speedMedian}` : "--"}
+                            {expandColumns && (
+                              <td className="py-2 px-3 text-center tabular-nums font-mono text-neutral-600 dark:text-neutral-400 border-r border-neutral-100 dark:border-white/[0.06]">
+                                {v.speedMedian != null ? `${v.speedMedian}` : "--"}
+                              </td>
+                            )}
+
+                            <td className="py-2 px-3 text-center tabular-nums font-mono text-neutral-700 dark:text-neutral-300 border-r border-neutral-100 dark:border-white/[0.06]">
+                              {formatLatency(v.timeToFirstAnswerToken ?? v.latencyFirstChunk)}
+                            </td>
+                          </tr>
+                        ))}
+                      </React.Fragment>
+                    );
+                  }
+
+                  const top = group.bestVariant;
+
+                  return (
+                    <tr
+                      key={group.releaseSlug}
+                      onClick={() => {
+                        if (hasMultiple) {
+                          toggleExpand(group.releaseSlug);
+                        } else {
+                          setSelectedModel(top);
+                        }
+                      }}
+                      className={`cursor-pointer transition-colors ${
+                        selectedModel?.id === top.id
+                          ? "bg-neutral-100 dark:bg-white/[0.08]"
+                          : "hover:bg-neutral-50 dark:hover:bg-white/[0.03]"
+                      }`}
+                    >
+                      <td className="py-2.5 px-3 border-r border-neutral-100 dark:border-white/[0.06]">
+                        <div className="flex items-center gap-2">
+                          <span
+                            style={{ backgroundColor: group.creatorColor }}
+                            className="w-1 h-4 rounded-full shrink-0"
+                          />
+                          <LabLogo creator={group.creator} size={15} />
+                          <span className="font-semibold text-neutral-950 dark:text-white text-xs">
+                            {group.releaseName}
+                          </span>
+                          {hasMultiple && top.suffix && (
+                            <span className="text-neutral-500 dark:text-neutral-400 text-xs">
+                              {top.suffix}
+                            </span>
+                          )}
+                          {hasMultiple && (
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                toggleExpand(group.releaseSlug);
+                              }}
+                              className="text-neutral-400 hover:text-neutral-900 dark:hover:text-white cursor-pointer"
+                              title="Expand variants"
+                              aria-label="Expand variants"
+                            >
+                              <ChevronDown size={13} />
+                            </button>
+                          )}
+                        </div>
                       </td>
-                    )}
 
-                    {/* First Answer Token */}
-                    <td className="py-2 px-3 text-center tabular-nums font-mono text-neutral-700 dark:text-neutral-300 border-r border-neutral-100 dark:border-white/[0.04]">
-                      {formatLatency(top.timeToFirstAnswerToken ?? top.latencyFirstChunk)}
-                    </td>
+                      <td className="py-2 px-3 text-center tabular-nums font-semibold text-neutral-900 dark:text-neutral-100 border-r border-neutral-100 dark:border-white/[0.06]">
+                        {top.intelligenceIndex ?? "--"}
+                      </td>
 
-                    {/* Context Window */}
-                    <td className="py-2 px-3 text-center tabular-nums font-mono font-medium text-neutral-700 dark:text-neutral-300 border-r border-neutral-100 dark:border-white/[0.04]">
-                      {group.contextWindow}
-                    </td>
+                      {expandColumns && (
+                        <>
+                          <td className="py-2 px-3 text-center tabular-nums font-mono text-neutral-600 dark:text-neutral-400 border-r border-neutral-100 dark:border-white/[0.06]">
+                            {top.briefcaseElo ?? "--"}
+                          </td>
+                          <td className="py-2 px-3 text-center tabular-nums font-mono text-neutral-600 dark:text-neutral-400 border-r border-neutral-100 dark:border-white/[0.06]">
+                            {top.accuracy != null ? `${top.accuracy}%` : "--"}
+                          </td>
+                          <td className="py-2 px-3 text-center tabular-nums font-mono text-neutral-600 dark:text-neutral-400 border-r border-neutral-100 dark:border-white/[0.06]">
+                            {top.nonHallucination != null ? `${top.nonHallucination}%` : "--"}
+                          </td>
+                          <td className="py-2 px-3 text-center tabular-nums font-mono text-neutral-600 dark:text-neutral-400 border-r border-neutral-100 dark:border-white/[0.06]">
+                            {top.frontierCode != null ? `${top.frontierCode}%` : "--"}
+                          </td>
+                        </>
+                      )}
 
-                    {/* Further Analysis */}
-                    <td className="py-2 px-4 text-center">
-                      <div className="flex items-center justify-center gap-3 text-xs">
-                        <a
-                          href={group.modelUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          onClick={(e) => e.stopPropagation()}
-                          className="inline-flex items-center gap-0.5 font-medium text-neutral-800 dark:text-neutral-200 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
-                        >
-                          <span>Model</span>
-                          <ExternalLink size={10} className="inline opacity-60" />
-                        </a>
-                        <a
-                          href={group.providersUrl || `${group.modelUrl}/providers`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          onClick={(e) => e.stopPropagation()}
-                          className="inline-flex items-center gap-0.5 font-medium text-neutral-800 dark:text-neutral-200 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
-                        >
-                          <span>Providers</span>
-                          <ExternalLink size={10} className="inline opacity-60" />
-                        </a>
-                      </div>
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
-      </div>
+                      <td className="py-2 px-3 text-center tabular-nums font-mono text-neutral-800 dark:text-neutral-200 border-r border-neutral-100 dark:border-white/[0.06]">
+                        {formatCost(top.costPerTask)}
+                      </td>
 
-      {/* ── 4. Model Deep-Dive Modal ── */}
-      {selectedModel && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/70 backdrop-blur-md animate-fade-in"
-          onClick={() => setSelectedModel(null)}
-        >
-          <div
-            className={`relative w-full max-w-xl max-h-[90dvh] overflow-y-auto no-scrollbar p-5 sm:p-6 rounded-2xl border shadow-2xl ${
-              isAmoled ? "bg-[#121212] border-white/[0.08]" : "bg-white border-neutral-200/90"
-            }`}
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-start justify-between gap-4 mb-4">
-              <div>
-                <div className="flex items-center gap-2 mb-1">
-                  <LabLogo creator={selectedModel.creator} size={15} />
-                  <span className="text-xs font-mono text-neutral-400">{selectedModel.creator}</span>
-                  <span className="text-xs text-neutral-400">•</span>
-                  <span className="text-xs font-semibold text-neutral-600 dark:text-neutral-300">{selectedModel.license}</span>
-                </div>
-                <h2 className="text-xl sm:text-2xl font-extrabold text-neutral-900 dark:text-white">
-                  {selectedModel.name}
-                </h2>
-                {selectedModel.description && (
-                  <p className="text-xs sm:text-[13px] leading-relaxed text-neutral-600 dark:text-neutral-300 mt-2 max-w-lg font-normal">
-                    {selectedModel.description}
-                  </p>
-                )}
-              </div>
-              <button
-                onClick={() => setSelectedModel(null)}
-                className="p-2 rounded-xl hover:bg-neutral-100 dark:hover:bg-white/[0.08] text-neutral-400 hover:text-neutral-900 dark:hover:text-white cursor-pointer"
-              >
-                ✕
-              </button>
-            </div>
+                      {expandColumns && (
+                        <>
+                          <td className="py-2 px-3 text-center tabular-nums font-mono text-neutral-600 dark:text-neutral-400 border-r border-neutral-100 dark:border-white/[0.06]">
+                            {formatCost(top.inputPrice)}
+                          </td>
+                          <td className="py-2 px-3 text-center tabular-nums font-mono text-neutral-600 dark:text-neutral-400 border-r border-neutral-100 dark:border-white/[0.06]">
+                            {formatCost(top.outputPrice)}
+                          </td>
+                        </>
+                      )}
 
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 py-4 border-y border-neutral-100 dark:border-white/[0.08]">
-              <div>
-                <span className="text-[10px] font-bold text-neutral-400 uppercase">Intelligence Index</span>
-                <p className="text-xl font-black text-neutral-900 dark:text-white mt-0.5">{selectedModel.intelligenceIndex ?? "--"}</p>
-              </div>
-              <div>
-                <span className="text-[10px] font-bold text-neutral-400 uppercase">Briefcase Elo</span>
-                <p className="text-xl font-black text-indigo-600 dark:text-indigo-400 mt-0.5">{selectedModel.briefcaseElo ?? "--"}</p>
-              </div>
-              <div>
-                <span className="text-[10px] font-bold text-neutral-400 uppercase">Cost / Task</span>
-                <p className="text-xl font-black text-neutral-900 dark:text-white mt-0.5">{formatCost(selectedModel.costPerTask)}</p>
-              </div>
-              <div>
-                <span className="text-[10px] font-bold text-neutral-400 uppercase">Time / Task</span>
-                <p className="text-xl font-black text-amber-500 mt-0.5">
-                  {selectedModel.timePerTaskMinutes != null ? `${formatTime(selectedModel.timePerTaskMinutes)}m` : "--"}
-                </p>
-              </div>
-            </div>
+                      <td className="py-2 px-3 text-center tabular-nums font-mono text-neutral-700 dark:text-neutral-300 border-r border-neutral-100 dark:border-white/[0.06]">
+                        {formatTime(top.timePerTaskMinutes)}
+                      </td>
 
-            <div className="flex flex-col gap-2.5 my-4">
-              <span className="text-xs font-bold uppercase tracking-wider text-neutral-400">Verified Benchmarks</span>
-              <div className="grid grid-cols-2 gap-2 text-xs">
-                <div className="p-2.5 rounded-xl border border-neutral-200/80 dark:border-white/[0.07] bg-neutral-50/80 dark:bg-[#191919] flex justify-between">
-                  <span className="text-neutral-500">Accuracy</span>
-                  <span className="font-semibold text-neutral-900 dark:text-white">{selectedModel.accuracy ? `${selectedModel.accuracy}%` : "--"}</span>
-                </div>
-                <div className="p-2.5 rounded-xl border border-neutral-200/80 dark:border-white/[0.07] bg-neutral-50/80 dark:bg-[#191919] flex justify-between">
-                  <span className="text-neutral-500">Non-Hallucination</span>
-                  <span className="font-semibold text-neutral-900 dark:text-white">{selectedModel.nonHallucination ? `${selectedModel.nonHallucination}%` : "--"}</span>
-                </div>
-                <div className="p-2.5 rounded-xl border border-neutral-200/80 dark:border-white/[0.07] bg-neutral-50/80 dark:bg-[#191919] flex justify-between">
-                  <span className="text-neutral-500">FrontierCode 2.0</span>
-                  <span className="font-semibold text-neutral-900 dark:text-white">{selectedModel.frontierCode ? `${selectedModel.frontierCode}%` : "--"}</span>
-                </div>
-                <div className="p-2.5 rounded-xl border border-neutral-200/80 dark:border-white/[0.07] bg-neutral-50/80 dark:bg-[#191919] flex justify-between">
-                  <span className="text-neutral-500">Terminal-Bench 4.0</span>
-                  <span className="font-semibold text-neutral-900 dark:text-white">{selectedModel.terminalBench4 ? `${selectedModel.terminalBench4}%` : "--"}</span>
-                </div>
-                <div className="p-2.5 rounded-xl border border-neutral-200/80 dark:border-white/[0.07] bg-neutral-50/80 dark:bg-[#191919] flex justify-between">
-                  <span className="text-neutral-500">First Answer Token</span>
-                  <span className="font-semibold text-neutral-900 dark:text-white">
-                    {selectedModel.timeToFirstAnswerToken != null ? `${formatLatency(selectedModel.timeToFirstAnswerToken)}s` : "--"}
-                  </span>
-                </div>
-                <div className="p-2.5 rounded-xl border border-neutral-200/80 dark:border-white/[0.07] bg-neutral-50/80 dark:bg-[#191919] flex justify-between">
-                  <span className="text-neutral-500">Context Window</span>
-                  <span className="font-semibold text-neutral-900 dark:text-white">{selectedModel.contextWindow}</span>
-                </div>
-              </div>
-            </div>
+                      {expandColumns && (
+                        <td className="py-2 px-3 text-center tabular-nums font-mono text-neutral-600 dark:text-neutral-400 border-r border-neutral-100 dark:border-white/[0.06]">
+                          {top.speedMedian != null ? `${top.speedMedian}` : "--"}
+                        </td>
+                      )}
 
-            <div className="flex items-center justify-end gap-3 pt-4 border-t border-neutral-100 dark:border-white/[0.08]">
-              {onSelectEntryByName && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    onSelectEntryByName(selectedModel.name);
-                    setSelectedModel(null);
-                  }}
-                  className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold border border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#191919] hover:bg-neutral-100 dark:hover:bg-white/[0.06] text-neutral-800 dark:text-neutral-200 transition-colors cursor-pointer"
-                >
-                  <Layers size={13} />
-                  <span>Explore in Compendium</span>
-                </button>
-              )}
-              <a
-                href={selectedModel.modelUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white shadow-sm shadow-indigo-500/20 transition-all"
-              >
-                <span>View on Artificial Analysis</span>
-                <ExternalLink size={12} />
-              </a>
-            </div>
+                      <td className="py-2 px-3 text-center tabular-nums font-mono text-neutral-700 dark:text-neutral-300 border-r border-neutral-100 dark:border-white/[0.06]">
+                        {formatLatency(top.timeToFirstAnswerToken ?? top.latencyFirstChunk)}
+                      </td>
+
+                      <td className="py-2 px-3 text-center tabular-nums font-mono text-neutral-700 dark:text-neutral-300 border-r border-neutral-100 dark:border-white/[0.06]">
+                        {group.contextWindow}
+                      </td>
+
+                      <td className="py-2 px-4 text-center">
+                        <div className="flex items-center justify-center gap-3 text-xs">
+                          <a
+                            href={group.modelUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={(e) => e.stopPropagation()}
+                            className="inline-flex items-center gap-0.5 font-medium text-neutral-800 dark:text-neutral-200 hover:underline underline-offset-2"
+                          >
+                            <span>Model</span>
+                            <ExternalLink size={10} className="opacity-60" />
+                          </a>
+                          <a
+                            href={group.providersUrl || `${group.modelUrl}/providers`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={(e) => e.stopPropagation()}
+                            className="inline-flex items-center gap-0.5 font-medium text-neutral-800 dark:text-neutral-200 hover:underline underline-offset-2"
+                          >
+                            <span>Providers</span>
+                            <ExternalLink size={10} className="opacity-60" />
+                          </a>
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
           </div>
         </div>
-      )}
+
+        {/* Model Deep-Dive Modal */}
+        {selectedModel && (
+          <div
+            className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/70 backdrop-blur-sm animate-[fadeIn_0.15s_ease-out]"
+            onClick={() => setSelectedModel(null)}
+          >
+            <div
+              className="relative w-full max-w-xl max-h-[90dvh] overflow-y-auto no-scrollbar p-5 sm:p-6 rounded-lg border border-neutral-200 dark:border-white/15 bg-white dark:bg-[#121212] shadow-2xl"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex items-start justify-between gap-4 mb-5">
+                <div className="min-w-0">
+                  <div className="flex items-center gap-2 mb-1.5 text-xs text-neutral-500 dark:text-neutral-400">
+                    <LabLogo creator={selectedModel.creator} size={15} />
+                    <span>{selectedModel.creator}</span>
+                    <span aria-hidden="true">·</span>
+                    <span className="font-mono text-neutral-700 dark:text-neutral-300">{selectedModel.license}</span>
+                  </div>
+                  <h2 className="text-xl sm:text-2xl font-semibold tracking-[-0.03em] text-neutral-950 dark:text-white">
+                    {selectedModel.name}
+                  </h2>
+                  {selectedModel.description && (
+                    <p className="text-xs sm:text-sm leading-relaxed text-neutral-600 dark:text-neutral-400 mt-2 max-w-lg">
+                      {selectedModel.description}
+                    </p>
+                  )}
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setSelectedModel(null)}
+                  aria-label="Close modal"
+                  className="p-1.5 rounded-md border border-transparent hover:border-neutral-200 dark:hover:border-white/10 hover:bg-neutral-100 dark:hover:bg-white/[0.06] text-neutral-500 hover:text-neutral-950 dark:hover:text-white cursor-pointer"
+                >
+                  <X size={16} />
+                </button>
+              </div>
+
+              <div className="grid grid-cols-2 sm:grid-cols-4 border border-neutral-200 dark:border-white/10 rounded-lg overflow-hidden bg-neutral-200 dark:bg-white/10 gap-px mb-5">
+                {[
+                  { label: "Intelligence", value: selectedModel.intelligenceIndex ?? "--" },
+                  { label: "Briefcase Elo", value: selectedModel.briefcaseElo ?? "--" },
+                  { label: "Cost / task", value: formatCost(selectedModel.costPerTask) },
+                  {
+                    label: "Time / task",
+                    value: selectedModel.timePerTaskMinutes != null ? `${formatTime(selectedModel.timePerTaskMinutes)}m` : "--",
+                  },
+                ].map((metric) => (
+                  <div key={metric.label} className="p-3 bg-neutral-50/70 dark:bg-[#191919]">
+                    <span className="text-[11px] text-neutral-500 dark:text-neutral-400">{metric.label}</span>
+                    <p className="text-lg font-semibold font-mono text-neutral-950 dark:text-white tabular-nums mt-0.5">
+                      {metric.value}
+                    </p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="flex flex-col gap-2.5 mb-5">
+                <span className="text-xs font-semibold text-neutral-950 dark:text-white">
+                  Verified benchmarks
+                </span>
+                <div className="grid grid-cols-2 border border-neutral-200 dark:border-white/10 rounded-lg overflow-hidden bg-neutral-200 dark:bg-white/10 gap-px text-xs">
+                  {[
+                    { label: "Accuracy", value: selectedModel.accuracy ? `${selectedModel.accuracy}%` : "--" },
+                    { label: "Non-hallucination", value: selectedModel.nonHallucination ? `${selectedModel.nonHallucination}%` : "--" },
+                    { label: "FrontierCode 2.0", value: selectedModel.frontierCode ? `${selectedModel.frontierCode}%` : "--" },
+                    { label: "Terminal-Bench 4.0", value: selectedModel.terminalBench4 ? `${selectedModel.terminalBench4}%` : "--" },
+                    {
+                      label: "First token",
+                      value: selectedModel.timeToFirstAnswerToken != null ? `${formatLatency(selectedModel.timeToFirstAnswerToken)}s` : "--",
+                    },
+                    { label: "Context window", value: selectedModel.contextWindow },
+                  ].map((item) => (
+                    <div
+                      key={item.label}
+                      className="p-3 bg-white dark:bg-[#121212] flex items-center justify-between gap-2"
+                    >
+                      <span className="text-neutral-500 dark:text-neutral-400">{item.label}</span>
+                      <span className="font-mono font-medium text-neutral-950 dark:text-white tabular-nums">
+                        {item.value}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="flex items-center justify-end gap-2.5 pt-4 border-t border-neutral-200 dark:border-white/10 flex-wrap">
+                {onSelectEntryByName && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onSelectEntryByName(selectedModel.name);
+                      setSelectedModel(null);
+                    }}
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md text-xs font-medium border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#121212] hover:bg-neutral-50 dark:hover:bg-white/[0.06] text-neutral-800 dark:text-neutral-200 transition-colors cursor-pointer"
+                  >
+                    <Layers size={13} />
+                    <span>Explore in catalog</span>
+                  </button>
+                )}
+                <a
+                  href={selectedModel.modelUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md text-xs font-semibold bg-neutral-950 hover:bg-neutral-800 text-white dark:bg-white dark:hover:bg-neutral-200 dark:text-neutral-950 transition-colors"
+                >
+                  <span>View on Artificial Analysis</span>
+                  <ExternalLink size={12} />
+                </a>
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
     </div>
   );
 };

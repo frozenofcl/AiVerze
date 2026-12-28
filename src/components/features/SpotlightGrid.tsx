@@ -1,6 +1,6 @@
 import { EntryLogo } from "../EcosystemLogo";
 import React from "react";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import type { Entry } from "../../types";
 
 interface SpotlightGridProps {
@@ -19,70 +19,73 @@ export const SpotlightGrid: React.FC<SpotlightGridProps> = ({
   const spotlights = entries.filter((e) => e.popular).slice(0, 6);
 
   return (
-    <div id="spotlights" className="flex flex-col scroll-mt-24 text-left">
-      <div className="flex items-center justify-between mb-4">
-        <div className="flex items-center gap-2">
-          <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-          <h3 className="text-sm font-bold uppercase tracking-wider text-neutral-900 dark:text-white">
-            Curated Flagship Spotlights
-          </h3>
+    <section id="spotlights" className="flex flex-col scroll-mt-24 text-left gap-5">
+      <div className="flex items-end justify-between gap-3 pb-3 border-b border-neutral-200 dark:border-white/10">
+        <div>
+          <h2 className="text-lg sm:text-xl font-semibold tracking-[-0.02em] text-neutral-950 dark:text-white">
+            Featured spotlights
+          </h2>
+          <p className="text-sm text-neutral-600 dark:text-neutral-400 mt-1">
+            Notable models, tools, and frameworks selected from the catalog.
+          </p>
         </div>
         <button
+          type="button"
           onClick={() => {
             setBrowseAll(true);
             setActiveView("catalog");
             window.scrollTo({ top: 0, behavior: "smooth" });
           }}
-          className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-1 cursor-pointer"
+          className="text-xs font-medium text-neutral-700 dark:text-neutral-300 hover:text-neutral-950 dark:hover:text-white hover:underline underline-offset-4 flex items-center gap-1 cursor-pointer shrink-0 pb-0.5"
         >
-          <span>Explore All Tools</span>
+          <span>View all</span>
           <ArrowRight size={12} />
         </button>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-6 gap-3.5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {spotlights.map((entry) => (
-          <div
+          <article
             key={entry.name}
-            className="group relative flex flex-col p-4 rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#121212] hover:border-indigo-300 dark:hover:border-indigo-500/35 hover:-translate-y-0.5 shadow-xs transition-all"
+            className="group flex flex-col p-5 rounded-lg border border-neutral-200 dark:border-white/10 bg-white dark:bg-[#121212] hover:border-neutral-400 dark:hover:border-white/25 transition-colors"
           >
-            <div className="flex items-start justify-between gap-3 mb-2.5">
-              <div>
-                <div className="flex items-center gap-1.5">
-                  <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-neutral-100 dark:bg-[#191919] text-neutral-600 dark:text-neutral-300 border border-neutral-200/80 dark:border-white/[0.08]">
-                    {entry.type}
-                  </span>
-                  <span className="text-[10px] font-medium text-emerald-600 dark:text-emerald-400 flex items-center gap-0.5">
-                    <CheckCircle2 size={10} /> Verified
-                  </span>
+            <div className="flex items-start justify-between gap-3 mb-3">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <EntryLogo entry={entry} size={26} />
+                <div className="min-w-0">
+                  <h3 className="text-sm font-semibold text-neutral-950 dark:text-white truncate">
+                    {entry.name}
+                  </h3>
+                  <p className="text-xs text-neutral-500 dark:text-neutral-400 truncate">
+                    {entry.org}
+                  </p>
                 </div>
-                <h4 className="text-sm font-bold mt-1.5 text-neutral-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
-                  <EntryLogo entry={entry} size={20} /> {entry.name}
-                </h4>
               </div>
-              <span className="text-[11px] text-neutral-500 dark:text-neutral-400 font-medium shrink-0">
-                {entry.org}
+              <span className="text-[11px] font-medium px-2 py-0.5 rounded-md bg-neutral-100 dark:bg-[#191919] text-neutral-600 dark:text-neutral-300 border border-neutral-200 dark:border-white/10 shrink-0">
+                {entry.type}
               </span>
             </div>
 
-            <p className="text-xs leading-relaxed mb-4 line-clamp-2 text-neutral-600 dark:text-neutral-400">
+            <p className="text-xs leading-relaxed mb-5 line-clamp-2 text-neutral-600 dark:text-neutral-400">
               {entry.description || entry.summary}
             </p>
 
-            <div className="mt-auto pt-3 border-t border-neutral-100 dark:border-white/[0.06] flex items-center justify-between">
-              <span className="text-[11px] font-medium text-neutral-500 dark:text-neutral-400">
+            <div className="mt-auto pt-3 border-t border-neutral-100 dark:border-white/[0.08] flex items-center justify-between gap-2">
+              <span className="text-xs text-neutral-500 dark:text-neutral-400 truncate">
                 {entry.task}
               </span>
               <button
+                type="button"
                 onClick={() => setSelected(entry)}
-                className="text-xs font-semibold px-3 py-1 rounded-xl bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1 text-xs font-medium text-neutral-900 dark:text-white hover:underline underline-offset-4 cursor-pointer shrink-0"
               >
-                View details
+                <span>View details</span>
+                <ArrowRight size={12} />
               </button>
             </div>
-          </div>
+          </article>
         ))}
       </div>
-    </div>
+    </section>
   );
 };

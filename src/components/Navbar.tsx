@@ -6,8 +6,6 @@ import { SignedIn, SignedOut, useAuth } from "./AuthContext";
 import {
   ChevronDown,
   Plus,
-  Moon,
-  Sun,
   SlidersHorizontal,
   LayoutGrid,
   Building2,
@@ -23,7 +21,7 @@ import {
   Search,
   ArrowRight,
 } from "lucide-react";
-import { useTokens, useTheme } from "../lib/theme";
+import { useTheme } from "../lib/theme";
 import { UserProfileMenu } from "./UserProfileMenu";
 import { AccountDeletionModal } from "./AccountDeletionModal";
 import { parseProfileMeta, type OnboardingProfile } from "../lib/onboarding";
@@ -86,8 +84,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   onboardingProfile = null,
   onSaveProfile,
 }) => {
-  const t = useTokens();
-  const { resolvedTheme, setTheme } = useTheme();
+  const { resolvedTheme } = useTheme();
   const { user, openAuthModal } = useAuth();
   const isAmoled = resolvedTheme === "amoled";
 
@@ -399,21 +396,6 @@ export const Navbar: React.FC<NavbarProps> = ({
             </button>
           )}
 
-          {/* Quick Theme Switcher */}
-          <button
-            type="button"
-            onClick={() => setTheme(isAmoled ? "light" : "amoled")}
-            className={`hidden sm:inline-flex items-center justify-center w-9 h-9 rounded-full transition-colors cursor-pointer shrink-0 ${
-              isAmoled
-                ? "text-neutral-300 hover:bg-white/[0.06]"
-                : "text-neutral-600 hover:text-neutral-950 hover:bg-neutral-100"
-            }`}
-            title={isAmoled ? "Switch to Light Theme" : "Switch to AMOLED Dark Theme"}
-            aria-label={isAmoled ? "Switch to Light Theme" : "Switch to AMOLED Dark Theme"}
-          >
-            {isAmoled ? <Sun size={18} /> : <Moon size={18} />}
-          </button>
-
           <SignedIn>
             {onViewSaved && (
               <button
@@ -543,7 +525,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                       className="w-full h-full object-cover rounded-full"
                     />
                   ) : (
-                    <div className="w-full h-full rounded-full flex items-center justify-center font-bold text-xs bg-indigo-600 text-white">
+                    <div className="w-full h-full rounded-full flex items-center justify-center font-semibold text-xs bg-neutral-950 text-white dark:bg-white dark:text-neutral-950">
                       {initials}
                     </div>
                   )}
@@ -553,11 +535,11 @@ export const Navbar: React.FC<NavbarProps> = ({
               {isDropdownOpen && onSaveProfile && (
                 <div
                   ref={dropdownRef}
-                  className={`absolute right-0 top-12 w-80 sm:w-88 rounded-3xl shadow-2xl p-2 z-50 border border-neutral-200 dark:border-white/10 ${t.modal} overflow-hidden`}
+                  className="absolute right-0 top-12 w-80 max-w-[calc(100vw-2rem)] rounded-xl z-50 border border-neutral-200 dark:border-white/10 bg-white dark:bg-[#121212] overflow-hidden"
                   style={{
                     boxShadow: isAmoled
-                      ? "0 20px 50px -12px rgba(0, 0, 0, 0.75)"
-                      : "0 16px 40px -8px rgba(15, 23, 42, 0.2)",
+                      ? "0 20px 50px -12px rgba(0, 0, 0, 0.85)"
+                      : "0 16px 40px -12px rgba(15, 23, 42, 0.16)",
                   }}
                 >
                   <UserProfileMenu
@@ -949,15 +931,6 @@ export const Navbar: React.FC<NavbarProps> = ({
                     </button>
                   </div>
                 </SignedIn>
-
-                <button
-                  type="button"
-                  onClick={() => setTheme(isAmoled ? "light" : "amoled")}
-                  className="w-full flex items-center justify-center gap-2 px-4 py-2 rounded-full text-xs font-medium border border-neutral-200 dark:border-white/10 text-neutral-700 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-white/[0.06] cursor-pointer"
-                >
-                  {isAmoled ? <Sun size={14} className="text-amber-300" /> : <Moon size={14} />}
-                  <span>{isAmoled ? "Switch to Light Mode" : "Switch to AMOLED Dark"}</span>
-                </button>
               </div>
             </div>
           </div>,

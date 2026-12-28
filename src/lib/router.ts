@@ -64,7 +64,22 @@ export function parseRoute(pathname: string, search: string = ""): AppRoute {
     return { type: "dashboard" };
   }
 
-  // 2. Entries (Full Catalog & Resource Directory)
+  // 2. Labs / Ecosystems (/labs, /labs/:slug)
+  if (p === "/labs" || p.startsWith("/labs/")) {
+    const slugPart = p.split("/")[2];
+    let ecoFromPath: string | undefined = undefined;
+    if (slugPart) {
+      try {
+        ecoFromPath = decodeURIComponent(slugPart);
+      } catch {
+        ecoFromPath = slugPart;
+      }
+    }
+    const ecoParam = ecoFromPath || params.get("eco") || params.get("lab") || undefined;
+    return { type: "entries", tab: "ecosystems", ecosystem: ecoParam };
+  }
+
+  // 3. Entries (Full Catalog & Resource Directory)
   if (p === "/entries" || p === "/catalog") {
     const tabParam = params.get("tab") || params.get("view");
     const isSaved = params.get("saved") === "true" || tabParam === "saved";
@@ -180,11 +195,13 @@ export function routeToUrl(
       break;
 
     case "entries":
-      path = "/entries";
       if (route.tab === "ecosystems") {
-        params.set("view", "ecosystems");
-      } else if (route.tab === "saved") {
-        params.set("tab", "saved");
+        path = route.ecosystem ? `/labs/${encodeURIComponent(route.ecosystem)}` : "/labs";
+      } else {
+        path = "/entries";
+        if (route.tab === "saved") {
+          params.set("tab", "saved");
+        }
       }
       break;
 
@@ -332,10 +349,25 @@ export function useAppRouter() {
   }, []);
 
   useEffect(() => {
+    if (typeof window === "undefined") return;
     // Immediate redirect from / to /dashboard
-    if (typeof window !== "undefined" && window.location.pathname === "/") {
+    if (window.location.pathname === "/") {
       const search = window.location.search;
       const targetUrl = `/dashboard${search}`;
+      window.history.replaceState({ path: targetUrl }, "", targetUrl);
+      syncFromLocation();
+      return;
+    }
+    // Canonicalize legacy ecosystem URLs to /labs
+    const parsed = parseRoute(window.location.pathname, window.location.search);
+    if (
+      parsed.type === "entries" &&
+      parsed.tab === "ecosystems" &&
+      window.location.pathname !== "/labs" &&
+      !window.location.pathname.startsWith("/labs/")
+    ) {
+      const entry = new URLSearchParams(window.location.search).get("entry");
+      const targetUrl = routeToUrl(parsed, { entry });
       window.history.replaceState({ path: targetUrl }, "", targetUrl);
       syncFromLocation();
     }
@@ -404,7 +436,7 @@ export function getRouteSeo(route: AppRoute, entryName?: string | null) {
       if (route.tab === "ecosystems") {
         title = "AI Ecosystems Map & Labs Directory | AiVerze";
         desc = "Explore leading AI organizations, labs, and their ecosystems of models, frameworks, and datasets.";
-        path = "/entries?view=ecosystems";
+        path = route.ecosystem ? `/labs/${encodeURIComponent(route.ecosystem)}` : "/labs";
       } else if (route.tab === "saved") {
         title = "Saved Bookmarks & Resources | AiVerze";
         desc = "Your saved and bookmarked AI tools, frameworks, and models on AiVerze.";

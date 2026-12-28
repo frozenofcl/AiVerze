@@ -1,7 +1,7 @@
 import { EntryLogo } from "./EcosystemLogo";
 import React, { useRef, useState, useMemo } from "react";
 import { Search, X } from "lucide-react";
-import { useTokens, useTheme, typeBadge } from "../lib/theme";
+import { useTokens, typeBadge } from "../lib/theme";
 import type { Entry } from "../types";
 
 interface SearchBarProps {
@@ -22,7 +22,6 @@ export const SearchBar: React.FC<SearchBarProps> = ({
   placeholder = "Search models, frameworks, orgs…",
 }) => {
   const t = useTokens();
-  const { resolvedTheme } = useTheme();
   const [open, setOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState<number>(-1);
   const [isMac] = useState(() => {
@@ -91,10 +90,8 @@ export const SearchBar: React.FC<SearchBarProps> = ({
 
   return (
     <div className="relative w-full">
-      <div
-        className="flex items-center gap-3 px-4 py-3 rounded-2xl glass-search focus-within:border-indigo-500/40 focus-within:ring-2 focus-within:ring-indigo-500/15 transition-all"
-      >
-        <Search size={15} className={t.textMuted} />
+      <div className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-lg border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#121212] focus-within:border-indigo-500 focus-within:ring-2 focus-within:ring-indigo-500/15 transition-colors">
+        <Search size={15} className="text-neutral-400 shrink-0" />
         <input
           ref={inputRef}
           data-search
@@ -109,31 +106,31 @@ export const SearchBar: React.FC<SearchBarProps> = ({
           onBlur={() => setTimeout(() => setOpen(false), 180)}
           onKeyDown={handleKeyDown}
           placeholder={placeholder}
-          className={`flex-1 bg-transparent text-[14px] focus:outline-none ${t.textPrimary} placeholder:${t.textMuted}`}
+          className="flex-1 min-w-0 bg-transparent text-sm focus:outline-none text-neutral-950 dark:text-white placeholder:text-neutral-400"
         />
         {query && (
           <button
-            onClick={() => { onChange(""); setActiveIndex(-1); inputRef.current?.focus(); }}
-            className={`w-5 h-5 flex items-center justify-center rounded-full ${t.textMuted} hover:${t.textSecondary} transition-colors`}
+            type="button"
+            onClick={() => {
+              onChange("");
+              setActiveIndex(-1);
+              inputRef.current?.focus();
+            }}
+            aria-label="Clear search"
+            className="w-5 h-5 flex items-center justify-center rounded-md text-neutral-400 hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-white/[0.08] transition-colors cursor-pointer"
           >
             <X size={12} />
           </button>
         )}
-        <kbd className={`hidden sm:inline-flex items-center text-[10px] border rounded-md px-1.5 py-0.5 font-mono ${t.textMuted} ${t.border}`}>
-          {isMac ? "⌘K" : "Ctrl+K"}
+        <kbd className="hidden sm:inline-flex items-center text-[10px] border border-neutral-200 dark:border-white/10 rounded px-1.5 py-0.5 font-mono text-neutral-500 dark:text-neutral-400 shrink-0">
+          {isMac ? "⌘K" : "Ctrl K"}
         </kbd>
       </div>
 
-      {/* Dropdown */}
       {showDropdown && open && query && (
-        <div
-          className={`
-            absolute top-[calc(100%+8px)] left-0 right-0 z-50 rounded-2xl border shadow-2xl overflow-hidden backdrop-blur-xl
-            ${t.modal} ${t.border}
-          `}
-        >
+        <div className="absolute top-[calc(100%+6px)] left-0 right-0 z-50 rounded-lg border border-neutral-200 dark:border-white/15 bg-white dark:bg-[#141414] shadow-xl overflow-hidden">
           {results.length === 0 ? (
-            <div className={`px-4 py-8 text-center text-[13px] ${t.textMuted}`}>
+            <div className="px-4 py-8 text-center text-xs text-neutral-500 dark:text-neutral-400">
               No results for &ldquo;{query}&rdquo;
             </div>
           ) : (
@@ -141,28 +138,29 @@ export const SearchBar: React.FC<SearchBarProps> = ({
               const isHighlighted = i === activeIndex;
               return (
                 <div
-                  key={i}
-                  onMouseDown={(e) => {
-                    // Prevent input blur before click executes
-                    e.preventDefault();
+                  key={e.name}
+                  onMouseDown={(event) => {
+                    event.preventDefault();
                     handleSelect(results[i]);
                   }}
                   onMouseEnter={() => setActiveIndex(i)}
-                  className={`
-                    flex items-center gap-3 px-4 py-3 cursor-pointer transition-colors
-                    ${isHighlighted ? (resolvedTheme === "light" ? "bg-indigo-50/80" : "bg-indigo-500/15") : ""}
-                    hover:${t.surfaceHover} border-b last:border-0 ${t.border}
-                  `}
+                  className={`flex items-center gap-3 px-4 py-2.5 cursor-pointer transition-colors border-b last:border-0 border-neutral-100 dark:border-white/[0.06] ${
+                    isHighlighted
+                      ? "bg-neutral-100 dark:bg-white/[0.08]"
+                      : "hover:bg-neutral-50 dark:hover:bg-white/[0.04]"
+                  }`}
                 >
-                  <EntryLogo entry={e} size={28} />
-                  <div className="flex-1 min-w-0">
-                    <p className={`text-[13px] font-semibold truncate ${t.textPrimary}`}>{e.name}</p>
-                    <p className={`text-[11px] truncate ${t.textMuted}`}>
+                  <EntryLogo entry={e} size={26} />
+                  <div className="flex-1 min-w-0 text-left">
+                    <p className="text-[13px] font-semibold truncate text-neutral-950 dark:text-white">
+                      {e.name}
+                    </p>
+                    <p className="text-[11px] truncate text-neutral-500 dark:text-neutral-400">
                       {e.org} · {e.task}
                     </p>
                   </div>
                   <span
-                    className={`text-[9px] font-bold tracking-widest uppercase px-2 py-0.5 rounded-md border shrink-0 ${typeBadge(e.type, t)}`}
+                    className={`text-[9px] font-semibold tracking-wider uppercase px-2 py-0.5 rounded-md border shrink-0 ${typeBadge(e.type, t)}`}
                   >
                     {e.type}
                   </span>

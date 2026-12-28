@@ -1,14 +1,12 @@
-import { EntryLogo } from "../EcosystemLogo";
+import { EcosystemLogo, EntryLogo } from "../EcosystemLogo";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowRight,
-  Building2,
   Compass,
   LayoutGrid,
   Moon,
   Plus,
   Search,
-  Sparkles,
   Sun,
   Swords,
   Terminal,
@@ -51,6 +49,13 @@ interface PaletteItem {
   icon?: React.ReactNode;
 }
 
+const GROUP_LABELS: Record<PaletteItem["group"], string> = {
+  assets: "Catalog",
+  labs: "AI Labs",
+  leaderboard: "Benchmarks",
+  actions: "Quick actions",
+};
+
 export const DashboardCommandPalette: React.FC<DashboardCommandPaletteProps> = ({
   open,
   onClose,
@@ -64,11 +69,12 @@ export const DashboardCommandPalette: React.FC<DashboardCommandPaletteProps> = (
   onAddEntry,
 }) => {
   const { resolvedTheme, setTheme } = useTheme();
-  const isAmoled = resolvedTheme === "amoled";
+  const isDark = resolvedTheme === "amoled";
   const [query, setQuery] = useState("");
   const [tab, setTab] = useState<PaletteTab>("all");
   const [activeIdx, setActiveIdx] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
+  const itemRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
   useEffect(() => {
     if (!open) return;
@@ -99,7 +105,7 @@ export const DashboardCommandPalette: React.FC<DashboardCommandPaletteProps> = (
         title: "Browse Full AI Catalog",
         subtitle: `Explore all ${entries.length} verified models, frameworks, datasets & tools`,
         badge: "Directory",
-        icon: <LayoutGrid size={15} className="text-indigo-500" />,
+        icon: <LayoutGrid size={15} />,
         onTrigger: () => {
           onClose();
           onNavigateDirectory(query.trim() || undefined);
@@ -111,7 +117,7 @@ export const DashboardCommandPalette: React.FC<DashboardCommandPaletteProps> = (
         title: "Open Frontier Benchmark Leaderboard",
         subtitle: "Intelligence index, token speed (tok/s), pricing & latency",
         badge: "Rankings",
-        icon: <Trophy size={15} className="text-amber-500" />,
+        icon: <Trophy size={15} />,
         onTrigger: () => {
           onClose();
           onNavigateLeaderboard();
@@ -123,7 +129,7 @@ export const DashboardCommandPalette: React.FC<DashboardCommandPaletteProps> = (
         title: "Launch Compare models",
         subtitle: "Head-to-head specs, licenses & architecture comparison",
         badge: "Compare",
-        icon: <Swords size={15} className="text-purple-500" />,
+        icon: <Swords size={15} />,
         onTrigger: () => {
           onClose();
           onNavigateFeatures("compare");
@@ -135,7 +141,7 @@ export const DashboardCommandPalette: React.FC<DashboardCommandPaletteProps> = (
         title: "Start AI Tool finder",
         subtitle: "Get matched recommendations for your stack, goal & license",
         badge: "Advisor",
-        icon: <Compass size={15} className="text-cyan-500" />,
+        icon: <Compass size={15} />,
         onTrigger: () => {
           onClose();
           onNavigateFeatures("wizard");
@@ -147,7 +153,7 @@ export const DashboardCommandPalette: React.FC<DashboardCommandPaletteProps> = (
         title: "Open Model Playground (Groq LPU)",
         subtitle: "Prompt and compare live LLMs side by side",
         badge: "Live",
-        icon: <Terminal size={15} className="text-emerald-500" />,
+        icon: <Terminal size={15} />,
         onTrigger: () => {
           onClose();
           onNavigateFeatures("playground");
@@ -159,7 +165,7 @@ export const DashboardCommandPalette: React.FC<DashboardCommandPaletteProps> = (
         title: "Ask Vox AI Assistant",
         subtitle: "Chat with citation-grounded AiVerze research assistant",
         badge: "Groq LPU",
-        icon: <Zap size={15} className="text-indigo-500" />,
+        icon: <Zap size={15} />,
         onTrigger: () => {
           onClose();
           onNavigateChat();
@@ -171,7 +177,7 @@ export const DashboardCommandPalette: React.FC<DashboardCommandPaletteProps> = (
         title: "Submit a New AI Asset",
         subtitle: "Propose a model, framework, dataset, or tool for review",
         badge: "Contribute",
-        icon: <Plus size={15} className="text-rose-500" />,
+        icon: <Plus size={15} />,
         onTrigger: () => {
           onClose();
           onAddEntry();
@@ -180,23 +186,19 @@ export const DashboardCommandPalette: React.FC<DashboardCommandPaletteProps> = (
       {
         id: "act-theme",
         group: "actions",
-        title: isAmoled ? "Switch to Clean Light Mode" : "Switch to AMOLED Dark Mode",
+        title: isDark ? "Switch to light mode" : "Switch to dark mode",
         subtitle: "Toggle global interface theme immediately",
         badge: "Theme",
-        icon: isAmoled ? (
-          <Sun size={15} className="text-amber-400" />
-        ) : (
-          <Moon size={15} className="text-indigo-600" />
-        ),
+        icon: isDark ? <Sun size={15} /> : <Moon size={15} />,
         onTrigger: () => {
-          setTheme(isAmoled ? "light" : "amoled");
+          setTheme(isDark ? "light" : "amoled");
           onClose();
         },
       },
     ];
   }, [
     entries.length,
-    isAmoled,
+    isDark,
     onAddEntry,
     onClose,
     onNavigateChat,
@@ -253,7 +255,6 @@ export const DashboardCommandPalette: React.FC<DashboardCommandPaletteProps> = (
           subtitle: `${lab.totalCount} verified assets · ${lab.domain}`,
           badge: "Lab",
           lab,
-          icon: <Building2 size={15} className="text-indigo-500" />,
           onTrigger: () => {
             onClose();
             onSelectEcosystem(lab.name);
@@ -327,6 +328,11 @@ export const DashboardCommandPalette: React.FC<DashboardCommandPaletteProps> = (
 
   useEffect(() => {
     if (!open) return;
+    itemRefs.current[safeActiveIdx]?.scrollIntoView({ block: "nearest" });
+  }, [open, safeActiveIdx, tab, query]);
+
+  useEffect(() => {
+    if (!open) return;
     const handleKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         e.preventDefault();
@@ -358,7 +364,7 @@ export const DashboardCommandPalette: React.FC<DashboardCommandPaletteProps> = (
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center p-4 pt-[8vh] sm:pt-[12vh] bg-black/65 backdrop-blur-md animate-[fadeIn_0.15s_ease-out]"
+      className="fixed inset-0 z-50 flex items-start justify-center p-4 pt-[8vh] sm:pt-[12vh] bg-black/60 dark:bg-black/75 backdrop-blur-sm animate-[fadeIn_0.15s_ease-out]"
       role="dialog"
       aria-modal="true"
       aria-label="Global AiVerze Command Palette"
@@ -366,19 +372,11 @@ export const DashboardCommandPalette: React.FC<DashboardCommandPaletteProps> = (
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className={`w-full max-w-2xl overflow-hidden rounded-3xl border shadow-2xl transition-colors ${
-          isAmoled
-            ? "border-white/12 bg-[#0c0d12] text-white"
-            : "border-neutral-200 bg-white text-neutral-900"
-        }`}
+        className="w-full max-w-2xl overflow-hidden rounded-xl border border-neutral-200 dark:border-white/10 bg-white dark:bg-[#121212] text-neutral-950 dark:text-neutral-50 shadow-2xl text-left"
       >
         {/* Top Input */}
-        <div
-          className={`flex items-center gap-3 px-4 sm:px-5 py-3.5 border-b ${
-            isAmoled ? "border-white/[0.08]" : "border-neutral-200/80"
-          }`}
-        >
-          <Search size={17} className="text-indigo-500 shrink-0" />
+        <div className="flex items-center gap-3 px-4 py-3.5 border-b border-neutral-200 dark:border-white/[0.08]">
+          <Search size={16} className="text-neutral-400 dark:text-neutral-500 shrink-0" />
           <input
             ref={inputRef}
             type="text"
@@ -388,7 +386,7 @@ export const DashboardCommandPalette: React.FC<DashboardCommandPaletteProps> = (
               setActiveIdx(0);
             }}
             placeholder="Jump to any AI model, lab, benchmark, or workflow…"
-            className="flex-1 min-w-0 bg-transparent text-sm focus:outline-none placeholder:text-neutral-400"
+            className="flex-1 min-w-0 bg-transparent text-sm text-neutral-950 dark:text-white focus:outline-none placeholder:text-neutral-400 dark:placeholder:text-neutral-500"
           />
           {query && (
             <button
@@ -397,30 +395,22 @@ export const DashboardCommandPalette: React.FC<DashboardCommandPaletteProps> = (
                 setQuery("");
                 setActiveIdx(0);
               }}
-              className="p-1 rounded-full text-neutral-400 hover:text-neutral-700 dark:hover:text-white cursor-pointer"
+              className="p-1 rounded-md text-neutral-400 hover:text-neutral-950 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-white/[0.06] transition-colors cursor-pointer shrink-0"
               aria-label="Clear command query"
             >
               <X size={14} />
             </button>
           )}
-          <kbd
-            className={`text-[10px] font-mono px-2 py-0.5 rounded-md border ${
-              isAmoled
-                ? "border-white/10 bg-white/[0.05] text-neutral-400"
-                : "border-neutral-200 bg-neutral-100 text-neutral-500"
-            }`}
-          >
+          <kbd className="text-[10px] font-mono px-1.5 py-0.5 rounded border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-[#191919] text-neutral-500 dark:text-neutral-400 shrink-0">
             ESC
           </kbd>
         </div>
 
-        {/* Scope Filter Pills */}
+        {/* Scope Tabs */}
         <div
-          className={`flex items-center gap-1.5 px-4 py-2 border-b overflow-x-auto no-scrollbar ${
-            isAmoled
-              ? "border-white/[0.06] bg-[#0a0a0a]"
-              : "border-neutral-100 bg-neutral-50/70"
-          }`}
+          role="tablist"
+          aria-label="Search scope"
+          className="flex items-center gap-5 px-4 border-b border-neutral-200 dark:border-white/[0.08] overflow-x-auto no-scrollbar"
         >
           {tabs.map((t) => {
             const active = tab === t.id;
@@ -428,16 +418,16 @@ export const DashboardCommandPalette: React.FC<DashboardCommandPaletteProps> = (
               <button
                 key={t.id}
                 type="button"
+                role="tab"
+                aria-selected={active}
                 onClick={() => {
                   setTab(t.id);
                   setActiveIdx(0);
                 }}
-                className={`px-3 py-1 rounded-full text-[11px] font-semibold transition-all cursor-pointer whitespace-nowrap border ${
+                className={`relative py-2.5 text-xs whitespace-nowrap shrink-0 cursor-pointer border-b-2 -mb-px transition-colors ${
                   active
-                    ? "bg-indigo-600 text-white border-indigo-600 shadow-xs"
-                    : isAmoled
-                    ? "border-transparent text-neutral-400 hover:text-white hover:bg-white/[0.05]"
-                    : "border-transparent text-neutral-600 hover:text-neutral-900 hover:bg-neutral-200/60"
+                    ? "border-neutral-950 dark:border-white text-neutral-950 dark:text-white font-semibold"
+                    : "border-transparent text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white font-medium"
                 }`}
               >
                 {t.label}
@@ -447,10 +437,10 @@ export const DashboardCommandPalette: React.FC<DashboardCommandPaletteProps> = (
         </div>
 
         {/* Results */}
-        <div className="max-h-[54vh] overflow-y-auto p-2 space-y-1">
+        <div className="max-h-[54vh] overflow-y-auto p-1.5">
           {items.length === 0 ? (
-            <div className="py-10 px-4 text-center space-y-2">
-              <Sparkles size={20} className="mx-auto text-indigo-500 opacity-70" />
+            <div className="py-12 px-4 text-center space-y-3">
+              <Search size={18} className="mx-auto text-neutral-400 dark:text-neutral-500" />
               <p className="text-xs font-medium text-neutral-500 dark:text-neutral-400">
                 No instant matches for &ldquo;{query}&rdquo;.
               </p>
@@ -460,89 +450,104 @@ export const DashboardCommandPalette: React.FC<DashboardCommandPaletteProps> = (
                   onClose();
                   onNavigateDirectory(query.trim());
                 }}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-500 cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md text-xs font-semibold bg-neutral-950 text-white hover:bg-neutral-800 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200 transition-colors cursor-pointer"
               >
-                <span>Search Full Directory</span>
+                <span>Search full directory</span>
                 <ArrowRight size={12} />
               </button>
             </div>
           ) : (
             items.map((item, idx) => {
               const isSelected = idx === safeActiveIdx;
+              const prevGroup = idx > 0 ? items[idx - 1].group : null;
+              const showGroupHeader = tab === "all" && item.group !== prevGroup;
+
               return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onMouseEnter={() => setActiveIdx(idx)}
-                  onClick={item.onTrigger}
-                  className={`w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-2xl text-left transition-colors cursor-pointer ${
-                    isSelected
-                      ? isAmoled
-                        ? "bg-indigo-500/15 border border-indigo-500/30"
-                        : "bg-indigo-50 border border-indigo-200/80"
-                      : "border border-transparent hover:bg-neutral-100/80 dark:hover:bg-white/[0.04]"
-                  }`}
-                >
-                  <div className="flex items-center gap-3 min-w-0">
-                    {item.model ? (
-                      <div className="w-8 h-8 rounded-xl border border-neutral-200/80 dark:border-white/10 bg-white dark:bg-[#191919] flex items-center justify-center shrink-0">
-                        <LabLogo creator={item.model.creator} size={16} />
-                      </div>
-                    ) : item.entry ? (
-                      <EntryLogo entry={item.entry} size={28} />
-                    ) : (
-                      <span
-                        className={`w-8 h-8 rounded-xl flex items-center justify-center border shrink-0 ${
-                          isAmoled
-                            ? "bg-white/[0.05] border-white/10"
-                            : "bg-neutral-100 border-neutral-200/70"
-                        }`}
-                      >
-                        {item.icon}
-                      </span>
-                    )}
-
-                    <div className="min-w-0">
-                      <p className="text-xs sm:text-[13px] font-semibold truncate text-neutral-900 dark:text-white">
-                        {item.title}
-                      </p>
-                      <p className="text-[11px] truncate text-neutral-500 dark:text-neutral-400">
-                        {item.subtitle}
-                      </p>
-                    </div>
-                  </div>
-
-                  {item.badge && (
-                    <span
-                      className={`text-[10px] font-semibold px-2 py-0.5 rounded-full border shrink-0 ${
-                        isAmoled
-                          ? "border-white/10 bg-white/[0.04] text-neutral-300"
-                          : "border-neutral-200 bg-white text-neutral-700"
+                <React.Fragment key={item.id}>
+                  {showGroupHeader && (
+                    <div
+                      className={`px-2.5 pb-1 text-[11px] font-medium text-neutral-500 dark:text-neutral-400 ${
+                        idx === 0
+                          ? "pt-1.5"
+                          : "pt-2.5 mt-1.5 border-t border-neutral-100 dark:border-white/[0.06]"
                       }`}
                     >
-                      {item.badge}
-                    </span>
+                      {GROUP_LABELS[item.group]}
+                    </div>
                   )}
-                </button>
+                  <button
+                    ref={(el) => {
+                      itemRefs.current[idx] = el;
+                    }}
+                    type="button"
+                    onMouseEnter={() => setActiveIdx(idx)}
+                    onClick={item.onTrigger}
+                    className={`w-full flex items-center justify-between gap-3 px-2.5 py-2 rounded-md text-left transition-colors cursor-pointer ${
+                      isSelected
+                        ? "bg-neutral-100 dark:bg-white/[0.08]"
+                        : "hover:bg-neutral-50 dark:hover:bg-white/[0.04]"
+                    }`}
+                  >
+                    <div className="flex items-center gap-3 min-w-0">
+                      {item.model ? (
+                        <div className="w-7 h-7 rounded-md border border-neutral-200 dark:border-white/10 bg-white dark:bg-[#191919] flex items-center justify-center shrink-0">
+                          <LabLogo creator={item.model.creator} size={16} />
+                        </div>
+                      ) : item.lab ? (
+                        <EcosystemLogo name={item.lab.name} website={item.lab.website} size={28} />
+                      ) : item.entry ? (
+                        <EntryLogo entry={item.entry} size={28} />
+                      ) : (
+                        <span className="w-7 h-7 rounded-md border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-[#191919] text-neutral-600 dark:text-neutral-400 flex items-center justify-center shrink-0">
+                          {item.icon}
+                        </span>
+                      )}
+
+                      <div className="min-w-0">
+                        <p className="text-[13px] font-semibold tracking-[-0.01em] truncate text-neutral-950 dark:text-white leading-snug">
+                          {item.title}
+                        </p>
+                        <p className="text-[11px] truncate text-neutral-500 dark:text-neutral-400 leading-snug">
+                          {item.subtitle}
+                        </p>
+                      </div>
+                    </div>
+
+                    {item.badge && (
+                      <span className="text-[10px] font-mono font-medium px-1.5 py-0.5 rounded border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-[#191919] text-neutral-600 dark:text-neutral-300 shrink-0">
+                        {item.badge}
+                      </span>
+                    )}
+                  </button>
+                </React.Fragment>
               );
             })
           )}
         </div>
 
         {/* Footer Hints */}
-        <div
-          className={`flex items-center justify-between px-4 py-2.5 border-t text-[11px] ${
-            isAmoled
-              ? "border-white/[0.08] bg-[#0a0a0a] text-neutral-400"
-              : "border-neutral-200/80 bg-neutral-50 text-neutral-500"
-          }`}
-        >
-          <div className="flex items-center gap-3">
-            <span>↑↓ Navigate</span>
-            <span>↵ Select</span>
-            <span>ESC Close</span>
+        <div className="flex items-center justify-between gap-3 px-4 py-2.5 border-t border-neutral-200 dark:border-white/[0.08] bg-neutral-50/70 dark:bg-[#0e0e0e] text-[11px] text-neutral-500 dark:text-neutral-400">
+          <div className="flex items-center gap-3 flex-wrap">
+            <span className="inline-flex items-center gap-1.5">
+              <kbd className="px-1 py-0.5 rounded border border-neutral-200 dark:border-white/10 bg-white dark:bg-[#191919] font-mono text-[10px] leading-none text-neutral-600 dark:text-neutral-300">
+                ↑↓
+              </kbd>
+              <span>Navigate</span>
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <kbd className="px-1 py-0.5 rounded border border-neutral-200 dark:border-white/10 bg-white dark:bg-[#191919] font-mono text-[10px] leading-none text-neutral-600 dark:text-neutral-300">
+                ↵
+              </kbd>
+              <span>Select</span>
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <kbd className="px-1 py-0.5 rounded border border-neutral-200 dark:border-white/10 bg-white dark:bg-[#191919] font-mono text-[10px] leading-none text-neutral-600 dark:text-neutral-300">
+                ESC
+              </kbd>
+              <span>Close</span>
+            </span>
           </div>
-          <span className="font-medium text-indigo-600 dark:text-indigo-400">
+          <span className="font-mono tabular-nums text-neutral-600 dark:text-neutral-400 shrink-0">
             {query ? `${items.length} matches` : `${entries.length} verified assets`}
           </span>
         </div>

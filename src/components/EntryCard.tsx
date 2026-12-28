@@ -1,8 +1,7 @@
 import { EntryLogo } from "./EcosystemLogo";
 import { memo } from "react";
-import { Star, ChevronRight, Bookmark, ArrowLeftRight } from "lucide-react";
+import { Star, ArrowRight, Bookmark, ArrowLeftRight } from "lucide-react";
 import { decodeHtmlEntities } from "../lib/dashboard";
-import { useTheme } from "../lib/theme";
 import type { Entry, EntryRatingSummary } from "../types";
 
 interface EntryCardProps {
@@ -30,31 +29,20 @@ export const EntryCard = memo(function EntryCard({
   isCompared,
   onToggleCompare,
 }: EntryCardProps) {
-  const { resolvedTheme } = useTheme();
-  const isAmoled = resolvedTheme === "amoled";
   const animate = index < 8;
 
   return (
     <article
       onClick={() => onSelect(entryName)}
-      style={animate ? { animationDelay: `${index * 30}ms` } : undefined}
-      className={`
-        group flex flex-col rounded-2xl p-4 sm:p-5 cursor-pointer transition-[background-color,border-color,box-shadow,translate] duration-200 border ${
-          isCompared
-            ? isAmoled
-              ? "bg-[#11131d] border-indigo-500/60 ring-1 ring-indigo-500/25 shadow-[0_12px_32px_rgba(79,70,229,0.2)]"
-              : "bg-indigo-50/40 border-indigo-500 ring-1 ring-indigo-500/20 shadow-sm"
-            : isAmoled
-            ? "bg-[#121212] border-white/[0.08] hover:border-indigo-500/35 hover:bg-[#121212] hover:shadow-[0_6px_18px_rgba(0,0,0,0.28)]"
-            : "bg-white border-neutral-200/80 hover:border-indigo-300 hover:shadow-[0_12px_28px_rgba(15,23,42,0.06)]"
-        }
-        motion-safe:hover:-translate-y-0.5
-        [content-visibility:auto]
-        ${animate ? "animate-fade-in-up" : ""}
-      `}
+      style={animate ? { animationDelay: `${index * 25}ms` } : undefined}
+      className={`group flex flex-col rounded-lg p-4 sm:p-5 cursor-pointer transition-colors duration-150 border text-left bg-white dark:bg-[#121212] ${
+        isCompared
+          ? "border-neutral-950 dark:border-white ring-1 ring-neutral-950/15 dark:ring-white/20"
+          : "border-neutral-200 dark:border-white/10 hover:border-neutral-400 dark:hover:border-white/25 hover:bg-neutral-50/50 dark:hover:bg-[#171717]"
+      } [content-visibility:auto] ${animate ? "animate-fade-in-up" : ""}`}
     >
-      {/* ── 1. Breadcrumb & Favicon Row ── */}
-      <div className="flex items-center justify-between gap-2 mb-2.5">
+      {/* Top row: Logo, org, and quick actions */}
+      <div className="flex items-start justify-between gap-2 mb-3">
         <div className="flex items-center gap-2.5 min-w-0">
           <EntryLogo entry={entry} size={28} />
           <div className="flex flex-col min-w-0">
@@ -65,7 +53,7 @@ export const EntryCard = memo(function EntryCard({
                   e.stopPropagation();
                   onViewEcosystem(entry.org);
                 }}
-                className="text-xs font-medium text-neutral-900 dark:text-neutral-100 truncate leading-tight hover:text-indigo-600 dark:hover:text-indigo-400 hover:underline cursor-pointer text-left transition-colors"
+                className="text-xs font-medium text-neutral-900 dark:text-neutral-100 truncate leading-tight hover:underline underline-offset-2 cursor-pointer text-left"
                 title={`View ${entry.org} resources`}
               >
                 {entry.org}
@@ -75,7 +63,7 @@ export const EntryCard = memo(function EntryCard({
                 {entry.org || "AiVerze Resource"}
               </span>
             )}
-            <span className="text-[11px] text-neutral-500 dark:text-neutral-400 font-normal truncate leading-tight">
+            <span className="text-[11px] text-neutral-500 dark:text-neutral-400 truncate leading-tight mt-0.5">
               {entry.type} · {entry.task}
             </span>
           </div>
@@ -83,12 +71,12 @@ export const EntryCard = memo(function EntryCard({
 
         <div className="flex items-center gap-1 shrink-0">
           {entry.popular && (
-            <span className={`inline-flex items-center gap-1 text-[10px] font-medium px-2 py-0.5 rounded-full border ${
-              isAmoled
-                ? "bg-amber-500/10 text-amber-300 border-amber-500/20"
-                : "bg-amber-50 text-amber-700 border-amber-200"
-            }`}>
-              <Star size={8} className="fill-current text-amber-500" /> Top Choice
+            <span
+              className="inline-flex items-center gap-1 text-[10px] font-medium px-1.5 py-0.5 rounded-md border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-[#191919] text-neutral-700 dark:text-neutral-300"
+              title="Featured resource"
+            >
+              <Star size={9} className="fill-amber-400 text-amber-400" />
+              <span className="hidden sm:inline">Featured</span>
             </span>
           )}
 
@@ -99,15 +87,13 @@ export const EntryCard = memo(function EntryCard({
                 e.stopPropagation();
                 onToggleCompare(entry);
               }}
-              title={isCompared ? "Remove from Quick Compare" : "Add to Quick Compare"}
-              aria-label={isCompared ? "Remove from Quick Compare" : "Add to Quick Compare"}
+              title={isCompared ? "Remove from compare" : "Add to compare"}
+              aria-label={isCompared ? "Remove from compare" : "Add to compare"}
               aria-pressed={isCompared}
-              className={`p-1.5 rounded-xl transition-colors cursor-pointer ${
+              className={`p-1.5 rounded-md border transition-colors cursor-pointer ${
                 isCompared
-                  ? isAmoled
-                    ? "text-indigo-300 bg-indigo-500/20 border border-indigo-500/35"
-                    : "text-indigo-600 bg-indigo-50 border border-indigo-200"
-                  : "text-neutral-400 hover:text-neutral-700 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-white/[0.06]"
+                  ? "bg-neutral-950 border-neutral-950 text-white dark:bg-white dark:border-white dark:text-neutral-950"
+                  : "border-transparent text-neutral-400 hover:text-neutral-950 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-white/[0.06]"
               }`}
             >
               <ArrowLeftRight size={12} />
@@ -121,12 +107,10 @@ export const EntryCard = memo(function EntryCard({
                 e.stopPropagation();
                 onToggleBookmark(entryName);
               }}
-              className={`p-1.5 rounded-xl transition-colors cursor-pointer ${
+              className={`p-1.5 rounded-md border transition-colors cursor-pointer ${
                 isBookmarked
-                  ? isAmoled
-                    ? "text-indigo-400 bg-indigo-500/15 border border-indigo-500/25"
-                    : "text-indigo-600 bg-indigo-50 border border-indigo-200"
-                  : "text-neutral-400 hover:text-neutral-700 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-white/[0.06]"
+                  ? "border-amber-500/35 bg-amber-500/10 text-amber-600 dark:text-amber-400"
+                  : "border-transparent text-neutral-400 hover:text-neutral-950 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-white/[0.06]"
               }`}
               aria-label={isBookmarked ? "Remove bookmark" : "Bookmark"}
             >
@@ -136,69 +120,58 @@ export const EntryCard = memo(function EntryCard({
         </div>
       </div>
 
-      {/* ── 2. Resource Title ── */}
-      <h3 className="text-base sm:text-[17px] font-semibold tracking-tight text-neutral-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 leading-snug mb-1.5 transition-colors">
-        <button type="button" className="rounded text-left" onClick={(event) => {
-          event.stopPropagation();
-          onSelect(entryName);
-        }}>
+      {/* Title */}
+      <h3 className="text-base font-semibold tracking-[-0.02em] text-neutral-950 dark:text-white group-hover:underline underline-offset-4 decoration-neutral-400 dark:decoration-neutral-500 leading-snug mb-1.5">
+        <button
+          type="button"
+          className="rounded text-left cursor-pointer"
+          onClick={(event) => {
+            event.stopPropagation();
+            onSelect(entryName);
+          }}
+        >
           {entry.name}
         </button>
       </h3>
 
-      {/* ── 3. Snippet Description ── */}
-      <p className="text-xs sm:text-[13px] leading-relaxed text-neutral-600 dark:text-neutral-400 line-clamp-2 sm:line-clamp-3 mb-3 flex-1 font-normal">
+      {/* Description */}
+      <p className="text-xs sm:text-[13px] leading-relaxed text-neutral-600 dark:text-neutral-400 line-clamp-2 sm:line-clamp-3 mb-4 flex-1">
         {decodeHtmlEntities(entry.description || entry.summary)}
       </p>
 
-      {/* ── 4. Attribute Pills ── */}
+      {/* Metadata pills */}
       <div className="flex flex-wrap items-center gap-1.5 mb-3.5">
-        <span className={`text-[11px] font-medium px-2.5 py-0.5 rounded-full border ${
-          isAmoled
-            ? "bg-indigo-500/10 text-indigo-300 border-indigo-500/20"
-            : "bg-indigo-50 text-indigo-700 border-indigo-200/80"
-        }`}>
+        <span className="text-[11px] font-medium px-2 py-0.5 rounded-md border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-[#191919] text-neutral-700 dark:text-neutral-300">
           {entry.task}
         </span>
         {entry.size && entry.size !== "N/A" && entry.size !== "Unknown" && entry.size.trim() !== "" && (
-          <span className={`text-[11px] font-mono px-2 py-0.5 rounded-full border ${
-            isAmoled
-              ? "bg-white/[0.04] text-neutral-300 border-white/[0.07]"
-              : "bg-neutral-100 text-neutral-700 border-neutral-200/70"
-          }`}>
+          <span className="text-[11px] font-mono px-2 py-0.5 rounded-md border border-neutral-200 dark:border-white/10 bg-white dark:bg-transparent text-neutral-600 dark:text-neutral-400">
             {entry.size}
           </span>
         )}
-        <span className={`text-[11px] px-2 py-0.5 rounded-full border ${
-          isAmoled
-            ? "bg-white/[0.02] text-neutral-400 border-white/[0.06]"
-            : "bg-neutral-50 text-neutral-600 border-neutral-200/60"
-        }`}>
-          {entry.type}
-        </span>
       </div>
 
-      {/* ── 5. Rating & Meta Row ── */}
-      <div className="flex items-center justify-between pt-2.5 border-t border-neutral-100 dark:border-white/[0.06] text-xs text-neutral-500 dark:text-neutral-400">
-        <div className="flex items-center gap-2">
+      {/* Footer row */}
+      <div className="flex items-center justify-between pt-3 border-t border-neutral-100 dark:border-white/[0.08] text-xs text-neutral-500 dark:text-neutral-400">
+        <div className="flex items-center gap-2 min-w-0">
           {ratingSummary && ratingSummary.count > 0 ? (
-            <div className="flex items-center gap-1 font-normal">
-              <span className="font-semibold text-neutral-800 dark:text-neutral-200">{ratingSummary.average.toFixed(1)}</span>
-              <div className="flex items-center text-amber-500">
-                <Star size={11} className="fill-amber-400 text-amber-400" />
-              </div>
+            <div className="flex items-center gap-1 tabular-nums">
+              <span className="font-semibold text-neutral-900 dark:text-neutral-100">
+                {ratingSummary.average.toFixed(1)}
+              </span>
+              <Star size={11} className="fill-amber-400 text-amber-400" />
               <span>({ratingSummary.count})</span>
             </div>
           ) : (
-            <span>{entry.license}</span>
+            <span className="truncate font-mono text-[11px]">{entry.license}</span>
           )}
-          <span>•</span>
-          <span>{entry.year}</span>
+          <span aria-hidden="true">·</span>
+          <span className="tabular-nums shrink-0">{entry.year}</span>
         </div>
 
-        <div className="flex items-center gap-1 text-indigo-600 dark:text-indigo-400 font-medium text-xs opacity-0 group-hover:opacity-100 transition-opacity">
-          <span>Overview</span>
-          <ChevronRight size={13} className="group-hover:translate-x-0.5 transition-transform" />
+        <div className="flex items-center gap-1 text-neutral-900 dark:text-white font-medium text-xs opacity-70 group-hover:opacity-100 transition-opacity shrink-0">
+          <span>View</span>
+          <ArrowRight size={12} className="group-hover:translate-x-0.5 transition-transform" />
         </div>
       </div>
     </article>

@@ -1,7 +1,7 @@
 import { Logo } from "./components/Logo";
 import { VoxLauncherLabel } from "./components/VoxLogo";
 import React, { useState, useMemo, useEffect, useCallback, useRef, lazy, Suspense } from "react";
-import { Filter, X, Check, Sparkles, ArrowLeft, AlertTriangle, Building2, Box, ChevronLeft, ChevronRight, ArrowRight, ShieldAlert, RefreshCw } from "lucide-react";
+import { Filter, X, Check, Sparkles, AlertTriangle, Building2, Box, ChevronLeft, ChevronRight, ArrowRight, ShieldAlert, RefreshCw } from "lucide-react";
 import { ThemeContext, useTheme } from "./lib/theme";
 import { useTokens } from "./lib/theme";
 import { Navbar } from "./components/Navbar";
@@ -175,15 +175,15 @@ const Inner: React.FC = () => {
     if (route.type === "entries") {
       if (route.tab === "ecosystems") {
         setCatalogDisplayMode("ecosystems");
-        if (route.ecosystem) {
-          setSelectedEcosystemId(route.ecosystem);
-        }
+        setSelectedEcosystemId(route.ecosystem || null);
         setSavedOnly(false);
       } else if (route.tab === "saved") {
         setSavedOnly(true);
+        setSelectedEcosystemId(null);
         setCatalogDisplayMode("assets");
       } else {
         setCatalogDisplayMode("assets");
+        setSelectedEcosystemId(null);
         setSavedOnly(false);
       }
     }
@@ -212,7 +212,7 @@ const Inner: React.FC = () => {
       handleSelectEntry(null);
 
       const ecoId = normalized.toLowerCase().replace(/[^a-z0-9]+/g, "-");
-      navigate(`/entries?view=ecosystems&eco=${encodeURIComponent(ecoId)}`);
+      navigate(`/labs/${encodeURIComponent(ecoId)}`);
 
       setTimeout(() => {
         if (catalogSectionRef.current) {
@@ -252,8 +252,8 @@ const Inner: React.FC = () => {
   const [showOnboarding, setShowOnboarding] = useState(false);
 
   // FeaturesSuite Quiz Wizard and Compare models States
-  const [compareToolA, setCompareToolA] = useState<string>("GPT-4o");
-  const [compareToolB, setCompareToolB] = useState<string>("Claude 3.5 Sonnet");
+  const [compareToolA, setCompareToolA] = useState<string>("GPT-6.3 Astra");
+  const [compareToolB, setCompareToolB] = useState<string>("Claude Fable 5.2");
   const [wizardStep, setWizardStep] = useState<number>(0);
   const [wizardGoal, setWizardGoal] = useState<string | null>(null);
   const [wizardCustomGoal, setWizardCustomGoal] = useState<string>("");
@@ -1185,7 +1185,7 @@ const Inner: React.FC = () => {
         }}
         onViewEcosystems={() => {
           handleSelectEntry(null);
-          navigate("/entries?view=ecosystems");
+          navigate("/labs");
           setCurrentPage(1);
           window.scrollTo(0, 0);
         }}
@@ -1491,7 +1491,7 @@ const Inner: React.FC = () => {
               }}
               onViewEcosystems={() => {
                 setCatalogDisplayMode("ecosystems");
-                navigate("/entries?view=ecosystems");
+                navigate("/labs");
                 setCurrentPage(1);
                 window.scrollTo({ top: 0, behavior: navigationMotion() });
               }}
@@ -1539,7 +1539,7 @@ const Inner: React.FC = () => {
               onViewAll={(targetCat) => {
                 if (targetCat === "Ecosystems") {
                   setCatalogDisplayMode("ecosystems");
-                  navigate("/entries?view=ecosystems");
+                  navigate("/labs");
                 } else {
                   setCatalogDisplayMode("assets");
                   if (targetCat && targetCat !== "All") {
@@ -1615,82 +1615,99 @@ const Inner: React.FC = () => {
           </div>
         </div>
       ) : (
-        /* Google Cloud Console Style Catalog Directory (Expanded Full-Bleed) */
-        <div className="w-full max-w-[1880px] 2xl:max-w-[2040px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 py-8 sm:py-12">
-          <div className="flex flex-col gap-6 w-full animate-[fadeUp_0.3s_ease-out]">
-              {/* Top Google Command Bar & Breadcrumbs */}
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-neutral-200/80 dark:border-white/[0.08]">
-                <div className="flex flex-col gap-1.5">
-                  <div className="flex items-center gap-2 text-xs text-neutral-500 dark:text-neutral-400">
+        /* Resource & Labs Directory */
+        <div className="w-full bg-white text-neutral-950 dark:bg-neutral-950 dark:text-neutral-50 min-h-[calc(100vh-4rem)]">
+        <div className="w-full max-w-[1680px] mx-auto px-5 sm:px-8 py-8 sm:py-10">
+          <div className="flex flex-col gap-7 w-full animate-[fadeUp_0.2s_ease-out]">
+              {/* Directory Header & Controls */}
+              <header className="flex flex-col gap-5 pb-6 border-b border-neutral-200 dark:border-white/10">
+                <div className="flex flex-col gap-2 text-left">
+                  <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-neutral-500 dark:text-neutral-400">
                     <button
+                      type="button"
                       onClick={() => {
                         navigate("/dashboard");
-                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                        window.scrollTo({ top: 0, behavior: "smooth" });
                       }}
-                      className="hover:text-blue-500 hover:underline cursor-pointer flex items-center gap-1 transition-colors"
+                      className="hover:text-neutral-950 dark:hover:text-white hover:underline underline-offset-2 cursor-pointer transition-colors"
                     >
-                      <ArrowLeft size={12} />
-                      Dashboard
+                      Home
                     </button>
-                    <span className="opacity-40">/</span>
-                    <span>Resource Directory</span>
-                    <span className="opacity-40">/</span>
-                    <span className="font-semibold text-neutral-900 dark:text-white">Browse</span>
-                  </div>
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 w-full">
-                    <div className="flex items-center gap-3">
-                      <h1 className="text-2xl font-bold tracking-tight text-neutral-900 dark:text-white">
-                        {catalogDisplayMode === "ecosystems" ? "AI labs" : "AI Resource Directory"}
-                      </h1>
-                      <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-neutral-100 dark:bg-white/[0.06] text-neutral-600 dark:text-neutral-300 border border-neutral-200 dark:border-white/[0.08] tabular-nums">
-                        {catalogDisplayMode === "ecosystems" ? `${ecosystemsCount} Ecosystem Portfolios` : `${filtered.length} of ${entries.length} items`}
-                      </span>
+                    <span aria-hidden="true" className="text-neutral-300 dark:text-neutral-700">/</span>
+                    <span className="font-medium text-neutral-900 dark:text-neutral-200">
+                      {catalogDisplayMode === "ecosystems" ? "AI labs" : "Directory"}
+                    </span>
+                  </nav>
+
+                  <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 w-full">
+                    <div>
+                      <div className="flex items-baseline gap-3 flex-wrap">
+                        <h1 className="text-3xl sm:text-4xl font-semibold tracking-[-0.04em] text-neutral-950 dark:text-white">
+                          {catalogDisplayMode === "ecosystems" ? "AI labs" : "AI resources"}
+                        </h1>
+                        <span className="text-sm font-mono text-neutral-500 dark:text-neutral-400 tabular-nums">
+                          {catalogDisplayMode === "ecosystems"
+                            ? `${ecosystemsCount} labs`
+                            : `${filtered.length} of ${entries.length}`}
+                        </span>
+                      </div>
+                      <p className="mt-1.5 text-sm text-neutral-600 dark:text-neutral-400 max-w-2xl">
+                        {catalogDisplayMode === "ecosystems"
+                          ? "Explore models, frameworks, and tools grouped by the organizations building them."
+                          : "Browse indexed models, assistants, frameworks, datasets, and platforms."}
+                      </p>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-3">
-                      {/* View Switcher: Individual vs By Lab */}
-                      <div className="flex items-center p-1 rounded-xl bg-neutral-100 dark:bg-[#121212] border border-neutral-200/80 dark:border-white/[0.08] w-full sm:w-auto justify-between sm:justify-start">
+                    <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full lg:w-auto">
+                      {/* View Switcher */}
+                      <div className="flex items-center p-0.5 rounded-md bg-neutral-100 dark:bg-[#191919] border border-neutral-200 dark:border-white/10 w-full sm:w-auto shrink-0">
                         <button
+                          type="button"
                           onClick={() => {
                             setCatalogDisplayMode("assets");
+                            setSelectedEcosystemId(null);
                             setCurrentPage(1);
+                            navigate("/entries");
                           }}
-                          className={`flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer border ${
+                          className={`flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-[5px] text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
                             catalogDisplayMode === "assets"
-                              ? "bg-indigo-600 text-white border-indigo-600 dark:bg-indigo-500/15 dark:text-indigo-300 dark:border-indigo-500/30 shadow-xs"
-                              : "border-transparent text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white"
+                              ? "bg-neutral-950 text-white dark:bg-white dark:text-neutral-950 font-semibold"
+                              : "text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white"
                           }`}
                         >
                           <Box size={13} />
-                          <span><span className="hidden sm:inline">All </span>Resources</span>
-                          <span className={`text-[10px] tabular-nums font-semibold px-1.5 py-0.5 rounded-full ${
-                            catalogDisplayMode === "assets" ? "bg-white/20 dark:bg-indigo-500/20 text-white dark:text-indigo-200" : "bg-neutral-200/60 dark:bg-white/[0.08]"
+                          <span>Resources</span>
+                          <span className={`text-[10px] tabular-nums font-mono ${
+                            catalogDisplayMode === "assets" ? "text-neutral-300 dark:text-neutral-600" : "text-neutral-400 dark:text-neutral-500"
                           }`}>
                             {entries.length}
                           </span>
                         </button>
                         <button
+                          type="button"
                           onClick={() => {
                             setCatalogDisplayMode("ecosystems");
+                            setSelectedEcosystemId(null);
                             setCurrentPage(1);
+                            navigate("/labs");
                           }}
-                          className={`flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer border ${
+                          className={`flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-[5px] text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
                             catalogDisplayMode === "ecosystems"
-                              ? "bg-indigo-600 text-white border-indigo-600 dark:bg-indigo-500/15 dark:text-indigo-300 dark:border-indigo-500/30 shadow-xs"
-                              : "border-transparent text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white"
+                              ? "bg-neutral-950 text-white dark:bg-white dark:text-neutral-950 font-semibold"
+                              : "text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white"
                           }`}
                         >
-                          <Building2 size={13} className={catalogDisplayMode === "ecosystems" ? "text-white dark:text-indigo-400" : "text-indigo-500"} />
-                          <span><span className="hidden sm:inline">AI </span>Labs</span>
-                          <span className={`text-[10px] tabular-nums font-semibold px-1.5 py-0.5 rounded-full ${
-                            catalogDisplayMode === "ecosystems" ? "bg-white/20 dark:bg-indigo-500/20 text-white dark:text-indigo-200" : "bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20"
+                          <Building2 size={13} />
+                          <span>AI labs</span>
+                          <span className={`text-[10px] tabular-nums font-mono ${
+                            catalogDisplayMode === "ecosystems" ? "text-neutral-300 dark:text-neutral-600" : "text-neutral-400 dark:text-neutral-500"
                           }`}>
                             {ecosystemsCount}
                           </span>
                         </button>
                       </div>
 
-                      <div className="w-full sm:w-80 md:w-96 lg:w-[460px] xl:w-[520px] shrink-0">
+                      <div className="w-full sm:w-80 lg:w-96 shrink-0">
                         <SearchBar
                           query={searchInput}
                           onChange={handleSearchChange}
@@ -1699,7 +1716,7 @@ const Inner: React.FC = () => {
                           showDropdown={false}
                           placeholder={
                             catalogDisplayMode === "ecosystems"
-                              ? "Search AI Labs & ecosystems (e.g. OpenAI, DeepSeek)…"
+                              ? "Search AI labs (e.g. OpenAI, DeepSeek)…"
                               : "Search models, frameworks, orgs…"
                           }
                         />
@@ -1707,7 +1724,7 @@ const Inner: React.FC = () => {
                     </div>
                   </div>
                 </div>
-              </div>
+              </header>
 
               {catalogDisplayMode === "ecosystems" ? (
                 <div className="w-full pb-16">
@@ -1718,7 +1735,15 @@ const Inner: React.FC = () => {
                     onToggleBookmark={handleToggleBookmark}
                     ratingSummaries={ratingSummaries}
                     selectedEcosystemId={selectedEcosystemId}
-                    onClearSelectedEcosystem={() => setSelectedEcosystemId(null)}
+                    onSelectEcosystem={(eco) => {
+                      setSelectedEcosystemId(eco.id);
+                      navigate(`/labs/${encodeURIComponent(eco.id)}`);
+                      window.scrollTo({ top: 0, behavior: navigationMotion() });
+                    }}
+                    onClearSelectedEcosystem={() => {
+                      setSelectedEcosystemId(null);
+                      navigate("/labs", { replace: true });
+                    }}
                     searchQuery={searchInput}
                     onSearchQueryChange={handleSearchChange}
                   />
@@ -1745,7 +1770,9 @@ const Inner: React.FC = () => {
                     catalogDisplayMode={catalogDisplayMode}
                     onSelectDisplayMode={(m) => {
                       setCatalogDisplayMode(m);
+                      setSelectedEcosystemId(null);
                       setCurrentPage(1);
+                      navigate(m === "ecosystems" ? "/labs" : "/entries");
                     }}
                     ecosystemsCount={ecosystemsCount}
                     onResetFilters={() => {
@@ -1764,60 +1791,64 @@ const Inner: React.FC = () => {
                   {/* Mobile filter toggle button */}
                   <div className="flex mb-4 lg:hidden">
                     <button
+                      type="button"
                       onClick={() => setShowMobileSidebar(true)}
-                      className="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold border border-neutral-200 dark:border-white/[0.08] bg-white dark:bg-[#191919] text-neutral-900 dark:text-white shadow-xs cursor-pointer"
+                      className="flex items-center gap-2 px-3.5 py-2 rounded-md text-xs font-medium border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#121212] text-neutral-900 dark:text-white cursor-pointer"
                     >
                       <Filter size={13} />
-                      Filter Resources
+                      <span>Filters</span>
                       {(typeFilter !== "All" || taskFilter !== "All Tasks" || popularOnly || savedOnly) && (
-                        <span className="w-2 h-2 rounded-full bg-indigo-500 ml-1" />
+                        <span className="w-1.5 h-1.5 rounded-full bg-neutral-950 dark:bg-white ml-0.5" />
                       )}
                     </button>
                   </div>
 
-                  {/* AI Ecosystems Callout in All Entries Section */}
-                  <div className="mb-6 p-4 rounded-2xl border border-indigo-200/80 dark:border-indigo-500/25 bg-gradient-to-r from-indigo-500/[0.06] via-violet-500/[0.03] to-transparent flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs">
-                    <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-xl bg-indigo-500/10 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0 border border-indigo-500/20">
-                        <Building2 size={19} />
+                  {/* AI Labs callout */}
+                  <div className="mb-6 p-4 rounded-lg border border-neutral-200 dark:border-white/10 bg-neutral-50/70 dark:bg-[#121212] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div className="w-9 h-9 rounded-md bg-white dark:bg-[#191919] text-neutral-800 dark:text-neutral-200 flex items-center justify-center shrink-0 border border-neutral-200 dark:border-white/10">
+                        <Building2 size={17} />
                       </div>
-                      <div>
-                        <div className="flex items-center gap-2">
-                          <h3 className="text-xs font-bold text-neutral-900 dark:text-white uppercase tracking-wider">
-                            Explore AI labs
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-2 flex-wrap">
+                          <h3 className="text-sm font-semibold text-neutral-950 dark:text-white">
+                            Explore by AI lab
                           </h3>
-                          <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
-                            {ecosystemsCount} AI Organizations
+                          <span className="text-[11px] font-mono text-neutral-500 dark:text-neutral-400 tabular-nums">
+                            {ecosystemsCount} organizations
                           </span>
                         </div>
                         <p className="text-xs text-neutral-600 dark:text-neutral-400 mt-0.5">
-                          Discover foundation models and tools grouped by OpenAI, Google DeepMind, Anthropic, Meta, DeepSeek, Mistral &amp; {Math.max(1, ecosystemsCount - 6)}+ more.
+                          Models and tools grouped by OpenAI, Google DeepMind, Anthropic, Meta, DeepSeek, Mistral, and {Math.max(1, ecosystemsCount - 6)}+ more.
                         </p>
                       </div>
                     </div>
                     <button
+                      type="button"
                       onClick={() => {
                         setCatalogDisplayMode("ecosystems");
+                        setSelectedEcosystemId(null);
                         setCurrentPage(1);
+                        navigate("/labs");
                         window.scrollTo({ top: 0, behavior: navigationMotion() });
                       }}
-                      className="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white transition-all cursor-pointer shadow-sm shadow-indigo-500/20"
+                      className="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md text-xs font-semibold bg-neutral-950 hover:bg-neutral-800 text-white dark:bg-white dark:hover:bg-neutral-200 dark:text-neutral-950 transition-colors cursor-pointer w-fit"
                     >
-                      <Building2 size={13} />
                       <span>View AI labs</span>
                       <ArrowRight size={12} />
                     </button>
                   </div>
 
                   {filtered.length === 0 ? (
-                    <div className="p-12 text-center rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-neutral-50/50 dark:bg-white/[0.01] flex flex-col items-center justify-center my-6">
-                      <p className="text-base font-semibold text-neutral-900 dark:text-white mb-2">
+                    <div className="p-12 text-center rounded-lg border border-dashed border-neutral-300 dark:border-white/15 bg-neutral-50/50 dark:bg-[#121212] flex flex-col items-center justify-center my-4">
+                      <p className="text-base font-semibold text-neutral-950 dark:text-white mb-1.5">
                         No results found
                       </p>
-                      <p className="text-xs text-neutral-500 dark:text-neutral-400 mb-4 max-w-sm">
-                        Try a different search or clear your filters.
+                      <p className="text-xs text-neutral-500 dark:text-neutral-400 mb-5 max-w-sm">
+                        Try a different search or clear your active filters.
                       </p>
                       <button
+                        type="button"
                         onClick={() => {
                           setTypeFilter("All");
                           setTaskFilter("All Tasks");
@@ -1826,9 +1857,9 @@ const Inner: React.FC = () => {
                           setSearchInput("");
                           setCurrentPage(1);
                         }}
-                        className="px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white shadow-sm shadow-indigo-500/20 cursor-pointer transition-all"
+                        className="px-4 py-2 rounded-md text-xs font-semibold bg-neutral-950 hover:bg-neutral-800 text-white dark:bg-white dark:hover:bg-neutral-200 dark:text-neutral-950 cursor-pointer transition-colors"
                       >
-                        Reset All Filters
+                        Reset filters
                       </button>
                     </div>
                   ) : (
@@ -1836,18 +1867,15 @@ const Inner: React.FC = () => {
                       {/* Picked For You Section (if applicable) */}
                       {pageForYou.length > 0 && (
                         <section>
-                          <div className="flex items-center justify-between gap-3 mb-4 pb-2 border-b border-neutral-100 dark:border-white/[0.04]">
-                            <div className="flex items-center gap-2">
-                              <span className="w-2 h-2 rounded-full bg-amber-500" />
-                              <h2 className="text-sm font-bold tracking-tight text-neutral-900 dark:text-white">
-                                Picked For You
-                              </h2>
-                            </div>
-                            <span className="text-[11px] font-medium text-neutral-500 dark:text-neutral-400">
-                              {personalized.forYou.length} matched profile
+                          <div className="flex items-center justify-between gap-3 mb-4 pb-2.5 border-b border-neutral-200 dark:border-white/10">
+                            <h2 className="text-sm font-semibold tracking-tight text-neutral-950 dark:text-white">
+                              Picked for you
+                            </h2>
+                            <span className="text-[11px] font-mono text-neutral-500 dark:text-neutral-400 tabular-nums">
+                              {personalized.forYou.length} matched
                             </span>
                           </div>
-                          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-4.5">
+                          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-4">
                             {pageForYou.map((entry, i) => (
                               <EntryCard
                                 key={entry.name}
@@ -1868,14 +1896,13 @@ const Inner: React.FC = () => {
                       {/* Main Explore Section */}
                       <section>
                         {pageForYou.length > 0 && (
-                          <div className="flex items-center gap-2 mb-4 pb-2 border-b border-neutral-100 dark:border-white/[0.04]">
-                            <span className="w-2 h-2 rounded-full bg-indigo-500" />
-                            <h2 className="text-sm font-bold tracking-tight text-neutral-900 dark:text-white">
-                              All Resources
+                          <div className="flex items-center justify-between gap-3 mb-4 pb-2.5 border-b border-neutral-200 dark:border-white/10">
+                            <h2 className="text-sm font-semibold tracking-tight text-neutral-950 dark:text-white">
+                              All resources
                             </h2>
                           </div>
                         )}
-                        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-4.5">
+                        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-4">
                           {pageExplore.map((entry, i) => (
                             <EntryCard
                               key={entry.name}
@@ -1892,26 +1919,27 @@ const Inner: React.FC = () => {
                         </div>
                       </section>
 
-                      {/* Rich Pagination Footer in Catalog View */}
-                      <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-neutral-200/80 dark:border-white/[0.08] mt-4">
+                      {/* Pagination Footer */}
+                      <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-neutral-200 dark:border-white/10 mt-2">
                         <div className="flex flex-wrap items-center gap-3 text-xs text-neutral-500 dark:text-neutral-400">
-                          <span>
-                            Showing <strong className="font-semibold text-neutral-900 dark:text-white">{(currentPage - 1) * itemsPerPage + 1}–{Math.min(currentPage * itemsPerPage, filtered.length)}</strong> of <strong className="font-semibold text-neutral-900 dark:text-white">{filtered.length}</strong> resources <span className="opacity-75 font-normal">(Page {currentPage} of {totalPages})</span>
+                          <span className="tabular-nums">
+                            Showing <strong className="font-semibold text-neutral-950 dark:text-white">{(currentPage - 1) * itemsPerPage + 1}–{Math.min(currentPage * itemsPerPage, filtered.length)}</strong> of <strong className="font-semibold text-neutral-950 dark:text-white">{filtered.length}</strong> <span className="opacity-75">(Page {currentPage} of {totalPages})</span>
                           </span>
-                          <span className="opacity-40">·</span>
-                          <div className="flex items-center gap-1.5">
-                            <span className="text-[11px]">Per page:</span>
+                          <span aria-hidden="true" className="opacity-40">·</span>
+                          <div className="flex items-center gap-1">
+                            <span className="text-[11px] mr-0.5">Per page:</span>
                             {[12, 24, 48].map((size) => (
                               <button
                                 key={size}
+                                type="button"
                                 onClick={() => {
                                   setItemsPerPage(size);
                                   setCurrentPage(1);
                                 }}
-                                className={`px-2 py-0.5 rounded-md text-[11px] font-semibold transition-colors cursor-pointer ${
+                                className={`px-2 py-0.5 rounded-md text-[11px] font-mono transition-colors cursor-pointer ${
                                   itemsPerPage === size
-                                    ? "bg-indigo-600 text-white dark:bg-indigo-500/15 dark:text-indigo-300 dark:border dark:border-indigo-500/30 shadow-xs"
-                                    : "text-neutral-500 hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-white/[0.04]"
+                                    ? "bg-neutral-950 text-white dark:bg-white dark:text-neutral-950 font-semibold"
+                                    : "text-neutral-500 hover:text-neutral-950 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-white/[0.06]"
                                 }`}
                               >
                                 {size}
@@ -1923,23 +1951,22 @@ const Inner: React.FC = () => {
                         {totalPages > 1 && (
                           <div className="flex items-center gap-1.5">
                             <button
+                              type="button"
                               onClick={() => {
                                 setCurrentPage((p) => Math.max(1, p - 1));
                                 window.scrollTo({ top: 0, behavior: navigationMotion() });
                               }}
                               disabled={currentPage === 1}
-                              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-medium border border-neutral-200 dark:border-white/[0.08] bg-white dark:bg-[#191919] text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-white/[0.05] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-all shadow-xs"
+                              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-md text-xs font-medium border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#121212] text-neutral-800 dark:text-neutral-200 hover:bg-neutral-50 dark:hover:bg-white/[0.06] disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer transition-colors"
                             >
                               <ChevronLeft size={13} />
                               <span>Previous</span>
                             </button>
 
-                            {/* Mobile Compact Page Indicator */}
-                            <div className="sm:hidden text-xs font-semibold px-2 text-neutral-600 dark:text-neutral-300 tabular-nums">
-                              Page {currentPage} of {totalPages}
+                            <div className="sm:hidden text-xs font-mono font-medium px-2 text-neutral-600 dark:text-neutral-300 tabular-nums">
+                              {currentPage} / {totalPages}
                             </div>
 
-                            {/* Desktop Number Pills */}
                             <div className="hidden sm:flex items-center gap-1">
                               {getVisiblePages(currentPage, totalPages).map((page, idx) => {
                                 if (page === "...") {
@@ -1954,14 +1981,15 @@ const Inner: React.FC = () => {
                                 return (
                                   <button
                                     key={pageNum}
+                                    type="button"
                                     onClick={() => {
                                       setCurrentPage(pageNum);
                                       window.scrollTo({ top: 0, behavior: navigationMotion() });
                                     }}
-                                    className={`min-w-8 h-8 flex items-center justify-center rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+                                    className={`min-w-8 h-8 flex items-center justify-center rounded-md text-xs font-mono transition-colors cursor-pointer ${
                                       isCurrent
-                                        ? "bg-indigo-600 text-white dark:bg-indigo-500/15 dark:text-indigo-300 dark:border dark:border-indigo-500/30 shadow-xs"
-                                        : "border border-neutral-200 dark:border-white/[0.08] bg-white dark:bg-[#191919] text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-white/[0.05]"
+                                        ? "bg-neutral-950 text-white dark:bg-white dark:text-neutral-950 font-semibold"
+                                        : "border border-neutral-200 dark:border-white/10 bg-white dark:bg-[#121212] text-neutral-700 dark:text-neutral-300 hover:bg-neutral-50 dark:hover:bg-white/[0.06]"
                                     }`}
                                   >
                                     {pageNum}
@@ -1971,12 +1999,13 @@ const Inner: React.FC = () => {
                             </div>
 
                             <button
+                              type="button"
                               onClick={() => {
                                 setCurrentPage((p) => Math.min(totalPages, p + 1));
                                 window.scrollTo({ top: 0, behavior: navigationMotion() });
                               }}
                               disabled={currentPage === totalPages}
-                              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-medium border border-neutral-200 dark:border-white/[0.08] bg-white dark:bg-[#191919] text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-white/[0.05] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-all shadow-xs"
+                              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-md text-xs font-medium border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#121212] text-neutral-800 dark:text-neutral-200 hover:bg-neutral-50 dark:hover:bg-white/[0.06] disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer transition-colors"
                             >
                               <span>Next</span>
                               <ChevronRight size={13} />
@@ -1990,6 +2019,7 @@ const Inner: React.FC = () => {
               </div>
             )}
           </div>
+        </div>
         </div>
       )}
         </Suspense>
@@ -2177,8 +2207,10 @@ const Inner: React.FC = () => {
                 catalogDisplayMode={catalogDisplayMode}
                 onSelectDisplayMode={(m) => {
                   setCatalogDisplayMode(m);
+                  setSelectedEcosystemId(null);
                   setShowMobileSidebar(false);
                   setCurrentPage(1);
+                  navigate(m === "ecosystems" ? "/labs" : "/entries");
                 }}
                 ecosystemsCount={ecosystemsCount}
               />
@@ -2187,10 +2219,11 @@ const Inner: React.FC = () => {
             {/* Mobile Sticky Apply Button */}
             <div className="sticky bottom-0 pt-4 mt-6 border-t border-neutral-200 dark:border-white/10 bg-inherit pb-2">
               <button
+                type="button"
                 onClick={() => setShowMobileSidebar(false)}
-                className="w-full py-2.5 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white shadow-sm shadow-indigo-500/20 text-center cursor-pointer transition-all"
+                className="w-full py-2.5 rounded-md text-xs font-semibold bg-neutral-950 hover:bg-neutral-800 text-white dark:bg-white dark:hover:bg-neutral-200 dark:text-neutral-950 text-center cursor-pointer transition-colors"
               >
-                Show {filtered.length} Resources
+                Show {filtered.length} resources
               </button>
             </div>
           </div>
@@ -2336,7 +2369,7 @@ export default App;
 const repository = "https://github.com/frozenofcl/AiVerse";
 const footerGroups = [
   ["Explore", [
-    ["Catalog", "/entries"], ["AI labs", "/entries?view=ecosystems"],
+    ["Catalog", "/entries"], ["AI labs", "/labs"],
     ["Rankings", "/leaderboard"], ["Learn", "/learn"],
   ]],
   ["Tools", [

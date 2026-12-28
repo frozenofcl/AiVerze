@@ -1,12 +1,11 @@
 import React from "react";
-import { 
-  ArrowLeft, 
-  ArrowRight, 
-  RefreshCw, 
-  Lock, 
-  Check, 
-  Bookmark, 
-  Sparkles, 
+import {
+  ArrowLeft,
+  ArrowRight,
+  RefreshCw,
+  Lock,
+  Check,
+  Bookmark,
   GitCompare,
   Globe,
   Cpu,
@@ -81,43 +80,37 @@ export const WizardFinder: React.FC<WizardFinderProps> = ({
   const { user, openAuthModal } = useAuth();
 
   const steps = [
-    { label: "Objective", step: 1 },
+    { label: "Goal", step: 1 },
     { label: "Resource type", step: 2 },
-    { label: "Licensing", step: 3 },
+    { label: "License", step: 3 },
     { label: "Matches", step: 4 },
   ];
 
-  // Logic to dynamically explain why a tool matches
   const getMatchInsights = (entry: Entry) => {
-    const insights: string[] = [];
-    
-    // Type match
-    insights.push(`Resource type: ${entry.type}`);
+    const insights: string[] = [`Type: ${entry.type}`];
 
-    // Goal match
     if (wizardCustomGoal && wizardCustomGoal.trim()) {
       const keywords = wizardCustomGoal
         .toLowerCase()
         .replace(/[^\w\s]/g, "")
         .split(/\s+/)
-        .filter(w => w.length > 2);
+        .filter((w) => w.length > 2);
       const text = `${entry.name} ${entry.task} ${entry.description || entry.summary} ${entry.architecture}`.toLowerCase();
-      const matched = keywords.filter(kw => text.includes(kw));
-      if (matched.length > 0) {
-        insights.push(`Keyword match: ${matched.slice(0, 2).join(", ")}`);
-      } else {
-        insights.push("Matches your keywords");
-      }
+      const matched = keywords.filter((kw) => text.includes(kw));
+      insights.push(
+        matched.length > 0
+          ? `Keyword match: ${matched.slice(0, 2).join(", ")}`
+          : "Matches your keywords"
+      );
     } else {
       insights.push(`Optimized for ${entry.task}`);
     }
 
-    // License match
-    if (wizardCustomLicense && wizardCustomLicense.trim()) {
-      insights.push(`License match: ${entry.license}`);
-    } else {
-      insights.push(`License: ${entry.license}`);
-    }
+    insights.push(
+      wizardCustomLicense && wizardCustomLicense.trim()
+        ? `License match: ${entry.license}`
+        : `License: ${entry.license}`
+    );
 
     if (entry.popular) {
       insights.push("Popular");
@@ -129,9 +122,8 @@ export const WizardFinder: React.FC<WizardFinderProps> = ({
   const topMatches = wizardRecommendations.slice(0, 3);
   const otherMatches = wizardRecommendations.slice(3);
 
-  // Goal name resolver for summary pill
   const getGoalLabel = () => {
-    if (wizardCustomGoal) return `Custom: ${wizardCustomGoal.slice(0, 16)}...`;
+    if (wizardCustomGoal) return `Custom: ${wizardCustomGoal.slice(0, 20)}${wizardCustomGoal.length > 20 ? "…" : ""}`;
     switch (wizardGoal) {
       case "web": return "Web Apps & Agents";
       case "train": return "Model Tuning";
@@ -142,245 +134,240 @@ export const WizardFinder: React.FC<WizardFinderProps> = ({
   };
 
   return (
-    <div
+    <section
       id="wizard"
-      className="relative rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#121212] text-neutral-900 dark:text-neutral-100 transition-all scroll-mt-24 overflow-hidden shadow-xs"
+      className="relative rounded-lg border border-neutral-200 dark:border-white/10 bg-white dark:bg-[#121212] text-neutral-900 dark:text-neutral-100 scroll-mt-24 overflow-hidden"
     >
-      {/* ── Lock overlay if not logged in ── */}
+      {/* Sign-in gate */}
       {!user && (
-        <div className="absolute inset-0 z-20 flex flex-col items-center justify-center p-6 text-center backdrop-blur-md bg-white/95 dark:bg-[#0a0a0a]/95 text-neutral-900 dark:text-white rounded-2xl transition-colors">
-          <div className="w-12 h-12 rounded-2xl flex items-center justify-center mb-3.5 shadow-sm bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
-            <Lock size={22} />
+        <div className="absolute inset-0 z-20 flex flex-col items-center justify-center p-6 text-center backdrop-blur-sm bg-white/95 dark:bg-neutral-950/95">
+          <div className="w-11 h-11 rounded-lg flex items-center justify-center mb-4 border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-[#191919] text-neutral-900 dark:text-white">
+            <Lock size={18} />
           </div>
-          <h3 className="text-lg sm:text-xl font-bold mb-1.5 tracking-tight text-neutral-900 dark:text-white">
-            Guided AI Architecture Advisor
+          <h3 className="text-lg sm:text-xl font-semibold tracking-[-0.02em] text-neutral-950 dark:text-white mb-1.5">
+            Tool finder
           </h3>
-          <p className="text-xs sm:text-sm mb-6 max-w-md leading-relaxed mx-auto text-neutral-600 dark:text-neutral-300">
-            Sign in to find AI tools that match your project and license needs.
+          <p className="text-xs sm:text-sm mb-6 max-w-md leading-relaxed text-neutral-600 dark:text-neutral-400">
+            Sign in to find AI tools that match your project goals and licensing requirements.
           </p>
-          <div className="flex items-center gap-3">
-            <button 
+          <div className="flex items-center gap-2.5 flex-wrap justify-center">
+            <button
+              type="button"
               onClick={() => openAuthModal("signin")}
-              className="px-5 py-2.5 rounded-xl text-xs font-semibold border border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#191919] text-neutral-800 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-white/[0.06] transition-colors cursor-pointer"
+              className="px-4 py-2 rounded-md text-xs font-medium border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#121212] text-neutral-900 dark:text-neutral-100 hover:bg-neutral-50 dark:hover:bg-white/[0.06] transition-colors cursor-pointer"
             >
-              Sign In
+              Sign in
             </button>
-            <button 
+            <button
+              type="button"
               onClick={() => openAuthModal("signup")}
-              className="px-5 py-2.5 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white transition-colors shadow-sm shadow-indigo-500/20 cursor-pointer"
+              className="px-4 py-2 rounded-md text-xs font-semibold bg-neutral-950 hover:bg-neutral-800 text-white dark:bg-white dark:hover:bg-neutral-200 dark:text-neutral-950 transition-colors cursor-pointer"
             >
-              Create Free Account
+              Create free account
             </button>
           </div>
         </div>
       )}
 
-      {/* Main content container */}
-      <div 
+      <div
         className={`p-5 sm:p-7 ${!user ? "filter blur-xs pointer-events-none select-none" : ""}`}
         {...(!user ? { inert: true } : {})}
       >
-        {/* ── Top Header & Step Progress Bar ── */}
-        <div className="mb-7 pb-5 border-b border-neutral-200/70 dark:border-white/[0.06]">
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
-            <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20 flex items-center justify-center shrink-0">
-                <Compass size={18} />
+        {/* Header & Stepper */}
+        <div className="mb-7 pb-5 border-b border-neutral-200 dark:border-white/10">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div className="flex items-center gap-3">
+              <div className="w-8 h-8 rounded-md border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-[#191919] text-neutral-800 dark:text-neutral-200 flex items-center justify-center shrink-0">
+                <Compass size={16} />
               </div>
               <div>
-                <h3 className="text-sm sm:text-base font-bold text-neutral-900 dark:text-white tracking-tight">
-                  Guided Model & Stack Selector
-                </h3>
-                <p className="text-[11px] text-neutral-500 dark:text-neutral-400">
-                  Find AI tools for your project
+                <h2 className="text-base sm:text-lg font-semibold tracking-[-0.02em] text-neutral-950 dark:text-white">
+                  Tool finder
+                </h2>
+                <p className="text-xs text-neutral-500 dark:text-neutral-400">
+                  Match models, frameworks, and datasets to your stack.
                 </p>
               </div>
             </div>
 
             {wizardStep > 0 && (
-              <div className="flex items-center gap-2.5 self-start sm:self-auto">
-                <span className="text-xs font-medium text-neutral-500 dark:text-neutral-400">
-                  Step {wizardStep} of 3
-                </span>
-                <span className="text-xs font-bold font-mono text-indigo-600 dark:text-indigo-300 bg-indigo-500/10 px-2.5 py-0.5 rounded-full border border-indigo-500/20">
-                  {Math.round(((Math.min(wizardStep, 3) - 1) / 3) * 100)}% Complete
+              <div className="flex items-center gap-2 text-xs text-neutral-500 dark:text-neutral-400 font-mono tabular-nums self-start sm:self-auto">
+                <span>Step {Math.min(wizardStep, 3)} of 3</span>
+                <span aria-hidden="true">·</span>
+                <span className="text-neutral-900 dark:text-white font-semibold">
+                  {wizardStep >= 4 ? "100%" : `${Math.round(((wizardStep - 1) / 3) * 100)}%`}
                 </span>
               </div>
             )}
           </div>
 
-          {/* Stepper Navigation */}
           {wizardStep > 0 && (
-            <div className="mt-4">
-              <div className="grid grid-cols-4 gap-2">
-                {steps.map((s) => {
-                  const isCompleted = wizardStep > s.step;
-                  const isActive = wizardStep === s.step;
-                  return (
-                    <button
-                      key={s.step}
-                      disabled={!isCompleted}
-                      onClick={() => setWizardStep(s.step)}
-                      className={`text-left p-2 sm:px-3 sm:py-2.5 rounded-xl transition-all ${
-                        isCompleted ? "cursor-pointer hover:bg-neutral-100 dark:hover:bg-white/[0.05]" : "cursor-default"
-                      } ${
-                        isActive
-                          ? "bg-indigo-500/10 border border-indigo-500/30"
-                          : "border border-transparent"
-                      }`}
-                    >
-                      <div className="flex items-center gap-2 mb-1">
-                        <div
-                          className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold shrink-0 transition-colors ${
-                            isActive
-                              ? "bg-indigo-600 text-white dark:bg-indigo-500"
-                              : isCompleted
-                              ? "bg-indigo-500/20 text-indigo-600 dark:text-indigo-300"
-                              : "bg-neutral-200 dark:bg-white/[0.08] text-neutral-500 dark:text-neutral-400"
-                          }`}
-                        >
-                          {isCompleted ? <Check size={11} strokeWidth={3} /> : s.step}
-                        </div>
-                        <span
-                          className={`text-xs font-semibold truncate ${
-                            isActive
-                              ? "text-indigo-600 dark:text-indigo-300"
-                              : isCompleted
-                              ? "text-neutral-900 dark:text-white"
-                              : "text-neutral-500 dark:text-neutral-400"
-                          }`}
-                        >
-                          {s.label}
-                        </span>
-                      </div>
-                      <div className="w-full h-1 rounded-full bg-neutral-200/80 dark:bg-white/[0.08] overflow-hidden">
-                        <div
-                          className={`h-full transition-all duration-300 ${
-                            isCompleted || isActive ? "bg-indigo-600 dark:bg-indigo-400" : "bg-transparent"
-                          }`}
-                        />
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
+            <div className="grid grid-cols-4 gap-2 sm:gap-3 mt-5">
+              {steps.map((s) => {
+                const isCompleted = wizardStep > s.step;
+                const isActive = wizardStep === s.step;
+                return (
+                  <button
+                    key={s.step}
+                    type="button"
+                    disabled={!isCompleted}
+                    onClick={() => setWizardStep(s.step)}
+                    className={`text-left transition-colors ${
+                      isCompleted ? "cursor-pointer group" : "cursor-default"
+                    }`}
+                  >
+                    <div className="flex items-center gap-2 mb-2">
+                      <span
+                        className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-semibold shrink-0 transition-colors border ${
+                          isActive
+                            ? "bg-neutral-950 border-neutral-950 text-white dark:bg-white dark:border-white dark:text-neutral-950"
+                            : isCompleted
+                            ? "bg-neutral-100 border-neutral-300 text-neutral-900 dark:bg-white/10 dark:border-white/20 dark:text-white"
+                            : "bg-transparent border-neutral-200 dark:border-white/10 text-neutral-400 dark:text-neutral-500"
+                        }`}
+                      >
+                        {isCompleted ? <Check size={10} strokeWidth={2.5} /> : s.step}
+                      </span>
+                      <span
+                        className={`text-xs truncate ${
+                          isActive
+                            ? "text-neutral-950 dark:text-white font-semibold"
+                            : isCompleted
+                            ? "text-neutral-700 dark:text-neutral-300 font-medium group-hover:underline"
+                            : "text-neutral-400 dark:text-neutral-500"
+                        }`}
+                      >
+                        {s.label}
+                      </span>
+                    </div>
+                    <div className="w-full h-0.5 bg-neutral-200 dark:bg-white/10 overflow-hidden">
+                      <div
+                        className={`h-full transition-all duration-300 ${
+                          isCompleted || isActive ? "bg-neutral-950 dark:bg-white" : "bg-transparent"
+                        }`}
+                      />
+                    </div>
+                  </button>
+                );
+              })}
             </div>
           )}
         </div>
 
-        {/* ── STEP 0: Solution Finder Hero ── */}
+        {/* STEP 0: Intro */}
         {wizardStep === 0 && (
-          <div className="py-3 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="py-2 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
             <div className="max-w-2xl text-left">
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 border border-indigo-500/20 mb-3">
-                <Sparkles size={13} />
-                <span>Tool finder</span>
-              </div>
-              <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-neutral-900 dark:text-white mb-2">
+              <h3 className="text-xl sm:text-2xl font-semibold tracking-[-0.03em] text-neutral-950 dark:text-white mb-2">
                 What are you working on?
-              </h2>
-              <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed mb-5">
-                Answer three questions about your goal, the type of tool you need and your preferred license. We’ll suggest matching resources.
+              </h3>
+              <p className="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed mb-6">
+                Answer three short questions about your goal, resource type, and licensing needs to get ranked matches from the catalog.
               </p>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <div className="p-3 rounded-xl border border-neutral-200/80 dark:border-white/[0.07] bg-neutral-50/80 dark:bg-[#191919]">
-                  <p className="text-xs font-bold text-neutral-900 dark:text-white mb-0.5">1. Your goal</p>
-                  <p className="text-[11px] text-neutral-500 dark:text-neutral-400">What do you want to build?</p>
-                </div>
-                <div className="p-3 rounded-xl border border-neutral-200/80 dark:border-white/[0.07] bg-neutral-50/80 dark:bg-[#191919]">
-                  <p className="text-xs font-bold text-neutral-900 dark:text-white mb-0.5">2. Resource type</p>
-                  <p className="text-[11px] text-neutral-500 dark:text-neutral-400">Models, tools or datasets</p>
-                </div>
-                <div className="p-3 rounded-xl border border-neutral-200/80 dark:border-white/[0.07] bg-neutral-50/80 dark:bg-[#191919]">
-                  <p className="text-xs font-bold text-neutral-900 dark:text-white mb-0.5">3. License</p>
-                  <p className="text-[11px] text-neutral-500 dark:text-neutral-400">Which licenses work for you?</p>
-                </div>
+              <div className="grid grid-cols-1 sm:grid-cols-3 border border-neutral-200 dark:border-white/10 rounded-lg overflow-hidden bg-neutral-200 dark:bg-white/10 gap-px">
+                {[
+                  { num: "01", title: "Your goal", desc: "What you are building" },
+                  { num: "02", title: "Resource type", desc: "Models, tools, or datasets" },
+                  { num: "03", title: "License", desc: "Terms that fit your project" },
+                ].map((item) => (
+                  <div key={item.num} className="p-4 bg-neutral-50/70 dark:bg-[#191919]">
+                    <span className="text-[11px] font-mono text-neutral-400 dark:text-neutral-500">
+                      {item.num}
+                    </span>
+                    <p className="text-xs font-semibold text-neutral-950 dark:text-white mt-1">
+                      {item.title}
+                    </p>
+                    <p className="text-[11px] text-neutral-500 dark:text-neutral-400 mt-0.5">
+                      {item.desc}
+                    </p>
+                  </div>
+                ))}
               </div>
             </div>
 
-            <div className="shrink-0">
-              <button
-                onClick={() => setWizardStep(1)}
-                className="w-full sm:w-auto px-6 py-3.5 rounded-xl font-semibold text-xs sm:text-sm bg-indigo-600 hover:bg-indigo-500 text-white shadow-sm shadow-indigo-500/20 flex items-center justify-center gap-2 transition-all cursor-pointer"
-              >
-                <span>Get started</span>
-                <ArrowRight size={15} />
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={() => setWizardStep(1)}
+              className="w-full lg:w-auto px-5 py-2.5 rounded-md font-semibold text-sm bg-neutral-950 hover:bg-neutral-800 text-white dark:bg-white dark:hover:bg-neutral-200 dark:text-neutral-950 inline-flex items-center justify-center gap-2 transition-colors cursor-pointer shrink-0"
+            >
+              <span>Get started</span>
+              <ArrowRight size={15} />
+            </button>
           </div>
         )}
 
-        {/* ── STEP 1: Primary Objective ── */}
+        {/* STEP 1: Goal */}
         {wizardStep === 1 && (
           <div className="flex flex-col gap-6 animate-[fadeIn_0.2s_ease-out]">
-            <div className="flex items-center justify-between">
+            <div className="flex items-start justify-between gap-4">
               <div className="text-left">
-                <span className="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 uppercase tracking-wider">
-                  Step 1 • Target Goal
+                <span className="text-xs text-neutral-500 dark:text-neutral-400">
+                  Step 1 · Target goal
                 </span>
-                <h4 className="text-base sm:text-lg font-bold text-neutral-900 dark:text-white mt-0.5">
+                <h3 className="text-lg font-semibold tracking-[-0.02em] text-neutral-950 dark:text-white mt-0.5">
                   What do you want to do?
-                </h4>
+                </h3>
               </div>
-              <button 
+              <button
+                type="button"
                 onClick={() => {
                   setWizardStep(0);
                   setWizardGoal(null);
                   setWizardCustomGoal("");
-                }} 
-                className="text-xs font-medium text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white flex items-center gap-1 transition-colors cursor-pointer"
+                }}
+                className="text-xs font-medium text-neutral-500 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white flex items-center gap-1 transition-colors cursor-pointer pt-1"
               >
-                <ArrowLeft size={13} /> Cancel
+                <ArrowLeft size={13} />
+                <span>Cancel</span>
               </button>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
               {[
-                { key: "web",      icon: Globe, title: "Web Apps & Agents", desc: "Build a chatbot or an app that searches documents." },
-                { key: "train",    icon: Cpu, title: "Model Fine-Tuning", desc: "Train an existing model on your own data." },
-                { key: "scale",    icon: Zap, title: "Run models at scale", desc: "Handle many requests and keep response times short." },
-                { key: "creative", icon: Palette, title: "Creative & Media", desc: "Generate images, copy voices or turn speech into text." },
-                { key: "other",    icon: Target, title: "Something else", desc: "Describe your project in your own words." },
+                { key: "web", icon: Globe, title: "Web apps & agents", desc: "Build a chatbot or RAG workflow." },
+                { key: "train", icon: Cpu, title: "Fine-tuning", desc: "Adapt an existing model on your data." },
+                { key: "scale", icon: Zap, title: "Serving at scale", desc: "High throughput and low latency." },
+                { key: "creative", icon: Palette, title: "Creative & media", desc: "Generate images, voice, or video." },
+                { key: "other", icon: Target, title: "Something else", desc: "Describe your project in keywords." },
               ].map((opt) => {
                 const Icon = opt.icon;
                 const isSelected = wizardGoal === opt.key;
                 return (
                   <button
                     key={opt.key}
-                    onClick={() => { 
-                      setWizardGoal(opt.key); 
+                    type="button"
+                    onClick={() => {
+                      setWizardGoal(opt.key);
                       if (opt.key !== "other") {
                         setWizardCustomGoal("");
                         setWizardStep(2);
                       }
                     }}
-                    className={`relative text-left p-4 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between ${
+                    className={`relative text-left p-4 rounded-lg border transition-colors cursor-pointer flex flex-col justify-between ${
                       isSelected
-                        ? "border-2 border-indigo-500 bg-indigo-500/[0.08] shadow-xs"
-                        : "border-neutral-200/80 dark:border-white/[0.08] bg-neutral-50/70 dark:bg-[#191919] hover:border-indigo-400 dark:hover:border-indigo-500/40 hover:bg-white dark:hover:bg-[#222222]"
+                        ? "border-neutral-950 dark:border-white bg-neutral-50 dark:bg-white/[0.06]"
+                        : "border-neutral-200 dark:border-white/10 bg-white dark:bg-[#191919] hover:border-neutral-400 dark:hover:border-white/25 hover:bg-neutral-50/70 dark:hover:bg-[#1f1f1f]"
                     }`}
                   >
                     <div>
                       <div className="flex items-center justify-between mb-3">
-                        <div className={`w-10 h-10 rounded-xl flex items-center justify-center transition-colors ${
-                          isSelected
-                            ? "bg-indigo-600 text-white dark:bg-indigo-500"
-                            : "bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400"
-                        }`}>
-                          <Icon size={18} />
+                        <div
+                          className={`w-8 h-8 rounded-md flex items-center justify-center border transition-colors ${
+                            isSelected
+                              ? "bg-neutral-950 border-neutral-950 text-white dark:bg-white dark:border-white dark:text-neutral-950"
+                              : "bg-neutral-50 border-neutral-200 text-neutral-700 dark:bg-[#121212] dark:border-white/10 dark:text-neutral-300"
+                          }`}
+                        >
+                          <Icon size={15} />
                         </div>
                         {isSelected && (
-                          <div className="w-5 h-5 rounded-full bg-indigo-600 text-white dark:bg-indigo-500 flex items-center justify-center">
-                            <Check size={11} strokeWidth={3} />
-                          </div>
+                          <Check size={14} className="text-neutral-950 dark:text-white" strokeWidth={2.5} />
                         )}
                       </div>
-                      <h5 className={`font-semibold text-xs sm:text-[13px] mb-1 leading-snug ${
-                        isSelected ? "text-indigo-600 dark:text-indigo-300 font-bold" : "text-neutral-900 dark:text-white"
-                      }`}>
+                      <h4 className="font-semibold text-xs sm:text-[13px] text-neutral-950 dark:text-white mb-1 leading-snug">
                         {opt.title}
-                      </h5>
+                      </h4>
                       <p className="text-[11px] leading-relaxed text-neutral-500 dark:text-neutral-400">
                         {opt.desc}
                       </p>
@@ -391,8 +378,8 @@ export const WizardFinder: React.FC<WizardFinderProps> = ({
             </div>
 
             {wizardGoal === "other" && (
-              <div className="p-4 rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-neutral-50/80 dark:bg-[#191919] text-left animate-[fadeIn_0.15s_ease-out]">
-                <label className="block text-xs font-semibold text-neutral-900 dark:text-white mb-2">
+              <div className="p-4 rounded-lg border border-neutral-200 dark:border-white/10 bg-neutral-50/70 dark:bg-[#191919] text-left animate-[fadeIn_0.15s_ease-out]">
+                <label className="block text-xs font-medium text-neutral-900 dark:text-white mb-2">
                   Describe your project or enter keywords
                 </label>
                 <div className="flex flex-col sm:flex-row gap-2.5">
@@ -401,7 +388,7 @@ export const WizardFinder: React.FC<WizardFinderProps> = ({
                     placeholder="e.g. Graph neural networks, biomedical RAG, Rust dev tools..."
                     value={wizardCustomGoal}
                     onChange={(e) => setWizardCustomGoal(e.target.value)}
-                    className="flex-1 px-3.5 py-2.5 rounded-xl text-xs border border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#0a0a0a] text-neutral-900 dark:text-white focus:outline-none focus:border-indigo-500"
+                    className="flex-1 px-3.5 py-2 rounded-md text-xs border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#121212] text-neutral-900 dark:text-white placeholder:text-neutral-400 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15"
                     onKeyDown={(e) => {
                       if (e.key === "Enter" && wizardCustomGoal.trim()) {
                         setWizardStep(2);
@@ -409,13 +396,10 @@ export const WizardFinder: React.FC<WizardFinderProps> = ({
                     }}
                   />
                   <button
+                    type="button"
                     disabled={!wizardCustomGoal.trim()}
                     onClick={() => setWizardStep(2)}
-                    className={`px-5 py-2.5 rounded-xl font-semibold text-xs transition-colors flex items-center justify-center gap-1.5 cursor-pointer ${
-                      wizardCustomGoal.trim()
-                        ? "bg-indigo-600 hover:bg-indigo-500 text-white shadow-sm shadow-indigo-500/20"
-                        : "opacity-40 cursor-not-allowed bg-neutral-200 dark:bg-white/[0.06] text-neutral-400"
-                    }`}
+                    className="px-4 py-2 rounded-md font-semibold text-xs bg-neutral-950 hover:bg-neutral-800 text-white dark:bg-white dark:hover:bg-neutral-200 dark:text-neutral-950 disabled:opacity-35 disabled:cursor-not-allowed transition-colors inline-flex items-center justify-center gap-1.5 cursor-pointer"
                   >
                     <span>Continue</span>
                     <ArrowRight size={13} />
@@ -426,70 +410,71 @@ export const WizardFinder: React.FC<WizardFinderProps> = ({
           </div>
         )}
 
-        {/* ── STEP 2: Resource type ── */}
+        {/* STEP 2: Resource type */}
         {wizardStep === 2 && (
           <div className="flex flex-col gap-6 animate-[fadeIn_0.2s_ease-out]">
-            <div className="flex items-center justify-between">
+            <div className="flex items-start justify-between gap-4">
               <div className="text-left">
-                <span className="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 uppercase tracking-wider">
-                  Step 2 • Architectural Component
+                <span className="text-xs text-neutral-500 dark:text-neutral-400">
+                  Step 2 · Resource type
                 </span>
-                <h4 className="text-base sm:text-lg font-bold text-neutral-900 dark:text-white mt-0.5">
+                <h3 className="text-lg font-semibold tracking-[-0.02em] text-neutral-950 dark:text-white mt-0.5">
                   What kind of resource do you need?
-                </h4>
+                </h3>
               </div>
-              <button 
-                onClick={() => setWizardStep(1)} 
-                className="text-xs font-medium text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white flex items-center gap-1 transition-colors cursor-pointer"
+              <button
+                type="button"
+                onClick={() => setWizardStep(1)}
+                className="text-xs font-medium text-neutral-500 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white flex items-center gap-1 transition-colors cursor-pointer pt-1"
               >
-                <ArrowLeft size={13} /> Back
+                <ArrowLeft size={13} />
+                <span>Back</span>
               </button>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
               {[
-                { key: "AI",        icon: Bot, title: "AI Assistants & Agents", desc: "Chatbots, coding assistants and AI agents." },
-                { key: "Model",     icon: Cpu, title: "AI models", desc: "Models for text, images and embeddings." },
-                { key: "Framework", icon: Code2, title: "ML Frameworks & Libraries", desc: "Tools for building AI apps, such as LangChain and LlamaIndex." },
-                { key: "Dataset",   icon: Database, title: "Datasets and tests", desc: "Data for training and testing models." },
-                { key: "Platform",  icon: Cloud, title: "Platforms for running models", desc: "Run models locally or online with tools like Ollama and vLLM." },
-                { key: "other",     icon: Sliders, title: "All categories", desc: "Show all types of resources." },
+                { key: "AI", icon: Bot, title: "AI assistants & agents", desc: "Chatbots, coding assistants, and AI agents." },
+                { key: "Model", icon: Cpu, title: "AI models", desc: "Models for text, vision, audio, and embeddings." },
+                { key: "Framework", icon: Code2, title: "Frameworks & libraries", desc: "SDKs such as LangChain, LangGraph, and LlamaIndex." },
+                { key: "Dataset", icon: Database, title: "Datasets & benchmarks", desc: "Data for training, fine-tuning, and evaluation." },
+                { key: "Platform", icon: Cloud, title: "Platforms & serving", desc: "Run locally or in the cloud with Ollama, vLLM, or APIs." },
+                { key: "other", icon: Sliders, title: "All categories", desc: "Include every resource type in your matches." },
               ].map((opt) => {
                 const Icon = opt.icon;
                 const isSelected = wizardType === opt.key;
                 return (
                   <button
                     key={opt.key}
-                    onClick={() => { 
-                      setWizardType(opt.key); 
-                      setWizardStep(3); 
+                    type="button"
+                    onClick={() => {
+                      setWizardType(opt.key);
+                      setWizardStep(3);
                     }}
-                    className={`relative text-left p-4 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between ${
+                    className={`relative text-left p-4 rounded-lg border transition-colors cursor-pointer flex flex-col justify-between ${
                       isSelected
-                        ? "border-2 border-indigo-500 bg-indigo-500/[0.08] shadow-xs"
-                        : "border-neutral-200/80 dark:border-white/[0.08] bg-neutral-50/70 dark:bg-[#191919] hover:border-indigo-400 dark:hover:border-indigo-500/40 hover:bg-white dark:hover:bg-[#222222]"
+                        ? "border-neutral-950 dark:border-white bg-neutral-50 dark:bg-white/[0.06]"
+                        : "border-neutral-200 dark:border-white/10 bg-white dark:bg-[#191919] hover:border-neutral-400 dark:hover:border-white/25 hover:bg-neutral-50/70 dark:hover:bg-[#1f1f1f]"
                     }`}
                   >
                     <div>
                       <div className="flex items-center justify-between mb-3">
-                        <div className={`w-10 h-10 rounded-xl flex items-center justify-center transition-colors ${
-                          isSelected
-                            ? "bg-indigo-600 text-white dark:bg-indigo-500"
-                            : "bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400"
-                        }`}>
-                          <Icon size={18} />
+                        <div
+                          className={`w-8 h-8 rounded-md flex items-center justify-center border transition-colors ${
+                            isSelected
+                              ? "bg-neutral-950 border-neutral-950 text-white dark:bg-white dark:border-white dark:text-neutral-950"
+                              : "bg-neutral-50 border-neutral-200 text-neutral-700 dark:bg-[#121212] dark:border-white/10 dark:text-neutral-300"
+                          }`}
+                        >
+                          <Icon size={15} />
                         </div>
                         {isSelected && (
-                          <div className="w-5 h-5 rounded-full bg-indigo-600 text-white dark:bg-indigo-500 flex items-center justify-center">
-                            <Check size={11} strokeWidth={3} />
-                          </div>
+                          <Check size={14} className="text-neutral-950 dark:text-white" strokeWidth={2.5} />
                         )}
                       </div>
-                      <h5 className={`font-semibold text-xs sm:text-[13px] mb-1 leading-snug ${
-                        isSelected ? "text-indigo-600 dark:text-indigo-300 font-bold" : "text-neutral-900 dark:text-white"
-                      }`}>
+                      <h4 className="font-semibold text-xs sm:text-[13px] text-neutral-950 dark:text-white mb-1 leading-snug">
                         {opt.title}
-                      </h5>
+                      </h4>
                       <p className="text-[11px] leading-relaxed text-neutral-500 dark:text-neutral-400">
                         {opt.desc}
                       </p>
@@ -501,70 +486,71 @@ export const WizardFinder: React.FC<WizardFinderProps> = ({
           </div>
         )}
 
-        {/* ── STEP 3: Licensing Policy ── */}
+        {/* STEP 3: Licensing */}
         {wizardStep === 3 && (
           <div className="flex flex-col gap-6 animate-[fadeIn_0.2s_ease-out]">
-            <div className="flex items-center justify-between">
+            <div className="flex items-start justify-between gap-4">
               <div className="text-left">
-                <span className="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 uppercase tracking-wider">
-                  Step 3 • Governance & Licensing
+                <span className="text-xs text-neutral-500 dark:text-neutral-400">
+                  Step 3 · Licensing
                 </span>
-                <h4 className="text-base sm:text-lg font-bold text-neutral-900 dark:text-white mt-0.5">
+                <h3 className="text-lg font-semibold tracking-[-0.02em] text-neutral-950 dark:text-white mt-0.5">
                   Which licenses can you use?
-                </h4>
+                </h3>
               </div>
-              <button 
-                onClick={() => setWizardStep(2)} 
-                className="text-xs font-medium text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white flex items-center gap-1 transition-colors cursor-pointer"
+              <button
+                type="button"
+                onClick={() => setWizardStep(2)}
+                className="text-xs font-medium text-neutral-500 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white flex items-center gap-1 transition-colors cursor-pointer pt-1"
               >
-                <ArrowLeft size={13} /> Back
+                <ArrowLeft size={13} />
+                <span>Back</span>
               </button>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               {[
-                { key: "permissive", icon: ShieldCheck, title: "Permissive Open-Source", desc: "Look for licenses such as Apache 2.0, MIT or BSD." },
-                { key: "any",        icon: Unlock, title: "Any license", desc: "Include commercial and community licenses." },
-                { key: "other",      icon: FileText, title: "Specific license", desc: "Specify exact license terms (e.g. GPL, Llama Community, Creative Commons)." },
+                { key: "permissive", icon: ShieldCheck, title: "Permissive open source", desc: "Apache 2.0, MIT, BSD, and similar licenses." },
+                { key: "any", icon: Unlock, title: "Any license", desc: "Include commercial, proprietary, and community terms." },
+                { key: "other", icon: FileText, title: "Specific license", desc: "Filter by keywords like GPL, Llama, or Creative Commons." },
               ].map((opt) => {
                 const Icon = opt.icon;
                 const isSelected = wizardLicense === opt.key;
                 return (
                   <button
                     key={opt.key}
-                    onClick={() => { 
-                      setWizardLicense(opt.key); 
+                    type="button"
+                    onClick={() => {
+                      setWizardLicense(opt.key);
                       if (opt.key !== "other") {
                         setWizardCustomLicense("");
                         setWizardStep(4);
                       }
                     }}
-                    className={`relative text-left p-4 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between ${
+                    className={`relative text-left p-4 rounded-lg border transition-colors cursor-pointer flex flex-col justify-between ${
                       isSelected
-                        ? "border-2 border-indigo-500 bg-indigo-500/[0.08] shadow-xs"
-                        : "border-neutral-200/80 dark:border-white/[0.08] bg-neutral-50/70 dark:bg-[#191919] hover:border-indigo-400 dark:hover:border-indigo-500/40 hover:bg-white dark:hover:bg-[#222222]"
+                        ? "border-neutral-950 dark:border-white bg-neutral-50 dark:bg-white/[0.06]"
+                        : "border-neutral-200 dark:border-white/10 bg-white dark:bg-[#191919] hover:border-neutral-400 dark:hover:border-white/25 hover:bg-neutral-50/70 dark:hover:bg-[#1f1f1f]"
                     }`}
                   >
                     <div>
                       <div className="flex items-center justify-between mb-3">
-                        <div className={`w-10 h-10 rounded-xl flex items-center justify-center transition-colors ${
-                          isSelected
-                            ? "bg-indigo-600 text-white dark:bg-indigo-500"
-                            : "bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400"
-                        }`}>
-                          <Icon size={18} />
+                        <div
+                          className={`w-8 h-8 rounded-md flex items-center justify-center border transition-colors ${
+                            isSelected
+                              ? "bg-neutral-950 border-neutral-950 text-white dark:bg-white dark:border-white dark:text-neutral-950"
+                              : "bg-neutral-50 border-neutral-200 text-neutral-700 dark:bg-[#121212] dark:border-white/10 dark:text-neutral-300"
+                          }`}
+                        >
+                          <Icon size={15} />
                         </div>
                         {isSelected && (
-                          <div className="w-5 h-5 rounded-full bg-indigo-600 text-white dark:bg-indigo-500 flex items-center justify-center">
-                            <Check size={11} strokeWidth={3} />
-                          </div>
+                          <Check size={14} className="text-neutral-950 dark:text-white" strokeWidth={2.5} />
                         )}
                       </div>
-                      <h5 className={`font-semibold text-xs sm:text-[13px] mb-1 leading-snug ${
-                        isSelected ? "text-indigo-600 dark:text-indigo-300 font-bold" : "text-neutral-900 dark:text-white"
-                      }`}>
+                      <h4 className="font-semibold text-xs sm:text-[13px] text-neutral-950 dark:text-white mb-1 leading-snug">
                         {opt.title}
-                      </h5>
+                      </h4>
                       <p className="text-[11px] leading-relaxed text-neutral-500 dark:text-neutral-400">
                         {opt.desc}
                       </p>
@@ -575,9 +561,9 @@ export const WizardFinder: React.FC<WizardFinderProps> = ({
             </div>
 
             {wizardLicense === "other" && (
-              <div className="p-4 rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-neutral-50/80 dark:bg-[#191919] text-left animate-[fadeIn_0.15s_ease-out]">
-                <label className="block text-xs font-semibold text-neutral-900 dark:text-white mb-2">
-                  Enter target license keywords:
+              <div className="p-4 rounded-lg border border-neutral-200 dark:border-white/10 bg-neutral-50/70 dark:bg-[#191919] text-left animate-[fadeIn_0.15s_ease-out]">
+                <label className="block text-xs font-medium text-neutral-900 dark:text-white mb-2">
+                  Enter target license keywords
                 </label>
                 <div className="flex flex-col sm:flex-row gap-2.5">
                   <input
@@ -585,7 +571,7 @@ export const WizardFinder: React.FC<WizardFinderProps> = ({
                     placeholder="e.g. GPL-3.0, Llama 3.3 Community, Creative Commons..."
                     value={wizardCustomLicense}
                     onChange={(e) => setWizardCustomLicense(e.target.value)}
-                    className="flex-1 px-3.5 py-2.5 rounded-xl text-xs border border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#0a0a0a] text-neutral-900 dark:text-white focus:outline-none focus:border-indigo-500"
+                    className="flex-1 px-3.5 py-2 rounded-md text-xs border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#121212] text-neutral-900 dark:text-white placeholder:text-neutral-400 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15"
                     onKeyDown={(e) => {
                       if (e.key === "Enter") {
                         setWizardStep(4);
@@ -593,10 +579,11 @@ export const WizardFinder: React.FC<WizardFinderProps> = ({
                     }}
                   />
                   <button
+                    type="button"
                     onClick={() => setWizardStep(4)}
-                    className="px-5 py-2.5 rounded-xl font-semibold text-xs bg-indigo-600 hover:bg-indigo-500 text-white shadow-sm shadow-indigo-500/20 transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+                    className="px-4 py-2 rounded-md font-semibold text-xs bg-neutral-950 hover:bg-neutral-800 text-white dark:bg-white dark:hover:bg-neutral-200 dark:text-neutral-950 transition-colors inline-flex items-center justify-center gap-1.5 cursor-pointer"
                   >
-                    <span>View Recommendations</span>
+                    <span>View matches</span>
                     <ArrowRight size={13} />
                   </button>
                 </div>
@@ -605,36 +592,29 @@ export const WizardFinder: React.FC<WizardFinderProps> = ({
           </div>
         )}
 
-        {/* ── STEP 4: Recommendations ── */}
+        {/* STEP 4: Results */}
         {wizardStep === 4 && (
           <div className="flex flex-col gap-6 animate-[fadeIn_0.2s_ease-out]">
-            {/* Results Header Bar */}
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 p-4 rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-neutral-50/80 dark:bg-[#191919] text-left">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 p-4 rounded-lg border border-neutral-200 dark:border-white/10 bg-neutral-50/70 dark:bg-[#191919] text-left">
               <div>
-                <div className="flex items-center gap-2 mb-1">
-                  <span className="w-2 h-2 rounded-full bg-indigo-500" />
-                  <span className="text-xs font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-wider">
-                    Discovery Complete
-                  </span>
-                </div>
-                <h4 className="text-base sm:text-lg font-bold text-neutral-900 dark:text-white">
-                  {wizardRecommendations.length} Architectural Matches Found
-                </h4>
-                <div className="flex items-center gap-2 flex-wrap mt-1 text-[11px] text-neutral-500 dark:text-neutral-400">
-                  <span>Criteria:</span>
-                  <span className="px-2 py-0.5 rounded-md bg-white dark:bg-[#121212] border border-neutral-200/80 dark:border-white/[0.08] font-medium">
+                <h3 className="text-base sm:text-lg font-semibold tracking-[-0.02em] text-neutral-950 dark:text-white">
+                  {wizardRecommendations.length} matching resources
+                </h3>
+                <div className="flex items-center gap-2 flex-wrap mt-2 text-[11px] text-neutral-600 dark:text-neutral-400">
+                  <span className="px-2 py-0.5 rounded-md bg-white dark:bg-[#121212] border border-neutral-200 dark:border-white/10">
                     Goal: {getGoalLabel()}
                   </span>
-                  <span className="px-2 py-0.5 rounded-md bg-white dark:bg-[#121212] border border-neutral-200/80 dark:border-white/[0.08] font-medium">
-                    Layer: {wizardType || "All"}
+                  <span className="px-2 py-0.5 rounded-md bg-white dark:bg-[#121212] border border-neutral-200 dark:border-white/10">
+                    Type: {wizardType || "All"}
                   </span>
-                  <span className="px-2 py-0.5 rounded-md bg-white dark:bg-[#121212] border border-neutral-200/80 dark:border-white/[0.08] font-medium">
-                    License: {wizardLicense === "permissive" ? "Permissive OSS" : wizardLicense === "other" ? (wizardCustomLicense || "Custom") : "Any"}
+                  <span className="px-2 py-0.5 rounded-md bg-white dark:bg-[#121212] border border-neutral-200 dark:border-white/10">
+                    License: {wizardLicense === "permissive" ? "Permissive OSS" : wizardLicense === "other" ? wizardCustomLicense || "Custom" : "Any"}
                   </span>
                 </div>
               </div>
 
               <button
+                type="button"
                 onClick={() => {
                   setWizardStep(1);
                   setWizardGoal(null);
@@ -643,29 +623,28 @@ export const WizardFinder: React.FC<WizardFinderProps> = ({
                   setWizardLicense(null);
                   setWizardCustomLicense("");
                 }}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#121212] text-xs font-semibold text-neutral-600 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-white/[0.06] transition-colors cursor-pointer self-start sm:self-auto shrink-0 shadow-xs"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#121212] text-xs font-medium text-neutral-800 dark:text-neutral-200 hover:bg-neutral-50 dark:hover:bg-white/[0.06] transition-colors cursor-pointer self-start sm:self-auto shrink-0"
               >
-                <RefreshCw size={13} />
-                <span>Change answers</span>
+                <RefreshCw size={12} />
+                <span>Start over</span>
               </button>
             </div>
 
-            {/* Top 3 Featured Recommendation Cards */}
+            {/* Top 3 Matches */}
             <div className="text-left">
-              <div className="flex items-center justify-between mb-3.5">
-                <h5 className="text-xs font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400 flex items-center gap-1.5">
-                  <Sparkles size={13} className="text-indigo-600 dark:text-indigo-400" />
-                  <span>Top matches</span>
-                </h5>
+              <div className="flex items-center justify-between mb-3 pb-2 border-b border-neutral-200 dark:border-white/10">
+                <h4 className="text-xs font-semibold text-neutral-950 dark:text-white">
+                  Top matches
+                </h4>
                 <span className="text-[11px] text-neutral-500 dark:text-neutral-400">
-                  Ranked by objective compatibility
+                  Ranked by compatibility
                 </span>
               </div>
-              
+
               {topMatches.length === 0 ? (
-                <div className="p-8 text-center border border-neutral-200/80 dark:border-white/[0.08] rounded-2xl bg-neutral-50/70 dark:bg-[#191919]">
+                <div className="p-8 text-center border border-neutral-200 dark:border-white/10 rounded-lg bg-neutral-50/70 dark:bg-[#191919]">
                   <p className="text-sm text-neutral-500 dark:text-neutral-400">
-                    No entries match this specific criteria. Try selecting "Cross-Stack" or "Any License".
+                    No entries match these criteria. Try selecting &ldquo;All categories&rdquo; or &ldquo;Any license&rdquo;.
                   </p>
                 </div>
               ) : (
@@ -674,59 +653,56 @@ export const WizardFinder: React.FC<WizardFinderProps> = ({
                     const isB = bookmarks.includes(entry.name);
                     const matchPercent = 98 - idx * 3;
                     const insights = getMatchInsights(entry);
-                    
+
                     return (
-                      <div
-                        key={idx}
-                        className="p-5 rounded-2xl flex flex-col justify-between border border-neutral-200/80 dark:border-white/[0.08] bg-neutral-50/60 dark:bg-[#191919] hover:border-indigo-400 dark:hover:border-indigo-500/40 transition-all shadow-xs"
+                      <article
+                        key={entry.name}
+                        className="p-5 rounded-lg flex flex-col justify-between border border-neutral-200 dark:border-white/10 bg-white dark:bg-[#191919] hover:border-neutral-400 dark:hover:border-white/25 transition-colors"
                       >
                         <div>
-                          {/* Card Header: Logo, Name, Match pill */}
                           <div className="flex items-start justify-between gap-3 mb-3">
                             <div className="flex items-center gap-2.5 min-w-0">
                               <EntryLogo entry={entry} size={28} />
                               <div className="min-w-0">
-                                <h5 className="font-bold text-sm text-neutral-900 dark:text-white truncate">
+                                <h5 className="font-semibold text-sm text-neutral-950 dark:text-white truncate">
                                   {entry.name}
                                 </h5>
                                 <p className="text-[11px] text-neutral-500 dark:text-neutral-400 truncate">
-                                  by {entry.org}
+                                  {entry.org}
                                 </p>
                               </div>
                             </div>
-                            <span className="inline-flex items-center text-[10.5px] font-bold px-2 py-0.5 rounded-full border border-indigo-500/20 bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 shrink-0">
-                              {matchPercent}% Match
+                            <span className="text-[11px] font-mono font-semibold text-neutral-900 dark:text-white bg-neutral-100 dark:bg-[#121212] border border-neutral-200 dark:border-white/10 px-2 py-0.5 rounded-md tabular-nums shrink-0">
+                              {matchPercent}%
                             </span>
                           </div>
 
-                          {/* Classification badges */}
                           <div className="flex items-center gap-1.5 flex-wrap mb-3">
-                            <span className="text-[10px] font-medium px-2 py-0.5 rounded-md bg-white dark:bg-[#121212] border border-neutral-200/80 dark:border-white/[0.06] text-neutral-600 dark:text-neutral-300">
+                            <span className="text-[10px] font-medium px-2 py-0.5 rounded-md bg-neutral-100 dark:bg-[#121212] border border-neutral-200 dark:border-white/[0.08] text-neutral-600 dark:text-neutral-300">
                               {entry.type}
                             </span>
-                            <span className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-white dark:bg-[#121212] border border-neutral-200/80 dark:border-white/[0.06] text-neutral-600 dark:text-neutral-300">
+                            <span className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-neutral-100 dark:bg-[#121212] border border-neutral-200 dark:border-white/[0.08] text-neutral-600 dark:text-neutral-300">
                               {entry.license}
                             </span>
                             {entry.size && (
-                              <span className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-white dark:bg-[#121212] border border-neutral-200/80 dark:border-white/[0.06] text-neutral-600 dark:text-neutral-300">
+                              <span className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-neutral-100 dark:bg-[#121212] border border-neutral-200 dark:border-white/[0.08] text-neutral-600 dark:text-neutral-300">
                                 {entry.size}
                               </span>
                             )}
                           </div>
 
-                          <p className="text-xs leading-relaxed text-neutral-600 dark:text-neutral-300 line-clamp-3 mb-4">
+                          <p className="text-xs leading-relaxed text-neutral-600 dark:text-neutral-400 line-clamp-3 mb-4">
                             {entry.description || entry.summary}
                           </p>
 
-                          {/* Match Insights Callout */}
-                          <div className="mb-4 p-3 rounded-xl border border-neutral-200/80 dark:border-white/[0.06] bg-white dark:bg-[#121212] text-left">
-                            <p className="font-semibold text-[10px] uppercase tracking-wider text-neutral-500 dark:text-neutral-400 mb-1.5">
-                              Why it matches your stack
+                          <div className="mb-4 pt-3 border-t border-neutral-100 dark:border-white/[0.08]">
+                            <p className="font-medium text-[11px] text-neutral-500 dark:text-neutral-400 mb-2">
+                              Why it matches
                             </p>
-                            <ul className="space-y-1 list-none p-0 m-0">
+                            <ul className="space-y-1.5 list-none p-0 m-0">
                               {insights.map((ins, i) => (
                                 <li key={i} className="flex items-center gap-1.5 text-[11px] text-neutral-800 dark:text-neutral-200">
-                                  <CheckCircle2 size={13} className="text-indigo-600 dark:text-indigo-400 shrink-0" />
+                                  <CheckCircle2 size={12} className="text-emerald-600 dark:text-emerald-400 shrink-0" />
                                   <span className="truncate">{ins}</span>
                                 </li>
                               ))}
@@ -734,111 +710,117 @@ export const WizardFinder: React.FC<WizardFinderProps> = ({
                           </div>
                         </div>
 
-                        {/* Card Actions */}
-                        <div className="pt-3 border-t border-neutral-200/70 dark:border-white/[0.06] flex items-center justify-between gap-2">
+                        <div className="pt-3 border-t border-neutral-200/80 dark:border-white/[0.08] flex items-center justify-between gap-2">
                           <button
+                            type="button"
                             onClick={() => onToggleBookmark(entry.name)}
-                            className={`p-2 rounded-lg border transition-colors cursor-pointer flex items-center justify-center shrink-0 ${
+                            className={`p-2 rounded-md border transition-colors cursor-pointer shrink-0 ${
                               isB
                                 ? "border-amber-500/40 bg-amber-500/10 text-amber-600 dark:text-amber-400"
-                                : "border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#121212] text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white"
+                                : "border-neutral-200 dark:border-white/10 bg-white dark:bg-[#121212] text-neutral-500 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white"
                             }`}
-                            title={isB ? "Remove Bookmark" : "Bookmark Entry"}
+                            title={isB ? "Remove bookmark" : "Bookmark entry"}
+                            aria-label={isB ? "Remove bookmark" : "Bookmark entry"}
                           >
                             <Bookmark size={13} className={isB ? "fill-current" : ""} />
                           </button>
 
                           <div className="flex items-center gap-1.5 flex-1 justify-end">
                             <button
+                              type="button"
                               onClick={() => {
                                 setCompareToolA(entry.name);
-                                const alt = wizardRecommendations.find(r => r.name !== entry.name && r.type === entry.type);
+                                const alt = wizardRecommendations.find(
+                                  (r) => r.name !== entry.name && r.type === entry.type
+                                );
                                 if (alt) setCompareToolB(alt.name);
                                 setIsArena(true);
                                 setIsWizard(false);
                                 setTimeout(() => {
-                                  const el = document.getElementById("arena");
-                                  if (el) el.scrollIntoView({ behavior: "smooth" });
+                                  document.getElementById("arena")?.scrollIntoView({ behavior: "smooth" });
                                 }, 100);
                               }}
-                              className="px-2.5 py-1.5 rounded-lg border border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#121212] text-neutral-700 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-white/[0.06] text-[11px] font-semibold transition-colors cursor-pointer flex items-center gap-1"
-                              title="Compare side-by-side"
+                              className="px-2.5 py-1.5 rounded-md border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#121212] text-neutral-800 dark:text-neutral-200 hover:bg-neutral-50 dark:hover:bg-white/[0.06] text-[11px] font-medium transition-colors cursor-pointer inline-flex items-center gap-1"
                             >
                               <GitCompare size={12} />
                               <span>Compare</span>
                             </button>
 
                             <button
+                              type="button"
                               onClick={() => setSelected(entry)}
-                              className="px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-semibold transition-colors shadow-sm shadow-indigo-500/20 cursor-pointer flex items-center gap-1"
+                              className="px-3 py-1.5 rounded-md bg-neutral-950 hover:bg-neutral-800 text-white dark:bg-white dark:hover:bg-neutral-200 dark:text-neutral-950 text-[11px] font-semibold transition-colors cursor-pointer inline-flex items-center gap-1"
                             >
-                              <span>View details</span>
-                              <ArrowRight size={12} />
+                              <span>Details</span>
+                              <ArrowRight size={11} />
                             </button>
                           </div>
                         </div>
-                      </div>
+                      </article>
                     );
                   })}
                 </div>
               )}
             </div>
 
-            {/* Other Alternative Fits */}
+            {/* Alternative Matches */}
             {otherMatches.length > 0 && (
-              <div className="mt-2 text-left">
-                <div className="flex items-center justify-between mb-3">
-                  <h5 className="text-xs font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400 flex items-center gap-1.5">
-                    <Layers size={13} />
-                    <span>Alternative Matches ({otherMatches.length})</span>
-                  </h5>
+              <div className="text-left">
+                <div className="flex items-center gap-1.5 mb-3 pb-2 border-b border-neutral-200 dark:border-white/10">
+                  <Layers size={13} className="text-neutral-500 dark:text-neutral-400" />
+                  <h4 className="text-xs font-semibold text-neutral-950 dark:text-white">
+                    Alternative matches ({otherMatches.length})
+                  </h4>
                 </div>
-                <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
-                  {otherMatches.map((entry, idx) => {
+                <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 border border-neutral-200 dark:border-white/10 rounded-lg overflow-hidden bg-neutral-200 dark:bg-white/10 gap-px">
+                  {otherMatches.map((entry) => {
                     const isB = bookmarks.includes(entry.name);
                     return (
                       <div
-                        key={idx + 3}
-                        className="p-3.5 rounded-xl border border-neutral-200/80 dark:border-white/[0.08] bg-neutral-50/70 dark:bg-[#191919] flex flex-col justify-between hover:border-indigo-300 dark:hover:border-indigo-500/35 transition-all"
+                        key={entry.name}
+                        className="p-4 bg-white dark:bg-[#191919] flex flex-col justify-between hover:bg-neutral-50 dark:hover:bg-[#1f1f1f] transition-colors"
                       >
                         <div>
                           <div className="flex items-center justify-between gap-2 mb-2">
                             <div className="flex items-center gap-2 min-w-0">
                               <EntryLogo entry={entry} size={18} />
-                              <h5 className="font-bold text-xs text-neutral-900 dark:text-white truncate">
+                              <h5 className="font-semibold text-xs text-neutral-950 dark:text-white truncate">
                                 {entry.name}
                               </h5>
                             </div>
-                            <span className="text-[10px] font-medium text-neutral-500 dark:text-neutral-400 shrink-0">
+                            <span className="text-[10px] text-neutral-500 dark:text-neutral-400 shrink-0">
                               {entry.type}
                             </span>
                           </div>
-                          <p className="text-[11px] text-neutral-600 dark:text-neutral-300 line-clamp-2 leading-relaxed mb-3">
+                          <p className="text-[11px] text-neutral-600 dark:text-neutral-400 line-clamp-2 leading-relaxed mb-3">
                             {entry.description || entry.summary}
                           </p>
                         </div>
 
-                        <div className="pt-2 border-t border-neutral-200/60 dark:border-white/[0.06] flex items-center justify-between gap-2">
-                          <span className="text-[10px] font-mono text-neutral-500 dark:text-neutral-400">
+                        <div className="pt-2.5 border-t border-neutral-100 dark:border-white/[0.08] flex items-center justify-between gap-2">
+                          <span className="text-[10px] font-mono text-neutral-500 dark:text-neutral-400 truncate">
                             {entry.license}
                           </span>
-                          <div className="flex items-center gap-1">
+                          <div className="flex items-center gap-1.5 shrink-0">
                             <button
+                              type="button"
                               onClick={() => onToggleBookmark(entry.name)}
                               className={`p-1.5 rounded-md border transition-colors cursor-pointer ${
                                 isB
                                   ? "border-amber-500/40 bg-amber-500/10 text-amber-600 dark:text-amber-400"
-                                  : "border-neutral-200 dark:border-white/[0.1] text-neutral-500 dark:text-neutral-400"
+                                  : "border-neutral-200 dark:border-white/10 text-neutral-500 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white"
                               }`}
-                              title={isB ? "Remove Bookmark" : "Bookmark Entry"}
+                              title={isB ? "Remove bookmark" : "Bookmark entry"}
+                              aria-label={isB ? "Remove bookmark" : "Bookmark entry"}
                             >
                               <Bookmark size={11} className={isB ? "fill-current" : ""} />
                             </button>
                             <button
+                              type="button"
                               onClick={() => setSelected(entry)}
-                              className="px-2.5 py-1 rounded-md text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 hover:bg-indigo-500/10 transition-colors cursor-pointer"
+                              className="px-2 py-1 text-[11px] font-medium text-neutral-900 dark:text-white hover:underline underline-offset-4 cursor-pointer"
                             >
-                              Inspect →
+                              View →
                             </button>
                           </div>
                         </div>
@@ -851,6 +833,6 @@ export const WizardFinder: React.FC<WizardFinderProps> = ({
           </div>
         )}
       </div>
-    </div>
+    </section>
   );
 };

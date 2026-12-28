@@ -5,8 +5,8 @@
 ## Core Resources
 
 - [Dashboard](https://aiverse.frozenn.in/dashboard): Live ecosystem telemetry, trending foundation models, and tool of the day.
-- [AI Asset Catalog](https://aiverse.frozenn.in/entries): Comprehensive database of 570+ verified artificial intelligence models, benchmarks, and licenses.
-- [AI Ecosystems](https://aiverse.frozenn.in/entries?view=ecosystems): Curated family trees and provenances across leading labs (OpenAI, Anthropic, Google DeepMind, Meta, Mistral, and more).
+- [AI Asset Catalog](https://aiverse.frozenn.in/entries): Comprehensive database of 1,100+ verified artificial intelligence models, benchmarks, and licenses.
+- [AI Ecosystems](https://aiverse.frozenn.in/labs): Curated family trees and provenances across leading labs (OpenAI, Anthropic, Google DeepMind, Meta, Mistral, and more).
 - [Leaderboard](https://aiverse.frozenn.in/leaderboard): Independent evaluations and benchmark matrices including MMLU, SWE-bench, and HumanEval.
 - [Compare Arena](https://aiverse.frozenn.in/features/compare): Side-by-side technical comparison of reasoning models and coding architectures.
 - [Model Playground](https://aiverse.frozenn.in/features/playground): Interactive testing and token streaming sandbox.

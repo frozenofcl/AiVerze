@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import {
   ChevronLeft,
+  ChevronRight,
   Link2,
   Check,
   LogOut,
@@ -11,7 +12,6 @@ import {
   User,
   Bookmark,
   Shield,
-  // Visual Redesign Icons
   GraduationCap,
   Brain,
   Code2,
@@ -38,7 +38,7 @@ import {
   type ReferralSource,
   type UserRole,
 } from "../lib/onboarding";
-import { useTokens, useTheme } from "../lib/theme";
+import { useTheme } from "../lib/theme";
 import { getOAuthAvatarUrl, isAdminUser } from "../lib/supabase";
 import { navigateTo } from "../lib/router";
 import { AccountDeletionModal } from "./AccountDeletionModal";
@@ -157,11 +157,8 @@ export const UserProfileMenu: React.FC<UserProfileMenuProps> = ({
   onViewAdminDashboard,
   onRequestDeletion,
 }) => {
-  const t = useTokens();
-  const { theme, setTheme, resolvedTheme } = useTheme();
+  const { theme, setTheme } = useTheme();
   const { user, signOut } = useAuth();
-
-  const isDark = resolvedTheme === "amoled";
 
   const [currentView, setCurrentView] = useState<"main" | "profile" | "preferences">("main");
   const [linkCopied, setLinkCopied] = useState(false);
@@ -208,28 +205,20 @@ export const UserProfileMenu: React.FC<UserProfileMenuProps> = ({
     message: string;
   } | null>(null);
 
-  const wrapperCls = (readOnly: boolean) => [
-    "relative flex items-center rounded-xl border transition-all duration-200 w-full",
-    readOnly
-      ? (isDark
-          ? "bg-white/[0.03] border-white/[0.06] opacity-60"
-          : "bg-neutral-100 border-neutral-200 opacity-60")
-      : (isDark
-          ? "bg-[#191919] border-white/[0.1] hover:border-white/20 focus-within:border-indigo-500 focus-within:ring-2 focus-within:ring-indigo-500/20"
-          : "bg-white border-neutral-200 hover:border-neutral-300 focus-within:border-indigo-500 focus-within:ring-2 focus-within:ring-indigo-500/20")
-  ].join(" ");
+  const wrapperCls = (readOnly: boolean) =>
+    `relative flex items-center rounded-md border transition-colors w-full ${
+      readOnly
+        ? "bg-neutral-50 dark:bg-white/[0.03] border-neutral-200 dark:border-white/[0.08] opacity-75"
+        : "bg-white dark:bg-[#121212] border-neutral-300 dark:border-white/15 hover:border-neutral-400 dark:hover:border-white/25 focus-within:border-indigo-500 focus-within:ring-2 focus-within:ring-indigo-500/15"
+    }`;
 
-  const dividerCls = isDark ? "border-r border-white/[0.08] text-neutral-400" : "border-r border-neutral-200 text-neutral-500";
+  const dividerCls = "border-r border-neutral-200 dark:border-white/[0.08] text-neutral-500 dark:text-neutral-400";
 
-  const innerInputCls = [
-    "w-full bg-transparent px-3 py-2 text-xs font-normal outline-none border-none focus:ring-0 focus:outline-none",
-    isDark ? "text-neutral-100 placeholder:text-neutral-500" : "text-neutral-900 placeholder:text-neutral-400"
-  ].join(" ");
+  const innerInputCls =
+    "w-full bg-transparent px-3 py-2 text-xs font-normal outline-none border-none focus:ring-0 focus:outline-none text-neutral-950 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-neutral-500";
 
-  const innerTextareaCls = [
-    "w-full bg-transparent px-3 py-2 text-xs font-normal outline-none border-none focus:ring-0 focus:outline-none resize-none",
-    isDark ? "text-neutral-100 placeholder:text-neutral-500" : "text-neutral-900 placeholder:text-neutral-400"
-  ].join(" ");
+  const innerTextareaCls =
+    "w-full bg-transparent px-3 py-2 text-xs font-normal outline-none border-none focus:ring-0 focus:outline-none resize-none text-neutral-950 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-neutral-500";
 
   const renderInputWrapper = (
     icon: React.ComponentType<{ size?: number; className?: string }>,
@@ -240,16 +229,16 @@ export const UserProfileMenu: React.FC<UserProfileMenuProps> = ({
   ) => {
     const Icon = icon;
     return (
-      <div className="flex flex-col gap-1 w-full">
+      <div className="flex flex-col gap-1.5 w-full">
         <div className="flex items-center justify-between">
-          <label className={`block text-[10px] font-bold uppercase tracking-wider ${t.textMuted}`}>{label}</label>
+          <label className="block text-[11px] font-medium text-neutral-700 dark:text-neutral-300">{label}</label>
           {extraHeader}
         </div>
         <div className={wrapperCls(readOnly)}>
-          <div className={`pl-3 pr-2 py-2 flex items-center justify-center ${dividerCls}`}>
+          <div className={`pl-2.5 pr-2 py-2 flex items-center justify-center self-stretch ${dividerCls}`}>
             <Icon size={13} className="shrink-0" />
           </div>
-          <div className="flex-1 flex items-center">
+          <div className="flex-1 flex items-center min-w-0">
             {children}
           </div>
         </div>
@@ -354,51 +343,103 @@ export const UserProfileMenu: React.FC<UserProfileMenuProps> = ({
     );
   };
 
-  /* ── Theme-aware style tokens ── */
-  const menuItemCls = [
-    "w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl text-xs font-medium text-left cursor-pointer transition-colors duration-150",
-    isDark
-      ? "text-neutral-300 hover:text-white hover:bg-white/[0.06]"
-      : "text-neutral-700 hover:text-neutral-900 hover:bg-neutral-100",
-  ].join(" ");
+  const menuItemCls =
+    "group w-full flex items-center gap-2.5 px-2.5 py-2 rounded-md text-[13px] font-medium text-left cursor-pointer transition-colors text-neutral-700 dark:text-neutral-300 hover:text-neutral-950 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-white/[0.06]";
 
-  const separatorCls = `h-px my-1.5 mx-1 border-t ${isDark ? "border-white/10" : "border-neutral-200"}`;
+  const menuIconCls =
+    "text-neutral-500 dark:text-neutral-400 group-hover:text-neutral-950 dark:group-hover:text-white transition-colors shrink-0";
 
-  const saveBtnCls = [
-    "w-full py-2.5 rounded-xl text-xs font-semibold cursor-pointer transition-all duration-200 shadow-sm shadow-indigo-500/20 disabled:opacity-40 disabled:cursor-not-allowed bg-indigo-600 hover:bg-indigo-500 text-white",
-  ].join(" ");
+  const primaryBtnCls =
+    "w-full py-2 px-3 rounded-md text-xs font-semibold cursor-pointer transition-colors disabled:opacity-40 disabled:cursor-not-allowed bg-neutral-950 hover:bg-neutral-800 text-white dark:bg-white dark:hover:bg-neutral-200 dark:text-neutral-950";
+
+  const themeLabel =
+    theme === "amoled" ? "Dark" : theme === "light" ? "Light" : "System";
 
   // ---------------------------------------------------------------------------
   // Profile View
   // ---------------------------------------------------------------------------
   if (currentView === "profile") {
     const charCounter = (
-      <span className={`text-[9px] font-semibold tracking-wider tabular-nums ${
-        description.length > 140 ? "text-amber-500" : t.textMuted
-      }`}>
+      <span
+        className={`text-[11px] font-mono tabular-nums ${
+          description.length > 140
+            ? "text-amber-600 dark:text-amber-400"
+            : "text-neutral-500 dark:text-neutral-400"
+        }`}
+      >
         {description.length}/160
       </span>
     );
 
+    const socialConfigs = [
+      {
+        id: "github",
+        name: "GitHub",
+        placeholder: "https://github.com/username",
+        value: github,
+        onChange: setGithub,
+        icon: GithubLogo,
+      },
+      {
+        id: "linkedin",
+        name: "LinkedIn",
+        placeholder: "https://linkedin.com/in/username",
+        value: linkedin,
+        onChange: setLinkedin,
+        icon: LinkedinLogo,
+      },
+      {
+        id: "medium",
+        name: "Medium",
+        placeholder: "https://medium.com/@username",
+        value: medium,
+        onChange: setMedium,
+        icon: MediumLogo,
+      },
+      {
+        id: "devto",
+        name: "Dev.to",
+        placeholder: "https://dev.to/username",
+        value: devto,
+        onChange: setDevto,
+        icon: DevToLogo,
+      },
+      {
+        id: "portfolio",
+        name: "Portfolio",
+        placeholder: "https://yourwebsite.com",
+        value: portfolio,
+        onChange: setPortfolio,
+        icon: Globe,
+      },
+    ];
+
+    const connectedSocialsCount = socialConfigs.filter((s) => Boolean(s.value?.trim())).length;
+
     return (
-      <div className="text-left max-h-[min(70dvh,520px)] overflow-y-auto no-scrollbar py-2 px-1">
+      <div className="flex flex-col text-left">
         {/* Header */}
-        <div className="flex items-center gap-2 mb-3.5 px-2">
+        <div className="flex items-center gap-2 px-3 py-2.5 border-b border-neutral-200 dark:border-white/[0.08]">
           <button
+            type="button"
             onClick={() => setCurrentView("main")}
-            className={`p-1.5 rounded-lg transition-colors ${isDark ? "hover:bg-white/10" : "hover:bg-black/5"}`}
+            className="w-7 h-7 rounded-md flex items-center justify-center text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-white/[0.06] transition-colors cursor-pointer shrink-0"
+            aria-label="Back to account menu"
           >
             <ChevronLeft size={16} />
           </button>
-          <h3 className={`font-semibold text-sm ${t.textPrimary}`}>Edit Profile</h3>
+          <div className="min-w-0">
+            <h3 className="text-sm font-semibold tracking-[-0.02em] text-neutral-950 dark:text-white leading-tight">
+              Edit profile
+            </h3>
+          </div>
         </div>
 
-        <div className="space-y-4 px-2">
-          {/* Profile Photo (Read-Only - Strictly synced with OAuth provider) */}
-          <div className={`p-3 rounded-xl border flex items-center gap-3.5 transition-all duration-300 ${
-            isDark ? "bg-white/[0.02] border-white/8" : "bg-black/[0.02] border-black/8"
-          }`}>
-            <div className="relative shrink-0 w-14 h-14 rounded-full overflow-hidden ring-2 ring-white/10 shadow-md">
+        {/* Body */}
+        <div className="px-3.5 py-3.5 space-y-4 max-h-[min(66dvh,470px)] overflow-y-auto no-scrollbar">
+          {/* Profile Photo (Read-Only - Synced with OAuth provider) */}
+          <div className="p-3 rounded-lg border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-[#191919] flex items-center gap-3">
+            <div className="relative shrink-0 w-11 h-11 rounded-full overflow-hidden border border-neutral-200 dark:border-white/15">
               {avatarUrl ? (
                 <img
                   src={avatarUrl}
@@ -406,34 +447,31 @@ export const UserProfileMenu: React.FC<UserProfileMenuProps> = ({
                   className="w-full h-full object-cover"
                 />
               ) : (
-                <div className={`w-full h-full flex items-center justify-center font-bold text-base ${isDark ? "bg-white text-black" : "bg-black text-white"}`}>
+                <div className="w-full h-full flex items-center justify-center font-semibold text-sm bg-neutral-950 text-white dark:bg-white dark:text-neutral-950">
                   {initials}
                 </div>
               )}
             </div>
 
             <div className="flex flex-col min-w-0">
-              <div className="flex items-center gap-1.5">
-                <span className={`text-xs font-semibold ${t.textPrimary}`}>
-                  Profile Photo
+              <div className="flex items-center gap-1.5 flex-wrap">
+                <span className="text-xs font-semibold text-neutral-950 dark:text-white">
+                  Profile photo
                 </span>
-                <span className={`text-[10px] px-1.5 py-0.5 rounded-md font-medium ${
-                  isDark ? "bg-white/10 text-white/70" : "bg-black/10 text-black/70"
-                }`}>
-                  {avatarUrl ? "OAuth Synced" : "Default Initials"}
+                <span className="text-[10px] font-mono px-1.5 py-0.5 rounded border border-neutral-200 dark:border-white/10 bg-white dark:bg-[#121212] text-neutral-600 dark:text-neutral-400">
+                  {avatarUrl ? "OAuth" : "Initials"}
                 </span>
               </div>
-              <p className={`text-[11px] leading-relaxed mt-0.5 ${t.textMuted}`}>
+              <p className="text-[11px] leading-snug mt-0.5 text-neutral-500 dark:text-neutral-400">
                 {avatarUrl
-                  ? "Profile photo is automatically synced from your linked identity account."
-                  : "Profile photo is available when signed in with a linked account."}
+                  ? "Synced automatically from your linked account."
+                  : "Shown when signed in without a linked photo."}
               </p>
             </div>
           </div>
 
           {/* Form Fields */}
           <div className="space-y-3">
-            {/* Name */}
             {renderInputWrapper(User, "Name", (
               <input
                 type="text"
@@ -445,18 +483,16 @@ export const UserProfileMenu: React.FC<UserProfileMenuProps> = ({
               />
             ))}
 
-            {/* Username (read-only) */}
-            {renderInputWrapper(Lock, "Username (Read-Only)", (
+            {renderInputWrapper(Lock, "Username (read-only)", (
               <input
                 type="text"
                 value={username}
                 readOnly
                 disabled
-                className={`${innerInputCls} opacity-50 cursor-not-allowed`}
+                className={`${innerInputCls} opacity-60 cursor-not-allowed font-mono`}
               />
             ), true)}
 
-            {/* Bio */}
             {renderInputWrapper(Sparkles, "Bio", (
               <textarea
                 value={description}
@@ -469,158 +505,107 @@ export const UserProfileMenu: React.FC<UserProfileMenuProps> = ({
             ), false, charCounter)}
           </div>
 
-          {/* Social Profiles / Profiles on the Web Accordion */}
-          {(() => {
-            const socialConfigs = [
-              {
-                id: "github",
-                name: "GitHub",
-                placeholder: "https://github.com/username",
-                value: github,
-                onChange: setGithub,
-                icon: GithubLogo,
-                badgeBg: "bg-neutral-900 text-white dark:bg-white/10 dark:text-white",
-              },
-              {
-                id: "linkedin",
-                name: "LinkedIn",
-                placeholder: "https://linkedin.com/in/username",
-                value: linkedin,
-                onChange: setLinkedin,
-                icon: LinkedinLogo,
-                badgeBg: "bg-[#0a66c2]/10 text-[#0a66c2] border border-[#0a66c2]/25 dark:bg-[#0a66c2]/20 dark:text-[#70b5f9]",
-              },
-              {
-                id: "medium",
-                name: "Medium",
-                placeholder: "https://medium.com/@username",
-                value: medium,
-                onChange: setMedium,
-                icon: MediumLogo,
-                badgeBg: "bg-neutral-800 text-white dark:bg-neutral-700 dark:text-neutral-200",
-              },
-              {
-                id: "devto",
-                name: "Dev.to",
-                placeholder: "https://dev.to/username",
-                value: devto,
-                onChange: setDevto,
-                icon: DevToLogo,
-                badgeBg: "bg-neutral-900 text-white dark:bg-white/10 dark:text-white",
-              },
-              {
-                id: "portfolio",
-                name: "Portfolio",
-                placeholder: "https://yourwebsite.com",
-                value: portfolio,
-                onChange: setPortfolio,
-                icon: Globe,
-                badgeBg: "bg-indigo-500/10 text-indigo-600 border border-indigo-500/25 dark:bg-indigo-500/15 dark:text-indigo-300",
-              },
-            ];
+          {/* Social Profiles Accordion */}
+          <div className="rounded-lg border border-neutral-200 dark:border-white/10 bg-neutral-50/70 dark:bg-[#191919] overflow-hidden">
+            <button
+              type="button"
+              onClick={() => setSocialsExpanded(!socialsExpanded)}
+              aria-expanded={socialsExpanded}
+              className="w-full flex items-center justify-between gap-2 p-2.5 text-left cursor-pointer hover:bg-neutral-100/80 dark:hover:bg-white/[0.04] transition-colors"
+            >
+              <div className="flex items-center gap-2.5 min-w-0">
+                <div className="w-7 h-7 rounded-md border border-neutral-200 dark:border-white/10 bg-white dark:bg-[#121212] text-neutral-700 dark:text-neutral-300 flex items-center justify-center shrink-0">
+                  <Link2 size={13} />
+                </div>
+                <div className="min-w-0">
+                  <div className="flex items-center gap-1.5">
+                    <span className="text-xs font-semibold text-neutral-950 dark:text-white truncate">
+                      Links on the web
+                    </span>
+                    {connectedSocialsCount > 0 ? (
+                      <span className="text-[10px] font-mono px-1.5 py-0.5 rounded border border-emerald-500/25 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 tabular-nums shrink-0">
+                        {connectedSocialsCount} linked
+                      </span>
+                    ) : (
+                      <span className="text-[10px] font-mono px-1.5 py-0.5 rounded border border-neutral-200 dark:border-white/10 bg-white dark:bg-[#121212] text-neutral-500 dark:text-neutral-400 shrink-0">
+                        Optional
+                      </span>
+                    )}
+                  </div>
+                  <p className="text-[11px] text-neutral-500 dark:text-neutral-400 truncate mt-0.5">
+                    GitHub, LinkedIn, Medium, Dev.to &amp; site
+                  </p>
+                </div>
+              </div>
+              <span className="text-neutral-500 dark:text-neutral-400 shrink-0 pr-0.5">
+                {socialsExpanded ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+              </span>
+            </button>
 
-            const connectedSocialsCount = [github, linkedin, medium, devto, portfolio].filter((v) => Boolean(v?.trim())).length;
-
-            return (
-              <div className="rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-neutral-50/70 dark:bg-[#191919] overflow-hidden transition-all shadow-2xs">
-                <button
-                  type="button"
-                  onClick={() => setSocialsExpanded(!socialsExpanded)}
-                  className="w-full flex items-center justify-between p-3 text-left cursor-pointer hover:bg-neutral-100/70 dark:hover:bg-white/[0.05] transition-colors"
-                >
-                  <div className="flex items-center gap-2.5 min-w-0">
-                    <div className="w-7 h-7 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0 border border-indigo-500/20">
-                      <Link2 size={13} />
-                    </div>
-                    <div className="min-w-0">
-                      <div className="flex items-center gap-2">
-                        <span className="text-xs font-semibold text-neutral-900 dark:text-neutral-100">
-                          Profiles on the Web
+            {socialsExpanded && (
+              <div className="p-2.5 border-t border-neutral-200 dark:border-white/[0.08] space-y-2.5 bg-white dark:bg-[#121212]">
+                {socialConfigs.map((soc) => {
+                  const Icon = soc.icon;
+                  const hasVal = Boolean(soc.value?.trim());
+                  return (
+                    <div key={soc.id} className="space-y-1">
+                      <div className="flex items-center justify-between text-[11px] px-0.5">
+                        <span className="font-medium text-neutral-700 dark:text-neutral-300">
+                          {soc.name}
                         </span>
-                        {connectedSocialsCount > 0 ? (
-                          <span className="text-[10px] font-medium px-1.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/40 flex items-center gap-1">
-                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                            {connectedSocialsCount} linked
-                          </span>
-                        ) : (
-                          <span className="text-[10px] font-normal px-1.5 py-0.5 rounded-full bg-neutral-200/60 dark:bg-white/10 text-neutral-600 dark:text-neutral-400">
-                            Optional
-                          </span>
+                        {hasVal && (
+                          <a
+                            href={soc.value.startsWith("http") ? soc.value : `https://${soc.value}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-0.5 text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white hover:underline underline-offset-2"
+                            title={`Open ${soc.name} profile in new tab`}
+                          >
+                            <span>Open</span>
+                            <ArrowUpRight size={11} />
+                          </a>
                         )}
                       </div>
-                      <p className="text-[10.5px] text-neutral-500 dark:text-neutral-400 truncate mt-0.5">
-                        Public GitHub, LinkedIn, Medium & site links
-                      </p>
-                    </div>
-                  </div>
-                  <div className="w-6 h-6 rounded-full flex items-center justify-center text-neutral-500 dark:text-neutral-400 shrink-0">
-                    {socialsExpanded ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
-                  </div>
-                </button>
-
-                {socialsExpanded && (
-                  <div className="p-3 border-t border-neutral-200/80 dark:border-white/[0.08] space-y-2.5 bg-white dark:bg-[#121212]">
-                    {socialConfigs.map((soc) => {
-                      const Icon = soc.icon;
-                      const hasVal = Boolean(soc.value?.trim());
-                      return (
-                        <div key={soc.id} className="space-y-1">
-                          <div className="flex items-center justify-between text-[10.5px] px-0.5">
-                            <span className="font-medium text-neutral-700 dark:text-neutral-300">
-                              {soc.name}
-                            </span>
-                            {hasVal && (
-                              <a
-                                href={soc.value.startsWith("http") ? soc.value : `https://${soc.value}`}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex items-center gap-0.5 text-indigo-600 dark:text-indigo-400 hover:underline"
-                                title={`Open ${soc.name} profile in new tab`}
-                              >
-                                <span>Test link</span>
-                                <ArrowUpRight size={11} />
-                              </a>
-                            )}
-                          </div>
-                          <div className="flex items-center gap-2 rounded-xl border border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#191919] px-2.5 py-1.5 focus-within:border-indigo-500 focus-within:ring-2 focus-within:ring-indigo-500/20 transition-all">
-                            <div className={`w-5.5 h-5.5 rounded-lg flex items-center justify-center shrink-0 ${soc.badgeBg}`}>
-                              <Icon className="w-3.5 h-3.5" />
-                            </div>
-                            <input
-                              type="url"
-                              value={soc.value}
-                              onChange={(e) => soc.onChange(e.target.value)}
-                              placeholder={soc.placeholder}
-                              className="flex-1 bg-transparent border-none outline-none text-xs font-normal text-neutral-900 dark:text-neutral-100 placeholder:text-neutral-400 focus:ring-0 p-0"
-                            />
-                            {hasVal && (
-                              <button
-                                type="button"
-                                onClick={() => soc.onChange("")}
-                                className="p-1 rounded-md text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200 cursor-pointer"
-                                title="Clear input"
-                              >
-                                <X size={12} />
-                              </button>
-                            )}
-                          </div>
+                      <div className="flex items-center gap-2 rounded-md border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#121212] px-2 py-1.5 focus-within:border-indigo-500 focus-within:ring-2 focus-within:ring-indigo-500/15 transition-colors">
+                        <div className="w-5 h-5 rounded border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-[#191919] text-neutral-700 dark:text-neutral-300 flex items-center justify-center shrink-0">
+                          <Icon className="w-3 h-3" />
                         </div>
-                      );
-                    })}
-                  </div>
-                )}
+                        <input
+                          type="url"
+                          value={soc.value}
+                          onChange={(e) => soc.onChange(e.target.value)}
+                          placeholder={soc.placeholder}
+                          className="flex-1 min-w-0 bg-transparent border-none outline-none text-xs font-normal text-neutral-950 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-neutral-500 focus:ring-0 p-0"
+                        />
+                        {hasVal && (
+                          <button
+                            type="button"
+                            onClick={() => soc.onChange("")}
+                            className="p-0.5 rounded text-neutral-400 hover:text-neutral-950 dark:hover:text-white cursor-pointer"
+                            aria-label={`Clear ${soc.name}`}
+                            title="Clear input"
+                          >
+                            <X size={12} />
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
-            );
-          })()}
+            )}
+          </div>
+        </div>
 
-          {/* Action Button */}
+        {/* Footer Action */}
+        <div className="px-3.5 py-3 border-t border-neutral-200 dark:border-white/[0.08]">
           <button
             type="button"
             onClick={() => void saveProfile()}
             disabled={saving === "profile" || !name.trim()}
-            className={saveBtnCls}
+            className={primaryBtnCls}
           >
-            {saving === "profile" ? "Saving Profile…" : "Save Changes"}
+            {saving === "profile" ? "Saving profile…" : "Save changes"}
           </button>
         </div>
       </div>
@@ -632,36 +617,40 @@ export const UserProfileMenu: React.FC<UserProfileMenuProps> = ({
   // ---------------------------------------------------------------------------
   if (currentView === "preferences") {
     return (
-      <div className="text-left max-h-[min(72dvh,540px)] overflow-y-auto no-scrollbar py-2 px-1">
+      <div className="flex flex-col text-left">
         {/* Header */}
-        <div className="flex items-center gap-2.5 mb-3.5 px-2">
+        <div className="flex items-center gap-2 px-3 py-2.5 border-b border-neutral-200 dark:border-white/[0.08]">
           <button
+            type="button"
             onClick={() => setCurrentView("main")}
-            className="w-7 h-7 rounded-xl flex items-center justify-center hover:bg-neutral-100 dark:hover:bg-white/[0.08] text-neutral-600 dark:text-neutral-300 transition-colors cursor-pointer"
-            aria-label="Back"
+            className="w-7 h-7 rounded-md flex items-center justify-center text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-white/[0.06] transition-colors cursor-pointer shrink-0"
+            aria-label="Back to account menu"
           >
             <ChevronLeft size={16} />
           </button>
-          <div>
-            <h3 className="font-semibold text-sm text-neutral-900 dark:text-neutral-100 leading-tight">
-              Feed Preferences
+          <div className="min-w-0">
+            <h3 className="text-sm font-semibold tracking-[-0.02em] text-neutral-950 dark:text-white leading-tight">
+              Feed preferences
             </h3>
-            <p className="text-[11px] text-neutral-500 dark:text-neutral-400">
-              Personalize model suggestions & focus topics
+            <p className="text-[11px] text-neutral-500 dark:text-neutral-400 truncate">
+              Personalize recommendations &amp; topics
             </p>
           </div>
         </div>
 
-        <div className="space-y-4 px-2">
+        {/* Body */}
+        <div className="px-3.5 py-3.5 space-y-4 max-h-[min(64dvh,450px)] overflow-y-auto no-scrollbar">
           {/* Role Selector */}
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <label className="text-[10.5px] font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
-                Primary Persona
+              <label className="text-[11px] font-medium text-neutral-700 dark:text-neutral-300">
+                Primary persona
               </label>
-              <span className="text-[10px] text-neutral-400">Single select</span>
+              <span className="text-[11px] font-mono text-neutral-500 dark:text-neutral-400">
+                Single select
+              </span>
             </div>
-            <div className="grid grid-cols-1 gap-1.5 max-h-[210px] overflow-y-auto pr-1 no-scrollbar">
+            <div className="grid grid-cols-1 gap-1.5 max-h-[205px] overflow-y-auto pr-0.5 no-scrollbar">
               {Object.entries(ROLE_DETAILS).map(([roleId, details]) => {
                 const isSelected = role === roleId;
                 const RoleIcon = details.icon;
@@ -671,45 +660,40 @@ export const UserProfileMenu: React.FC<UserProfileMenuProps> = ({
                     key={roleId}
                     type="button"
                     onClick={() => setRole(roleId as UserRole)}
-                    className={`flex items-start gap-3 p-2.5 rounded-2xl border text-left cursor-pointer transition-all ${
+                    aria-pressed={isSelected}
+                    className={`flex items-start gap-2.5 p-2.5 rounded-lg border text-left cursor-pointer transition-colors ${
                       isSelected
-                        ? "border-indigo-500/40 bg-indigo-500/10 ring-1 ring-indigo-500/40"
-                        : "border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#191919] hover:bg-neutral-50 dark:hover:bg-white/[0.05]"
+                        ? "border-neutral-950 dark:border-white bg-neutral-50 dark:bg-[#191919]"
+                        : "border-neutral-200 dark:border-white/10 bg-white dark:bg-[#121212] hover:border-neutral-300 dark:hover:border-white/20 hover:bg-neutral-50/60 dark:hover:bg-white/[0.04]"
                     }`}
                   >
                     <div
-                      className={`w-7 h-7 rounded-xl flex items-center justify-center shrink-0 ${
+                      className={`w-7 h-7 rounded-md flex items-center justify-center shrink-0 transition-colors ${
                         isSelected
-                          ? "bg-indigo-600 text-white dark:bg-indigo-500"
-                          : "bg-neutral-100 dark:bg-white/[0.08] text-neutral-600 dark:text-neutral-400"
+                          ? "bg-neutral-950 text-white dark:bg-white dark:text-neutral-950"
+                          : "bg-neutral-100 dark:bg-white/[0.06] text-neutral-600 dark:text-neutral-400"
                       }`}
                     >
                       <RoleIcon size={14} />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <div className="flex items-center justify-between">
-                        <p
-                          className={`text-xs font-semibold ${
-                            isSelected
-                              ? "text-indigo-600 dark:text-indigo-300"
-                              : "text-neutral-900 dark:text-neutral-100"
-                          }`}
-                        >
+                      <div className="flex items-center justify-between gap-2">
+                        <p className="text-xs font-semibold text-neutral-950 dark:text-white truncate">
                           {details.label}
                         </p>
                         <div
-                          className={`w-4 h-4 rounded-full border-2 flex items-center justify-center ${
+                          className={`w-3.5 h-3.5 rounded-full border flex items-center justify-center shrink-0 ${
                             isSelected
-                              ? "border-indigo-600 dark:border-indigo-400 bg-white dark:bg-[#121212]"
+                              ? "border-neutral-950 dark:border-white"
                               : "border-neutral-300 dark:border-neutral-600"
                           }`}
                         >
                           {isSelected && (
-                            <div className="w-2 h-2 rounded-full bg-indigo-600 dark:bg-indigo-400" />
+                            <div className="w-2 h-2 rounded-full bg-neutral-950 dark:bg-white" />
                           )}
                         </div>
                       </div>
-                      <p className="text-[11px] leading-relaxed text-neutral-500 dark:text-neutral-400 mt-0.5">
+                      <p className="text-[11px] leading-snug text-neutral-500 dark:text-neutral-400 mt-0.5">
                         {details.description}
                       </p>
                     </div>
@@ -719,17 +703,17 @@ export const UserProfileMenu: React.FC<UserProfileMenuProps> = ({
             </div>
           </div>
 
-          {/* Filter Chips for Interests */}
-          <div className="space-y-1.5">
+          {/* Focus Area Chips */}
+          <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <p className="text-[10.5px] font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
-                Focus Areas & Topics
+              <p className="text-[11px] font-medium text-neutral-700 dark:text-neutral-300">
+                Focus areas &amp; topics
               </p>
-              <span className="text-[10px] text-neutral-400">
+              <span className="text-[11px] font-mono tabular-nums text-neutral-500 dark:text-neutral-400">
                 {interests.length} selected
               </span>
             </div>
-            <div className="flex flex-wrap gap-1.5 mt-1">
+            <div className="flex flex-wrap gap-1.5">
               {onboardingOptions.interests.map((item) => {
                 const selected = interests.includes(item.id);
                 return (
@@ -737,10 +721,11 @@ export const UserProfileMenu: React.FC<UserProfileMenuProps> = ({
                     key={item.id}
                     type="button"
                     onClick={() => toggleInterest(item.id)}
-                    className={`text-[11px] font-medium px-3 py-1 rounded-full border transition-all cursor-pointer flex items-center gap-1.5 ${
+                    aria-pressed={selected}
+                    className={`text-[11px] font-medium px-2.5 py-1 rounded-md border transition-colors cursor-pointer inline-flex items-center gap-1 ${
                       selected
-                        ? "bg-indigo-600 text-white border-indigo-600 dark:bg-indigo-500/20 dark:text-indigo-200 dark:border-indigo-500/40 shadow-2xs font-semibold"
-                        : "bg-white dark:bg-[#191919] text-neutral-700 dark:text-neutral-300 border-neutral-200 dark:border-white/[0.08] hover:bg-neutral-100 dark:hover:bg-white/[0.05]"
+                        ? "bg-neutral-950 text-white border-neutral-950 dark:bg-white dark:text-neutral-950 dark:border-white"
+                        : "bg-white dark:bg-[#121212] text-neutral-700 dark:text-neutral-300 border-neutral-200 dark:border-white/10 hover:border-neutral-400 dark:hover:border-white/25 hover:text-neutral-950 dark:hover:text-white"
                     }`}
                   >
                     {selected && <Check size={11} className="stroke-[2.5]" />}
@@ -750,15 +735,17 @@ export const UserProfileMenu: React.FC<UserProfileMenuProps> = ({
               })}
             </div>
           </div>
+        </div>
 
-          {/* Save Action Button */}
+        {/* Footer Action */}
+        <div className="px-3.5 py-3 border-t border-neutral-200 dark:border-white/[0.08]">
           <button
             type="button"
             onClick={() => void savePreferences()}
             disabled={saving === "preferences" || !role}
-            className={saveBtnCls}
+            className={primaryBtnCls}
           >
-            {saving === "preferences" ? "Saving Preferences…" : "Save Preferences"}
+            {saving === "preferences" ? "Saving preferences…" : "Save preferences"}
           </button>
         </div>
       </div>
@@ -769,16 +756,16 @@ export const UserProfileMenu: React.FC<UserProfileMenuProps> = ({
   // Main View
   // ---------------------------------------------------------------------------
   return (
-    <div className="text-left py-0.5">
-      {/* ── Status Feedback Banner ── */}
+    <div className="flex flex-col text-left">
+      {/* Status Feedback Banner */}
       {deletionFeedback && (
         <div
-          className={`mx-3 mt-1 mb-2 p-2.5 rounded-xl border text-xs flex items-center justify-between gap-2 animate-[fadeIn_0.15s_ease-out] ${
+          className={`mx-3 mt-3 p-2.5 rounded-md border text-xs flex items-center justify-between gap-2 animate-[fadeIn_0.15s_ease-out] ${
             deletionFeedback.type === "success"
-              ? "bg-indigo-50 dark:bg-indigo-500/15 border-indigo-200 dark:border-indigo-500/30 text-indigo-700 dark:text-indigo-300"
+              ? "bg-emerald-500/10 border-emerald-500/25 text-emerald-700 dark:text-emerald-300"
               : deletionFeedback.type === "error"
-              ? "bg-rose-500/10 border-rose-500/20 text-rose-500"
-              : "bg-neutral-100 dark:bg-white/5 border-neutral-200 dark:border-white/10 text-neutral-700 dark:text-neutral-300"
+              ? "bg-rose-500/10 border-rose-500/25 text-rose-600 dark:text-rose-400"
+              : "bg-neutral-100 dark:bg-white/[0.05] border-neutral-200 dark:border-white/10 text-neutral-700 dark:text-neutral-300"
           }`}
         >
           <div className="flex items-center gap-2 min-w-0">
@@ -786,44 +773,53 @@ export const UserProfileMenu: React.FC<UserProfileMenuProps> = ({
             <span className="truncate">{deletionFeedback.message}</span>
           </div>
           <button
+            type="button"
             onClick={() => setDeletionFeedback(null)}
-            className="p-0.5 hover:opacity-70 cursor-pointer"
+            className="p-0.5 hover:opacity-70 cursor-pointer shrink-0"
+            aria-label="Dismiss message"
           >
             <X size={12} />
           </button>
         </div>
       )}
 
-      {/* ══════════ Account Hero Section ══════════ */}
-      <div className="flex flex-col items-center text-center p-2">
-        {/* Avatar with subtle ring */}
-        <div className="relative mb-1.5">
-          <div className="w-13 h-13 rounded-full overflow-hidden ring-3 ring-neutral-100 dark:ring-white/10 shadow-sm">
-            {avatarUrl ? (
-              <img src={avatarUrl} alt="" className="w-full h-full object-cover" />
-            ) : (
-              <div className="w-full h-full flex items-center justify-center font-bold text-lg bg-gradient-to-br from-indigo-600 to-violet-600 text-white">
-                {initials}
-              </div>
-            )}
+      {/* Account Header */}
+      <div className="px-4 pt-4 pb-3.5 border-b border-neutral-200 dark:border-white/[0.08]">
+        <div className="flex items-center gap-3">
+          <div className="relative shrink-0">
+            <div className="w-11 h-11 rounded-full overflow-hidden border border-neutral-200 dark:border-white/15 bg-neutral-100 dark:bg-[#191919]">
+              {avatarUrl ? (
+                <img src={avatarUrl} alt="" className="w-full h-full object-cover" />
+              ) : (
+                <div className="w-full h-full flex items-center justify-center font-semibold text-sm bg-neutral-950 text-white dark:bg-white dark:text-neutral-950">
+                  {initials}
+                </div>
+              )}
+            </div>
+            <span
+              className="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-500 border-2 border-white dark:border-[#121212]"
+              title="Active"
+            />
           </div>
-          <div className="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-emerald-500 border-2 border-white dark:border-[#121212]" title="Active" />
+
+          <div className="min-w-0 flex-1">
+            <p className="text-sm font-semibold tracking-[-0.02em] text-neutral-950 dark:text-white truncate leading-snug">
+              {displayName}
+            </p>
+            {username && (
+              <p className="text-xs font-mono text-neutral-500 dark:text-neutral-400 truncate leading-snug">
+                {username}
+              </p>
+            )}
+            <p className="text-[11px] text-neutral-500 dark:text-neutral-400 truncate leading-snug mt-0.5">
+              {email}
+            </p>
+          </div>
         </div>
 
-        <p className="text-[13.5px] font-semibold text-neutral-900 dark:text-white truncate max-w-[240px]">
-          {displayName}
-        </p>
-        {username && (
-          <p className="text-[10.5px] font-medium text-neutral-500 dark:text-neutral-400">
-            {username}
-          </p>
-        )}
-        <p className="text-[11.5px] text-neutral-500 dark:text-neutral-400 truncate max-w-[240px] mt-0.5 mb-1.5">
-          {email}
-        </p>
-
         {deletionRequested && (
-          <div
+          <button
+            type="button"
             onClick={() => {
               if (onRequestDeletion) {
                 onRequestDeletion();
@@ -831,15 +827,14 @@ export const UserProfileMenu: React.FC<UserProfileMenuProps> = ({
                 setShowDeletionModal(true);
               }
             }}
-            className="mb-2 px-3 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-600 dark:text-amber-400 text-[10.5px] font-medium flex items-center gap-1.5 cursor-pointer hover:bg-amber-500/15 transition-colors"
+            className="mt-3 w-full px-2.5 py-1.5 rounded-md bg-amber-500/10 border border-amber-500/25 text-amber-700 dark:text-amber-300 text-[11px] font-medium flex items-center gap-1.5 cursor-pointer hover:bg-amber-500/15 transition-colors text-left"
             title="Click to view or cancel deletion request"
           >
-            <Clock size={11} />
-            <span>Deletion pending admin approval</span>
-          </div>
+            <Clock size={12} className="shrink-0" />
+            <span className="truncate">Deletion pending admin approval</span>
+          </button>
         )}
 
-        {/* "Manage your Profile" Pill */}
         <button
           type="button"
           onClick={() => {
@@ -857,31 +852,25 @@ export const UserProfileMenu: React.FC<UserProfileMenuProps> = ({
             }
             if (onClose) onClose();
           }}
-          className="w-full py-1.5 px-3 rounded-xl border border-neutral-200 dark:border-white/[0.12] bg-neutral-50 dark:bg-[#191919] text-[11px] font-medium text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-white/[0.06] transition-all text-center cursor-pointer shadow-2xs hover:border-indigo-500/40 hover:text-indigo-600 dark:hover:text-indigo-400"
+          className="mt-3.5 w-full py-2 px-3 rounded-md border border-neutral-300 dark:border-white/15 bg-neutral-50 dark:bg-[#191919] text-xs font-medium text-neutral-900 dark:text-neutral-100 hover:bg-neutral-100 dark:hover:bg-white/[0.08] hover:border-neutral-400 dark:hover:border-white/25 transition-colors inline-flex items-center justify-center gap-1.5 cursor-pointer"
         >
-          Manage your AiVerze Profile
+          <span>Manage your AiVerze Profile</span>
+          <ArrowUpRight size={13} className="text-neutral-500 dark:text-neutral-400" />
         </button>
       </div>
 
-      {/* ── Hairline separator ── */}
-      <div className={separatorCls} />
-
-      {/* ══════════ Menu Items ══════════ */}
-      <div className="space-y-0.5 px-1">
-
-        {/* ── Edit Profile ── */}
+      {/* Menu Items */}
+      <div className="p-1.5 space-y-0.5">
         <button
           type="button"
           onClick={() => setCurrentView("profile")}
           className={menuItemCls}
         >
-          <div className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 ${isDark ? "bg-white/10 text-neutral-300" : "bg-neutral-100 text-neutral-700"}`}>
-            <User size={13} />
-          </div>
-          <span className="flex-1">Edit profile details</span>
+          <User size={15} className={menuIconCls} />
+          <span className="flex-1 truncate">Edit profile details</span>
+          <ChevronRight size={14} className="text-neutral-400 opacity-60 group-hover:opacity-100 transition-opacity shrink-0" />
         </button>
 
-        {/* ── Saved Entries ── */}
         <button
           type="button"
           onClick={() => {
@@ -890,39 +879,39 @@ export const UserProfileMenu: React.FC<UserProfileMenuProps> = ({
           }}
           className={menuItemCls}
         >
-          <div className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 ${isDark ? "bg-white/10 text-neutral-300" : "bg-neutral-100 text-neutral-700"}`}>
-            <Bookmark size={13} />
-          </div>
-          <span className="flex-1">Saved AI entries</span>
+          <Bookmark size={15} className={menuIconCls} />
+          <span className="flex-1 truncate">Saved AI entries</span>
         </button>
 
-        {/* ── Feed Preferences ── */}
         <button
           type="button"
           onClick={() => setCurrentView("preferences")}
           className={menuItemCls}
         >
-          <div className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 ${isDark ? "bg-white/10 text-neutral-300" : "bg-neutral-100 text-neutral-700"}`}>
-            <SlidersHorizontal size={13} />
-          </div>
-          <span className="flex-1">Feed preferences</span>
+          <SlidersHorizontal size={15} className={menuIconCls} />
+          <span className="flex-1 truncate">Feed preferences</span>
+          <ChevronRight size={14} className="text-neutral-400 opacity-60 group-hover:opacity-100 transition-opacity shrink-0" />
         </button>
 
-        {/* ── Copy profile link ── */}
         {username && (
           <button
             type="button"
             onClick={handleCopyLink}
-            className={`${menuItemCls} ${linkCopied ? "text-emerald-500!" : ""}`}
+            className={`${menuItemCls} ${
+              linkCopied ? "text-emerald-600 dark:text-emerald-400!" : ""
+            }`}
           >
-            <div className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 ${linkCopied ? "bg-emerald-500/15 text-emerald-400" : isDark ? "bg-white/10 text-neutral-300" : "bg-neutral-100 text-neutral-700"}`}>
-              {linkCopied ? <Check size={13} /> : <Link2 size={13} />}
-            </div>
-            <span>{linkCopied ? "Profile link copied!" : "Share profile link"}</span>
+            {linkCopied ? (
+              <Check size={15} className="text-emerald-600 dark:text-emerald-400 shrink-0" />
+            ) : (
+              <Link2 size={15} className={menuIconCls} />
+            )}
+            <span className="flex-1 truncate">
+              {linkCopied ? "Profile link copied" : "Share profile link"}
+            </span>
           </button>
         )}
 
-        {/* ── Admin Dashboard ── */}
         {isAdminUser(user) && (
           <button
             type="button"
@@ -932,79 +921,98 @@ export const UserProfileMenu: React.FC<UserProfileMenuProps> = ({
             }}
             className={menuItemCls}
           >
-            <div className="w-7 h-7 rounded-full flex items-center justify-center shrink-0 bg-indigo-500/10 text-indigo-500 dark:text-indigo-400">
-              <Shield size={13} />
-            </div>
-            <span className="flex-1 font-medium text-indigo-600 dark:text-indigo-400">Admin Console</span>
+            <Shield size={15} className={menuIconCls} />
+            <span className="flex-1 truncate">Admin Console</span>
+            <span className="px-1.5 py-0.5 rounded text-[10px] font-mono font-medium border border-neutral-200 dark:border-white/15 bg-neutral-50 dark:bg-[#191919] text-neutral-600 dark:text-neutral-300 shrink-0">
+              Admin
+            </span>
           </button>
         )}
+      </div>
 
-        {/* ── Theme Switcher ── */}
-        <div className="px-2 py-1 mt-0.5">
-          <div className="flex items-center justify-between text-[10.5px] font-medium text-neutral-500 dark:text-neutral-400 mb-1 px-1">
-            <span>Appearance</span>
-            <span className="capitalize text-neutral-800 dark:text-neutral-200">{theme}</span>
-          </div>
-          <div className={`flex rounded-full p-0.5 gap-0.5 border ${isDark ? "bg-white/5 border-white/10" : "bg-neutral-100 border-neutral-200"}`}>
-            <button
-              onClick={() => setTheme("system")}
-              title="System"
-              className={`flex-1 flex items-center justify-center py-1 rounded-full text-xs transition-all ${
-                theme === "system"
-                  ? (isDark ? "bg-white/15 text-white font-semibold shadow-xs" : "bg-white text-neutral-900 font-semibold shadow-xs")
-                  : "text-neutral-500 hover:text-neutral-900 dark:hover:text-white"
-              }`}
-            >
-              <Monitor size={12} />
-            </button>
-            <button
-              onClick={() => setTheme("light")}
-              title="Light"
-              className={`flex-1 flex items-center justify-center py-1 rounded-full text-xs transition-all ${
-                theme === "light"
-                  ? (isDark ? "bg-white/15 text-white font-semibold shadow-xs" : "bg-white text-neutral-900 font-semibold shadow-xs")
-                  : "text-neutral-500 hover:text-neutral-900 dark:hover:text-white"
-              }`}
-            >
-              <Sun size={12} />
-            </button>
-            <button
-              onClick={() => setTheme("amoled")}
-              title="Dark"
-              className={`flex-1 flex items-center justify-center py-1 rounded-full text-xs transition-all ${
-                theme === "amoled"
-                  ? (isDark ? "bg-white/15 text-white font-semibold shadow-xs" : "bg-white text-neutral-900 font-semibold shadow-xs")
-                  : "text-neutral-500 hover:text-neutral-900 dark:hover:text-white"
-              }`}
-            >
-              <Moon size={12} />
-            </button>
-          </div>
+      {/* Appearance Switcher */}
+      <div className="px-3.5 py-3 border-t border-neutral-200 dark:border-white/[0.08]">
+        <div className="flex items-center justify-between text-[11px] mb-2">
+          <span className="font-medium text-neutral-500 dark:text-neutral-400">
+            Appearance
+          </span>
+          <span className="font-mono text-neutral-700 dark:text-neutral-300">
+            {themeLabel}
+          </span>
+        </div>
+        <div
+          role="radiogroup"
+          aria-label="Appearance"
+          className="grid grid-cols-3 gap-0.5 p-0.5 rounded-lg border border-neutral-200 dark:border-white/10 bg-neutral-100 dark:bg-[#191919]"
+        >
+          {(
+            [
+              { id: "system", label: "System", icon: Monitor },
+              { id: "light", label: "Light", icon: Sun },
+              { id: "amoled", label: "Dark", icon: Moon },
+            ] as const
+          ).map(({ id, label, icon: Icon }) => {
+            const active = theme === id;
+            return (
+              <button
+                key={id}
+                type="button"
+                role="radio"
+                aria-checked={active}
+                onClick={() => setTheme(id)}
+                className={`flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-md text-[11px] font-medium transition-colors cursor-pointer ${
+                  active
+                    ? "bg-neutral-950 text-white dark:bg-white dark:text-neutral-950"
+                    : "text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white"
+                }`}
+              >
+                <Icon size={12} />
+                <span>{label}</span>
+              </button>
+            );
+          })}
         </div>
       </div>
 
-      {/* ── Hairline separator ── */}
-      <div className={separatorCls} />
-
-      {/* ══════════ Sign Out & Danger Zone ══════════ */}
-      <div className="px-2 pt-0.5 pb-0.5 space-y-1.5">
+      {/* Sign Out & Footer Links */}
+      <div className="px-3.5 pt-3 pb-3.5 border-t border-neutral-200 dark:border-white/[0.08]">
         <button
           type="button"
           onClick={async () => {
             onClose?.();
             await signOut("/dashboard");
           }}
-          className="w-full flex items-center justify-center gap-2 py-1.5 rounded-full border border-neutral-300 dark:border-white/20 text-xs font-medium text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-white/5 transition-all cursor-pointer"
+          className="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-md border border-neutral-200 dark:border-white/10 bg-transparent text-xs font-medium text-neutral-800 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-white/[0.06] hover:border-neutral-300 dark:hover:border-white/20 transition-colors cursor-pointer"
         >
-          <LogOut size={12} />
-          Sign out of AiVerze
+          <LogOut size={13} className="text-neutral-500 dark:text-neutral-400" />
+          <span>Sign out of AiVerze</span>
         </button>
 
-        <div className="flex items-center justify-center gap-3 pt-1 text-[11px] text-neutral-400">
-          <a href="/privacy" onClick={(e) => { e.preventDefault(); onClose?.(); navigateTo("/privacy"); }} className="hover:underline">Privacy</a>
-          <span>•</span>
-          <a href="/terms" onClick={(e) => { e.preventDefault(); onClose?.(); navigateTo("/terms"); }} className="hover:underline">Terms</a>
-          <span>•</span>
+        <div className="flex items-center justify-center flex-wrap gap-x-2 gap-y-1 mt-2.5 text-[11px] text-neutral-500 dark:text-neutral-400">
+          <a
+            href="/privacy"
+            onClick={(e) => {
+              e.preventDefault();
+              onClose?.();
+              navigateTo("/privacy");
+            }}
+            className="hover:text-neutral-950 dark:hover:text-white hover:underline underline-offset-2 transition-colors"
+          >
+            Privacy
+          </a>
+          <span aria-hidden="true" className="text-neutral-300 dark:text-neutral-700">·</span>
+          <a
+            href="/terms"
+            onClick={(e) => {
+              e.preventDefault();
+              onClose?.();
+              navigateTo("/terms");
+            }}
+            className="hover:text-neutral-950 dark:hover:text-white hover:underline underline-offset-2 transition-colors"
+          >
+            Terms
+          </a>
+          <span aria-hidden="true" className="text-neutral-300 dark:text-neutral-700">·</span>
           {deletionRequested ? (
             <button
               type="button"
@@ -1015,7 +1023,7 @@ export const UserProfileMenu: React.FC<UserProfileMenuProps> = ({
                   setShowDeletionModal(true);
                 }
               }}
-              className="text-amber-500 hover:text-amber-400 hover:underline cursor-pointer flex items-center gap-1 font-medium"
+              className="text-amber-600 dark:text-amber-400 hover:underline underline-offset-2 cursor-pointer inline-flex items-center gap-1 font-medium"
             >
               <Clock size={11} />
               <span>Deletion requested</span>
@@ -1030,7 +1038,7 @@ export const UserProfileMenu: React.FC<UserProfileMenuProps> = ({
                   setShowDeletionModal(true);
                 }
               }}
-              className="hover:text-neutral-700 dark:hover:text-neutral-300 hover:underline cursor-pointer"
+              className="hover:text-neutral-950 dark:hover:text-white hover:underline underline-offset-2 cursor-pointer transition-colors"
             >
               Request account deletion
             </button>
@@ -1038,7 +1046,7 @@ export const UserProfileMenu: React.FC<UserProfileMenuProps> = ({
         </div>
       </div>
 
-      {/* ══════════ Account Deletion Request Modal (Portaled) ══════════ */}
+      {/* Account Deletion Request Modal (Portaled) */}
       <AccountDeletionModal
         isOpen={showDeletionModal}
         onClose={() => setShowDeletionModal(false)}

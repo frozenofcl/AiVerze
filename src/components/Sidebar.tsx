@@ -87,126 +87,115 @@ export const Sidebar = memo(function Sidebar({
     }
   };
 
+  const rowClass = (active: boolean) =>
+    `w-full flex items-center justify-between px-2.5 py-1.5 rounded-md text-xs transition-colors cursor-pointer ${
+      active
+        ? "bg-neutral-950 text-white dark:bg-white dark:text-neutral-950 font-semibold"
+        : "text-neutral-600 dark:text-neutral-400 hover:bg-neutral-100 dark:hover:bg-white/[0.06] hover:text-neutral-950 dark:hover:text-white font-medium"
+    }`;
+
+  const countClass = (active: boolean) =>
+    `text-[11px] font-mono tabular-nums shrink-0 ${
+      active ? "text-neutral-300 dark:text-neutral-600" : "text-neutral-400 dark:text-neutral-500"
+    }`;
+
   return (
-    <aside className="w-full flex flex-col gap-4">
-      {/* Control Plane Resource Filter Panel */}
-      <div className="rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white/90 dark:bg-[#121212]/90 backdrop-blur-xl p-4 space-y-5 shadow-xs">
-        {/* Panel Header */}
-        <div className="flex items-center justify-between pb-3 border-b border-neutral-100 dark:border-white/[0.06]">
-          <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-indigo-500" />
-            <span className="text-xs font-bold tracking-tight text-neutral-900 dark:text-white uppercase">
-              Filter Resources
-            </span>
-          </div>
+    <aside className="w-full flex flex-col gap-4 text-left">
+      <div className="rounded-lg border border-neutral-200 dark:border-white/10 bg-white dark:bg-[#121212] p-4 space-y-5">
+        {/* Header */}
+        <div className="flex items-center justify-between pb-3 border-b border-neutral-200 dark:border-white/[0.08]">
+          <span className="text-xs font-semibold text-neutral-950 dark:text-white">
+            Filters
+          </span>
           {hasActiveFilters && (
             <button
+              type="button"
               onClick={handleReset}
-              className="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-1 cursor-pointer transition-all"
+              className="text-[11px] font-medium text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white hover:underline underline-offset-2 flex items-center gap-1 cursor-pointer transition-colors"
             >
               <RotateCcw size={10} />
-              Reset
+              <span>Reset</span>
             </button>
           )}
         </div>
 
-        {/* Directory Explorer Mode Switcher: All resources vs AI labs */}
+        {/* Explorer View */}
         {onSelectDisplayMode && (
-          <div className="space-y-1 pb-3 border-b border-neutral-100 dark:border-white/[0.06]">
-            <p className="text-[10px] font-bold uppercase tracking-wider text-neutral-400 dark:text-neutral-500 mb-1.5 px-1">
-              Explorer View
+          <div className="space-y-1 pb-4 border-b border-neutral-100 dark:border-white/[0.08]">
+            <p className="text-[11px] font-medium text-neutral-500 dark:text-neutral-400 mb-2 px-1">
+              View
             </p>
             <button
+              type="button"
               onClick={() => onSelectDisplayMode("assets")}
-              className={`w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-medium transition-all cursor-pointer border ${
-                catalogDisplayMode === "assets"
-                  ? "bg-indigo-600 text-white border-indigo-600 dark:bg-indigo-500/15 dark:text-indigo-300 dark:border-indigo-500/30 font-semibold shadow-xs"
-                  : "border-transparent text-neutral-600 dark:text-neutral-400 hover:bg-neutral-100 dark:hover:bg-white/[0.04] hover:text-neutral-900 dark:hover:text-white"
-              }`}
+              className={rowClass(catalogDisplayMode === "assets")}
             >
-              <div className="flex items-center gap-2">
-                <Box size={13} className={catalogDisplayMode === "assets" ? "text-white dark:text-indigo-400" : "opacity-70"} />
+              <span className="flex items-center gap-2">
+                <Box size={13} className="opacity-80" />
                 <span>All resources</span>
-              </div>
-              <span className={`text-[10px] tabular-nums font-semibold px-1.5 py-0.5 rounded-full ${
-                catalogDisplayMode === "assets" ? "bg-white/20 dark:bg-indigo-500/20 text-white dark:text-indigo-200" : "bg-neutral-100 dark:bg-white/[0.06] text-neutral-500 dark:text-neutral-400"
-              }`}>
+              </span>
+              <span className={countClass(catalogDisplayMode === "assets")}>
                 {entries.length}
               </span>
             </button>
 
             <button
+              type="button"
               onClick={() => onSelectDisplayMode("ecosystems")}
-              className={`w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-medium transition-all cursor-pointer border ${
-                catalogDisplayMode === "ecosystems"
-                  ? "bg-indigo-600 text-white border-indigo-600 dark:bg-indigo-500/15 dark:text-indigo-300 dark:border-indigo-500/30 font-semibold shadow-xs"
-                  : "border-transparent text-neutral-600 dark:text-neutral-400 hover:bg-neutral-100 dark:hover:bg-white/[0.04] hover:text-neutral-900 dark:hover:text-white"
-              }`}
+              className={rowClass(catalogDisplayMode === "ecosystems")}
             >
-              <div className="flex items-center gap-2">
-                <Building2 size={13} className={catalogDisplayMode === "ecosystems" ? "text-white dark:text-indigo-400" : "text-indigo-500"} />
+              <span className="flex items-center gap-2">
+                <Building2 size={13} className="opacity-80" />
                 <span>AI labs</span>
-              </div>
-              <span className={`text-[10px] tabular-nums font-semibold px-1.5 py-0.5 rounded-full ${
-                catalogDisplayMode === "ecosystems" ? "bg-white/20 dark:bg-indigo-500/20 text-white dark:text-indigo-200" : "bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20"
-              }`}>
+              </span>
+              <span className={countClass(catalogDisplayMode === "ecosystems")}>
                 {ecosystemsCount ?? 227}
               </span>
             </button>
           </div>
         )}
 
-        {/* Collections Section */}
+        {/* Collections */}
         <div>
-          <p className="text-[10px] font-bold uppercase tracking-wider text-neutral-400 dark:text-neutral-500 mb-2 px-1">
+          <p className="text-[11px] font-medium text-neutral-500 dark:text-neutral-400 mb-2 px-1">
             Collections
           </p>
           <div className="space-y-1">
             {onSavedToggle && (
               <button
+                type="button"
                 onClick={onSavedToggle}
-                className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-xl text-xs font-medium transition-all cursor-pointer border ${
-                  savedOnly
-                    ? "bg-indigo-600 text-white border-indigo-600 dark:bg-indigo-500/15 dark:text-indigo-300 dark:border-indigo-500/30 font-semibold shadow-xs"
-                    : "border-transparent text-neutral-600 dark:text-neutral-400 hover:bg-neutral-100 dark:hover:bg-white/[0.04] hover:text-neutral-900 dark:hover:text-white"
-                }`}
+                className={rowClass(Boolean(savedOnly))}
               >
-                <div className="flex items-center gap-2">
-                  <Bookmark size={13} className={savedOnly ? "fill-current" : "opacity-70"} />
+                <span className="flex items-center gap-2">
+                  <Bookmark size={13} className={savedOnly ? "fill-current" : "opacity-75"} />
                   <span>Bookmarks</span>
-                </div>
-                <span className={`text-[10px] tabular-nums font-semibold px-1.5 py-0.5 rounded-full ${
-                  savedOnly ? "bg-white/20 dark:bg-indigo-500/20 text-white dark:text-indigo-200" : "bg-neutral-100 dark:bg-white/[0.06] text-neutral-500 dark:text-neutral-400"
-                }`}>
+                </span>
+                <span className={countClass(Boolean(savedOnly))}>
                   {savedCount}
                 </span>
               </button>
             )}
 
             <button
+              type="button"
               onClick={onPopularToggle}
-              className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-xl text-xs font-medium transition-all cursor-pointer border ${
-                popularOnly
-                  ? "bg-indigo-600 text-white border-indigo-600 dark:bg-indigo-500/15 dark:text-indigo-300 dark:border-indigo-500/30 font-semibold shadow-xs"
-                  : "border-transparent text-neutral-600 dark:text-neutral-400 hover:bg-neutral-100 dark:hover:bg-white/[0.04] hover:text-neutral-900 dark:hover:text-white"
-              }`}
+              className={rowClass(popularOnly)}
             >
-              <div className="flex items-center gap-2">
-                <Star size={13} className={popularOnly ? "fill-current text-amber-300 dark:text-amber-400" : "opacity-70"} />
+              <span className="flex items-center gap-2">
+                <Star size={13} className={popularOnly ? "fill-amber-400 text-amber-400" : "opacity-75"} />
                 <span>Featured</span>
-              </div>
-              <span className={`text-[10px] tabular-nums font-semibold px-1.5 py-0.5 rounded-full ${
-                popularOnly ? "bg-white/20 dark:bg-indigo-500/20 text-white dark:text-indigo-200" : "bg-neutral-100 dark:bg-white/[0.06] text-neutral-500 dark:text-neutral-400"
-              }`}>
+              </span>
+              <span className={countClass(popularOnly)}>
                 {popularCount}
               </span>
             </button>
           </div>
         </div>
 
-        {/* Category Type Filter */}
+        {/* Category */}
         <div>
-          <p className="text-[10px] font-bold uppercase tracking-wider text-neutral-400 dark:text-neutral-500 mb-2 px-1">
+          <p className="text-[11px] font-medium text-neutral-500 dark:text-neutral-400 mb-2 px-1">
             Category
           </p>
           <div className="space-y-1">
@@ -215,22 +204,17 @@ export const Sidebar = memo(function Sidebar({
               return (
                 <button
                   key={f}
+                  type="button"
                   onClick={() => onTypeFilter(f as TypeFilter)}
-                  className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-xl text-xs font-medium transition-all cursor-pointer border ${
-                    isSelected
-                      ? "bg-indigo-600 text-white border-indigo-600 dark:bg-indigo-500/15 dark:text-indigo-300 dark:border-indigo-500/30 font-semibold shadow-xs"
-                      : "border-transparent text-neutral-600 dark:text-neutral-400 hover:bg-neutral-100 dark:hover:bg-white/[0.04] hover:text-neutral-900 dark:hover:text-white"
-                  }`}
+                  className={rowClass(isSelected)}
                 >
-                  <div className="flex items-center gap-2">
-                    <span className={isSelected ? "text-white dark:text-indigo-400" : "opacity-70"}>
+                  <span className="flex items-center gap-2">
+                    <span className="opacity-80">
                       {TYPE_ICONS[f] ?? <Box size={13} />}
                     </span>
-                    <span>{f === "All" ? "All Categories" : f}</span>
-                  </div>
-                  <span className={`text-[10px] tabular-nums font-semibold px-1.5 py-0.5 rounded-full ${
-                    isSelected ? "bg-white/20 dark:bg-indigo-500/20 text-white dark:text-indigo-200" : "bg-neutral-100 dark:bg-white/[0.06] text-neutral-500 dark:text-neutral-400"
-                  }`}>
+                    <span>{f === "All" ? "All categories" : f}</span>
+                  </span>
+                  <span className={countClass(isSelected)}>
                     {typeCounts[f]}
                   </span>
                 </button>
@@ -239,10 +223,10 @@ export const Sidebar = memo(function Sidebar({
           </div>
         </div>
 
-        {/* Task Filter */}
+        {/* Domain / Task */}
         <div>
-          <p className="text-[10px] font-bold uppercase tracking-wider text-neutral-400 dark:text-neutral-500 mb-2 px-1">
-            Domain / Task
+          <p className="text-[11px] font-medium text-neutral-500 dark:text-neutral-400 mb-2 px-1">
+            Domain / task
           </p>
           <div className="space-y-1 max-h-60 overflow-y-auto pr-1">
             {taskFilters.map((f) => {
@@ -250,22 +234,12 @@ export const Sidebar = memo(function Sidebar({
               return (
                 <button
                   key={f}
+                  type="button"
                   onClick={() => onTaskFilter(f as TaskFilter)}
-                  className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-xl text-xs font-medium transition-all cursor-pointer border ${
-                    isSelected
-                      ? "bg-indigo-600 text-white border-indigo-600 dark:bg-indigo-500/15 dark:text-indigo-300 dark:border-indigo-500/30 font-semibold shadow-xs"
-                      : "border-transparent text-neutral-600 dark:text-neutral-400 hover:bg-neutral-100 dark:hover:bg-white/[0.04] hover:text-neutral-900 dark:hover:text-white"
-                  }`}
+                  className={rowClass(isSelected)}
                 >
-                  <div className="flex items-center gap-2 truncate">
-                    <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${
-                      isSelected ? "bg-white dark:bg-indigo-400" : "bg-neutral-400 dark:bg-neutral-600"
-                    }`} />
-                    <span className="truncate">{f}</span>
-                  </div>
-                  <span className={`text-[10px] tabular-nums font-semibold px-1.5 py-0.5 rounded-full shrink-0 ${
-                    isSelected ? "bg-white/20 dark:bg-indigo-500/20 text-white dark:text-indigo-200" : "bg-neutral-100 dark:bg-white/[0.06] text-neutral-500 dark:text-neutral-400"
-                  }`}>
+                  <span className="truncate pr-2">{f}</span>
+                  <span className={countClass(isSelected)}>
                     {taskCounts[f]}
                   </span>
                 </button>
@@ -274,10 +248,10 @@ export const Sidebar = memo(function Sidebar({
           </div>
         </div>
 
-        {/* Status Footer */}
-        <div className="pt-3 border-t border-neutral-100 dark:border-white/[0.06] text-[11px] text-neutral-400 dark:text-neutral-500 flex items-center justify-between px-1">
-          <span>Matching resources</span>
-          <span className="font-bold text-neutral-900 dark:text-white tabular-nums">
+        {/* Footer */}
+        <div className="pt-3 border-t border-neutral-100 dark:border-white/[0.08] text-[11px] text-neutral-500 dark:text-neutral-400 flex items-center justify-between px-1">
+          <span>Matching</span>
+          <span className="font-semibold font-mono text-neutral-950 dark:text-white tabular-nums">
             {filteredCount} / {entries.length}
           </span>
         </div>

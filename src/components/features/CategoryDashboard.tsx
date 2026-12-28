@@ -1,5 +1,5 @@
 import React from "react";
-import { BookOpen, Sparkles, Cpu, Database, Layers, Laptop, Star } from "lucide-react";
+import { ArrowRight, Sparkles, Cpu, Database, Layers, Laptop, Star } from "lucide-react";
 import type { Entry } from "../../types";
 
 interface CategoryDashboardProps {
@@ -33,50 +33,44 @@ export const CategoryDashboard: React.FC<CategoryDashboardProps> = ({
   const categories = [
     {
       title: "AI Assistants",
-      desc: "Intelligent agents, chat applications, and coding copilots.",
+      desc: "Agents, chat applications, and coding copilots.",
       count: typeCounts.AI,
       icon: Sparkles,
-      color: "text-rose-500 bg-rose-500/10",
       action: () => { setPopularOnly(false); setSavedOnly(false); setTypeFilter("AI"); },
     },
     {
       title: "Neural Models",
-      desc: "Large language models, vision engines, and weights.",
+      desc: "Language models, vision engines, and open weights.",
       count: typeCounts.Model,
       icon: Cpu,
-      color: "text-purple-500 bg-purple-500/10",
       action: () => { setPopularOnly(false); setSavedOnly(false); setTypeFilter("Model"); },
     },
     {
       title: "Curated Datasets",
-      desc: "Training weights, fine-tuning corpora, and benchmarks.",
+      desc: "Training corpora, fine-tuning sets, and benchmarks.",
       count: typeCounts.Dataset,
       icon: Database,
-      color: "text-emerald-500 bg-emerald-500/10",
       action: () => { setPopularOnly(false); setSavedOnly(false); setTypeFilter("Dataset"); },
     },
     {
       title: "Dev Frameworks",
-      desc: "Libraries, CLI tools, runtime backends, and runtimes.",
+      desc: "Libraries, SDKs, CLI tools, and agent runtimes.",
       count: typeCounts.Framework,
       icon: Layers,
-      color: "text-amber-500 bg-amber-500/10",
       action: () => { setPopularOnly(false); setSavedOnly(false); setTypeFilter("Framework"); },
     },
     {
       title: "AI Platforms",
-      desc: "Inference hosting, serverless API providers, and GPU clouds.",
+      desc: "Inference hosting, API providers, and GPU clouds.",
       count: typeCounts.Platform,
       icon: Laptop,
-      color: "text-indigo-600 bg-indigo-500/10 dark:text-indigo-400",
       action: () => { setPopularOnly(false); setSavedOnly(false); setTypeFilter("Platform"); },
     },
     {
       title: "Popular Selections",
-      desc: "Highest-rated and most frequently bookmarked tools.",
+      desc: "Top-rated and frequently bookmarked resources.",
       count: typeCounts.Popular,
       icon: Star,
-      color: "text-amber-400 bg-amber-400/10",
       action: () => { setSavedOnly(false); setPopularOnly(true); setTypeFilter("All"); },
     },
   ];
@@ -88,45 +82,34 @@ export const CategoryDashboard: React.FC<CategoryDashboardProps> = ({
   };
 
   return (
-    <div
-      id="categories"
-      className="p-5 sm:p-6 rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#121212] shadow-xs"
-    >
-      {/* Section heading */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-4 border-b border-neutral-200/70 dark:border-white/[0.06]">
-        <div className="flex-1">
-          <div className="flex items-center gap-1.5 mb-1.5">
-            <span className="w-2 h-2 rounded-full bg-indigo-500" />
-            <span className="text-[11px] font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
-              Interactive Catalog
-            </span>
-          </div>
-          <h2 className="text-xl font-bold tracking-tight text-neutral-900 dark:text-white">
+    <section id="categories" className="scroll-mt-24 flex flex-col gap-5">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-3 border-b border-neutral-200 dark:border-white/10">
+        <div>
+          <h2 className="text-lg sm:text-xl font-semibold tracking-[-0.02em] text-neutral-950 dark:text-white">
             Browse by category
           </h2>
-          <p className="text-xs leading-relaxed max-w-xl text-neutral-500 dark:text-neutral-400 mt-0.5">
-            Access curated collections of artificial intelligence models, frameworks, fine-tuning datasets, and platform services.
+          <p className="text-sm text-neutral-600 dark:text-neutral-400 mt-1">
+            Explore models, frameworks, datasets, and platforms indexed in the directory.
           </p>
         </div>
 
-        <div className="shrink-0 flex items-center">
-          <button
-            onClick={navigateCatalog}
-            className="px-3.5 py-2 rounded-xl text-xs font-semibold border border-neutral-200 dark:border-white/[0.1] bg-neutral-50 dark:bg-[#191919] text-neutral-800 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-white/[0.06] transition-all cursor-pointer shadow-xs flex items-center gap-2"
-          >
-            <BookOpen size={13} />
-            <span>Browse All {entries.length} resources</span>
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={navigateCatalog}
+          className="inline-flex items-center gap-2 px-3.5 py-2 rounded-md text-xs font-semibold bg-neutral-950 hover:bg-neutral-800 text-white dark:bg-white dark:hover:bg-neutral-200 dark:text-neutral-950 transition-colors cursor-pointer shrink-0 w-fit"
+        >
+          <span>Browse all {entries.length}</span>
+          <ArrowRight size={13} />
+        </button>
       </div>
 
-      {/* Category cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-6 gap-3.5">
-        {categories.map((cat, i) => {
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border border-neutral-200 dark:border-white/10 rounded-lg overflow-hidden bg-neutral-200 dark:bg-white/10 gap-px">
+        {categories.map((cat) => {
           const Icon = cat.icon;
           return (
             <button
-              key={i}
+              key={cat.title}
+              type="button"
               onClick={() => {
                 cat.action();
                 setSearchInput("");
@@ -134,24 +117,32 @@ export const CategoryDashboard: React.FC<CategoryDashboardProps> = ({
                 setActiveView("catalog");
                 window.scrollTo({ top: 0, behavior: "smooth" });
               }}
-              className="group relative flex flex-col items-start p-4 rounded-xl border border-neutral-200/80 dark:border-white/[0.07] bg-neutral-50/80 dark:bg-[#191919] hover:border-indigo-300 dark:hover:border-indigo-500/35 hover:bg-white dark:hover:bg-[#222222] transition-all cursor-pointer text-left"
+              className="group flex flex-col justify-between p-5 bg-white dark:bg-[#121212] hover:bg-neutral-50 dark:hover:bg-[#191919] transition-colors cursor-pointer text-left"
             >
-              <div className="absolute top-3.5 right-3.5">
-                <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white dark:bg-[#121212] text-neutral-600 dark:text-neutral-400 border border-neutral-200/80 dark:border-white/[0.08] tabular-nums">
-                  {cat.count} items
-                </span>
+              <div>
+                <div className="flex items-center justify-between gap-3 mb-4">
+                  <div className="w-8 h-8 rounded-md border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-[#191919] text-neutral-700 dark:text-neutral-300 flex items-center justify-center shrink-0">
+                    <Icon size={15} />
+                  </div>
+                  <span className="text-xs font-mono text-neutral-500 dark:text-neutral-400 tabular-nums">
+                    {cat.count}
+                  </span>
+                </div>
+                <h3 className="text-sm font-semibold text-neutral-950 dark:text-white group-hover:underline underline-offset-4">
+                  {cat.title}
+                </h3>
+                <p className="text-xs leading-relaxed text-neutral-600 dark:text-neutral-400 mt-1">
+                  {cat.desc}
+                </p>
               </div>
-              <div className={`p-2 rounded-xl ${cat.color} mb-2.5`}>
-                <Icon size={16} />
+              <div className="mt-4 flex items-center gap-1 text-xs font-medium text-neutral-500 dark:text-neutral-400 group-hover:text-neutral-950 dark:group-hover:text-white transition-colors">
+                <span>View category</span>
+                <ArrowRight size={12} className="group-hover:translate-x-0.5 transition-transform" />
               </div>
-              <h3 className="font-bold text-xs sm:text-sm mb-1 text-neutral-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
-                {cat.title}
-              </h3>
-              <p className="text-[11px] leading-relaxed text-neutral-600 dark:text-neutral-400">{cat.desc}</p>
             </button>
           );
         })}
       </div>
-    </div>
+    </section>
   );
 };
