@@ -121,11 +121,15 @@ interface StorageFileInfo {
 type TableRowRecord = Record<string, unknown>;
 
 const SURFACE_CARD =
-  "rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#121212]";
+  "rounded-lg border border-neutral-200 dark:border-white/10 bg-white dark:bg-[#121212]";
 const SUBTLE_PANEL =
-  "rounded-xl border border-neutral-200/70 dark:border-white/[0.07] bg-neutral-50/70 dark:bg-white/[0.02]";
+  "rounded-md border border-neutral-200 dark:border-white/10 bg-neutral-50/80 dark:bg-[#191919]";
 const MODAL_OVERLAY =
-  "fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-md animate-[fadeIn_0.15s_ease-out]";
+  "fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 dark:bg-black/75 backdrop-blur-sm animate-[fadeIn_0.15s_ease-out]";
+const BTN_PRIMARY =
+  "inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md text-xs font-semibold bg-neutral-950 text-white hover:bg-neutral-800 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200 cursor-pointer transition-colors disabled:opacity-50";
+const BTN_SECONDARY =
+  "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#121212] hover:bg-neutral-50 dark:hover:bg-white/[0.06] text-neutral-800 dark:text-neutral-200 cursor-pointer transition-colors disabled:opacity-50";
 
 export const SupabaseConsole: React.FC<SupabaseConsoleProps> = ({
   showToast,
@@ -523,14 +527,14 @@ export const SupabaseConsole: React.FC<SupabaseConsoleProps> = ({
   return (
     <div className="space-y-5">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-cyan-600 text-white flex items-center justify-center shadow-xs shrink-0">
-            <Database size={18} />
+          <div className="w-9 h-9 rounded-md border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-[#191919] text-neutral-950 dark:text-white flex items-center justify-center shrink-0">
+            <Database size={17} />
           </div>
           <div>
-            <h2 className="text-lg font-semibold tracking-tight text-neutral-900 dark:text-white">
-              Supabase & Cloud Storage Console
+            <h2 className="text-lg font-semibold tracking-[-0.02em] text-neutral-950 dark:text-white">
+              Supabase & storage console
             </h2>
             <p className="text-xs text-neutral-500 dark:text-neutral-400">
               Live database telemetry, object storage buckets, record explorer, and RPC security diagnostics.
@@ -550,39 +554,39 @@ export const SupabaseConsole: React.FC<SupabaseConsoleProps> = ({
               showToast("success", "Supabase metrics re-synced.");
             }}
             disabled={pinging || loadingCounts}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium border border-neutral-200 dark:border-white/10 bg-white dark:bg-[#121212] hover:bg-neutral-50 dark:hover:bg-white/[0.05] text-neutral-700 dark:text-neutral-200 cursor-pointer transition-colors"
+            className={BTN_SECONDARY}
           >
             <RefreshCw
               size={13}
               className={pinging || loadingCounts ? "animate-spin" : ""}
             />
-            <span>Sync All</span>
+            <span>Sync all</span>
           </button>
 
           <a
             href="https://supabase.com/dashboard"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white cursor-pointer shadow-xs transition-colors"
+            className={BTN_PRIMARY}
           >
-            <span>Supabase Dashboard</span>
+            <span>Supabase dashboard</span>
             <ExternalLink size={12} />
           </a>
         </div>
       </div>
 
-      {/* Segmented Tab Pills */}
-      <div className="inline-flex flex-wrap items-center gap-1.5 p-1 rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-neutral-100/70 dark:bg-white/[0.03]">
+      {/* Segmented Tab Controls */}
+      <div className="inline-flex flex-wrap items-center gap-0.5 p-0.5 rounded-md border border-neutral-200 dark:border-white/10 bg-neutral-100 dark:bg-[#191919]">
         {(
           [
-            { id: "telemetry", label: "Telemetry & Architecture", icon: <Activity size={13} /> },
+            { id: "telemetry", label: "Telemetry & architecture", icon: <Activity size={13} /> },
             {
               id: "storage",
-              label: "Storage Buckets",
+              label: "Storage buckets",
               icon: <HardDrive size={13} />,
               badge: buckets.length > 0 ? buckets.length : undefined,
             },
-            { id: "data_explorer", label: "Table Data Explorer", icon: <Table size={13} /> },
+            { id: "data_explorer", label: "Table explorer", icon: <Table size={13} /> },
             { id: "rpc_security", label: "Security & RPCs", icon: <ShieldCheck size={13} /> },
           ] as const
         ).map((tab) => {
@@ -592,16 +596,16 @@ export const SupabaseConsole: React.FC<SupabaseConsoleProps> = ({
               key={tab.id}
               type="button"
               onClick={() => setActiveTab(tab.id)}
-              className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-medium transition-all cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[5px] text-xs font-medium transition-colors cursor-pointer ${
                 active
-                  ? "bg-white dark:bg-[#191919] text-neutral-900 dark:text-white shadow-xs font-semibold"
-                  : "text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white"
+                  ? "bg-white dark:bg-[#121212] text-neutral-950 dark:text-white border border-neutral-200/80 dark:border-white/10 font-semibold"
+                  : "text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white border border-transparent"
               }`}
             >
-              <span className={active ? "text-indigo-500" : ""}>{tab.icon}</span>
+              <span>{tab.icon}</span>
               <span>{tab.label}</span>
               {"badge" in tab && tab.badge !== undefined && (
-                <span className="px-1.5 py-0.2 rounded-full text-[10px] font-mono bg-neutral-200/70 dark:bg-white/10">
+                <span className="px-1.5 py-0.2 rounded text-[10px] font-mono bg-neutral-100 dark:bg-white/10">
                   {tab.badge}
                 </span>
               )}
@@ -612,25 +616,25 @@ export const SupabaseConsole: React.FC<SupabaseConsoleProps> = ({
 
       {/* TAB 1: TELEMETRY */}
       {activeTab === "telemetry" && (
-        <div className="space-y-6">
+        <div className="space-y-5">
           <div className={`${SURFACE_CARD} p-5 space-y-4`}>
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-neutral-100 dark:border-white/[0.06]">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-neutral-100 dark:border-white/[0.08]">
               <div className="flex items-center gap-3">
                 <div
-                  className={`w-3 h-3 rounded-full ${
+                  className={`w-2.5 h-2.5 rounded-full shrink-0 ${
                     connectionStatus === "connected"
-                      ? "bg-emerald-500 shadow-[0_0_10px_rgba(16,185,129,0.7)]"
-                      : "bg-amber-500 shadow-[0_0_10px_rgba(245,158,11,0.7)]"
+                      ? "bg-emerald-500"
+                      : "bg-amber-500"
                   }`}
                 />
                 <div>
-                  <div className="flex items-center gap-2">
-                    <span className="text-sm font-semibold text-neutral-900 dark:text-white">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <span className="text-sm font-semibold text-neutral-950 dark:text-white">
                       {connectionStatus === "connected"
-                        ? "Supabase PostgreSQL Connected"
-                        : "Checking Connection..."}
+                        ? "Supabase PostgreSQL connected"
+                        : "Checking connection..."}
                     </span>
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-emerald-500/12 text-emerald-600 dark:text-emerald-300 border border-emerald-500/20">
+                    <span className="px-2 py-0.5 rounded-md text-[10px] font-mono font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/25">
                       HTTP/2 SSL
                     </span>
                   </div>
@@ -643,16 +647,16 @@ export const SupabaseConsole: React.FC<SupabaseConsoleProps> = ({
                 </div>
               </div>
 
-              <div className="flex items-center gap-3 self-start md:self-auto">
+              <div className="flex items-center gap-4 self-start md:self-auto">
                 <div className="text-right">
-                  <p className="text-[10px] text-neutral-400 uppercase tracking-wider font-semibold">
-                    Round-Trip Ping
+                  <p className="text-[11px] text-neutral-500 dark:text-neutral-400 font-medium">
+                    Round-trip ping
                   </p>
-                  <p className="text-lg font-bold font-mono tabular-nums text-indigo-600 dark:text-indigo-400">
-                    {pingLatency !== null ? `${pingLatency} ms` : "---"}
+                  <p className="text-lg font-semibold font-mono tabular-nums text-neutral-950 dark:text-white">
+                    {pingLatency !== null ? `${pingLatency} ms` : "—"}
                   </p>
                   {lastPingTime && (
-                    <p className="text-[10px] text-neutral-400">at {lastPingTime}</p>
+                    <p className="text-[10px] font-mono text-neutral-400 dark:text-neutral-500">at {lastPingTime}</p>
                   )}
                 </div>
 
@@ -660,45 +664,45 @@ export const SupabaseConsole: React.FC<SupabaseConsoleProps> = ({
                   type="button"
                   onClick={() => void testConnection()}
                   disabled={pinging}
-                  className="px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white cursor-pointer shadow-xs transition-colors flex items-center gap-1.5"
+                  className={BTN_PRIMARY}
                 >
                   <Activity size={13} className={pinging ? "animate-spin" : ""} />
-                  <span>{pinging ? "Testing..." : "Test Ping"}</span>
+                  <span>{pinging ? "Testing..." : "Test ping"}</span>
                 </button>
               </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 text-xs">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
               <div className={`${SUBTLE_PANEL} p-3.5 space-y-1`}>
                 <div className="flex items-center justify-between text-neutral-500 dark:text-neutral-400">
                   <span className="flex items-center gap-1.5 font-medium">
-                    <Globe size={13} /> Project Reference ID
+                    <Globe size={13} /> Project reference ID
                   </span>
                   <button
                     type="button"
                     onClick={() => copyToClipboard(projectId, "Project ID")}
-                    className="p-1 hover:text-indigo-500 cursor-pointer"
+                    className="p-1 hover:text-neutral-950 dark:hover:text-white cursor-pointer"
                     title="Copy Project ID"
                   >
                     <Copy size={12} />
                   </button>
                 </div>
-                <p className="font-mono font-semibold text-neutral-900 dark:text-white text-sm truncate">
+                <p className="font-mono font-semibold text-neutral-950 dark:text-white text-sm truncate">
                   {projectId}
                 </p>
-                <p className="text-[10px] text-neutral-500">Cloud Region: Hosted Supabase</p>
+                <p className="text-[10px] text-neutral-500 dark:text-neutral-400">Cloud region: Hosted Supabase</p>
               </div>
 
               <div className={`${SUBTLE_PANEL} p-3.5 space-y-1`}>
                 <div className="flex items-center justify-between text-neutral-500 dark:text-neutral-400">
                   <span className="flex items-center gap-1.5 font-medium">
-                    <Key size={13} /> Public Anon Key
+                    <Key size={13} /> Public anon key
                   </span>
                   <div className="flex items-center gap-1">
                     <button
                       type="button"
                       onClick={() => setShowAnonKey((s) => !s)}
-                      className="p-1 hover:text-indigo-500 cursor-pointer"
+                      className="p-1 hover:text-neutral-950 dark:hover:text-white cursor-pointer"
                       title={showAnonKey ? "Hide Key" : "Reveal Key"}
                     >
                       {showAnonKey ? <EyeOff size={12} /> : <Eye size={12} />}
@@ -710,7 +714,7 @@ export const SupabaseConsole: React.FC<SupabaseConsoleProps> = ({
                         setCopiedKey(true);
                         setTimeout(() => setCopiedKey(false), 2000);
                       }}
-                      className="p-1 hover:text-indigo-500 cursor-pointer"
+                      className="p-1 hover:text-neutral-950 dark:hover:text-white cursor-pointer"
                       title="Copy Key"
                     >
                       {copiedKey ? (
@@ -721,14 +725,14 @@ export const SupabaseConsole: React.FC<SupabaseConsoleProps> = ({
                     </button>
                   </div>
                 </div>
-                <p className="font-mono text-neutral-900 dark:text-white truncate">
+                <p className="font-mono text-neutral-950 dark:text-white truncate">
                   {showAnonKey
                     ? supabaseAnonKey
                     : supabaseAnonKey
                     ? `${supabaseAnonKey.slice(0, 16)}••••••••${supabaseAnonKey.slice(-8)}`
-                    : "No Key Configured"}
+                    : "No key configured"}
                 </p>
-                <p className="text-[10px] text-emerald-600 dark:text-emerald-400 font-medium">
+                <p className="text-[10px] text-emerald-700 dark:text-emerald-400 font-medium">
                   Role: anon (RLS enforced)
                 </p>
               </div>
@@ -736,15 +740,15 @@ export const SupabaseConsole: React.FC<SupabaseConsoleProps> = ({
               <div className={`${SUBTLE_PANEL} p-3.5 space-y-1`}>
                 <div className="flex items-center justify-between text-neutral-500 dark:text-neutral-400">
                   <span className="flex items-center gap-1.5 font-medium">
-                    <ShieldCheck size={13} /> Auth Session Officer
+                    <ShieldCheck size={13} /> Auth session officer
                   </span>
                   <span className="w-2 h-2 rounded-full bg-emerald-500" />
                 </div>
-                <p className="font-medium text-neutral-900 dark:text-white truncate">
-                  {user?.email || "Admin User"}
+                <p className="font-medium text-neutral-950 dark:text-white truncate">
+                  {user?.email || "Admin user"}
                 </p>
-                <p className="text-[10px] text-neutral-500 truncate font-mono">
-                  UID: {user?.id || "Local Security Context"}
+                <p className="text-[10px] text-neutral-500 dark:text-neutral-400 truncate font-mono">
+                  UID: {user?.id || "Local security context"}
                 </p>
               </div>
             </div>
@@ -754,8 +758,8 @@ export const SupabaseConsole: React.FC<SupabaseConsoleProps> = ({
           <div className="space-y-3">
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="text-sm font-semibold text-neutral-900 dark:text-white">
-                  PostgreSQL Tables & Live Row Counts
+                <h3 className="text-sm font-semibold text-neutral-950 dark:text-white">
+                  PostgreSQL tables & live row counts
                 </h3>
                 <p className="text-xs text-neutral-500 dark:text-neutral-400">
                   Exact head scans queried directly from Supabase.
@@ -765,10 +769,10 @@ export const SupabaseConsole: React.FC<SupabaseConsoleProps> = ({
                 type="button"
                 onClick={() => void fetchTableCounts()}
                 disabled={loadingCounts}
-                className="text-xs text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-1 cursor-pointer font-medium"
+                className="text-xs text-neutral-700 dark:text-neutral-300 hover:text-neutral-950 dark:hover:text-white hover:underline underline-offset-2 flex items-center gap-1 cursor-pointer font-medium"
               >
                 <RefreshCw size={12} className={loadingCounts ? "animate-spin" : ""} />
-                <span>Refresh Counts</span>
+                <span>Refresh counts</span>
               </button>
             </div>
 
@@ -778,21 +782,21 @@ export const SupabaseConsole: React.FC<SupabaseConsoleProps> = ({
                 return (
                   <div
                     key={tbl.name}
-                    className={`${SURFACE_CARD} p-4 hover:border-indigo-500/40 transition-all flex flex-col justify-between space-y-3`}
+                    className={`${SURFACE_CARD} p-4 hover:border-neutral-400 dark:hover:border-white/25 transition-colors flex flex-col justify-between space-y-3`}
                   >
                     <div>
                       <div className="flex items-start justify-between gap-2">
                         <div className="flex items-center gap-2">
-                          <Table size={15} className="text-indigo-500 shrink-0" />
-                          <span className="font-mono font-bold text-xs text-neutral-900 dark:text-white">
+                          <Table size={14} className="text-neutral-500 dark:text-neutral-400 shrink-0" />
+                          <span className="font-mono font-semibold text-xs text-neutral-950 dark:text-white">
                             {tbl.name}
                           </span>
                         </div>
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-indigo-500/12 text-indigo-600 dark:text-indigo-300">
+                        <span className="px-2 py-0.5 rounded-md text-[10px] font-medium bg-neutral-50 dark:bg-[#191919] text-neutral-600 dark:text-neutral-300 border border-neutral-200 dark:border-white/10">
                           {tbl.category}
                         </span>
                       </div>
-                      <p className="text-xs font-semibold text-neutral-900 dark:text-white mt-2">
+                      <p className="text-xs font-semibold text-neutral-950 dark:text-white mt-2">
                         {tbl.label}
                       </p>
                       <p className="text-[11px] text-neutral-500 dark:text-neutral-400 line-clamp-2 mt-0.5">
@@ -800,13 +804,13 @@ export const SupabaseConsole: React.FC<SupabaseConsoleProps> = ({
                       </p>
                     </div>
 
-                    <div className="pt-2.5 border-t border-neutral-100 dark:border-white/[0.06] flex items-center justify-between text-xs">
+                    <div className="pt-2.5 border-t border-neutral-100 dark:border-white/[0.08] flex items-center justify-between text-xs">
                       <div>
-                        <span className="text-[11px] text-neutral-500">Rows: </span>
-                        <span className="font-mono font-bold text-sm text-neutral-900 dark:text-white tabular-nums">
+                        <span className="text-[11px] text-neutral-500 dark:text-neutral-400">Rows: </span>
+                        <span className="font-mono font-semibold text-sm text-neutral-950 dark:text-white tabular-nums">
                           {count !== undefined && count !== null
                             ? count.toLocaleString()
-                            : "..."}
+                            : "—"}
                         </span>
                       </div>
 
@@ -816,9 +820,9 @@ export const SupabaseConsole: React.FC<SupabaseConsoleProps> = ({
                           setSelectedTable(tbl.name);
                           setActiveTab("data_explorer");
                         }}
-                        className="inline-flex items-center gap-1 text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer"
+                        className="inline-flex items-center gap-0.5 text-[11px] font-semibold text-neutral-950 dark:text-white hover:underline underline-offset-2 cursor-pointer"
                       >
-                        <span>Explore Rows</span>
+                        <span>Explore rows</span>
                         <ChevronRight size={13} />
                       </button>
                     </div>
@@ -832,14 +836,14 @@ export const SupabaseConsole: React.FC<SupabaseConsoleProps> = ({
 
       {/* TAB 2: CLOUD STORAGE BUCKETS */}
       {activeTab === "storage" && (
-        <div className="space-y-5">
+        <div className="space-y-4">
           <div
             className={`${SURFACE_CARD} p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3`}
           >
             <div>
-              <h3 className="text-sm font-semibold text-neutral-900 dark:text-white flex items-center gap-2">
-                <HardDrive size={16} className="text-indigo-500" />
-                <span>Supabase Storage Buckets</span>
+              <h3 className="text-sm font-semibold text-neutral-950 dark:text-white flex items-center gap-2">
+                <HardDrive size={15} className="text-neutral-600 dark:text-neutral-400" />
+                <span>Supabase storage buckets</span>
               </h3>
               <p className="text-xs text-neutral-500 dark:text-neutral-400">
                 Inspect binary files, user avatars, and CDN-cached assets.
@@ -851,7 +855,7 @@ export const SupabaseConsole: React.FC<SupabaseConsoleProps> = ({
                 type="button"
                 onClick={() => void fetchBuckets()}
                 disabled={loadingBuckets}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium border border-neutral-200 dark:border-white/10 hover:bg-neutral-50 dark:hover:bg-white/[0.05] text-neutral-700 dark:text-neutral-200 cursor-pointer"
+                className={BTN_SECONDARY}
               >
                 <RefreshCw size={12} className={loadingBuckets ? "animate-spin" : ""} />
                 <span>Refresh</span>
@@ -860,29 +864,29 @@ export const SupabaseConsole: React.FC<SupabaseConsoleProps> = ({
               <button
                 type="button"
                 onClick={() => setNewBucketModalOpen(true)}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white cursor-pointer shadow-xs"
+                className={BTN_PRIMARY}
               >
                 <FolderPlus size={14} />
-                <span>New Bucket</span>
+                <span>New bucket</span>
               </button>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-1 lg:grid-cols-4 gap-4">
             <div className="lg:col-span-1">
               <div className={`${SURFACE_CARD} p-3.5 space-y-2.5`}>
-                <p className="text-[11px] font-semibold text-neutral-500 uppercase tracking-wider">
-                  Available Buckets ({buckets.length})
+                <p className="text-[11px] font-medium text-neutral-500 dark:text-neutral-400">
+                  Available buckets ({buckets.length})
                 </p>
 
                 {loadingBuckets ? (
-                  <div className="py-6 text-center text-xs text-neutral-500">
-                    <RefreshCw size={16} className="animate-spin mx-auto mb-2 text-indigo-500" />
+                  <div className="py-6 text-center text-xs text-neutral-500 dark:text-neutral-400">
+                    <RefreshCw size={15} className="animate-spin mx-auto mb-2" />
                     Scanning buckets...
                   </div>
                 ) : buckets.length === 0 ? (
                   <div className={`${SUBTLE_PANEL} py-4 px-3 text-center space-y-2`}>
-                    <p className="text-xs text-neutral-500">
+                    <p className="text-xs text-neutral-500 dark:text-neutral-400">
                       No buckets returned by <code className="font-mono">listBuckets()</code>.
                     </p>
                     <button
@@ -891,9 +895,9 @@ export const SupabaseConsole: React.FC<SupabaseConsoleProps> = ({
                         setSelectedBucket("avatars");
                         void fetchBucketFiles("avatars");
                       }}
-                      className="px-2.5 py-1 rounded-lg text-[11px] bg-indigo-500/12 text-indigo-600 dark:text-indigo-300 font-semibold cursor-pointer"
+                      className="px-2.5 py-1 rounded-md text-[11px] border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#121212] text-neutral-900 dark:text-white font-medium cursor-pointer hover:bg-neutral-50 dark:hover:bg-white/[0.06]"
                     >
-                      Inspect "avatars" Bucket
+                      Inspect &ldquo;avatars&rdquo; bucket
                     </button>
                   </div>
                 ) : (
@@ -905,23 +909,24 @@ export const SupabaseConsole: React.FC<SupabaseConsoleProps> = ({
                           key={b.id || b.name}
                           type="button"
                           onClick={() => setSelectedBucket(b.id || b.name)}
-                          className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium transition-colors cursor-pointer text-left ${
+                          className={`w-full flex items-center justify-between px-2.5 py-2 rounded-md text-xs transition-colors cursor-pointer text-left ${
                             isSelected
-                              ? "bg-indigo-50 text-indigo-700 dark:bg-white/[0.09] dark:text-white font-semibold"
-                              : "text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100/70 dark:hover:bg-white/[0.04]"
+                              ? "bg-neutral-950 text-white dark:bg-white dark:text-neutral-950 font-semibold"
+                              : "text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-white/[0.06] font-medium"
                           }`}
                         >
                           <div className="flex items-center gap-2 truncate">
-                            <Folder
-                              size={14}
-                              className={isSelected ? "text-indigo-500" : "text-neutral-400"}
-                            />
+                            <Folder size={13} className="shrink-0 opacity-80" />
                             <span className="truncate">{b.name}</span>
                           </div>
                           <span
-                            className={`px-1.5 py-0.2 rounded-full text-[10px] font-mono ${
+                            className={`px-1.5 py-0.5 rounded text-[10px] font-mono ${
                               b.public
-                                ? "bg-emerald-500/12 text-emerald-600 dark:text-emerald-300"
+                                ? isSelected
+                                  ? "bg-emerald-500/20 text-emerald-300 dark:text-emerald-700"
+                                  : "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
+                                : isSelected
+                                ? "bg-white/15 text-neutral-200 dark:bg-black/10 dark:text-neutral-700"
                                 : "bg-neutral-100 dark:bg-white/10 text-neutral-500"
                             }`}
                           >
@@ -933,15 +938,15 @@ export const SupabaseConsole: React.FC<SupabaseConsoleProps> = ({
                   </div>
                 )}
 
-                <div className="pt-2 border-t border-neutral-100 dark:border-white/[0.06] space-y-1.5">
-                  <p className="text-[10px] text-neutral-500">Or inspect bucket by name:</p>
+                <div className="pt-2.5 border-t border-neutral-100 dark:border-white/[0.08] space-y-1.5">
+                  <p className="text-[10px] text-neutral-500 dark:text-neutral-400">Or inspect bucket by name</p>
                   <div className="flex items-center gap-1.5">
                     <input
                       type="text"
                       value={customBucketInput}
                       onChange={(e) => setCustomBucketInput(e.target.value)}
                       placeholder="e.g. avatars"
-                      className="flex-1 px-2.5 py-1.5 rounded-xl border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-white/[0.03] text-xs outline-none"
+                      className="flex-1 min-w-0 px-2.5 py-1.5 rounded-md border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#121212] text-xs outline-none focus:border-indigo-500"
                     />
                     <button
                       type="button"
@@ -950,7 +955,7 @@ export const SupabaseConsole: React.FC<SupabaseConsoleProps> = ({
                           setSelectedBucket(customBucketInput.trim());
                         }
                       }}
-                      className="px-2.5 py-1.5 rounded-xl bg-indigo-600 text-white text-xs cursor-pointer font-semibold"
+                      className="px-2.5 py-1.5 rounded-md bg-neutral-950 text-white dark:bg-white dark:text-neutral-950 text-xs cursor-pointer font-semibold hover:bg-neutral-800 dark:hover:bg-neutral-200"
                     >
                       Go
                     </button>
@@ -964,11 +969,11 @@ export const SupabaseConsole: React.FC<SupabaseConsoleProps> = ({
                 className={`${SURFACE_CARD} p-3.5 flex flex-col sm:flex-row items-center justify-between gap-3`}
               >
                 <div className="flex items-center gap-2">
-                  <span className="text-xs text-neutral-500">Active Bucket:</span>
-                  <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-semibold bg-indigo-500/12 text-indigo-600 dark:text-indigo-300">
+                  <span className="text-xs text-neutral-500 dark:text-neutral-400">Active bucket:</span>
+                  <span className="px-2 py-0.5 rounded-md text-xs font-mono font-semibold bg-neutral-50 dark:bg-[#191919] text-neutral-950 dark:text-white border border-neutral-200 dark:border-white/10">
                     {selectedBucket || "None selected"}
                   </span>
-                  <span className="text-xs text-neutral-500">
+                  <span className="text-xs text-neutral-500 dark:text-neutral-400 tabular-nums">
                     ({filteredFiles.length} files)
                   </span>
                 </div>
@@ -977,23 +982,23 @@ export const SupabaseConsole: React.FC<SupabaseConsoleProps> = ({
                   <div className="relative flex-1 sm:w-48">
                     <Search
                       size={12}
-                      className="absolute left-2.5 top-1/2 -translate-y-1/2 text-neutral-400"
+                      className="absolute left-2.5 top-1/2 -translate-y-1/2 text-neutral-400 dark:text-neutral-500"
                     />
                     <input
                       type="text"
                       value={filesSearch}
                       onChange={(e) => setFilesSearch(e.target.value)}
                       placeholder="Search files..."
-                      className="w-full pl-8 pr-2.5 py-1.5 rounded-xl border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-white/[0.03] text-xs outline-none"
+                      className="w-full pl-8 pr-2.5 py-1.5 rounded-md border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#121212] text-xs outline-none focus:border-indigo-500"
                     />
                   </div>
 
-                  <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white cursor-pointer shrink-0 transition-colors">
+                  <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold bg-neutral-950 text-white hover:bg-neutral-800 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200 cursor-pointer shrink-0 transition-colors">
                     <UploadCloud
                       size={13}
                       className={uploadingFile ? "animate-bounce" : ""}
                     />
-                    <span>{uploadingFile ? "Uploading..." : "Upload File"}</span>
+                    <span>{uploadingFile ? "Uploading..." : "Upload file"}</span>
                     <input
                       type="file"
                       disabled={uploadingFile || !selectedBucket}
@@ -1006,33 +1011,33 @@ export const SupabaseConsole: React.FC<SupabaseConsoleProps> = ({
 
               <div className={`${SURFACE_CARD} overflow-hidden`}>
                 {loadingFiles ? (
-                  <div className="py-16 text-center text-xs text-neutral-500">
-                    <RefreshCw size={20} className="animate-spin mx-auto mb-2 text-indigo-500" />
-                    Loading files from "{selectedBucket}"...
+                  <div className="py-16 text-center text-xs text-neutral-500 dark:text-neutral-400">
+                    <RefreshCw size={18} className="animate-spin mx-auto mb-2" />
+                    Loading files from &ldquo;{selectedBucket}&rdquo;...
                   </div>
                 ) : filteredFiles.length === 0 ? (
-                  <div className="py-14 text-center space-y-2 text-xs text-neutral-500">
-                    <HardDrive size={28} className="mx-auto text-neutral-400 stroke-[1.5]" />
-                    <p className="font-semibold text-neutral-900 dark:text-white">
+                  <div className="py-14 text-center space-y-2 text-xs text-neutral-500 dark:text-neutral-400">
+                    <HardDrive size={24} className="mx-auto text-neutral-400 stroke-[1.5]" />
+                    <p className="font-semibold text-neutral-950 dark:text-white">
                       Bucket is empty
                     </p>
                     <p className="text-[11px]">
-                      No files found in "{selectedBucket}".
+                      No files found in &ldquo;{selectedBucket}&rdquo;.
                     </p>
                   </div>
                 ) : (
                   <div className="overflow-x-auto">
                     <table className="w-full text-left border-collapse">
                       <thead>
-                        <tr className="border-b border-neutral-200/80 dark:border-white/[0.07] bg-neutral-50/80 dark:bg-white/[0.02] text-[11px] font-semibold uppercase tracking-wider text-neutral-500">
-                          <th className="px-4 py-2.5">File Name</th>
+                        <tr className="border-b border-neutral-200 dark:border-white/10 bg-neutral-50/80 dark:bg-[#0e0e0e] text-[11px] font-medium text-neutral-500 dark:text-neutral-400">
+                          <th className="px-4 py-2.5">File name</th>
                           <th className="px-3 py-2.5">Size</th>
-                          <th className="px-3 py-2.5">MIME Type</th>
-                          <th className="px-3 py-2.5">Last Modified</th>
+                          <th className="px-3 py-2.5">MIME type</th>
+                          <th className="px-3 py-2.5">Last modified</th>
                           <th className="px-4 py-2.5 text-right">Actions</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-neutral-100 dark:divide-white/[0.05] text-xs">
+                      <tbody className="divide-y divide-neutral-100 dark:divide-white/[0.06] text-xs">
                         {filteredFiles.map((file) => {
                           const isImage = /\.(png|jpe?g|gif|webp|svg)$/i.test(file.name);
                           const { data: publicUrlData } = supabase.storage
@@ -1045,26 +1050,26 @@ export const SupabaseConsole: React.FC<SupabaseConsoleProps> = ({
                               key={file.name}
                               className="hover:bg-neutral-50/80 dark:hover:bg-white/[0.03] transition-colors"
                             >
-                              <td className="px-4 py-2.5 font-medium text-neutral-900 dark:text-white">
+                              <td className="px-4 py-2.5 font-medium text-neutral-950 dark:text-white">
                                 <div className="flex items-center gap-2">
                                   {isImage ? (
-                                    <ImageIcon size={14} className="text-indigo-500 shrink-0" />
+                                    <ImageIcon size={14} className="text-neutral-500 dark:text-neutral-400 shrink-0" />
                                   ) : file.name.endsWith(".json") ? (
-                                    <FileCode size={14} className="text-amber-500 shrink-0" />
+                                    <FileCode size={14} className="text-amber-600 dark:text-amber-400 shrink-0" />
                                   ) : (
                                     <FileText size={14} className="text-neutral-400 shrink-0" />
                                   )}
                                   <span className="truncate max-w-xs">{file.name}</span>
                                 </div>
                               </td>
-                              <td className="px-3 py-2.5 font-mono text-neutral-500">
+                              <td className="px-3 py-2.5 font-mono text-neutral-500 dark:text-neutral-400 tabular-nums">
                                 {formatBytes(file.metadata?.size)}
                               </td>
-                              <td className="px-3 py-2.5 text-neutral-500">
+                              <td className="px-3 py-2.5 text-neutral-500 dark:text-neutral-400">
                                 {file.metadata?.mimetype ||
                                   (isImage ? "image/*" : "application/octet-stream")}
                               </td>
-                              <td className="px-3 py-2.5 text-neutral-500 font-mono text-[11px]">
+                              <td className="px-3 py-2.5 text-neutral-500 dark:text-neutral-400 font-mono text-[11px] tabular-nums">
                                 {file.updated_at
                                   ? new Date(file.updated_at).toLocaleString()
                                   : "Unknown"}
@@ -1079,7 +1084,7 @@ export const SupabaseConsole: React.FC<SupabaseConsoleProps> = ({
                                       isImage,
                                     })
                                   }
-                                  className="p-1.5 rounded-lg hover:bg-neutral-100 dark:hover:bg-white/10 text-indigo-500 cursor-pointer"
+                                  className="p-1.5 rounded-md hover:bg-neutral-100 dark:hover:bg-white/[0.06] text-neutral-600 dark:text-neutral-300 hover:text-neutral-950 dark:hover:text-white cursor-pointer"
                                   title="Preview File"
                                 >
                                   <Eye size={13} />
@@ -1087,7 +1092,7 @@ export const SupabaseConsole: React.FC<SupabaseConsoleProps> = ({
                                 <button
                                   type="button"
                                   onClick={() => copyToClipboard(publicUrl, "Public CDN URL")}
-                                  className="p-1.5 rounded-lg hover:bg-neutral-100 dark:hover:bg-white/10 text-neutral-500 cursor-pointer"
+                                  className="p-1.5 rounded-md hover:bg-neutral-100 dark:hover:bg-white/[0.06] text-neutral-500 hover:text-neutral-950 dark:hover:text-white cursor-pointer"
                                   title="Copy Public URL"
                                 >
                                   <Copy size={13} />
@@ -1097,7 +1102,7 @@ export const SupabaseConsole: React.FC<SupabaseConsoleProps> = ({
                                   target="_blank"
                                   rel="noopener noreferrer"
                                   download={file.name}
-                                  className="inline-block p-1.5 rounded-lg hover:bg-neutral-100 dark:hover:bg-white/10 text-neutral-500 cursor-pointer"
+                                  className="inline-block p-1.5 rounded-md hover:bg-neutral-100 dark:hover:bg-white/[0.06] text-neutral-500 hover:text-neutral-950 dark:hover:text-white cursor-pointer"
                                   title="Download"
                                 >
                                   <Download size={13} />
@@ -1105,7 +1110,7 @@ export const SupabaseConsole: React.FC<SupabaseConsoleProps> = ({
                                 <button
                                   type="button"
                                   onClick={() => setDeletingFileName(file.name)}
-                                  className="p-1.5 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-500/10 text-rose-500 cursor-pointer"
+                                  className="p-1.5 rounded-md hover:bg-rose-50 dark:hover:bg-rose-500/10 text-rose-600 dark:text-rose-400 cursor-pointer"
                                   title="Delete File"
                                 >
                                   <Trash2 size={13} />
@@ -1130,11 +1135,11 @@ export const SupabaseConsole: React.FC<SupabaseConsoleProps> = ({
           <div className={`${SURFACE_CARD} p-4 space-y-3`}>
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-xs font-semibold text-neutral-500">Table:</span>
+                <span className="text-xs font-medium text-neutral-500 dark:text-neutral-400">Table:</span>
                 <select
                   value={selectedTable}
                   onChange={(e) => setSelectedTable(e.target.value)}
-                  className="px-3 py-1.5 rounded-xl border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-[#191919] text-xs font-mono font-medium outline-none cursor-pointer"
+                  className="px-3 py-1.5 rounded-md border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#191919] text-xs font-mono font-medium outline-none cursor-pointer"
                 >
                   {SYSTEM_TABLES.map((tbl) => (
                     <option key={tbl.name} value={tbl.name}>
@@ -1149,7 +1154,7 @@ export const SupabaseConsole: React.FC<SupabaseConsoleProps> = ({
                     value={customTableInput}
                     onChange={(e) => setCustomTableInput(e.target.value)}
                     placeholder="custom table..."
-                    className="px-2.5 py-1.5 rounded-xl border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-white/[0.03] text-xs font-mono outline-none w-36"
+                    className="px-2.5 py-1.5 rounded-md border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#121212] text-xs font-mono outline-none w-36 focus:border-indigo-500"
                   />
                   <button
                     type="button"
@@ -1158,7 +1163,7 @@ export const SupabaseConsole: React.FC<SupabaseConsoleProps> = ({
                         setSelectedTable(customTableInput.trim());
                       }
                     }}
-                    className="px-3 py-1.5 rounded-xl bg-indigo-600 text-white text-xs cursor-pointer font-semibold"
+                    className="px-3 py-1.5 rounded-md bg-neutral-950 text-white dark:bg-white dark:text-neutral-950 text-xs cursor-pointer font-semibold hover:bg-neutral-800 dark:hover:bg-neutral-200"
                   >
                     Load
                   </button>
@@ -1166,11 +1171,11 @@ export const SupabaseConsole: React.FC<SupabaseConsoleProps> = ({
               </div>
 
               <div className="flex items-center gap-2">
-                <span className="text-xs text-neutral-500">Limit:</span>
+                <span className="text-xs text-neutral-500 dark:text-neutral-400">Limit:</span>
                 <select
                   value={rowsLimit}
                   onChange={(e) => setRowsLimit(Number(e.target.value))}
-                  className="px-2.5 py-1.5 rounded-xl border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-[#191919] text-xs font-mono outline-none cursor-pointer"
+                  className="px-2.5 py-1.5 rounded-md border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#191919] text-xs font-mono outline-none cursor-pointer"
                 >
                   <option value={10}>10</option>
                   <option value={25}>25</option>
@@ -1182,7 +1187,7 @@ export const SupabaseConsole: React.FC<SupabaseConsoleProps> = ({
                   type="button"
                   onClick={() => void fetchTableRows(selectedTable, rowsLimit)}
                   disabled={loadingRows}
-                  className="p-1.5 rounded-xl border border-neutral-200 dark:border-white/10 hover:bg-neutral-50 dark:hover:bg-white/[0.05] text-neutral-500 cursor-pointer"
+                  className="p-1.5 rounded-md border border-neutral-300 dark:border-white/15 hover:bg-neutral-50 dark:hover:bg-white/[0.06] text-neutral-600 dark:text-neutral-300 cursor-pointer"
                   title="Reload table rows"
                 >
                   <RefreshCw size={13} className={loadingRows ? "animate-spin" : ""} />
@@ -1203,7 +1208,7 @@ export const SupabaseConsole: React.FC<SupabaseConsoleProps> = ({
                     showToast("success", `Exported ${tableRows.length} rows as JSON.`);
                   }}
                   disabled={tableRows.length === 0}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium border border-neutral-200 dark:border-white/10 hover:bg-neutral-50 dark:hover:bg-white/[0.05] text-neutral-700 dark:text-neutral-200 cursor-pointer disabled:opacity-40"
+                  className={BTN_SECONDARY}
                 >
                   <Download size={12} />
                   <span>Export JSON</span>
@@ -1214,55 +1219,55 @@ export const SupabaseConsole: React.FC<SupabaseConsoleProps> = ({
             <div className="relative">
               <Search
                 size={13}
-                className="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400"
+                className="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400 dark:text-neutral-500"
               />
               <input
                 type="text"
                 value={rowsSearch}
                 onChange={(e) => setRowsSearch(e.target.value)}
                 placeholder={`Filter ${filteredRows.length} loaded records in "${selectedTable}"...`}
-                className="w-full pl-9 pr-3 py-2 rounded-xl border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-white/[0.03] text-xs outline-none focus:border-indigo-500/60"
+                className="w-full pl-9 pr-3 py-1.5 rounded-md border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#121212] text-xs outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15"
               />
             </div>
           </div>
 
           <div className={`${SURFACE_CARD} overflow-hidden`}>
             {loadingRows ? (
-              <div className="py-16 text-center text-xs text-neutral-500">
-                <RefreshCw size={20} className="animate-spin mx-auto mb-2 text-indigo-500" />
-                Scanning table records from "{selectedTable}"...
+              <div className="py-16 text-center text-xs text-neutral-500 dark:text-neutral-400">
+                <RefreshCw size={18} className="animate-spin mx-auto mb-2" />
+                Scanning table records from &ldquo;{selectedTable}&rdquo;...
               </div>
             ) : filteredRows.length === 0 ? (
-              <div className="py-14 text-center space-y-2 text-xs text-neutral-500">
-                <Table size={28} className="mx-auto text-neutral-400 stroke-[1.5]" />
-                <p className="font-semibold text-neutral-900 dark:text-white">
+              <div className="py-14 text-center space-y-2 text-xs text-neutral-500 dark:text-neutral-400">
+                <Table size={24} className="mx-auto text-neutral-400 stroke-[1.5]" />
+                <p className="font-semibold text-neutral-950 dark:text-white">
                   No records returned
                 </p>
                 <p className="text-[11px]">
-                  Table "{selectedTable}" has 0 rows or is restricted by RLS.
+                  Table &ldquo;{selectedTable}&rdquo; has 0 rows or is restricted by RLS.
                 </p>
               </div>
             ) : (
               <div className="overflow-x-auto max-h-[560px]">
                 <table className="w-full text-left border-collapse">
-                  <thead className="sticky top-0 bg-neutral-50/95 dark:bg-[#121212]/95 backdrop-blur-sm z-10 border-b border-neutral-200/80 dark:border-white/[0.07]">
-                    <tr className="text-[11px] font-semibold uppercase tracking-wider text-neutral-500">
+                  <thead className="sticky top-0 bg-neutral-50 dark:bg-[#0e0e0e] z-10 border-b border-neutral-200 dark:border-white/10">
+                    <tr className="text-[11px] font-medium text-neutral-500 dark:text-neutral-400">
                       <th className="px-3 py-2.5">#</th>
                       {tableColumns.map((col) => (
                         <th key={col} className="px-3 py-2.5 font-mono">
                           {col}
                         </th>
                       ))}
-                      <th className="px-3 py-2.5 text-right">View details</th>
+                      <th className="px-3 py-2.5 text-right">Details</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-neutral-100 dark:divide-white/[0.05] text-xs">
+                  <tbody className="divide-y divide-neutral-100 dark:divide-white/[0.06] text-xs">
                     {filteredRows.map((row, idx) => (
                       <tr
                         key={idx}
                         className="hover:bg-neutral-50/80 dark:hover:bg-white/[0.03] transition-colors"
                       >
-                        <td className="px-3 py-2 text-[11px] font-mono text-neutral-400">
+                        <td className="px-3 py-2 text-[11px] font-mono text-neutral-400 tabular-nums">
                           {idx + 1}
                         </td>
                         {tableColumns.map((col) => {
@@ -1276,13 +1281,13 @@ export const SupabaseConsole: React.FC<SupabaseConsoleProps> = ({
                           } else if (typeof val === "boolean") {
                             isBadge = true;
                             badgeClass = val
-                              ? "bg-emerald-500/12 text-emerald-600 dark:text-emerald-300"
-                              : "bg-neutral-100 dark:bg-white/10 text-neutral-500";
+                              ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/25"
+                              : "bg-neutral-100 dark:bg-white/10 text-neutral-600 dark:text-neutral-400 border border-neutral-200 dark:border-white/10";
                             formattedVal = val ? "true" : "false";
                           } else if (typeof val === "object") {
                             isBadge = true;
                             badgeClass =
-                              "bg-indigo-500/12 text-indigo-600 dark:text-indigo-300";
+                              "bg-neutral-50 dark:bg-[#191919] text-neutral-700 dark:text-neutral-300 border border-neutral-200 dark:border-white/10";
                             formattedVal = Array.isArray(val)
                               ? `[${val.length} items]`
                               : `{${Object.keys(val).length} keys}`;
@@ -1302,7 +1307,7 @@ export const SupabaseConsole: React.FC<SupabaseConsoleProps> = ({
                             >
                               {isBadge ? (
                                 <span
-                                  className={`px-2 py-0.5 rounded-full text-[10px] font-mono font-medium ${badgeClass}`}
+                                  className={`px-1.5 py-0.5 rounded-md text-[10px] font-mono font-medium ${badgeClass}`}
                                 >
                                   {formattedVal}
                                 </span>
@@ -1319,7 +1324,7 @@ export const SupabaseConsole: React.FC<SupabaseConsoleProps> = ({
                           <button
                             type="button"
                             onClick={() => setInspectingRow(row)}
-                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-medium bg-indigo-500/12 text-indigo-600 dark:text-indigo-300 hover:bg-indigo-500/20 cursor-pointer"
+                            className="inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-medium border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-[#191919] text-neutral-800 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-white/[0.08] cursor-pointer"
                           >
                             <Code size={11} />
                             <span>JSON</span>
@@ -1337,13 +1342,13 @@ export const SupabaseConsole: React.FC<SupabaseConsoleProps> = ({
 
       {/* TAB 4: SECURITY & RPC DIAGNOSTICS */}
       {activeTab === "rpc_security" && (
-        <div className="space-y-6">
+        <div className="space-y-5">
           <div className={`${SURFACE_CARD} p-5 space-y-4`}>
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <h3 className="text-sm font-semibold text-neutral-900 dark:text-white flex items-center gap-2">
-                  <ShieldCheck size={16} className="text-indigo-500" />
-                  <span>Admin Security Definer RPC Functions</span>
+                <h3 className="text-sm font-semibold text-neutral-950 dark:text-white flex items-center gap-2">
+                  <ShieldCheck size={15} className="text-neutral-600 dark:text-neutral-400" />
+                  <span>Admin security definer RPC functions</span>
                 </h3>
                 <p className="text-xs text-neutral-500 dark:text-neutral-400">
                   Inventory of PostgreSQL RPCs governing account lifecycle, user chats, and admin authorization.
@@ -1354,10 +1359,10 @@ export const SupabaseConsole: React.FC<SupabaseConsoleProps> = ({
                 type="button"
                 onClick={() => void runRpcTests()}
                 disabled={testingRpc}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white cursor-pointer shadow-xs transition-colors shrink-0"
+                className={`${BTN_PRIMARY} shrink-0`}
               >
                 <Activity size={13} className={testingRpc ? "animate-spin" : ""} />
-                <span>{testingRpc ? "Testing RPCs..." : "Test RPC Connectivity"}</span>
+                <span>{testingRpc ? "Testing RPCs..." : "Test RPC connectivity"}</span>
               </button>
             </div>
 
@@ -1388,18 +1393,18 @@ export const SupabaseConsole: React.FC<SupabaseConsoleProps> = ({
                 return (
                   <div key={rpc.fn} className={`${SUBTLE_PANEL} p-3.5 space-y-1.5`}>
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono font-semibold text-xs text-neutral-900 dark:text-white truncate">
+                      <span className="font-mono font-semibold text-xs text-neutral-950 dark:text-white truncate">
                         {rpc.fn}
                       </span>
                       <span
-                        className={`px-2 py-0.5 rounded-full text-[10px] font-semibold shrink-0 ${
+                        className={`px-2 py-0.5 rounded-md text-[10px] font-medium shrink-0 border ${
                           status === "ok"
-                            ? "bg-emerald-500/12 text-emerald-600 dark:text-emerald-300"
+                            ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/25"
                             : status === "error"
-                            ? "bg-rose-500/12 text-rose-600 dark:text-rose-300"
+                            ? "bg-rose-500/10 text-rose-700 dark:text-rose-400 border-rose-500/25"
                             : status === "protected"
-                            ? "bg-indigo-500/12 text-indigo-600 dark:text-indigo-300"
-                            : "bg-neutral-200 dark:bg-white/10 text-neutral-500"
+                            ? "bg-white dark:bg-[#121212] text-neutral-700 dark:text-neutral-300 border-neutral-200 dark:border-white/10"
+                            : "bg-neutral-100 dark:bg-white/[0.06] text-neutral-500 border-neutral-200 dark:border-white/10"
                         }`}
                       >
                         {status === "ok"
@@ -1407,7 +1412,7 @@ export const SupabaseConsole: React.FC<SupabaseConsoleProps> = ({
                           : status === "error"
                           ? "Warning"
                           : status === "protected"
-                          ? "User-Scoped"
+                          ? "User-scoped"
                           : "Untested"}
                       </span>
                     </div>
@@ -1421,47 +1426,49 @@ export const SupabaseConsole: React.FC<SupabaseConsoleProps> = ({
           </div>
 
           <div className={`${SURFACE_CARD} p-5 space-y-3`}>
-            <h3 className="text-sm font-semibold text-neutral-900 dark:text-white">
-              Row-Level Security (RLS) Policy Matrix
-            </h3>
-            <p className="text-xs text-neutral-500 dark:text-neutral-400">
-              All public tables enforce PostgreSQL Row Level Security via <code className="font-mono">private.is_admin()</code>.
-            </p>
+            <div>
+              <h3 className="text-sm font-semibold text-neutral-950 dark:text-white">
+                Row-level security (RLS) policy matrix
+              </h3>
+              <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
+                All public tables enforce PostgreSQL Row Level Security via <code className="font-mono">private.is_admin()</code>.
+              </p>
+            </div>
 
-            <div className="overflow-x-auto">
+            <div className="overflow-x-auto rounded-md border border-neutral-200 dark:border-white/10">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="border-b border-neutral-200/80 dark:border-white/[0.07] bg-neutral-50/80 dark:bg-white/[0.02] text-[11px] font-semibold uppercase tracking-wider text-neutral-500">
+                  <tr className="border-b border-neutral-200 dark:border-white/10 bg-neutral-50/80 dark:bg-[#0e0e0e] text-[11px] font-medium text-neutral-500 dark:text-neutral-400">
                     <th className="px-3 py-2.5">Table</th>
-                    <th className="px-3 py-2.5">Anon Read</th>
-                    <th className="px-3 py-2.5">Auth Write</th>
-                    <th className="px-3 py-2.5">Admin Governance</th>
+                    <th className="px-3 py-2.5">Anon read</th>
+                    <th className="px-3 py-2.5">Auth write</th>
+                    <th className="px-3 py-2.5">Admin governance</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-neutral-100 dark:divide-white/[0.05]">
+                <tbody className="divide-y divide-neutral-100 dark:divide-white/[0.06]">
                   <tr>
-                    <td className="px-3 py-2.5 font-mono font-medium">public.entries</td>
-                    <td className="px-3 py-2.5 text-emerald-600 dark:text-emerald-400">Approved only</td>
-                    <td className="px-3 py-2.5 text-indigo-600 dark:text-indigo-400">Submit unapproved</td>
-                    <td className="px-3 py-2.5 text-amber-600 dark:text-amber-400">Full CRUD</td>
+                    <td className="px-3 py-2.5 font-mono font-medium text-neutral-950 dark:text-white">public.entries</td>
+                    <td className="px-3 py-2.5 text-emerald-700 dark:text-emerald-400">Approved only</td>
+                    <td className="px-3 py-2.5 text-neutral-700 dark:text-neutral-300">Submit unapproved</td>
+                    <td className="px-3 py-2.5 text-amber-700 dark:text-amber-400">Full CRUD</td>
                   </tr>
                   <tr>
-                    <td className="px-3 py-2.5 font-mono font-medium">public.user_preferences</td>
-                    <td className="px-3 py-2.5 text-emerald-600 dark:text-emerald-400">Public profiles</td>
-                    <td className="px-3 py-2.5 text-indigo-600 dark:text-indigo-400">Own profile only</td>
-                    <td className="px-3 py-2.5 text-amber-600 dark:text-amber-400">Role & ban control</td>
+                    <td className="px-3 py-2.5 font-mono font-medium text-neutral-950 dark:text-white">public.user_preferences</td>
+                    <td className="px-3 py-2.5 text-emerald-700 dark:text-emerald-400">Public fields via builder_profiles only</td>
+                    <td className="px-3 py-2.5 text-neutral-700 dark:text-neutral-300">Own profile only</td>
+                    <td className="px-3 py-2.5 text-amber-700 dark:text-amber-400">Role & ban control</td>
                   </tr>
                   <tr>
-                    <td className="px-3 py-2.5 font-mono font-medium">public.user_chats</td>
-                    <td className="px-3 py-2.5 text-rose-600 dark:text-rose-400">Denied</td>
-                    <td className="px-3 py-2.5 text-indigo-600 dark:text-indigo-400">Own chats only</td>
-                    <td className="px-3 py-2.5 text-amber-600 dark:text-amber-400">Admin clear RPC</td>
+                    <td className="px-3 py-2.5 font-mono font-medium text-neutral-950 dark:text-white">public.user_chats</td>
+                    <td className="px-3 py-2.5 text-rose-700 dark:text-rose-400">Denied</td>
+                    <td className="px-3 py-2.5 text-neutral-700 dark:text-neutral-300">Own chats only</td>
+                    <td className="px-3 py-2.5 text-amber-700 dark:text-amber-400">Admin clear RPC</td>
                   </tr>
                   <tr>
-                    <td className="px-3 py-2.5 font-mono font-medium">storage.buckets</td>
-                    <td className="px-3 py-2.5 text-emerald-600 dark:text-emerald-400">Public buckets</td>
-                    <td className="px-3 py-2.5 text-indigo-600 dark:text-indigo-400">Upload own avatar</td>
-                    <td className="px-3 py-2.5 text-amber-600 dark:text-amber-400">Storage Console</td>
+                    <td className="px-3 py-2.5 font-mono font-medium text-neutral-950 dark:text-white">storage.buckets</td>
+                    <td className="px-3 py-2.5 text-emerald-700 dark:text-emerald-400">Public buckets</td>
+                    <td className="px-3 py-2.5 text-neutral-700 dark:text-neutral-300">Upload own avatar</td>
+                    <td className="px-3 py-2.5 text-amber-700 dark:text-amber-400">Storage console</td>
                   </tr>
                 </tbody>
               </table>
@@ -1474,30 +1481,30 @@ export const SupabaseConsole: React.FC<SupabaseConsoleProps> = ({
       {inspectingRow && (
         <div className={MODAL_OVERLAY} onClick={() => setInspectingRow(null)}>
           <div
-            className="relative w-full max-w-2xl max-h-[85vh] flex flex-col p-6 rounded-2xl bg-white dark:bg-[#121212] border border-neutral-200 dark:border-white/10 shadow-2xl space-y-4"
+            className="relative w-full max-w-2xl max-h-[85vh] flex flex-col p-6 rounded-xl bg-white dark:bg-[#121212] border border-neutral-200 dark:border-white/10 shadow-2xl space-y-4"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-neutral-200/80 dark:border-white/[0.08] pb-3">
+            <div className="flex items-center justify-between border-b border-neutral-200 dark:border-white/[0.08] pb-3">
               <div className="flex items-center gap-2">
-                <Code size={18} className="text-indigo-500" />
-                <h3 className="text-base font-semibold text-neutral-900 dark:text-white">
-                  Row JSON Telemetry ({selectedTable})
+                <Code size={16} className="text-neutral-600 dark:text-neutral-400" />
+                <h3 className="text-base font-semibold tracking-[-0.02em] text-neutral-950 dark:text-white">
+                  Row JSON ({selectedTable})
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setInspectingRow(null)}
-                className="p-1.5 rounded-full hover:bg-neutral-100 dark:hover:bg-white/10 text-neutral-500 cursor-pointer"
+                className="p-1.5 rounded-md hover:bg-neutral-100 dark:hover:bg-white/[0.06] text-neutral-500 hover:text-neutral-950 dark:hover:text-white cursor-pointer"
               >
                 <X size={16} />
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto p-3.5 rounded-xl bg-neutral-950 text-indigo-300 font-mono text-xs leading-relaxed select-text border border-white/10">
+            <div className="flex-1 overflow-y-auto p-3.5 rounded-lg bg-neutral-950 text-neutral-200 font-mono text-xs leading-relaxed select-text border border-white/10">
               <pre>{JSON.stringify(inspectingRow, null, 2)}</pre>
             </div>
 
-            <div className="flex items-center justify-between pt-2 border-t border-neutral-200/80 dark:border-white/[0.08]">
+            <div className="flex items-center justify-between pt-2 border-t border-neutral-200 dark:border-white/[0.08]">
               <button
                 type="button"
                 onClick={() => {
@@ -1506,16 +1513,16 @@ export const SupabaseConsole: React.FC<SupabaseConsoleProps> = ({
                   setTimeout(() => setCopiedJson(false), 2000);
                   showToast("success", "Row JSON copied to clipboard.");
                 }}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white cursor-pointer"
+                className={BTN_PRIMARY}
               >
                 {copiedJson ? <Check size={13} /> : <Copy size={13} />}
-                <span>{copiedJson ? "Copied!" : "Copy JSON"}</span>
+                <span>{copiedJson ? "Copied" : "Copy JSON"}</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => setInspectingRow(null)}
-                className="px-3.5 py-2 rounded-xl text-xs font-medium border border-neutral-200 dark:border-white/10 hover:bg-neutral-100 dark:hover:bg-white/10 text-neutral-700 dark:text-neutral-200 cursor-pointer"
+                className={BTN_SECONDARY}
               >
                 Close
               </button>
@@ -1528,41 +1535,41 @@ export const SupabaseConsole: React.FC<SupabaseConsoleProps> = ({
       {previewFile && (
         <div className={MODAL_OVERLAY} onClick={() => setPreviewFile(null)}>
           <div
-            className="relative w-full max-w-xl p-6 rounded-2xl bg-white dark:bg-[#121212] border border-neutral-200 dark:border-white/10 shadow-2xl space-y-4"
+            className="relative w-full max-w-xl p-6 rounded-xl bg-white dark:bg-[#121212] border border-neutral-200 dark:border-white/10 shadow-2xl space-y-4"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-neutral-200/80 dark:border-white/[0.08] pb-3">
+            <div className="flex items-center justify-between border-b border-neutral-200 dark:border-white/[0.08] pb-3">
               <div className="flex items-center gap-2 truncate">
-                <ImageIcon size={18} className="text-indigo-500" />
-                <h3 className="text-sm font-semibold text-neutral-900 dark:text-white truncate">
+                <ImageIcon size={16} className="text-neutral-600 dark:text-neutral-400 shrink-0" />
+                <h3 className="text-sm font-semibold text-neutral-950 dark:text-white truncate">
                   {previewFile.name}
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setPreviewFile(null)}
-                className="p-1.5 rounded-full hover:bg-neutral-100 dark:hover:bg-white/10 text-neutral-500 cursor-pointer"
+                className="p-1.5 rounded-md hover:bg-neutral-100 dark:hover:bg-white/[0.06] text-neutral-500 hover:text-neutral-950 dark:hover:text-white cursor-pointer"
               >
                 <X size={16} />
               </button>
             </div>
 
-            <div className="p-4 rounded-xl bg-neutral-100 dark:bg-white/[0.03] flex items-center justify-center min-h-[200px] max-h-[400px] overflow-hidden">
+            <div className="p-4 rounded-lg bg-neutral-100 dark:bg-[#191919] flex items-center justify-center min-h-[200px] max-h-[400px] overflow-hidden border border-neutral-200 dark:border-white/10">
               {previewFile.isImage ? (
                 <img
                   src={previewFile.url}
                   alt={previewFile.name}
-                  className="max-h-[360px] max-w-full object-contain rounded-lg"
+                  className="max-h-[360px] max-w-full object-contain rounded-md"
                 />
               ) : (
                 <div className="text-center space-y-2">
-                  <FileText size={48} className="mx-auto text-neutral-400" />
-                  <p className="text-xs text-neutral-500">Binary / Non-image asset</p>
+                  <FileText size={42} className="mx-auto text-neutral-400" />
+                  <p className="text-xs text-neutral-500">Binary / non-image asset</p>
                 </div>
               )}
             </div>
 
-            <div className="p-2.5 rounded-xl bg-neutral-100 dark:bg-white/[0.04] font-mono text-[11px] text-neutral-500 truncate">
+            <div className="p-2.5 rounded-md bg-neutral-50 dark:bg-[#191919] border border-neutral-200 dark:border-white/10 font-mono text-[11px] text-neutral-600 dark:text-neutral-400 truncate">
               {previewFile.url}
             </div>
 
@@ -1570,7 +1577,7 @@ export const SupabaseConsole: React.FC<SupabaseConsoleProps> = ({
               <button
                 type="button"
                 onClick={() => copyToClipboard(previewFile.url, "Public URL")}
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium border border-neutral-200 dark:border-white/10 text-neutral-700 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-white/10 cursor-pointer"
+                className={BTN_SECONDARY}
               >
                 <Copy size={13} />
                 <span>Copy URL</span>
@@ -1580,9 +1587,9 @@ export const SupabaseConsole: React.FC<SupabaseConsoleProps> = ({
                 href={previewFile.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white cursor-pointer"
+                className={BTN_PRIMARY}
               >
-                <span>Open in Tab</span>
+                <span>Open in tab</span>
                 <ExternalLink size={13} />
               </a>
             </div>
@@ -1594,23 +1601,25 @@ export const SupabaseConsole: React.FC<SupabaseConsoleProps> = ({
       {deletingFileName && (
         <div className={MODAL_OVERLAY} onClick={() => setDeletingFileName(null)}>
           <div
-            className="relative w-full max-w-md p-6 rounded-2xl bg-white dark:bg-[#121212] border border-neutral-200 dark:border-white/10 shadow-2xl space-y-4"
+            className="relative w-full max-w-md p-6 rounded-xl bg-white dark:bg-[#121212] border border-neutral-200 dark:border-white/10 shadow-2xl space-y-4"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center gap-3 text-rose-500">
-              <AlertTriangle size={24} />
-              <h3 className="text-base font-semibold text-neutral-900 dark:text-white">
-                Delete Storage Object?
+            <div className="flex items-center gap-3">
+              <div className="p-2 rounded-md bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/25">
+                <AlertTriangle size={18} />
+              </div>
+              <h3 className="text-base font-semibold tracking-[-0.02em] text-neutral-950 dark:text-white">
+                Delete storage object?
               </h3>
             </div>
 
             <p className="text-xs text-neutral-500 dark:text-neutral-400 leading-relaxed">
               Permanently delete{" "}
-              <strong className="font-mono text-neutral-900 dark:text-white">
+              <strong className="font-mono text-neutral-950 dark:text-white">
                 {deletingFileName}
               </strong>{" "}
               from bucket{" "}
-              <strong className="font-mono text-neutral-900 dark:text-white">
+              <strong className="font-mono text-neutral-950 dark:text-white">
                 {selectedBucket}
               </strong>
               ? This action cannot be undone.
@@ -1620,7 +1629,7 @@ export const SupabaseConsole: React.FC<SupabaseConsoleProps> = ({
               <button
                 type="button"
                 onClick={() => setDeletingFileName(null)}
-                className="px-3.5 py-2 rounded-xl text-xs font-medium border border-neutral-200 dark:border-white/10 text-neutral-700 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-white/10 cursor-pointer"
+                className={BTN_SECONDARY}
               >
                 Cancel
               </button>
@@ -1628,9 +1637,9 @@ export const SupabaseConsole: React.FC<SupabaseConsoleProps> = ({
               <button
                 type="button"
                 onClick={() => void handleDeleteFile(deletingFileName)}
-                className="px-3.5 py-2 rounded-xl text-xs font-semibold bg-rose-600 hover:bg-rose-500 text-white cursor-pointer"
+                className="px-3.5 py-1.5 rounded-md text-xs font-semibold bg-rose-600 hover:bg-rose-500 text-white cursor-pointer transition-colors"
               >
-                Delete File
+                Delete file
               </button>
             </div>
           </div>
@@ -1641,20 +1650,20 @@ export const SupabaseConsole: React.FC<SupabaseConsoleProps> = ({
       {newBucketModalOpen && (
         <div className={MODAL_OVERLAY} onClick={() => setNewBucketModalOpen(false)}>
           <div
-            className="relative w-full max-w-md p-6 rounded-2xl bg-white dark:bg-[#121212] border border-neutral-200 dark:border-white/10 shadow-2xl space-y-4"
+            className="relative w-full max-w-md p-6 rounded-xl bg-white dark:bg-[#121212] border border-neutral-200 dark:border-white/10 shadow-2xl space-y-4"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-neutral-200/80 dark:border-white/[0.08] pb-3">
+            <div className="flex items-center justify-between border-b border-neutral-200 dark:border-white/[0.08] pb-3">
               <div className="flex items-center gap-2">
-                <FolderPlus size={18} className="text-indigo-500" />
-                <h3 className="text-base font-semibold text-neutral-900 dark:text-white">
-                  Create Storage Bucket
+                <FolderPlus size={16} className="text-neutral-600 dark:text-neutral-400" />
+                <h3 className="text-base font-semibold tracking-[-0.02em] text-neutral-950 dark:text-white">
+                  Create storage bucket
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setNewBucketModalOpen(false)}
-                className="p-1.5 rounded-full hover:bg-neutral-100 dark:hover:bg-white/10 text-neutral-500 cursor-pointer"
+                className="p-1.5 rounded-md hover:bg-neutral-100 dark:hover:bg-white/[0.06] text-neutral-500 hover:text-neutral-950 dark:hover:text-white cursor-pointer"
               >
                 <X size={16} />
               </button>
@@ -1662,40 +1671,40 @@ export const SupabaseConsole: React.FC<SupabaseConsoleProps> = ({
 
             <div className="space-y-3">
               <div>
-                <label className="block text-xs font-medium text-neutral-900 dark:text-white mb-1">
-                  Bucket Name (lowercase, numbers, hyphens)
+                <label className="block text-[11px] font-medium text-neutral-700 dark:text-neutral-300 mb-1">
+                  Bucket name (lowercase, numbers, hyphens)
                 </label>
                 <input
                   type="text"
                   value={newBucketName}
                   onChange={(e) => setNewBucketName(e.target.value)}
                   placeholder="e.g. avatars, catalog-assets"
-                  className="w-full px-3 py-2 rounded-xl border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-white/[0.03] text-xs font-mono outline-none focus:border-indigo-500/60"
+                  className="w-full px-3 py-2 rounded-md border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#121212] text-xs font-mono outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15"
                 />
               </div>
 
-              <label className="flex items-center gap-2 pt-1 text-xs text-neutral-900 dark:text-white cursor-pointer">
+              <label className="flex items-center gap-2 pt-1 text-xs text-neutral-900 dark:text-neutral-100 cursor-pointer">
                 <input
                   type="checkbox"
                   checked={newBucketIsPublic}
                   onChange={(e) => setNewBucketIsPublic(e.target.checked)}
-                  className="rounded text-indigo-600 cursor-pointer"
+                  className="rounded accent-neutral-950 dark:accent-white cursor-pointer"
                 />
-                Public Bucket (allows public read access via CDN URL)
+                Public bucket (allows public read access via CDN URL)
               </label>
 
-              <p className={`${SUBTLE_PANEL} p-3 text-[11px] text-neutral-500`}>
+              <p className={`${SUBTLE_PANEL} p-3 text-[11px] text-neutral-500 dark:text-neutral-400`}>
                 Tip: Standard buckets like{" "}
-                <code className="font-mono text-indigo-500">avatars</code> or{" "}
-                <code className="font-mono text-indigo-500">catalog-assets</code> are recommended.
+                <code className="font-mono text-neutral-950 dark:text-white">avatars</code> or{" "}
+                <code className="font-mono text-neutral-950 dark:text-white">catalog-assets</code> are recommended.
               </p>
             </div>
 
-            <div className="flex items-center justify-end gap-2 pt-2 border-t border-neutral-200/80 dark:border-white/[0.08]">
+            <div className="flex items-center justify-end gap-2 pt-2 border-t border-neutral-200 dark:border-white/[0.08]">
               <button
                 type="button"
                 onClick={() => setNewBucketModalOpen(false)}
-                className="px-3.5 py-2 rounded-xl text-xs font-medium border border-neutral-200 dark:border-white/10 text-neutral-700 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-white/10 cursor-pointer"
+                className={BTN_SECONDARY}
               >
                 Cancel
               </button>
@@ -1703,9 +1712,9 @@ export const SupabaseConsole: React.FC<SupabaseConsoleProps> = ({
               <button
                 type="button"
                 onClick={() => void handleCreateBucket()}
-                className="px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white cursor-pointer"
+                className={BTN_PRIMARY}
               >
-                Create Bucket
+                Create bucket
               </button>
             </div>
           </div>

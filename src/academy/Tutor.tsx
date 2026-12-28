@@ -1,3 +1,4 @@
+import { chatRequest } from "../lib/chatRequest";
 import { useState } from "react";
 import { Sparkles, Send } from "lucide-react";
 import "./tutor.css";
@@ -13,7 +14,7 @@ export default function Tutor({ context }: { context: string }) {
     wait(true);
     warn("");
     try {
-      const response = await fetch("/api/chat", {
+      const response = await chatRequest({
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -55,7 +56,11 @@ export default function Tutor({ context }: { context: string }) {
         { role: "assistant", content: result.content },
       ]);
       edit("");
-    } catch {
+    } catch (error) {
+      if (error instanceof Error && error.message === "Sign in to use chat.") {
+        warn("Sign in on AiVerze to use the tutor.");
+        return;
+      }
       warn("Vox could not connect to the tutor service. Please try again.");
     } finally {
       wait(false);

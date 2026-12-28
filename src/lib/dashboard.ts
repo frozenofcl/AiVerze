@@ -181,37 +181,11 @@ export async function fetchDashboardStats(): Promise<DashboardStats> {
       totalEntries = Math.max(totalEntries, entriesCount);
     }
 
-    // 3. Query Supabase for actual registered user profiles & activity timestamps
-    const { data: usersData, count: usersCount, error: usersError } = await supabase
-      .from("user_preferences")
-      .select("updated_at", { count: "exact" });
-
-    if (!usersError && usersCount !== null && usersCount > 0) {
-      totalUsers = usersCount;
-    } else if (usersData && usersData.length > 0) {
-      totalUsers = usersData.length;
-    }
-
-    if (usersData && usersData.length > 0) {
-      const now = Date.now();
-      const oneDayMs = 24 * 60 * 60 * 1000;
-      const sevenDaysMs = 7 * oneDayMs;
-      let todayCount = 0;
-      let weekCount = 0;
-
-      for (const u of usersData) {
-        if (u.updated_at) {
-          const diff = now - new Date(u.updated_at).getTime();
-          if (diff >= 0 && diff <= oneDayMs) {
-            todayCount++;
-          }
-          if (diff >= 0 && diff <= sevenDaysMs) {
-            weekCount++;
-          }
-        }
-      }
-      activeToday = todayCount;
-      activeThisWeek = weekCount;
+    const { data: counts } = await supabase.from("community_counts").select("total,today,week").single();
+    if (counts) {
+      totalUsers = counts.total;
+      activeToday = counts.today;
+      activeThisWeek = counts.week;
     }
 
     // 4. Query Supabase for actual community ratings

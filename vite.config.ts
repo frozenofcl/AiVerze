@@ -14,6 +14,8 @@ export default defineConfig(({ mode }) => {
   process.env.CLOUDFLARE_TURNSTILE_SECRET_KEY = env.CLOUDFLARE_TURNSTILE_SECRET_KEY || process.env.CLOUDFLARE_TURNSTILE_SECRET_KEY;
 
   return {
+    server: { host: '127.0.0.1' },
+    preview: { host: '127.0.0.1' },
     plugins: [
       react(),
       tailwindcss(),
@@ -62,7 +64,7 @@ export default defineConfig(({ mode }) => {
                 console.error('Vite API Dev Middleware Error:', err);
                 res.statusCode = 500;
                 res.setHeader('Content-Type', 'application/json');
-                const message = err instanceof Error ? err.message : 'API Handler Error';
+                const message = 'API Handler Error';
                 res.end(JSON.stringify({ error: message }));
               }
             } else {

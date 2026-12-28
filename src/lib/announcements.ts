@@ -28,7 +28,7 @@ export async function fetchSiteAnnouncement(): Promise<SiteAnnouncement | null> 
     // Check known admin user row in user_preferences where siteAnnouncement is saved
     for (const key of KNOWN_ADMIN_KEYS) {
       const { data, error } = await supabase
-        .from("user_preferences")
+        .from("builder_profiles")
         .select("referral_source")
         .eq("user_key", key)
         .maybeSingle();
@@ -45,23 +45,6 @@ export async function fetchSiteAnnouncement(): Promise<SiteAnnouncement | null> 
       }
     }
 
-    // Also check any user_preferences with siteAnnouncement in referral_source
-    const { data: searchData, error: searchErr } = await supabase
-      .from("user_preferences")
-      .select("referral_source")
-      .like("referral_source", "%siteAnnouncement%")
-      .limit(1);
-
-    if (!searchErr && searchData && searchData.length > 0 && searchData[0].referral_source) {
-      try {
-        const meta = JSON.parse(searchData[0].referral_source);
-        if (meta?.siteAnnouncement) {
-          const ann = meta.siteAnnouncement as SiteAnnouncement;
-          localStorage.setItem("aiverse_site_announcement", JSON.stringify(ann));
-          return ann;
-        }
-      } catch {}
-    }
   } catch (err) {
     console.warn("Failed to query global announcement from Supabase:", err);
   }

@@ -1,4 +1,10 @@
-import type { VercelRequest, VercelResponse } from '@vercel/node';
+import type { IncomingMessage, ServerResponse } from 'node:http';
+
+export type VercelRequest = IncomingMessage & { body: Record<string, unknown> };
+export interface VercelResponse extends ServerResponse {
+  status(code: number): VercelResponse;
+  json(payload: unknown): void;
+}
 import Groq from 'groq-sdk';
 import { createClient } from '@supabase/supabase-js';
 
@@ -380,76 +386,55 @@ function getRelevantCatalogContext(query: string, allEntries: any[]): string {
     .join('\n\n');
 }
 
-// In-memory rate limiting map (IP -> timestamps[])
-const rateLimitMap = new Map<string, number[]>();
-const RATE_LIMIT_WINDOW_MS = 60 * 1000; // 1 minute
-const MAX_REQUESTS_PER_WINDOW = 40;
-
-function isRateLimited(ip: string, maxRequests: number = MAX_REQUESTS_PER_WINDOW): boolean {
-  const now = Date.now();
-  const timestamps = rateLimitMap.get(ip) || [];
-  const validTimestamps = timestamps.filter(ts => now - ts < RATE_LIMIT_WINDOW_MS);
-
-  if (validTimestamps.length >= maxRequests) {
-    rateLimitMap.set(ip, validTimestamps);
-    return true;
-  }
-
-  validTimestamps.push(now);
-  rateLimitMap.set(ip, validTimestamps);
-
-  // Periodic cleanup if map grows large
-  if (rateLimitMap.size > 5000) {
-    for (const [key, list] of rateLimitMap.entries()) {
-      if (list.length === 0 || now - list[list.length - 1] > RATE_LIMIT_WINDOW_MS) {
-        rateLimitMap.delete(key);
-      }
-    }
-  }
-
-  return false;
+function normalizeHostname(value: unknown): string {
+  if (typeof value !== 'string') return '';
+  const raw = value.trim().toLowerCase().replace(/^https?:\/\//, '');
+  const host = raw.split('/')[0].replace(/:\d+$/, '');
+  return /^[a-z0-9.-]+$/.test(host) ? host : '';
 }
 
-async function verifyTurnstileToken(token?: string, remoteip?: string): Promise<boolean> {
-  const secretKey = process.env.CLOUDFLARE_TURNSTILE_SECRET_KEY;
-  // If not configured (local dev/test), allow bypass
-  if (!secretKey) return true;
-  // If session was verified in browser session, allow
-  if (token === 'session_verified') return true;
-  // If empty or invalid string
-  if (!token || typeof token !== 'string' || !token.trim()) {
-    return false;
+function getAllowedTurnstileHostnames(reqHost: unknown): Set<string> {
+  const configured = (process.env.TURNSTILE_ALLOWED_HOSTNAMES || '')
+    .split(',')
+    .map(normalizeHostname)
+    .filter(Boolean);
+  if (configured.length > 0) return new Set(configured);
+
+  const allowed = new Set<string>();
+  for (const candidate of [
+    process.env.VERCEL_PROJECT_PRODUCTION_URL,
+    process.env.VERCEL_BRANCH_URL,
+    process.env.VERCEL_URL,
+    reqHost,
+  ]) {
+    const host = normalizeHostname(candidate);
+    if (host) allowed.add(host);
   }
+  if (!process.env.VERCEL) {
+    allowed.add('localhost');
+    allowed.add('127.0.0.1');
+  }
+  return allowed;
+}
 
+async function verifyTurnstile(token: unknown, reqHost: unknown) {
+  const secret = process.env.CLOUDFLARE_TURNSTILE_SECRET_KEY;
+  if (!secret || typeof token !== 'string' || !token || token.length > 2048) return false;
   try {
-    const formData = new URLSearchParams();
-    formData.append('secret', secretKey);
-    formData.append('response', token.trim());
-    if (remoteip && remoteip !== 'unknown' && remoteip !== '::1' && remoteip !== '127.0.0.1') {
-      formData.append('remoteip', remoteip);
-    }
-
-    const verifyRes = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+    const response = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
       method: 'POST',
-      body: formData,
+      body: new URLSearchParams({ secret, response: token }),
+      signal: AbortSignal.timeout(6000),
     });
-    if (!verifyRes.ok) {
-      console.warn('Turnstile verification HTTP non-200 response:', verifyRes.status);
-      return true;
-    }
-    const data = (await verifyRes.json()) as { success: boolean; 'error-codes'?: string[] };
-    if (data.success) return true;
-
-    // Single-use token was already consumed in an earlier request from this session
-    if (data['error-codes']?.includes('timeout-or-duplicate')) {
-      return true;
-    }
-
-    console.warn('Turnstile check non-success codes:', data['error-codes']);
+    if (!response.ok) return false;
+    const result = await response.json();
+    if (result.success !== true || result.action !== 'chat') return false;
+    const hostname = normalizeHostname(result.hostname);
+    if (!hostname) return false;
+    if (process.env.VERCEL && (hostname === 'localhost' || hostname === '127.0.0.1')) return false;
+    return getAllowedTurnstileHostnames(reqHost).has(hostname);
+  } catch {
     return false;
-  } catch (err) {
-    console.error('Turnstile verification network error:', err);
-    return true;
   }
 }
 
@@ -461,50 +446,42 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return res.status(405).json({ error: 'Method Not Allowed' });
   }
 
-  const clientIp = ((req.headers['x-forwarded-for'] as string)?.split(',')[0] || req.socket?.remoteAddress || 'unknown').trim();
-  if (clientIp !== 'unknown' && isRateLimited(clientIp)) {
-    return res.status(429).json({ error: 'Too many requests. Please wait a moment before sending more messages.' });
-  }
-
-  const groq = getGroqClient();
-  if (!groq && req.body?.mode !== 'academy') {
-    return res.status(200).json({
-      content: '**Groq API Key Required**: Please configure your `GROQ_API_KEY` in your Vercel Project Settings (Environment Variables) to enable Vox live intelligence.'
-    });
-  }
-
+  res.setHeader('Cache-Control', 'no-store');
   try {
     const { messages, userName, model, turnstileToken, stream = false } = req.body || {};
+    const FALLBACK_MODELS = [
+      'qwen/qwen3.8-27b',
+      'openai/gpt-oss-120b',
+      'openai/gpt-oss-20b',
+      'allam-2-7b',
+      'llama-3.3-70b-versatile',
+      'deepseek-r1-distill-llama-70b',
+      'llama-3.1-8b-instant',
+    ];
 
-    const host = ((req.headers['x-forwarded-host'] || req.headers['host'] || '') as string).toLowerCase();
-    const isLocalhost =
-      host.includes('localhost') ||
-      host.includes('127.0.0.1') ||
-      clientIp === '127.0.0.1' ||
-      clientIp === '::1' ||
-      clientIp === 'unknown' ||
-      process.env.NODE_ENV !== 'production' ||
-      !process.env.VERCEL;
-
-    // Verify Turnstile when token is provided
-    if (turnstileToken && process.env.CLOUDFLARE_TURNSTILE_SECRET_KEY) {
-      if (turnstileToken !== 'session_verified') {
-        const isHuman = await verifyTurnstileToken(turnstileToken, clientIp);
-        if (!isHuman) {
-          console.warn(`Turnstile check unverified for token from IP ${clientIp}. Enforcing strict IP rate limit.`);
-          if (clientIp !== 'unknown' && isRateLimited(clientIp, 15)) {
-            return res.status(429).json({
-              error: 'Rate limit exceeded. Please wait a moment before sending more messages.'
-            });
-          }
-        }
-      }
-    } else if (!isLocalhost && !turnstileToken) {
-      // If Turnstile token is omitted (e.g. ad blockers blocking challenges.cloudflare.com), apply a tighter IP rate limit
-      if (clientIp !== 'unknown' && isRateLimited(clientIp, 20)) {
-        return res.status(429).json({ error: 'Too many requests. Please wait a moment before sending more messages.' });
-      }
+    if (model !== undefined && (typeof model !== 'string' || !FALLBACK_MODELS.includes(model))) {
+      return res.status(400).json({ error: 'Unsupported model.' });
     }
+    const authorization = req.headers.authorization;
+    if (!authorization?.startsWith('Bearer ')) {
+      return res.status(401).json({ error: 'Sign in to use chat.' });
+    }
+    const client = createClient(process.env.VITE_SUPABASE_URL!, process.env.VITE_SUPABASE_ANON_KEY!, {
+      global: { headers: { Authorization: authorization } },
+      auth: { persistSession: false, autoRefreshToken: false },
+    });
+    const { data: { user }, error: authError } = await client.auth.getUser(authorization.slice(7));
+    if (authError || !user || user.is_anonymous) {
+      return res.status(401).json({ error: 'Sign in to use chat.' });
+    }
+    if (!await verifyTurnstile(turnstileToken, req.headers.host)) {
+      return res.status(403).json({ error: 'Verification failed. Please retry.' });
+    }
+    const { data: status, error } = await client.rpc('consume_chat_request');
+    if (error) return res.status(503).json({ error: 'Chat unavailable.' });
+    if (status === 'limited') return res.status(429).json({ error: 'Please retry in a minute.' });
+    if (status !== 'ok') return res.status(403).json({ error: 'Chat access denied.' });
+    const groq = getGroqClient();
 
     if (!Array.isArray(messages) || messages.length === 0) {
       return res.status(400).json({ error: 'Invalid request: messages array is required.' });
@@ -606,25 +583,11 @@ CRITICAL INSTRUCTIONS:
       content: systemPromptContent,
     };
 
-    // Priority list of verified, actively supported Groq models
-    const FALLBACK_MODELS = [
-      'qwen/qwen3.8-27b',
-      'openai/gpt-oss-120b',
-      'openai/gpt-oss-20b',
-      'allam-2-7b',
-      'llama-3.3-70b-versatile',
-      'deepseek-r1-distill-llama-70b',
-      'llama-3.1-8b-instant',
-    ];
-
-    const candidates = model && FALLBACK_MODELS.includes(model)
-      ? [model, ...FALLBACK_MODELS.filter(m => m !== model)]
-      : (model ? [model, ...FALLBACK_MODELS] : FALLBACK_MODELS);
+    const candidates = model ? [model, ...FALLBACK_MODELS.filter(m => m !== model)] : FALLBACK_MODELS;
 
     const wantsStream = Boolean(stream);
     let streamEstablished = false;
     let responseContent: string | null = null;
-    let lastError: any = null;
     let successfulModel = '';
 
     for (const currentModel of candidates) {
@@ -703,7 +666,6 @@ CRITICAL INSTRUCTIONS:
         }
       } catch (err: any) {
         console.warn(`Groq model ${currentModel} failed:`, err.message);
-        lastError = err;
         if (streamEstablished) {
           try {
             res.write(`data: ${JSON.stringify({ error: 'Stream interrupted. Please retry.' })}\n\n`);
@@ -714,15 +676,10 @@ CRITICAL INSTRUCTIONS:
       }
     }
 
-    if (!responseContent) {
-      return res.status(200).json({
-        content: `**AI Service Notice**: ${lastError?.message || "All AI models are currently busy. Please try your question again in a moment."}`
-      });
-    }
+    if (!responseContent) return res.status(502).json({ error: 'Chat unavailable. Please retry.' });
 
     return res.status(200).json({ content: responseContent, modelUsed: successfulModel });
-  } catch (error: any) {
-    console.error("Groq API Error:", error);
-    return res.status(200).json({ content: `**AI Service Error**: ${error.message}` });
+  } catch {
+    return res.status(502).json({ error: 'Chat unavailable. Please retry.' });
   }
 }

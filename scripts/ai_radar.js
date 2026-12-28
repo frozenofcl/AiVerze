@@ -3,7 +3,6 @@ import { syncApprovedCatalog } from './syncApprovedCatalog.js';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { execSync } from 'child_process';
 import { logActionExecution } from './logger.js';
 import {
   canonicalEntryKey,
@@ -44,7 +43,6 @@ if (fs.existsSync(envPath)) {
 
 // Global Supabase credentials from environment (.env or CI secrets)
 const supabaseUrl = process.env.VITE_SUPABASE_URL || process.env.SUPABASE_URL || '';
-const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY || '';
 const anonKey = process.env.VITE_SUPABASE_ANON_KEY || process.env.SUPABASE_ANON_KEY || '';
 
 // Helper to get raw entries from src/data.ts
@@ -116,85 +114,6 @@ function updateSeedSql(entries) {
     console.log(`[Seed SQL] Updated supabase/seed_entries.sql with ${entries.length} entries.`);
   } catch (err) {
     console.warn('[Seed SQL] Failed to generate seed_entries.sql:', err.message);
-  }
-}
-
-// Helper to sync pending entries directly to Supabase Request List
-async function syncToSupabase(entriesToSync) {
-  if (!supabaseUrl || (!serviceRoleKey && !anonKey)) {
-    console.log('[Supabase Sync] No Supabase credentials detected in environment. Skipping live DB sync.');
-    return;
-  }
-
-  const keyToUse = serviceRoleKey || anonKey;
-  const isServiceRole = Boolean(serviceRoleKey);
-  const cleanUrl = supabaseUrl.replace(/\/+$/, '');
-
-  console.log(`[Supabase Sync] Sending ${entriesToSync.length} asset(s) to Supabase Request List (approved: false)...`);
-
-  const payload = entriesToSync.map(entry => ({
-    name: entry.name,
-    type: entry.type,
-    task: entry.task,
-    summary: entry.summary,
-    org: entry.org || null,
-    license: entry.license || null,
-    year: entry.year || new Date().getFullYear(),
-    size: entry.size || null,
-    architecture: entry.architecture || null,
-    usage: entry.usage || null,
-    benchmarks: entry.benchmarks || null,
-    limitations: entry.limitations || null,
-    url: entry.url || null,
-    citations: entry.citations || [],
-    popular: false,
-    approved: false, // KEPT IN REQUEST LIST FOR MANUAL ADMIN VERIFICATION
-    submitted_by: 'daily-pulse-bot'
-  }));
-
-  // Attempt 1: Direct batch insert with ignore-duplicates (works with Service Role Key)
-  if (isServiceRole) {
-    try {
-      const res = await fetch(`${cleanUrl}/rest/v1/entries`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'apikey': keyToUse,
-          'Authorization': `Bearer ${keyToUse}`,
-          'Prefer': 'resolution=ignore-duplicates'
-        },
-        body: JSON.stringify(payload)
-      });
-      if (res.ok) {
-        console.log(`[Supabase Sync] 📥 Added ${entriesToSync.length} entry/entries to Supabase Request List using Service Role.`);
-        return;
-      }
-    } catch (err) {
-      console.warn('[Supabase Sync] Service role request list insert error:', err.message);
-    }
-  }
-
-  // Attempt 2: Row-by-row insert with anon key for community queue
-  try {
-    let pendingCount = 0;
-    for (const item of payload) {
-      const res = await fetch(`${cleanUrl}/rest/v1/entries`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'apikey': keyToUse,
-          'Authorization': `Bearer ${keyToUse}`,
-          'Prefer': 'return=minimal'
-        },
-        body: JSON.stringify([item])
-      });
-      if (res.ok) pendingCount++;
-    }
-    if (pendingCount > 0) {
-      console.log(`[Supabase Sync] 📥 Added ${pendingCount} entry/entries to Supabase Request List (pending admin approval).`);
-    }
-  } catch (err) {
-    console.warn('[Supabase Sync] Could not insert pending entries into request list:', err.message);
   }
 }
 
@@ -293,8 +212,8 @@ async function ingestNewAssets({ maxModels = 1, maxPlatforms = 1, maxFrameworks 
   const existingCanonicalKeys = new Set(existingEntries.map(e => canonicalEntryKey(e.name || '')).filter(Boolean));
   const existingUrls = new Set(existingEntries.map(e => (e.url || '').toLowerCase().trim()));
 
-  if (supabaseUrl && (serviceRoleKey || anonKey)) {
-    const key = serviceRoleKey || anonKey;
+  if (supabaseUrl && anonKey) {
+    const key = anonKey;
     const approved = await collectEntryPages(async (offset, limit) => {
       const url = new URL('/rest/v1/entries', supabaseUrl);
       url.search = new URLSearchParams({
@@ -797,17 +716,17 @@ async function getCatalogStats() {
     let totalRatings = 8;
 
     try {
-      if (supabaseUrl && (serviceRoleKey || anonKey)) {
-        const keyToUse = serviceRoleKey || anonKey;
+      if (supabaseUrl && anonKey) {
+        const keyToUse = anonKey;
         const cleanUrl = supabaseUrl.replace(/\/+$/, '');
         const headers = { apikey: keyToUse, Authorization: `Bearer ${keyToUse}` };
         const [uRes, rRes] = await Promise.all([
-          fetch(`${cleanUrl}/rest/v1/user_preferences?select=updated_at`, { headers }),
+          fetch(`${cleanUrl}/rest/v1/community_counts?select=total`, { headers }),
           fetch(`${cleanUrl}/rest/v1/entry_ratings?select=rating`, { headers })
         ]);
         if (uRes.ok) {
           const uData = await uRes.json();
-          if (Array.isArray(uData) && uData.length > 0) totalUsers = uData.length;
+          if (Array.isArray(uData) && uData.length > 0) totalUsers = uData[0].total;
         }
         if (rRes.ok) {
           const rData = await rRes.json();
@@ -1032,39 +951,8 @@ async function checkLinksHealth(urls, sampleSize = 25) {
   return result;
 }
 
-// 4. Security & Dependency Audit
-function getSecurityAudit() {
-  const result = {
-    timestamp: new Date().toISOString(),
-    vulnerabilities: { low: 0, moderate: 0, high: 0, critical: 0, total: 0 },
-    totalDependencies: 0
-  };
-
-  try {
-    let output = '';
-    try {
-      output = execSync('npm audit --json', { cwd: rootDir, encoding: 'utf-8', stdio: ['pipe', 'pipe', 'pipe'] });
-    } catch (e) {
-      output = e.stdout || '';
-    }
-
-    if (output) {
-      const data = JSON.parse(output);
-      if (data.metadata) {
-        result.vulnerabilities = data.metadata.vulnerabilities || result.vulnerabilities;
-        result.totalDependencies = data.metadata.dependencies?.total || 0;
-      }
-    }
-  } catch (err) {
-    console.warn('[Security] Audit warning:', err.message);
-  }
-
-  fs.writeFileSync(path.join(publicDataDir, 'security_audit.json'), JSON.stringify(result, null, 2));
-  return result;
-}
-
 // 5. Generate Markdown Daily Pulse & Update README
-function generatePulseDocs(stats, trending, health, security, toolOfTheDay, newlyIngested = []) {
+function generatePulseDocs(stats, trending, health, toolOfTheDay, newlyIngested = []) {
   const today = new Date().toISOString().split('T')[0];
   const timeUtc = new Date().toUTCString();
   const tool = toolOfTheDay || stats?.toolOfTheDay;
@@ -1149,7 +1037,6 @@ ${papersTable}
 
 ## 🛡️ System & Ecosystem Health
 - **Sample Link Health Check**: \`${health.healthy}/${health.checked}\` healthy verified (\`${health.broken}\` flagged / timed out)
-- **Dependency Security**: \`${security.vulnerabilities.total}\` advisories flagged across \`${security.totalDependencies}\` dependencies (\`${security.vulnerabilities.critical}\` critical, \`${security.vulnerabilities.high}\` high)
 
 ---
 *Generated automatically by GitHub Actions AI Radar & Ecosystem Sync.*
@@ -1226,15 +1113,14 @@ async function run() {
   // Update SQL seed file
   updateSeedSql(entries);
 
-  // Sync newly ingested items directly to Supabase Request List
-  if (newlyIngested.length > 0) {
-    await syncToSupabase(newlyIngested);
+  // The isolated database job receives data only, never executable feed code.
+  if (process.env.RADAR_QUEUE_PATH) {
+    fs.writeFileSync(process.env.RADAR_QUEUE_PATH, JSON.stringify(newlyIngested));
   }
 
   const trending = await fetchTrendingAI();
   const health = await checkLinksHealth(urls, 25);
-  const security = getSecurityAudit();
-  generatePulseDocs(stats, trending, health, security, toolOfTheDay, newlyIngested);
+  generatePulseDocs(stats, trending, health, toolOfTheDay, newlyIngested);
   console.log('✨ AI Radar sync completed successfully!');
 
   const durationMs = Date.now() - startTime;
@@ -1248,7 +1134,7 @@ async function run() {
     action: 'AI_RADAR_SYNC',
     status: 'success',
     summary: `AI Radar pulse executed: ${stats.totalEntries} entries audited, ${newlyIngested.length} new asset(s) queued`,
-    details: `${ingestedSummary}. Checked health for ${health.checked || 25} links (${health.broken || 0} broken). Trending: ${trending.models?.length || 0} models, ${trending.papers?.length || 0} papers. Security score: ${security.securityScore || 100}%. Duration: ${durationMs}ms.`,
+    details: `${ingestedSummary}. Checked health for ${health.checked || 25} links (${health.broken || 0} broken). Trending: ${trending.models?.length || 0} models, ${trending.papers?.length || 0} papers. Duration: ${durationMs}ms.`,
     metadata: {
       totalCatalogEntries: stats.totalEntries,
       newlyIngestedCount: newlyIngested.length,
@@ -1257,7 +1143,6 @@ async function run() {
       trendingModels: trending.models?.length || 0,
       trendingPapers: trending.papers?.length || 0,
       trendingCount,
-      securityScore: security.securityScore || 100,
       durationMs
     }
   });

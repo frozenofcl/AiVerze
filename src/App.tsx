@@ -1444,15 +1444,15 @@ const Inner: React.FC = () => {
             onViewEntry={handleSelectEntry}
           />
         ) : (
-          <div className="min-h-[70vh] flex items-center justify-center p-6">
-            <div className="max-w-md w-full p-8 rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#121212] text-center space-y-4 shadow-2xl">
-              <div className="w-14 h-14 rounded-2xl bg-rose-500/10 text-rose-500 flex items-center justify-center mx-auto border border-rose-500/20">
-                <ShieldAlert size={28} />
+          <div className="min-h-[70vh] flex items-center justify-center p-6 bg-white dark:bg-neutral-950">
+            <div className="max-w-md w-full p-8 rounded-lg border border-neutral-200 dark:border-white/10 bg-white dark:bg-[#121212] text-center space-y-4">
+              <div className="w-12 h-12 rounded-lg bg-rose-500/10 text-rose-600 dark:text-rose-400 flex items-center justify-center mx-auto border border-rose-500/25">
+                <ShieldAlert size={22} />
               </div>
-              <h2 className="text-lg font-bold text-neutral-900 dark:text-white">
-                Administrator Access Required
+              <h2 className="text-lg font-semibold tracking-[-0.02em] text-neutral-950 dark:text-white">
+                Administrator access required
               </h2>
-              <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed font-light">
+              <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
                 {user
                   ? `The signed in account (${user.email}) does not have platform administrator credentials to access the Administrator Console.`
                   : "You must sign in with a verified platform administrator account to access this console."}
@@ -1462,7 +1462,7 @@ const Inner: React.FC = () => {
                   onClick={() => {
                     navigate("/dashboard");
                   }}
-                  className="w-full py-2.5 rounded-xl text-xs font-semibold border border-neutral-200 dark:border-white/[0.1] bg-neutral-50 dark:bg-[#191919] hover:bg-neutral-100 dark:hover:bg-white/[0.06] text-neutral-700 dark:text-neutral-200 transition-colors cursor-pointer"
+                  className="w-full py-2.5 rounded-md text-xs font-semibold bg-neutral-950 text-white hover:bg-neutral-800 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200 transition-colors cursor-pointer"
                 >
                   Return to AiVerze
                 </button>

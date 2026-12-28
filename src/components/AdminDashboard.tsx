@@ -1177,31 +1177,10 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
             : new Date(Date.now() + durationMs).toISOString();
       }
 
-      const { data: currentPref } = await supabase
-        .from("user_preferences")
-        .select("referral_source")
-        .eq("user_key", profile.userKey)
-        .maybeSingle();
-
-      let metaObj: ParsedReferralMeta = {};
-      try {
-        if (currentPref?.referral_source) {
-          metaObj = JSON.parse(currentPref.referral_source) as ParsedReferralMeta;
-        }
-      } catch {
-        // ignore non-json
-      }
-
-      metaObj.blockedUntil = blockedUntilValue ?? undefined;
-      metaObj.isBlocked = isBlocked;
-
-      const { error: err } = await supabase
-        .from("user_preferences")
-        .update({
-          referral_source: JSON.stringify(metaObj),
-          updated_at: new Date().toISOString(),
-        })
-        .eq("user_key", profile.userKey);
+      const { error: err } = await supabase.rpc("set_user_suspension", {
+        target_user_key: profile.userKey,
+        until_at: isBlocked ? blockedUntilValue || "9999-12-31T23:59:59Z" : null,
+      });
 
       if (err) throw err;
 
@@ -1742,69 +1721,69 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
     }>;
   }> = [
     {
-      title: "Identity & Security",
+      title: "Identity & security",
       items: [
         {
           id: "users",
           label: "Users & IAM",
-          icon: <Users size={15} />,
+          icon: <Users size={14} />,
           badge: users.length,
           badgeTone: "neutral",
         },
         {
           id: "deletion_requests",
-          label: "Deletion Approvals",
-          icon: <ShieldAlert size={15} />,
+          label: "Deletion approvals",
+          icon: <ShieldAlert size={14} />,
           badge: pendingDeletionUsers.length > 0 ? pendingDeletionUsers.length : undefined,
           badgeTone: "rose",
         },
       ],
     },
     {
-      title: "Catalog Governance",
+      title: "Catalog governance",
       items: [
         {
           id: "submissions",
-          label: "Review Queue",
-          icon: <Server size={15} />,
+          label: "Review queue",
+          icon: <Server size={14} />,
           badge: pendingEntries.length > 0 ? pendingEntries.length : undefined,
           badgeTone: "amber",
         },
         {
           id: "directory",
-          label: "Catalog Directory",
-          icon: <Layers size={15} />,
+          label: "Catalog directory",
+          icon: <Layers size={14} />,
           badge: approvedEntries.length,
           badgeTone: "neutral",
         },
       ],
     },
     {
-      title: "Telemetry & Cloud",
+      title: "Telemetry & cloud",
       items: [
         {
           id: "analytics",
-          label: "Cloud Telemetry",
-          icon: <BarChart3 size={15} />,
+          label: "Cloud telemetry",
+          icon: <BarChart3 size={14} />,
         },
         {
           id: "infrastructure",
-          label: "Supabase & Storage",
-          icon: <Database size={15} />,
+          label: "Supabase & storage",
+          icon: <Database size={14} />,
           badge: "Live",
           badgeTone: "emerald",
         },
         {
           id: "announcements",
-          label: "Site Broadcast",
-          icon: <Megaphone size={15} />,
+          label: "Site broadcast",
+          icon: <Megaphone size={14} />,
           badge: announcement.enabled ? "On" : undefined,
           badgeTone: "emerald",
         },
         {
           id: "audit",
-          label: "Audit & Pipelines",
-          icon: <History size={15} />,
+          label: "Audit & pipelines",
+          icon: <History size={14} />,
           badge: auditLogs.length > 0 ? auditLogs.length : undefined,
           badgeTone: "neutral",
         },
@@ -1813,37 +1792,41 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
   ];
 
   return (
-    <div className="w-full min-h-[calc(100vh-4rem)] flex flex-col bg-neutral-50 dark:bg-[#0a0a0a] text-neutral-900 dark:text-neutral-100 text-left">
+    <div className="w-full min-h-[calc(100vh-4rem)] flex flex-col bg-white text-neutral-950 dark:bg-neutral-950 dark:text-neutral-50 text-left">
       {/* ── Top Command Header ─────────────────────────────────────────────── */}
-      <header className="sticky top-0 h-14 px-4 border-b border-neutral-200/80 dark:border-white/[0.08] bg-white/90 dark:bg-[#0a0a0a]/90 backdrop-blur-xl flex items-center justify-between gap-3 shrink-0 z-30">
-        <div className="flex items-center gap-2.5 min-w-0">
+      <header className="sticky top-15 sm:top-16 h-14 px-4 sm:px-6 border-b border-neutral-200 dark:border-white/10 bg-white/95 dark:bg-neutral-950/95 backdrop-blur-sm flex items-center justify-between gap-3 shrink-0 z-20">
+        <div className="flex items-center gap-2 min-w-0">
           <button
             type="button"
             onClick={() => setSidebarOpen((s) => !s)}
-            className="p-1.5 rounded-xl hover:bg-neutral-100 dark:hover:bg-white/[0.08] text-neutral-500 dark:text-neutral-400 transition-colors cursor-pointer"
+            className="p-1.5 rounded-md hover:bg-neutral-100 dark:hover:bg-white/[0.06] text-neutral-500 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white transition-colors cursor-pointer"
             title="Toggle sidebar"
+            aria-label="Toggle admin sidebar"
           >
-            <Menu size={18} />
+            <Menu size={17} />
           </button>
 
           <button
             type="button"
             onClick={onBackToHome}
-            className="p-1.5 rounded-xl hover:bg-neutral-100 dark:hover:bg-white/[0.08] text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white transition-colors cursor-pointer"
+            className="p-1.5 rounded-md hover:bg-neutral-100 dark:hover:bg-white/[0.06] text-neutral-500 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white transition-colors cursor-pointer"
             title="Back to AiVerze"
+            aria-label="Back to AiVerze"
           >
             <ArrowLeft size={16} />
           </button>
 
+          <div className="h-4 w-px bg-neutral-200 dark:bg-white/10 mx-0.5 hidden sm:block" />
+
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-indigo-500 via-violet-500 to-cyan-500 text-white flex items-center justify-center shadow-xs shrink-0">
-              <ShieldCheck size={15} />
+            <div className="w-7 h-7 rounded-md border border-neutral-200 dark:border-white/15 bg-neutral-50 dark:bg-[#191919] text-neutral-950 dark:text-white flex items-center justify-center shrink-0">
+              <ShieldCheck size={14} />
             </div>
-            <span className="font-semibold text-sm tracking-tight text-neutral-900 dark:text-white truncate">
-              AiVerze Control Plane
+            <span className="font-semibold text-sm tracking-[-0.02em] text-neutral-950 dark:text-white truncate">
+              Admin console
             </span>
-            <span className="hidden sm:inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+            <span className="hidden sm:inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[10px] font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/25">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
               Production
             </span>
           </div>
@@ -1853,13 +1836,13 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
         <button
           type="button"
           onClick={() => setCommandPaletteOpen(true)}
-          className="hidden md:flex items-center justify-between gap-6 px-3 py-1.5 rounded-xl border border-neutral-200 dark:border-white/10 bg-neutral-100/70 dark:bg-white/[0.04] hover:border-neutral-300 dark:hover:border-white/25 text-xs text-neutral-500 dark:text-neutral-400 transition-all cursor-pointer min-w-[260px] lg:min-w-[320px]"
+          className="hidden md:flex items-center justify-between gap-6 px-3 py-1.5 rounded-md border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#121212] hover:border-neutral-400 dark:hover:border-white/25 text-xs text-neutral-500 dark:text-neutral-400 transition-colors cursor-pointer min-w-[260px] lg:min-w-[320px]"
         >
           <span className="inline-flex items-center gap-2">
-            <Command size={13} className="text-indigo-500" />
+            <Command size={13} className="text-neutral-400 dark:text-neutral-500" />
             <span>Find a page or action…</span>
           </span>
-          <kbd className="px-1.5 py-0.5 rounded bg-white dark:bg-white/10 border border-neutral-200 dark:border-white/10 font-mono text-[10px] text-neutral-500 dark:text-neutral-300">
+          <kbd className="px-1.5 py-0.5 rounded border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-[#191919] font-mono text-[10px] text-neutral-500 dark:text-neutral-400">
             ⌘K
           </kbd>
         </button>
@@ -1869,8 +1852,9 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
           <button
             type="button"
             onClick={() => setCommandPaletteOpen(true)}
-            className="md:hidden p-1.5 rounded-xl border border-neutral-200 dark:border-white/10 text-neutral-600 dark:text-neutral-300 cursor-pointer"
+            className="md:hidden p-1.5 rounded-md border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#121212] text-neutral-600 dark:text-neutral-300 cursor-pointer"
             title="Command Palette (Ctrl+K)"
+            aria-label="Open command palette"
           >
             <Command size={15} />
           </button>
@@ -1878,19 +1862,19 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
           <button
             type="button"
             onClick={() => setCodebaseSyncModalOpen(true)}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-medium border border-neutral-200 dark:border-white/10 bg-white dark:bg-white/[0.04] hover:bg-neutral-50 dark:hover:bg-white/[0.08] text-neutral-700 dark:text-neutral-200 transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-medium border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#121212] hover:bg-neutral-50 dark:hover:bg-white/[0.06] hover:border-neutral-400 dark:hover:border-white/25 text-neutral-800 dark:text-neutral-200 transition-colors cursor-pointer"
             title="Codebase & Supabase Sync Center"
           >
-            <Terminal size={13} className="text-indigo-500" />
-            <span className="hidden xl:inline">Sync Center</span>
+            <Terminal size={13} className="text-neutral-500 dark:text-neutral-400" />
+            <span className="hidden xl:inline">Sync center</span>
           </button>
 
           <button
             type="button"
             onClick={openNewAssetEditor}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-500 shadow-xs cursor-pointer transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold bg-neutral-950 text-white hover:bg-neutral-800 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200 cursor-pointer transition-colors"
           >
-            <Plus size={14} className="stroke-[2.5px]" />
+            <Plus size={14} className="stroke-[2.25px]" />
             <span className="hidden sm:inline">Add resource</span>
           </button>
 
@@ -1899,7 +1883,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
             onClick={handleRefreshData}
             disabled={loading}
             title="Refresh database records"
-            className="p-1.5 rounded-xl hover:bg-neutral-100 dark:hover:bg-white/[0.08] text-neutral-500 dark:text-neutral-400 transition-colors cursor-pointer disabled:opacity-50"
+            aria-label="Refresh database records"
+            className="p-1.5 rounded-md border border-transparent hover:border-neutral-200 dark:hover:border-white/10 hover:bg-neutral-100 dark:hover:bg-white/[0.06] text-neutral-500 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white transition-colors cursor-pointer disabled:opacity-50"
           >
             <RefreshCw size={15} className={loading ? "animate-spin" : ""} />
           </button>
@@ -1908,16 +1893,16 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
             type="button"
             onClick={() => setDirectDeleteModalOpen(true)}
             title="Purge user by Supabase Auth UID"
-            className="hidden lg:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-medium border border-neutral-200 dark:border-white/10 text-neutral-500 dark:text-neutral-400 hover:text-rose-600 dark:hover:text-rose-400 hover:border-rose-500/40 transition-colors cursor-pointer"
+            className="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-medium border border-neutral-200 dark:border-white/10 text-neutral-600 dark:text-neutral-400 hover:text-rose-600 dark:hover:text-rose-400 hover:border-rose-500/35 hover:bg-rose-50 dark:hover:bg-rose-500/10 transition-colors cursor-pointer"
           >
             <Trash2 size={12} />
-            <span>Delete user by ID</span>
+            <span>Purge by ID</span>
           </button>
         </div>
       </header>
 
       {/* ── Body: Collapsible Left Rail + Main Workspace ───────────────────── */}
-      <div className="flex-1 flex overflow-hidden relative">
+      <div className="flex-1 flex overflow-x-clip relative">
         {sidebarOpen && (
           <div
             className="fixed inset-0 bg-black/60 backdrop-blur-xs z-30 md:hidden animate-[fadeIn_0.15s_ease-out]"
@@ -1930,12 +1915,12 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
             sidebarOpen
               ? "fixed md:relative inset-y-0 left-0 w-64 z-40 md:z-10 shadow-2xl md:shadow-none"
               : "w-0 -translate-x-full overflow-hidden border-r-0"
-          } transition-all duration-200 border-r border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#0a0a0a] flex flex-col justify-between shrink-0 overflow-y-auto`}
+          } transition-all duration-200 border-r border-neutral-200 dark:border-white/10 bg-neutral-50/70 dark:bg-[#0e0e0e] flex flex-col justify-between shrink-0 overflow-y-auto`}
         >
-          <div className="py-4 px-3 space-y-5">
+          <div className="py-5 px-3 space-y-6">
             {navGroups.map((group) => (
               <div key={group.title}>
-                <p className="px-3 text-[10px] font-semibold text-neutral-400 dark:text-neutral-500 uppercase tracking-widest mb-1.5">
+                <p className="px-2.5 text-[11px] font-medium text-neutral-500 dark:text-neutral-400 mb-1.5">
                   {group.title}
                 </p>
                 <nav className="space-y-0.5">
@@ -1945,31 +1930,35 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                       item.badgeTone === "rose"
                         ? "bg-rose-600 text-white"
                         : item.badgeTone === "amber"
-                        ? "bg-amber-500 text-black font-bold"
+                        ? "bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/30"
                         : item.badgeTone === "emerald"
-                        ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-300"
-                        : "bg-neutral-100 dark:bg-white/[0.07] text-neutral-500 dark:text-neutral-400";
+                        ? isActive
+                          ? "bg-emerald-500/20 text-emerald-700 dark:text-emerald-800"
+                          : "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/25"
+                        : isActive
+                        ? "text-neutral-300 dark:text-neutral-600"
+                        : "text-neutral-400 dark:text-neutral-500";
 
                     return (
                       <button
                         key={item.id}
                         type="button"
                         onClick={() => handleNavSelect(item.id)}
-                        className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium transition-all cursor-pointer ${
+                        className={`w-full flex items-center justify-between px-2.5 py-2 rounded-md text-xs transition-colors cursor-pointer ${
                           isActive
-                            ? "bg-indigo-50 text-indigo-700 dark:bg-white/[0.09] dark:text-white font-semibold"
-                            : "text-neutral-600 dark:text-neutral-400 hover:bg-neutral-100/80 dark:hover:bg-white/[0.04] hover:text-neutral-900 dark:hover:text-white"
+                            ? "bg-neutral-950 text-white dark:bg-white dark:text-neutral-950 font-semibold"
+                            : "text-neutral-600 dark:text-neutral-400 hover:bg-neutral-100 dark:hover:bg-white/[0.06] hover:text-neutral-950 dark:hover:text-white font-medium"
                         }`}
                       >
                         <div className="flex items-center gap-2.5 min-w-0">
-                          <span className={isActive ? "text-indigo-600 dark:text-indigo-400" : ""}>
+                          <span className={isActive ? "" : "opacity-80"}>
                             {item.icon}
                           </span>
                           <span className="truncate">{item.label}</span>
                         </div>
                         {item.badge !== undefined && (
                           <span
-                            className={`px-2 py-0.5 rounded-full text-[10px] font-mono tabular-nums ${badgeClass}`}
+                            className={`px-1.5 py-0.5 rounded text-[10px] font-mono tabular-nums leading-none shrink-0 ${badgeClass}`}
                           >
                             {item.badge}
                           </span>
@@ -1983,26 +1972,27 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
           </div>
 
           {/* Admin Identity Footer */}
-          <div className="p-3.5 border-t border-neutral-200/80 dark:border-white/[0.08] flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-full bg-gradient-to-br from-indigo-500 to-violet-600 text-white flex items-center justify-center font-bold text-xs shrink-0">
+          <div className="p-3.5 border-t border-neutral-200 dark:border-white/10 flex items-center gap-2.5 bg-white/60 dark:bg-[#0a0a0a]">
+            <div className="w-8 h-8 rounded-full bg-neutral-950 text-white dark:bg-white dark:text-neutral-950 flex items-center justify-center font-semibold text-xs shrink-0">
               {user?.email ? user.email[0].toUpperCase() : "A"}
             </div>
             <div className="min-w-0 flex-1">
-              <p className="text-xs font-medium text-neutral-900 dark:text-white truncate">
+              <p className="text-xs font-medium text-neutral-950 dark:text-white truncate">
                 {user?.email || "Administrator"}
               </p>
-              <p className="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold">
-                Platform Security Officer
+              <p className="text-[11px] text-neutral-500 dark:text-neutral-400">
+                Platform administrator
               </p>
             </div>
           </div>
         </aside>
 
         {/* ── Main Content Canvas ──────────────────────────────────────────── */}
-        <main className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 space-y-6">
+        <main className="flex-1 min-w-0 overflow-y-auto p-4 sm:p-6 lg:p-8 bg-white dark:bg-neutral-950">
+          <div className="max-w-[1440px] mx-auto space-y-6">
           {error && (
-            <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-800 dark:text-amber-200 text-xs flex gap-3">
-              <Info size={16} className="shrink-0 mt-0.5 text-amber-500" />
+            <div className="p-3.5 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-800 dark:text-amber-200 text-xs flex gap-2.5">
+              <Info size={15} className="shrink-0 mt-0.5 text-amber-600 dark:text-amber-400" />
               <p className="leading-relaxed">
                 Database returned notice: {error}. Catalog fallback active; all governance controls remain operational.
               </p>
@@ -2024,8 +2014,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
 
           {loading ? (
             <div className="space-y-4">
-              <div className="h-14 rounded-2xl bg-neutral-200/60 dark:bg-white/[0.04] animate-pulse" />
-              <div className="h-72 rounded-2xl bg-neutral-200/60 dark:bg-white/[0.04] animate-pulse" />
+              <div className="h-14 rounded-lg bg-neutral-100 dark:bg-white/[0.05] animate-pulse" />
+              <div className="h-72 rounded-lg bg-neutral-100 dark:bg-white/[0.05] animate-pulse" />
             </div>
           ) : (
             <>
@@ -2205,6 +2195,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
               )}
             </>
           )}
+          </div>
         </main>
       </div>
 
@@ -2329,16 +2320,16 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
       {toast && (
         <div className="fixed bottom-5 left-5 z-50 max-w-md animate-[fadeInUp_0.2s_ease-out]">
           <div
-            className={`px-4 py-3 rounded-2xl border flex items-center gap-3 text-xs font-medium shadow-2xl backdrop-blur-xl ${
+            className={`px-4 py-3 rounded-lg border flex items-center gap-3 text-xs font-medium shadow-xl ${
               toast.type === "success"
-                ? "bg-neutral-950/95 text-white border-white/15 dark:bg-white/95 dark:text-neutral-900 dark:border-neutral-200"
-                : "bg-rose-600/95 text-white border-rose-500"
+                ? "bg-neutral-950 text-white border-white/15 dark:bg-white dark:text-neutral-950 dark:border-neutral-200"
+                : "bg-rose-600 text-white border-rose-500"
             }`}
           >
             {toast.type === "success" ? (
-              <Check size={16} className="shrink-0 text-emerald-400 dark:text-emerald-600" />
+              <Check size={15} className="shrink-0 text-emerald-400 dark:text-emerald-600" />
             ) : (
-              <Info size={16} className="shrink-0 text-white" />
+              <Info size={15} className="shrink-0 text-white" />
             )}
             <span className="leading-snug">{toast.message}</span>
             {toast.onUndo && (
@@ -2348,7 +2339,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                   toast.onUndo?.();
                   setToast(null);
                 }}
-                className="ml-2 pl-3 border-l border-white/25 dark:border-black/20 text-indigo-300 dark:text-indigo-600 hover:underline font-semibold flex items-center gap-1 cursor-pointer shrink-0"
+                className="ml-2 pl-3 border-l border-white/25 dark:border-black/20 hover:underline underline-offset-2 font-semibold flex items-center gap-1 cursor-pointer shrink-0"
               >
                 <Undo2 size={13} />
                 Undo

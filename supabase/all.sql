@@ -4,6 +4,8 @@
 -- Safe to re-run multiple times (idempotent: IF NOT EXISTS, DROP POLICY IF EXISTS, etc.)
 -- =============================================================================
 
+BEGIN;
+
 -- ─── PART 1: TABLES & SCHEMA MIGRATIONS ──────────────────────────────────────
 
 -- 1. AI Catalog Entries (Models, Frameworks, Datasets, Platforms, AI Apps)
@@ -168,13 +170,60 @@ STABLE
 SECURITY INVOKER
 SET search_path = ''
 AS $$
-  SELECT key = private.app_user_key()
-    OR (
-      auth.role() = 'anon'
-      AND private.app_user_key() IS NULL
-      AND private.is_guest_user_key(key)
-    );
+  SELECT auth.uid() IS NOT NULL AND key = private.app_user_key();
 $$;
+
+-- Only private functions own elevated privileges. Expose invoker wrappers through PostgREST.
+CREATE TABLE IF NOT EXISTS private.suspensions (
+  user_id uuid PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE,
+  until_at timestamptz NOT NULL
+);
+CREATE TABLE IF NOT EXISTS private.request_counts (
+  user_id uuid REFERENCES auth.users(id) ON DELETE CASCADE,
+  kind text, bucket timestamptz NOT NULL, hits integer NOT NULL,
+  PRIMARY KEY(user_id, kind)
+);
+REVOKE ALL ON private.suspensions, private.request_counts FROM PUBLIC, anon, authenticated;
+
+CREATE OR REPLACE FUNCTION private.profile_json(value text)
+RETURNS jsonb LANGUAGE plpgsql IMMUTABLE SET search_path = '' AS $$
+BEGIN
+  IF jsonb_typeof(value::jsonb) = 'object' THEN RETURN value::jsonb; END IF;
+  RETURN '{}'::jsonb;
+EXCEPTION WHEN invalid_text_representation THEN RETURN '{}'::jsonb;
+END $$;
+
+-- Import legacy bans once. A stale profile must never reinstate a lifted ban.
+DO $$
+DECLARE r record;
+BEGIN
+  IF to_regclass('private.moderation_migrated') IS NULL THEN
+    FOR r IN SELECT u.id, private.profile_json(p.referral_source) meta
+      FROM public.user_preferences p JOIN auth.users u
+      ON p.user_key IN (u.id::text, 'supabase_' || u.id::text)
+    LOOP
+      IF r.meta->>'isBlocked' = 'true' THEN
+        BEGIN
+          INSERT INTO private.suspensions VALUES (r.id, coalesce(nullif(r.meta->>'blockedUntil','')::timestamptz,'infinity'))
+          ON CONFLICT DO NOTHING;
+        EXCEPTION WHEN invalid_datetime_format OR datetime_field_overflow THEN
+          INSERT INTO private.suspensions VALUES (r.id,'infinity') ON CONFLICT DO NOTHING;
+        END;
+      END IF;
+    END LOOP;
+    CREATE TABLE private.moderation_migrated (completed_at timestamptz);
+    INSERT INTO private.moderation_migrated VALUES (now());
+  END IF;
+END $$;
+
+CREATE OR REPLACE FUNCTION private.active_account()
+RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path = '' AS $$
+  SELECT auth.uid() IS NOT NULL AND (auth.jwt() ->> 'is_anonymous') IS DISTINCT FROM 'true' AND NOT EXISTS (
+    SELECT FROM private.suspensions WHERE user_id = auth.uid() AND until_at > now()
+  );
+$$;
+REVOKE ALL ON FUNCTION private.active_account() FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION private.active_account() TO authenticated, anon, service_role;
 
 -- Security check for platform administrators
 CREATE OR REPLACE FUNCTION private.is_admin()
@@ -184,9 +233,8 @@ STABLE
 SECURITY INVOKER
 SET search_path = ''
 AS $$
-  SELECT COALESCE(
-    lower(coalesce(auth.jwt() ->> 'email', '')) IN ('frozennheart47@gmail.com', 'sabareeshgm47@gmail.com')
-    OR auth.jwt() ->> 'sub' = '20f48b0a-737d-4b78-9098-847a8ba450e8'
+  SELECT private.active_account() AND COALESCE(
+    auth.jwt() ->> 'sub' = '20f48b0a-737d-4b78-9098-847a8ba450e8'
     OR auth.jwt() -> 'app_metadata' ->> 'role' = 'admin',
     false
   );
@@ -199,7 +247,7 @@ REVOKE ALL ON FUNCTION private.is_admin() FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION private.app_user_key() TO anon, authenticated;
 GRANT EXECUTE ON FUNCTION private.is_guest_user_key(text) TO anon, authenticated;
 GRANT EXECUTE ON FUNCTION private.can_access_user_key(text) TO anon, authenticated;
-GRANT EXECUTE ON FUNCTION private.is_admin() TO anon, authenticated;
+GRANT EXECUTE ON FUNCTION private.is_admin() TO anon, authenticated, service_role;
 
 -- Drop obsolete public RLS helpers if they exist
 DROP FUNCTION IF EXISTS public.can_access_user_key(text) CASCADE;
@@ -213,31 +261,56 @@ DROP FUNCTION IF EXISTS public.is_admin() CASCADE;
 DROP POLICY IF EXISTS "Allow public read access" ON public.entries;
 DROP POLICY IF EXISTS "Public read approved entries" ON public.entries;
 CREATE POLICY "Public read approved entries"
-  ON public.entries FOR SELECT
+  ON public.entries FOR SELECT TO anon, authenticated
   USING (approved = true OR private.is_admin() OR submitted_by = private.app_user_key());
 
 DROP POLICY IF EXISTS "Admin update entries" ON public.entries;
 CREATE POLICY "Admin update entries"
-  ON public.entries FOR UPDATE
+  ON public.entries FOR UPDATE TO authenticated
   USING (private.is_admin())
   WITH CHECK (private.is_admin());
 
 DROP POLICY IF EXISTS "Admin delete entries" ON public.entries;
 CREATE POLICY "Admin delete entries"
-  ON public.entries FOR DELETE
+  ON public.entries FOR DELETE TO authenticated
   USING (private.is_admin());
 
 DROP POLICY IF EXISTS "Admin insert entries" ON public.entries;
 CREATE POLICY "Admin insert entries"
-  ON public.entries FOR INSERT
+  ON public.entries FOR INSERT TO authenticated
   WITH CHECK (private.is_admin());
 
 DROP POLICY IF EXISTS "Allow public inserts" ON public.entries;
 DROP POLICY IF EXISTS "Public submit unapproved entries" ON public.entries;
-CREATE POLICY "Public submit unapproved entries"
-  ON public.entries FOR INSERT
+DROP POLICY IF EXISTS "Allow public read access on entries" ON public.entries;
+DROP POLICY IF EXISTS "Submit pending entries" ON public.entries;
+CREATE OR REPLACE FUNCTION private.valid_citations(items jsonb)
+RETURNS boolean LANGUAGE plpgsql IMMUTABLE SET search_path = '' AS $$
+DECLARE item jsonb;
+BEGIN
+  IF jsonb_typeof(items) IS DISTINCT FROM 'array' THEN RETURN false; END IF;
+  IF jsonb_array_length(items) > 10 THEN RETURN false; END IF;
+  FOR item IN SELECT jsonb_array_elements(items) LOOP
+    IF jsonb_typeof(item->'url') IS DISTINCT FROM 'string'
+      OR jsonb_typeof(item->'text') IS DISTINCT FROM 'string'
+      OR length(item->>'text') > 300 OR length(item->>'url') > 2048
+      OR item->>'url' !~* '^https?://[a-z0-9.-]+(:[0-9]{1,5})?([/?#][^[:space:]]*)?$'
+    THEN RETURN false; END IF;
+  END LOOP;
+  RETURN true;
+END $$;
+
+CREATE POLICY "Submit pending entries"
+  ON public.entries FOR INSERT TO authenticated
   WITH CHECK (
-    coalesce(approved, false) = false
+    submitted_by = private.app_user_key()
+    AND (auth.jwt() ->> 'is_anonymous') IS DISTINCT FROM 'true'
+    AND octet_length(to_jsonb(entries)::text) <= 16384
+    AND length(name) <= 120 AND length(summary) <= 3000
+    AND length(type) <= 80 AND length(task) <= 100
+    AND (url IS NULL OR url = '' OR (length(url) <= 2048 AND url ~* '^https?://[a-z0-9.-]+(:[0-9]{1,5})?([/?#][^[:space:]]*)?$'))
+    AND private.valid_citations(citations)
+    AND coalesce(approved, false) = false
     AND coalesce(popular, false) = false
     AND name IS NOT NULL
     AND btrim(name) <> ''
@@ -250,20 +323,25 @@ CREATE POLICY "Public submit unapproved entries"
   );
 
 -- ── user_preferences ──────────────────────────────────
--- Public read access so builder profiles and badges are visible across the community
+-- Profiles are projected separately below.
 DROP POLICY IF EXISTS "Allow public read preferences" ON public.user_preferences;
 DROP POLICY IF EXISTS "Read own preferences" ON public.user_preferences;
 DROP POLICY IF EXISTS "Public read user profiles" ON public.user_preferences;
-CREATE POLICY "Public read user profiles"
-  ON public.user_preferences FOR SELECT
-  USING (true);
+DROP POLICY IF EXISTS "Public read preferences" ON public.user_preferences;
+DROP POLICY IF EXISTS "Allow public read access for dashboard stats on user_preferences" ON public.user_preferences;
+DROP POLICY IF EXISTS preferences_boundary ON public.user_preferences;
+CREATE POLICY preferences_boundary ON public.user_preferences AS RESTRICTIVE FOR SELECT TO authenticated
+  USING (private.can_access_user_key(user_key) OR private.is_admin());
+CREATE POLICY "Read own preferences"
+  ON public.user_preferences FOR SELECT TO authenticated
+  USING (private.can_access_user_key(user_key) OR private.is_admin());
 
 DROP POLICY IF EXISTS "Allow public upsert preferences" ON public.user_preferences;
 DROP POLICY IF EXISTS "Insert own preferences" ON public.user_preferences;
 CREATE POLICY "Insert own preferences"
-  ON public.user_preferences FOR INSERT
+  ON public.user_preferences FOR INSERT TO authenticated
   WITH CHECK (
-    private.can_access_user_key(user_key)
+    (private.can_access_user_key(user_key) OR private.is_admin())
     AND role IS NOT NULL
     AND btrim(role) <> ''
     AND referral_source IS NOT NULL
@@ -271,28 +349,29 @@ CREATE POLICY "Insert own preferences"
   );
 
 DROP POLICY IF EXISTS "Allow public update preferences" ON public.user_preferences;
+DROP POLICY IF EXISTS "Admin update preferences" ON public.user_preferences;
 DROP POLICY IF EXISTS "Update own preferences" ON public.user_preferences;
 CREATE POLICY "Update own preferences"
-  ON public.user_preferences FOR UPDATE
+  ON public.user_preferences FOR UPDATE TO authenticated
   USING (private.can_access_user_key(user_key) OR private.is_admin())
   WITH CHECK (private.can_access_user_key(user_key) OR private.is_admin());
 
 DROP POLICY IF EXISTS "Admin delete preferences" ON public.user_preferences;
 CREATE POLICY "Admin delete preferences"
-  ON public.user_preferences FOR DELETE
+  ON public.user_preferences FOR DELETE TO authenticated
   USING (private.is_admin());
 
 -- ── entry_ratings ─────────────────────────────────────
 DROP POLICY IF EXISTS "Allow public read ratings" ON public.entry_ratings;
 DROP POLICY IF EXISTS "Public read ratings" ON public.entry_ratings;
 CREATE POLICY "Public read ratings"
-  ON public.entry_ratings FOR SELECT
+  ON public.entry_ratings FOR SELECT TO anon, authenticated
   USING (true);
 
 DROP POLICY IF EXISTS "Allow public insert ratings" ON public.entry_ratings;
 DROP POLICY IF EXISTS "Insert own ratings" ON public.entry_ratings;
 CREATE POLICY "Insert own ratings"
-  ON public.entry_ratings FOR INSERT
+  ON public.entry_ratings FOR INSERT TO authenticated
   WITH CHECK (
     user_key = private.app_user_key()
     AND private.app_user_key() IS NOT NULL
@@ -306,7 +385,7 @@ CREATE POLICY "Insert own ratings"
 DROP POLICY IF EXISTS "Allow public update ratings" ON public.entry_ratings;
 DROP POLICY IF EXISTS "Update own ratings" ON public.entry_ratings;
 CREATE POLICY "Update own ratings"
-  ON public.entry_ratings FOR UPDATE
+  ON public.entry_ratings FOR UPDATE TO authenticated
   USING (user_key = private.app_user_key())
   WITH CHECK (
     user_key = private.app_user_key()
@@ -320,13 +399,13 @@ CREATE POLICY "Update own ratings"
 DROP POLICY IF EXISTS "Allow public read comments" ON public.entry_comments;
 DROP POLICY IF EXISTS "Public read comments" ON public.entry_comments;
 CREATE POLICY "Public read comments"
-  ON public.entry_comments FOR SELECT
+  ON public.entry_comments FOR SELECT TO anon, authenticated
   USING (true);
 
 DROP POLICY IF EXISTS "Allow public insert comments" ON public.entry_comments;
 DROP POLICY IF EXISTS "Insert own comments" ON public.entry_comments;
 CREATE POLICY "Insert own comments"
-  ON public.entry_comments FOR INSERT
+  ON public.entry_comments FOR INSERT TO authenticated
   WITH CHECK (
     user_key = private.app_user_key()
     AND private.app_user_key() IS NOT NULL
@@ -343,13 +422,13 @@ CREATE POLICY "Insert own comments"
 DROP POLICY IF EXISTS "Allow public read bookmarks" ON public.user_bookmarks;
 DROP POLICY IF EXISTS "Read own bookmarks" ON public.user_bookmarks;
 CREATE POLICY "Allow public read bookmarks"
-  ON public.user_bookmarks FOR SELECT
+  ON public.user_bookmarks FOR SELECT TO authenticated
   USING (user_key = private.app_user_key() OR private.is_admin());
 
 DROP POLICY IF EXISTS "Allow public insert bookmarks" ON public.user_bookmarks;
 DROP POLICY IF EXISTS "Insert own bookmarks" ON public.user_bookmarks;
 CREATE POLICY "Insert own bookmarks"
-  ON public.user_bookmarks FOR INSERT
+  ON public.user_bookmarks FOR INSERT TO authenticated
   WITH CHECK (
     user_key = private.app_user_key()
     AND private.app_user_key() IS NOT NULL
@@ -360,14 +439,14 @@ CREATE POLICY "Insert own bookmarks"
 DROP POLICY IF EXISTS "Allow public delete bookmarks" ON public.user_bookmarks;
 DROP POLICY IF EXISTS "Delete own bookmarks" ON public.user_bookmarks;
 CREATE POLICY "Delete own bookmarks"
-  ON public.user_bookmarks FOR DELETE
+  ON public.user_bookmarks FOR DELETE TO authenticated
   USING (user_key = private.app_user_key());
 
 -- ─── user_chats ──────────────────────────────────────────────────────────────
 
 DROP POLICY IF EXISTS "Users can read own chats" ON public.user_chats;
 CREATE POLICY "Users can read own chats"
-  ON public.user_chats FOR SELECT
+  ON public.user_chats FOR SELECT TO authenticated
   USING (
     user_key = private.app_user_key()
     OR user_key = (auth.jwt() ->> 'sub')
@@ -377,7 +456,7 @@ CREATE POLICY "Users can read own chats"
 
 DROP POLICY IF EXISTS "Users can insert own chats" ON public.user_chats;
 CREATE POLICY "Users can insert own chats"
-  ON public.user_chats FOR INSERT
+  ON public.user_chats FOR INSERT TO authenticated
   WITH CHECK (
     user_key = private.app_user_key()
     OR user_key = (auth.jwt() ->> 'sub')
@@ -387,7 +466,7 @@ CREATE POLICY "Users can insert own chats"
 
 DROP POLICY IF EXISTS "Users can update own chats" ON public.user_chats;
 CREATE POLICY "Users can update own chats"
-  ON public.user_chats FOR UPDATE
+  ON public.user_chats FOR UPDATE TO authenticated
   USING (
     user_key = private.app_user_key()
     OR user_key = (auth.jwt() ->> 'sub')
@@ -403,7 +482,7 @@ CREATE POLICY "Users can update own chats"
 
 DROP POLICY IF EXISTS "Users can delete own chats" ON public.user_chats;
 CREATE POLICY "Users can delete own chats"
-  ON public.user_chats FOR DELETE
+  ON public.user_chats FOR DELETE TO authenticated
   USING (
     user_key = private.app_user_key()
     OR user_key = (auth.jwt() ->> 'sub')
@@ -543,7 +622,7 @@ GRANT EXECUTE ON FUNCTION public.cancel_account_deletion_request() TO authentica
 --   1. Strict caller verification via private.is_admin() (raising an exception if caller is not an admin)
 --   2. SET search_path = '' to prevent search-path hijacking attacks
 --   3. Protection against accidental deletion of the primary platform admin
-CREATE OR REPLACE FUNCTION public.delete_user_by_admin(target_user_key text)
+CREATE OR REPLACE FUNCTION private.delete_user_by_admin(target_user_key text)
 RETURNS void
 LANGUAGE plpgsql
 SECURITY DEFINER
@@ -563,7 +642,7 @@ BEGIN
     raw_uuid_text := target_user_key;
   END IF;
 
-  IF raw_uuid_text = '20f48b0a-737d-4b78-9098-847a8ba450e8' THEN
+  IF lower(raw_uuid_text) = '20f48b0a-737d-4b78-9098-847a8ba450e8' THEN
     RAISE EXCEPTION 'Security error: You cannot delete the primary admin account.';
   END IF;
 
@@ -590,11 +669,17 @@ BEGIN
 END;
 $$;
 
+REVOKE ALL ON FUNCTION private.delete_user_by_admin(text) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION private.delete_user_by_admin(text) TO authenticated, service_role;
+CREATE OR REPLACE FUNCTION public.delete_user_by_admin(target_user_key text)
+RETURNS void LANGUAGE sql SECURITY INVOKER SET search_path = ''
+AS $$ SELECT private.delete_user_by_admin(target_user_key); $$;
+
 REVOKE ALL ON FUNCTION public.delete_user_by_admin(text) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.delete_user_by_admin(text) TO authenticated;
 
 -- 5. Admin Function: Clear user chat history from database
-CREATE OR REPLACE FUNCTION public.clear_user_chats_by_admin(
+CREATE OR REPLACE FUNCTION private.clear_user_chats_by_admin(
   target_user_key text,
   target_session_id text DEFAULT NULL
 )
@@ -604,22 +689,10 @@ SECURITY DEFINER
 SET search_path = ''
 AS $$
 DECLARE
-  caller_email text;
-  caller_sub text;
-  caller_role text;
   raw_uuid_text text;
   deleted_count integer := 0;
 BEGIN
-  caller_email := auth.jwt() ->> 'email';
-  caller_sub := auth.jwt() ->> 'sub';
-  caller_role := auth.jwt() -> 'app_metadata' ->> 'role';
-
-  IF NOT (
-    lower(coalesce(caller_email, '')) IN ('frozennheart47@gmail.com', 'sabareeshgm47@gmail.com')
-    OR caller_sub = '20f48b0a-737d-4b78-9098-847a8ba450e8'
-    OR caller_role = 'admin'
-    OR private.is_admin()
-  ) THEN
+  IF NOT private.is_admin() THEN
     RAISE EXCEPTION 'Unauthorized: Only platform administrators can clear user chats.';
   END IF;
 
@@ -654,6 +727,12 @@ BEGIN
 END;
 $$;
 
+REVOKE ALL ON FUNCTION private.clear_user_chats_by_admin(text, text) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION private.clear_user_chats_by_admin(text, text) TO authenticated, service_role;
+CREATE OR REPLACE FUNCTION public.clear_user_chats_by_admin(target_user_key text, target_session_id text DEFAULT NULL)
+RETURNS jsonb LANGUAGE sql SECURITY INVOKER SET search_path = ''
+AS $$ SELECT private.clear_user_chats_by_admin(target_user_key, target_session_id); $$;
+
 REVOKE ALL ON FUNCTION public.clear_user_chats_by_admin(text, text) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.clear_user_chats_by_admin(text, text) TO authenticated;
 
@@ -665,7 +744,7 @@ GRANT EXECUTE ON FUNCTION public.clear_user_chats_by_admin(text, text) TO authen
 -- It is protected against unauthorized execution by:
 --   1. Strict caller verification via private.is_admin() (raising an exception if caller is not an admin)
 --   2. SET search_path = '' to prevent search-path hijacking attacks
-CREATE OR REPLACE FUNCTION public.get_admin_users()
+CREATE OR REPLACE FUNCTION private.get_admin_users()
 RETURNS JSONB
 LANGUAGE plpgsql
 SECURITY DEFINER
@@ -696,8 +775,10 @@ BEGIN
       COALESCE(p.interests, '{}'::text[]) AS interests,
       COALESCE(p.updated_at, u.created_at) AS updated_at,
       u.created_at,
+      CASE WHEN b.until_at > now() THEN least(b.until_at,'9999-12-31 UTC'::timestamptz) END AS blocked_until,
       u.last_sign_in_at
     FROM auth.users u
+    LEFT JOIN private.suspensions b ON b.user_id = u.id
     LEFT JOIN public.user_preferences p 
       ON p.user_key = 'supabase_' || u.id::text OR p.user_key = u.id::text
     ORDER BY u.created_at DESC
@@ -707,11 +788,17 @@ BEGIN
 END;
 $$;
 
+REVOKE ALL ON FUNCTION private.get_admin_users() FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION private.get_admin_users() TO authenticated, service_role;
+CREATE OR REPLACE FUNCTION public.get_admin_users()
+RETURNS jsonb LANGUAGE sql SECURITY INVOKER SET search_path = ''
+AS $$ SELECT private.get_admin_users(); $$;
+
 REVOKE ALL ON FUNCTION public.get_admin_users() FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.get_admin_users() TO authenticated;
 
 -- Catalog Sync RPC for automated sync workflows (daily pulse / GitHub Actions)
-CREATE OR REPLACE FUNCTION public.sync_catalog_entry(entry_data jsonb)
+CREATE OR REPLACE FUNCTION private.sync_catalog_entry(entry_data jsonb)
 RETURNS void
 LANGUAGE plpgsql
 SECURITY DEFINER
@@ -719,7 +806,7 @@ SET search_path = ''
 AS $$
 BEGIN
   -- Restrict execution to service role or platform administrators
-  IF auth.role() <> 'service_role' AND NOT private.is_admin() THEN
+  IF (auth.jwt() ->> 'role') IS DISTINCT FROM 'service_role' AND NOT private.is_admin() THEN
     RAISE EXCEPTION 'Unauthorized: Only service role or platform administrators can sync catalog entries.';
   END IF;
 
@@ -762,6 +849,12 @@ BEGIN
 END;
 $$;
 
+REVOKE ALL ON FUNCTION private.sync_catalog_entry(jsonb) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION private.sync_catalog_entry(jsonb) TO authenticated, service_role;
+CREATE OR REPLACE FUNCTION public.sync_catalog_entry(entry_data jsonb)
+RETURNS void LANGUAGE sql SECURITY INVOKER SET search_path = ''
+AS $$ SELECT private.sync_catalog_entry(entry_data); $$;
+
 REVOKE ALL ON FUNCTION public.sync_catalog_entry(jsonb) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.sync_catalog_entry(jsonb) TO authenticated, service_role;
 
@@ -782,15 +875,136 @@ ALTER TABLE admin_audit_logs ENABLE ROW LEVEL SECURITY;
 
 DROP POLICY IF EXISTS "Admins can view audit logs" ON admin_audit_logs;
 CREATE POLICY "Admins can view audit logs"
-  ON admin_audit_logs FOR SELECT
+  ON admin_audit_logs FOR SELECT TO authenticated
   USING (private.is_admin());
 
 DROP POLICY IF EXISTS "Admins can insert audit logs" ON admin_audit_logs;
 CREATE POLICY "Admins can insert audit logs"
-  ON admin_audit_logs FOR INSERT
+  ON admin_audit_logs FOR INSERT TO authenticated
   WITH CHECK (private.is_admin());
 
 REVOKE UPDATE, DELETE ON admin_audit_logs FROM anon, authenticated;
+CREATE OR REPLACE FUNCTION private.set_user_suspension(target_user_key text, until_at timestamptz)
+RETURNS void LANGUAGE plpgsql SECURITY DEFINER SET search_path = '' AS $$
+DECLARE
+  who uuid;
+  patch jsonb;
+BEGIN
+  IF NOT private.is_admin() OR NOT private.active_account() THEN RAISE insufficient_privilege; END IF;
+  who := regexp_replace(target_user_key,'^supabase_','')::uuid;
+  IF who = auth.uid() OR who = '20f48b0a-737d-4b78-9098-847a8ba450e8' THEN RAISE insufficient_privilege; END IF;
+  IF until_at IS NULL THEN
+    DELETE FROM private.suspensions WHERE user_id = who;
+  ELSE
+    INSERT INTO private.suspensions VALUES(who, until_at)
+    ON CONFLICT(user_id) DO UPDATE SET until_at = excluded.until_at;
+  END IF;
+  -- Compatibility mirror for existing account screens. Never consulted for authorization.
+  patch := jsonb_build_object('isBlocked', until_at IS NOT NULL, 'blockedUntil', until_at);
+  INSERT INTO public.user_preferences(user_key,role,referral_source)
+    VALUES ('supabase_' || who::text,'developer',patch::text)
+    ON CONFLICT(user_key) DO UPDATE SET referral_source =
+      ((private.profile_json(user_preferences.referral_source) - 'blocked_until') || patch)::text;
+END $$;
+REVOKE ALL ON FUNCTION private.set_user_suspension(text,timestamptz) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION private.set_user_suspension(text,timestamptz) TO authenticated;
+CREATE OR REPLACE FUNCTION public.set_user_suspension(target_user_key text, until_at timestamptz)
+RETURNS void LANGUAGE sql SECURITY INVOKER SET search_path = ''
+AS $$ SELECT private.set_user_suspension(target_user_key,until_at); $$;
+REVOKE ALL ON FUNCTION public.set_user_suspension(text,timestamptz) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.set_user_suspension(text,timestamptz) TO authenticated;
 
+CREATE OR REPLACE FUNCTION private.consume_request(kind_name text)
+RETURNS text LANGUAGE plpgsql SECURITY DEFINER SET search_path = '' AS $$
+DECLARE allowed boolean;
+BEGIN
+  IF NOT private.active_account() OR kind_name NOT IN ('chat','submission') THEN RETURN 'blocked'; END IF;
+  INSERT INTO private.request_counts AS c VALUES
+    (auth.uid(),kind_name,date_trunc(CASE WHEN kind_name='chat' THEN 'minute' ELSE 'hour' END,now()),1)
+  ON CONFLICT (user_id,kind) DO UPDATE SET bucket = excluded.bucket,
+    hits = CASE WHEN c.bucket = excluded.bucket THEN c.hits + 1 ELSE 1 END
+    WHERE c.bucket <> excluded.bucket OR c.hits < CASE WHEN kind_name='chat' THEN 40 ELSE 5 END
+  RETURNING true INTO allowed;
+  RETURN CASE WHEN allowed THEN 'ok' ELSE 'limited' END;
+END $$;
+REVOKE ALL ON FUNCTION private.consume_request(text) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION private.consume_request(text) TO authenticated;
+CREATE OR REPLACE FUNCTION public.consume_chat_request()
+RETURNS text LANGUAGE sql SECURITY INVOKER SET search_path = ''
+AS $$ SELECT private.consume_request('chat'); $$;
+REVOKE ALL ON FUNCTION public.consume_chat_request() FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.consume_chat_request() TO authenticated;
 
+CREATE OR REPLACE FUNCTION private.limit_submissions()
+RETURNS trigger LANGUAGE plpgsql SECURITY INVOKER SET search_path = '' AS $$
+BEGIN
+  IF current_user = 'authenticated' AND NOT private.is_admin() THEN
+    IF private.consume_request('submission') <> 'ok' THEN RAISE EXCEPTION 'Submission limit reached'; END IF;
+    NEW.created_at := now();
+    NEW.id := gen_random_uuid();
+  END IF;
+  RETURN NEW;
+END $$;
+DROP TRIGGER IF EXISTS limit_submissions ON public.entries;
+CREATE TRIGGER limit_submissions BEFORE INSERT ON public.entries FOR EACH ROW EXECUTE FUNCTION private.limit_submissions();
 
+-- Keep suspended users' own account notice readable. Restrict every write and private chat read.
+DO $$
+DECLARE t text;
+BEGIN
+  FOREACH t IN ARRAY ARRAY['entries','user_preferences','user_bookmarks','entry_ratings','entry_comments','user_chats','admin_audit_logs'] LOOP
+    EXECUTE format('REVOKE TRUNCATE, TRIGGER, REFERENCES ON public.%I FROM PUBLIC, anon, authenticated',t);
+    EXECUTE format('DROP POLICY IF EXISTS active_account ON public.%I',t);
+    EXECUTE format('CREATE POLICY active_account ON public.%I AS RESTRICTIVE FOR ALL TO authenticated USING (%s) WITH CHECK ((select private.active_account()))',
+      t, CASE WHEN t='user_preferences' THEN 'true' ELSE '(select private.active_account())' END);
+  END LOOP;
+END $$;
+REVOKE ALL ON public.user_preferences, public.user_bookmarks, public.user_chats, public.admin_audit_logs FROM PUBLIC, anon;
+REVOKE INSERT, UPDATE, DELETE ON public.entries, public.entry_comments, public.entry_ratings FROM PUBLIC, anon;
+
+-- Grant only the operations required by the application, including on new projects
+-- where automatic public schema grants are disabled.
+GRANT SELECT ON public.entries, public.entry_comments, public.entry_ratings TO anon, authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.user_preferences, public.user_chats TO authenticated;
+GRANT SELECT, INSERT, DELETE ON public.user_bookmarks TO authenticated;
+GRANT INSERT, UPDATE, DELETE ON public.entries TO authenticated;
+GRANT INSERT, UPDATE ON public.entry_ratings TO authenticated;
+GRANT INSERT ON public.entry_comments TO authenticated;
+GRANT SELECT, INSERT ON public.admin_audit_logs TO authenticated;
+
+-- Restrict the cross-account projection to private, read-only views. The Data API
+-- invokes them with the caller's privileges and never receives the raw profile JSON.
+CREATE OR REPLACE VIEW private.builder_profiles WITH (security_barrier=true) AS
+SELECT user_key, role, interests,
+  jsonb_strip_nulls(jsonb_build_object(
+    'username',m->>'username','displayName',m->>'displayName','description',m->>'description',
+    'github',m->>'github','linkedin',m->>'linkedin','medium',m->>'medium','devto',m->>'devto',
+    'portfolio',m->>'portfolio','avatarUrl',coalesce(m->>'avatarUrl',m->>'avatar_url'),
+    'siteAnnouncement',CASE WHEN user_key='supabase_20f48b0a-737d-4b78-9098-847a8ba450e8' THEN m->'siteAnnouncement' END
+  ))::text AS referral_source
+FROM (SELECT user_key, role, interests, private.profile_json(referral_source) m FROM public.user_preferences) p
+WHERE left(user_key,9)='supabase_' AND (length(m->>'username')>0 OR user_key='supabase_20f48b0a-737d-4b78-9098-847a8ba450e8');
+
+CREATE OR REPLACE VIEW private.community_counts WITH (security_barrier=true) AS
+SELECT count(*) AS total, count(*) FILTER (WHERE updated_at BETWEEN now()-interval '1 day' AND now()) AS today,
+ count(*) FILTER (WHERE updated_at BETWEEN now()-interval '7 days' AND now()) AS week FROM public.user_preferences;
+REVOKE ALL ON private.builder_profiles, private.community_counts FROM PUBLIC, anon, authenticated;
+GRANT SELECT ON private.builder_profiles, private.community_counts TO anon, authenticated;
+
+CREATE OR REPLACE VIEW public.builder_profiles WITH (security_invoker=true) AS
+  SELECT user_key, role, interests, referral_source FROM private.builder_profiles;
+CREATE OR REPLACE VIEW public.community_counts WITH (security_invoker=true) AS
+  SELECT total, today, week FROM private.community_counts;
+REVOKE ALL ON public.builder_profiles, public.community_counts FROM PUBLIC, anon, authenticated;
+GRANT SELECT ON public.builder_profiles, public.community_counts TO anon, authenticated;
+ALTER TABLE private.suspensions ENABLE ROW LEVEL SECURITY;
+ALTER TABLE private.request_counts ENABLE ROW LEVEL SECURITY;
+ALTER TABLE private.moderation_migrated ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON private.moderation_migrated FROM PUBLIC, anon, authenticated;
+DROP POLICY IF EXISTS deny_client_access ON private.suspensions;
+CREATE POLICY deny_client_access ON private.suspensions AS RESTRICTIVE FOR ALL TO anon, authenticated USING (false) WITH CHECK (false);
+DROP POLICY IF EXISTS deny_client_access ON private.request_counts;
+CREATE POLICY deny_client_access ON private.request_counts AS RESTRICTIVE FOR ALL TO anon, authenticated USING (false) WITH CHECK (false);
+DROP POLICY IF EXISTS deny_client_access ON private.moderation_migrated;
+CREATE POLICY deny_client_access ON private.moderation_migrated AS RESTRICTIVE FOR ALL TO anon, authenticated USING (false) WITH CHECK (false);
+COMMIT;

@@ -1,3 +1,4 @@
+import { safeHttpUrl } from '../../lib/safeHttpUrl';
 import { EntryLogo } from "../EcosystemLogo";
 import React, { useState } from "react";
 import {
@@ -97,9 +98,27 @@ interface AdminModalsProps {
 }
 
 const MODAL_OVERLAY =
-  "fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-md animate-[fadeIn_0.15s_ease-out]";
+  "fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 dark:bg-black/75 backdrop-blur-sm animate-[fadeIn_0.15s_ease-out]";
 const MODAL_CARD =
-  "relative w-full rounded-2xl border border-neutral-200 dark:border-white/10 bg-white dark:bg-[#121212] shadow-2xl";
+  "relative w-full rounded-xl border border-neutral-200 dark:border-white/10 bg-white dark:bg-[#121212] text-neutral-950 dark:text-neutral-50 shadow-2xl";
+const INPUT_CLS =
+  "w-full p-2.5 rounded-md border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#121212] text-xs text-neutral-950 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-neutral-500 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15 disabled:opacity-60";
+const SELECT_CLS =
+  "w-full p-2.5 rounded-md border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#191919] text-xs text-neutral-950 dark:text-white outline-none focus:border-indigo-500 cursor-pointer";
+const LABEL_CLS =
+  "block text-[11px] font-medium text-neutral-600 dark:text-neutral-400 mb-1";
+const CLOSE_BTN_CLS =
+  "absolute top-4 right-4 p-1.5 rounded-md hover:bg-neutral-100 dark:hover:bg-white/[0.06] text-neutral-500 hover:text-neutral-950 dark:hover:text-white transition-colors cursor-pointer";
+const BTN_PRIMARY =
+  "px-4 py-2 rounded-md text-xs font-semibold bg-neutral-950 text-white hover:bg-neutral-800 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200 transition-colors cursor-pointer disabled:opacity-50";
+const BTN_SECONDARY =
+  "px-3.5 py-2 rounded-md text-xs font-medium border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#121212] text-neutral-700 dark:text-neutral-300 hover:bg-neutral-50 dark:hover:bg-white/[0.06] transition-colors cursor-pointer disabled:opacity-50";
+const BTN_GHOST =
+  "px-4 py-2 rounded-md text-xs font-medium text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-white/[0.06] transition-colors cursor-pointer disabled:opacity-50";
+const BTN_DANGER =
+  "px-4 py-2 rounded-md text-xs font-semibold bg-rose-600 hover:bg-rose-500 text-white transition-colors cursor-pointer disabled:opacity-50";
+const SUBTLE_BOX =
+  "rounded-lg bg-neutral-50 dark:bg-[#191919] border border-neutral-200 dark:border-white/10";
 
 export const AdminModals: React.FC<AdminModalsProps> = ({
   actioningId,
@@ -173,13 +192,13 @@ export const AdminModals: React.FC<AdminModalsProps> = ({
             <button
               type="button"
               onClick={onCloseInspectUser}
-              className="absolute top-4 right-4 p-1.5 rounded-full hover:bg-neutral-100 dark:hover:bg-white/10 text-neutral-500 cursor-pointer"
+              className={CLOSE_BTN_CLS}
             >
               <X size={16} />
             </button>
 
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-full overflow-hidden bg-gradient-to-br from-indigo-500/20 to-cyan-500/20 border border-neutral-200 dark:border-white/10 flex items-center justify-center font-bold text-base text-neutral-900 dark:text-white shrink-0">
+              <div className="w-11 h-11 rounded-full overflow-hidden bg-neutral-100 dark:bg-[#191919] border border-neutral-200 dark:border-white/10 flex items-center justify-center font-semibold text-base text-neutral-950 dark:text-white shrink-0">
                 {inspectingUser.avatarUrl ? (
                   <img
                     src={inspectingUser.avatarUrl}
@@ -191,7 +210,7 @@ export const AdminModals: React.FC<AdminModalsProps> = ({
                 )}
               </div>
               <div className="min-w-0">
-                <h3 className="text-base font-semibold text-neutral-900 dark:text-white truncate">
+                <h3 className="text-base font-semibold tracking-[-0.02em] text-neutral-950 dark:text-white truncate">
                   {inspectingUser.displayName}
                 </h3>
                 <p className="text-xs font-mono text-neutral-500 dark:text-neutral-400 truncate">
@@ -200,34 +219,34 @@ export const AdminModals: React.FC<AdminModalsProps> = ({
               </div>
             </div>
 
-            <div className="p-3.5 rounded-xl bg-neutral-50 dark:bg-white/[0.03] border border-neutral-200/70 dark:border-white/[0.07] space-y-2 text-xs">
+            <div className={`p-3.5 ${SUBTLE_BOX} space-y-2 text-xs`}>
               <div className="flex justify-between gap-2">
-                <span className="text-neutral-500 dark:text-neutral-400">User Key / UID:</span>
-                <span className="font-mono text-neutral-900 dark:text-white truncate max-w-[260px]">
+                <span className="text-neutral-500 dark:text-neutral-400">User key / UID</span>
+                <span className="font-mono text-neutral-950 dark:text-white truncate max-w-[260px]">
                   {inspectingUser.userKey}
                 </span>
               </div>
               <div className="flex justify-between gap-2">
-                <span className="text-neutral-500 dark:text-neutral-400">Role:</span>
-                <span className="capitalize font-semibold text-neutral-900 dark:text-white">
+                <span className="text-neutral-500 dark:text-neutral-400">Role</span>
+                <span className="capitalize font-semibold text-neutral-950 dark:text-white">
                   {inspectingUser.role}
                 </span>
               </div>
               <div className="flex justify-between gap-2">
-                <span className="text-neutral-500 dark:text-neutral-400">Access Status:</span>
+                <span className="text-neutral-500 dark:text-neutral-400">Access status</span>
                 <span>
                   {inspectingUser.deletionRequested ? (
-                    <span className="text-rose-500 font-semibold">Deletion Requested</span>
+                    <span className="text-rose-600 dark:text-rose-400 font-semibold">Deletion requested</span>
                   ) : inspectingUser.isBlocked ? (
-                    <span className="text-amber-500 font-semibold">Suspended</span>
+                    <span className="text-amber-700 dark:text-amber-400 font-semibold">Suspended</span>
                   ) : (
-                    <span className="text-emerald-500 font-semibold">Active</span>
+                    <span className="text-emerald-700 dark:text-emerald-400 font-semibold">Active</span>
                   )}
                 </span>
               </div>
               <div className="flex justify-between gap-2">
-                <span className="text-neutral-500 dark:text-neutral-400">Last Updated:</span>
-                <span className="font-mono text-neutral-900 dark:text-white">
+                <span className="text-neutral-500 dark:text-neutral-400">Last updated</span>
+                <span className="font-mono text-neutral-950 dark:text-white">
                   {new Date(inspectingUser.updatedAt).toLocaleString()}
                 </span>
               </div>
@@ -235,14 +254,14 @@ export const AdminModals: React.FC<AdminModalsProps> = ({
 
             {inspectingUser.interests.length > 0 && (
               <div className="space-y-1.5">
-                <span className="text-[11px] font-semibold text-neutral-500 uppercase tracking-wider">
-                  Focus Areas
+                <span className="text-[11px] font-medium text-neutral-500 dark:text-neutral-400">
+                  Focus areas
                 </span>
                 <div className="flex flex-wrap gap-1.5">
                   {inspectingUser.interests.map((interest) => (
                     <span
                       key={interest}
-                      className="px-2.5 py-0.5 rounded-full text-[11px] bg-neutral-100 dark:bg-white/[0.06] text-neutral-700 dark:text-neutral-300 border border-neutral-200/70 dark:border-white/[0.08]"
+                      className="px-2 py-0.5 rounded-md text-[11px] bg-neutral-50 dark:bg-[#191919] text-neutral-700 dark:text-neutral-300 border border-neutral-200 dark:border-white/10"
                     >
                       {interest}
                     </span>
@@ -253,59 +272,59 @@ export const AdminModals: React.FC<AdminModalsProps> = ({
 
             {inspectingUser.description && (
               <div className="space-y-1 text-xs">
-                <span className="text-[11px] font-semibold text-neutral-500 uppercase tracking-wider">
-                  Bio & Note (Read-Only)
+                <span className="text-[11px] font-medium text-neutral-500 dark:text-neutral-400">
+                  Bio & note (read-only)
                 </span>
-                <p className="p-3 rounded-xl bg-neutral-50 dark:bg-white/[0.03] border border-neutral-200/70 dark:border-white/[0.07] text-neutral-700 dark:text-neutral-300 leading-relaxed">
+                <p className={`p-3 ${SUBTLE_BOX} text-neutral-700 dark:text-neutral-300 leading-relaxed`}>
                   {inspectingUser.description}
                 </p>
               </div>
             )}
 
             {inspectingUser.deletionRequested && (
-              <div className="p-3 rounded-xl border border-amber-500/30 bg-amber-500/10 text-xs space-y-1 text-amber-800 dark:text-amber-200">
+              <div className="p-3 rounded-lg border border-amber-500/30 bg-amber-500/10 text-xs space-y-1 text-amber-800 dark:text-amber-200">
                 <div className="font-semibold flex items-center gap-1.5">
                   <AlertTriangle size={13} />
-                  Pending Deletion Request
+                  Pending deletion request
                 </div>
                 <p className="italic">
-                  "{inspectingUser.deletionReason || "No specific reason provided."}"
+                  &ldquo;{inspectingUser.deletionReason || "No specific reason provided."}&rdquo;
                 </p>
               </div>
             )}
 
-            <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-neutral-200/80 dark:border-white/[0.08]">
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-neutral-200 dark:border-white/[0.08]">
               <div className="flex items-center gap-2">
                 <button
                   type="button"
                   onClick={() => onOpenRoleFromInspect(inspectingUser)}
-                  className="px-3 py-1.5 rounded-xl text-xs font-medium border border-neutral-200 dark:border-white/10 text-indigo-600 dark:text-indigo-400 hover:bg-neutral-50 dark:hover:bg-white/[0.05] cursor-pointer"
+                  className={BTN_SECONDARY}
                 >
-                  Change Role
+                  Change role
                 </button>
                 <button
                   type="button"
                   onClick={() => onOpenChatsFromInspect(inspectingUser)}
-                  className="px-3 py-1.5 rounded-xl text-xs font-medium border border-neutral-200 dark:border-white/10 text-indigo-600 dark:text-indigo-400 hover:bg-neutral-50 dark:hover:bg-white/[0.05] cursor-pointer inline-flex items-center gap-1.5"
+                  className={`${BTN_SECONDARY} inline-flex items-center gap-1.5`}
                 >
                   <MessageSquare size={13} />
-                  User Chats
+                  User chats
                 </button>
               </div>
               <div className="flex items-center gap-2">
                 <button
                   type="button"
                   onClick={onCloseInspectUser}
-                  className="px-3 py-1.5 rounded-xl text-xs font-medium text-neutral-500 hover:bg-neutral-100 dark:hover:bg-white/10 cursor-pointer"
+                  className={BTN_GHOST}
                 >
                   Close
                 </button>
                 <button
                   type="button"
                   onClick={() => onOpenDeleteFromInspect(inspectingUser)}
-                  className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-rose-600 hover:bg-rose-500 text-white cursor-pointer"
+                  className={BTN_DANGER}
                 >
-                  Delete User
+                  Delete user
                 </button>
               </div>
             </div>
@@ -323,29 +342,29 @@ export const AdminModals: React.FC<AdminModalsProps> = ({
             <button
               type="button"
               onClick={onCloseRoleManager}
-              className="absolute top-4 right-4 p-1.5 rounded-full hover:bg-neutral-100 dark:hover:bg-white/10 text-neutral-500 cursor-pointer"
+              className={CLOSE_BTN_CLS}
             >
               <X size={16} />
             </button>
 
             <div className="flex items-center gap-3">
-              <div className="p-2.5 rounded-xl bg-indigo-500/12 text-indigo-600 dark:text-indigo-400">
-                <UserCog size={20} />
+              <div className={`p-2 rounded-md border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-[#191919] text-neutral-900 dark:text-white`}>
+                <UserCog size={18} />
               </div>
               <div>
-                <h3 className="text-base font-semibold text-neutral-900 dark:text-white">
-                  Assign Enterprise Role
+                <h3 className="text-base font-semibold tracking-[-0.02em] text-neutral-950 dark:text-white">
+                  Assign IAM role
                 </h3>
                 <p className="text-xs text-neutral-500 dark:text-neutral-400">
                   Configure permissions for{" "}
-                  <strong className="text-neutral-900 dark:text-white">
+                  <strong className="text-neutral-950 dark:text-white">
                     {roleManagingUser.displayName}
                   </strong>
                 </p>
               </div>
             </div>
 
-            <div className="space-y-2 pt-1 text-xs max-h-[50vh] overflow-y-auto pr-1">
+            <div className="space-y-1.5 pt-1 text-xs max-h-[50vh] overflow-y-auto pr-1">
               {[
                 { id: "developer", label: "Developer", desc: "Can submit tools, write reviews, and compare models" },
                 { id: "researcher", label: "AI Researcher", desc: "Benchmark verification and evaluation permissions" },
@@ -357,9 +376,9 @@ export const AdminModals: React.FC<AdminModalsProps> = ({
               ].map((r) => (
                 <label
                   key={r.id}
-                  className={`p-3 rounded-xl border flex items-start gap-2.5 cursor-pointer transition-colors ${
+                  className={`p-3 rounded-lg border flex items-start gap-2.5 cursor-pointer transition-colors ${
                     selectedNewRole === r.id
-                      ? "border-indigo-500 bg-indigo-50/70 dark:bg-indigo-500/15"
+                      ? "border-neutral-950 dark:border-white bg-neutral-50 dark:bg-[#191919]"
                       : "border-neutral-200 dark:border-white/10 hover:bg-neutral-50 dark:hover:bg-white/[0.03]"
                   }`}
                 >
@@ -368,10 +387,10 @@ export const AdminModals: React.FC<AdminModalsProps> = ({
                     name="role-select"
                     checked={selectedNewRole === r.id}
                     onChange={() => onSelectNewRole(r.id)}
-                    className="mt-0.5 text-indigo-600 focus:ring-0"
+                    className="mt-0.5 accent-neutral-950 dark:accent-white"
                   />
                   <div>
-                    <span className="font-semibold text-neutral-900 dark:text-white">
+                    <span className="font-semibold text-neutral-950 dark:text-white">
                       {r.label}
                     </span>
                     <p className="text-[11px] text-neutral-500 dark:text-neutral-400 mt-0.5">
@@ -382,11 +401,11 @@ export const AdminModals: React.FC<AdminModalsProps> = ({
               ))}
             </div>
 
-            <div className="flex justify-end gap-2 pt-3 border-t border-neutral-200/80 dark:border-white/[0.08]">
+            <div className="flex justify-end gap-2 pt-3 border-t border-neutral-200 dark:border-white/[0.08]">
               <button
                 type="button"
                 onClick={onCloseRoleManager}
-                className="px-4 py-2 rounded-xl text-xs font-medium text-neutral-500 hover:bg-neutral-100 dark:hover:bg-white/10 cursor-pointer"
+                className={BTN_GHOST}
               >
                 Cancel
               </button>
@@ -394,9 +413,9 @@ export const AdminModals: React.FC<AdminModalsProps> = ({
                 type="button"
                 disabled={actioningId === roleManagingUser.userKey}
                 onClick={() => onSaveUserRole(roleManagingUser, selectedNewRole)}
-                className="px-4 py-2 rounded-xl text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-500 cursor-pointer disabled:opacity-50"
+                className={BTN_PRIMARY}
               >
-                {actioningId === roleManagingUser.userKey ? "Saving..." : "Save Role"}
+                {actioningId === roleManagingUser.userKey ? "Saving..." : "Save role"}
               </button>
             </div>
           </div>
@@ -413,7 +432,7 @@ export const AdminModals: React.FC<AdminModalsProps> = ({
             <button
               type="button"
               onClick={onCloseReviewingEntry}
-              className="absolute top-4 right-4 p-1.5 rounded-full hover:bg-neutral-100 dark:hover:bg-white/10 text-neutral-500 cursor-pointer"
+              className={CLOSE_BTN_CLS}
             >
               <X size={16} />
             </button>
@@ -421,11 +440,11 @@ export const AdminModals: React.FC<AdminModalsProps> = ({
             <div className="flex items-center gap-3">
               <EntryLogo entry={reviewingEntry} size={40} />
               <div>
-                <h3 className="text-lg font-semibold text-neutral-900 dark:text-white">
+                <h3 className="text-lg font-semibold tracking-[-0.02em] text-neutral-950 dark:text-white">
                   {reviewingEntry.name}
                 </h3>
                 <p className="text-xs text-neutral-500 dark:text-neutral-400">
-                  {reviewingEntry.org || "Independent Organization"} · Released{" "}
+                  {reviewingEntry.org || "Independent organization"} · Released{" "}
                   {reviewingEntry.year}
                 </p>
               </div>
@@ -433,7 +452,7 @@ export const AdminModals: React.FC<AdminModalsProps> = ({
 
             <div className="flex flex-wrap gap-1.5">
               <span
-                className={`text-[10px] font-medium px-2.5 py-0.5 rounded-full border ${typeBadge(
+                className={`text-[10px] font-medium px-2 py-0.5 rounded-md border ${typeBadge(
                   reviewingEntry.type,
                   t,
                 )}`}
@@ -441,37 +460,33 @@ export const AdminModals: React.FC<AdminModalsProps> = ({
                 {reviewingEntry.type}
               </span>
               <span
-                className={`text-[10px] font-medium px-2.5 py-0.5 rounded-full border ${taskBadge(
+                className={`text-[10px] font-medium px-2 py-0.5 rounded-md border ${taskBadge(
                   reviewingEntry.task,
                   t,
                 )}`}
               >
                 {reviewingEntry.task}
               </span>
-              <span className="text-[10px] px-2.5 py-0.5 rounded-full border border-neutral-200 dark:border-white/10 text-neutral-500 dark:text-neutral-300">
+              <span className="text-[10px] px-2 py-0.5 rounded-md border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-[#191919] text-neutral-600 dark:text-neutral-300">
                 License: {reviewingEntry.license || "Open"}
               </span>
-              <span className="text-[10px] px-2.5 py-0.5 rounded-full border border-neutral-200 dark:border-white/10 text-neutral-500 dark:text-neutral-300">
+              <span className="text-[10px] px-2 py-0.5 rounded-md border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-[#191919] text-neutral-600 dark:text-neutral-300">
                 Size: {reviewingEntry.size || "—"}
               </span>
             </div>
 
             <div className="space-y-3 text-xs text-neutral-700 dark:text-neutral-300">
               <div>
-                <label className="block text-[10px] font-semibold text-neutral-400 uppercase tracking-wider mb-1">
-                  Summary
-                </label>
-                <p className="p-3 rounded-xl bg-neutral-50 dark:bg-white/[0.03] border border-neutral-200/70 dark:border-white/[0.07] leading-relaxed">
+                <label className={LABEL_CLS}>Summary</label>
+                <p className={`p-3 ${SUBTLE_BOX} leading-relaxed`}>
                   {reviewingEntry.summary}
                 </p>
               </div>
 
               {reviewingEntry.architecture && (
                 <div>
-                  <label className="block text-[10px] font-semibold text-neutral-400 uppercase tracking-wider mb-1">
-                    Architecture
-                  </label>
-                  <p className="p-2.5 rounded-xl bg-neutral-50 dark:bg-white/[0.03] border border-neutral-200/70 dark:border-white/[0.07]">
+                  <label className={LABEL_CLS}>Architecture</label>
+                  <p className={`p-2.5 ${SUBTLE_BOX}`}>
                     {reviewingEntry.architecture}
                   </p>
                 </div>
@@ -479,10 +494,8 @@ export const AdminModals: React.FC<AdminModalsProps> = ({
 
               {reviewingEntry.benchmarks && (
                 <div>
-                  <label className="block text-[10px] font-semibold text-neutral-400 uppercase tracking-wider mb-1">
-                    Benchmarks
-                  </label>
-                  <p className="p-2.5 rounded-xl bg-neutral-50 dark:bg-white/[0.03] border border-neutral-200/70 dark:border-white/[0.07] font-mono text-[11px]">
+                  <label className={LABEL_CLS}>Benchmarks</label>
+                  <p className={`p-2.5 ${SUBTLE_BOX} font-mono text-[11px]`}>
                     {reviewingEntry.benchmarks}
                   </p>
                 </div>
@@ -490,10 +503,8 @@ export const AdminModals: React.FC<AdminModalsProps> = ({
 
               {reviewingEntry.limitations && (
                 <div>
-                  <label className="block text-[10px] font-semibold text-neutral-400 uppercase tracking-wider mb-1">
-                    Known Limitations
-                  </label>
-                  <p className="p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/25 text-amber-800 dark:text-amber-200">
+                  <label className={LABEL_CLS}>Known limitations</label>
+                  <p className="p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/25 text-amber-800 dark:text-amber-200">
                     {reviewingEntry.limitations}
                   </p>
                 </div>
@@ -501,10 +512,8 @@ export const AdminModals: React.FC<AdminModalsProps> = ({
 
               {reviewingEntry.usage && (
                 <div>
-                  <label className="block text-[10px] font-semibold text-neutral-400 uppercase tracking-wider mb-1">
-                    Code Usage
-                  </label>
-                  <pre className="p-3 rounded-xl bg-neutral-950 text-neutral-200 border border-white/10 font-mono text-[11px] overflow-x-auto">
+                  <label className={LABEL_CLS}>Code usage</label>
+                  <pre className="p-3 rounded-lg bg-neutral-950 text-neutral-200 border border-white/10 font-mono text-[11px] overflow-x-auto">
                     {reviewingEntry.usage}
                   </pre>
                 </div>
@@ -512,14 +521,12 @@ export const AdminModals: React.FC<AdminModalsProps> = ({
 
               {reviewingEntry.url && (
                 <div>
-                  <label className="block text-[10px] font-semibold text-neutral-400 uppercase tracking-wider mb-1">
-                    Official Repository URL
-                  </label>
+                  <label className={LABEL_CLS}>Official repository URL</label>
                   <a
-                    href={reviewingEntry.url}
+                    href={safeHttpUrl(reviewingEntry.url) || undefined}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-indigo-600 dark:text-indigo-400 hover:underline inline-flex items-center gap-1"
+                    className="text-neutral-950 dark:text-white underline underline-offset-2 inline-flex items-center gap-1"
                   >
                     <span>{reviewingEntry.url}</span>
                     <ExternalLink size={12} />
@@ -528,18 +535,18 @@ export const AdminModals: React.FC<AdminModalsProps> = ({
               )}
             </div>
 
-            <div className="flex justify-end gap-2 pt-3 border-t border-neutral-200/80 dark:border-white/[0.08]">
+            <div className="flex justify-end gap-2 pt-3 border-t border-neutral-200 dark:border-white/[0.08]">
               <button
                 type="button"
                 onClick={onCloseReviewingEntry}
-                className="px-4 py-2 rounded-xl text-xs font-medium text-neutral-500 hover:bg-neutral-100 dark:hover:bg-white/10 cursor-pointer"
+                className={BTN_GHOST}
               >
                 Close
               </button>
               <button
                 type="button"
                 onClick={() => onRequestDeleteEntry(reviewingEntry.name)}
-                className="px-3.5 py-2 rounded-xl text-xs font-medium text-rose-600 dark:text-rose-400 border border-rose-500/25 hover:bg-rose-50 dark:hover:bg-rose-500/10 cursor-pointer"
+                className="px-3.5 py-2 rounded-md text-xs font-medium text-rose-600 dark:text-rose-400 border border-rose-500/30 hover:bg-rose-50 dark:hover:bg-rose-500/10 cursor-pointer transition-colors"
               >
                 Reject
               </button>
@@ -547,9 +554,9 @@ export const AdminModals: React.FC<AdminModalsProps> = ({
                 type="button"
                 onClick={() => onApproveEntry(reviewingEntry)}
                 disabled={actioningId === reviewingEntry.name}
-                className="px-4 py-2 rounded-xl text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-500 cursor-pointer disabled:opacity-50"
+                className={BTN_PRIMARY}
               >
-                {actioningId === reviewingEntry.name ? "Approving..." : "Approve & Publish"}
+                {actioningId === reviewingEntry.name ? "Approving..." : "Approve & publish"}
               </button>
             </div>
           </div>
@@ -566,20 +573,20 @@ export const AdminModals: React.FC<AdminModalsProps> = ({
             <button
               type="button"
               onClick={onCloseEditingEntry}
-              className="absolute top-4 right-4 p-1.5 rounded-full hover:bg-neutral-100 dark:hover:bg-white/10 text-neutral-500 cursor-pointer"
+              className={CLOSE_BTN_CLS}
             >
               <X size={16} />
             </button>
 
             <div className="flex items-center gap-3">
-              <div className="p-2.5 rounded-xl bg-indigo-500/12 text-indigo-600 dark:text-indigo-400">
-                <Edit size={18} />
+              <div className="p-2 rounded-md border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-[#191919] text-neutral-900 dark:text-white">
+                <Edit size={16} />
               </div>
               <div>
-                <h3 className="text-base font-semibold text-neutral-900 dark:text-white">
+                <h3 className="text-base font-semibold tracking-[-0.02em] text-neutral-950 dark:text-white">
                   {editingEntry.isNew
                     ? "Add a resource"
-                    : `Edit Specifications: ${editingEntry.name}`}
+                    : `Edit specifications: ${editingEntry.name}`}
                 </h3>
                 <p className="text-xs text-neutral-500 dark:text-neutral-400">
                   {editingEntry.isNew
@@ -592,9 +599,7 @@ export const AdminModals: React.FC<AdminModalsProps> = ({
             <form onSubmit={onSubmitEditingEntry} className="space-y-3.5 text-left">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[10px] font-semibold text-neutral-500 uppercase tracking-wider mb-1">
-                    Resource name
-                  </label>
+                  <label className={LABEL_CLS}>Resource name</label>
                   <input
                     type="text"
                     required
@@ -604,13 +609,11 @@ export const AdminModals: React.FC<AdminModalsProps> = ({
                       onChangeEditingEntry({ ...editingEntry, name: e.target.value })
                     }
                     placeholder="e.g. DeepSeek-V3"
-                    className="w-full p-2.5 rounded-xl border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-white/[0.03] text-xs text-neutral-900 dark:text-white outline-none focus:border-indigo-500/60 disabled:opacity-60"
+                    className={INPUT_CLS}
                   />
                 </div>
                 <div>
-                  <label className="block text-[10px] font-semibold text-neutral-500 uppercase tracking-wider mb-1">
-                    Organization
-                  </label>
+                  <label className={LABEL_CLS}>Organization</label>
                   <input
                     type="text"
                     required
@@ -619,16 +622,14 @@ export const AdminModals: React.FC<AdminModalsProps> = ({
                       onChangeEditingEntry({ ...editingEntry, org: e.target.value })
                     }
                     placeholder="e.g. DeepSeek / Meta / Google"
-                    className="w-full p-2.5 rounded-xl border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-white/[0.03] text-xs text-neutral-900 dark:text-white outline-none focus:border-indigo-500/60"
+                    className={INPUT_CLS}
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
-                  <label className="block text-[10px] font-semibold text-neutral-500 uppercase tracking-wider mb-1">
-                    Category
-                  </label>
+                  <label className={LABEL_CLS}>Category</label>
                   <select
                     value={editingEntry.type}
                     onChange={(e) =>
@@ -637,7 +638,7 @@ export const AdminModals: React.FC<AdminModalsProps> = ({
                         type: e.target.value as Entry["type"],
                       })
                     }
-                    className="w-full p-2.5 rounded-xl border border-neutral-200 dark:border-white/10 bg-white dark:bg-[#191919] text-xs text-neutral-900 dark:text-white outline-none cursor-pointer"
+                    className={SELECT_CLS}
                   >
                     <option value="Model">Model</option>
                     <option value="Framework">Framework</option>
@@ -647,9 +648,7 @@ export const AdminModals: React.FC<AdminModalsProps> = ({
                   </select>
                 </div>
                 <div>
-                  <label className="block text-[10px] font-semibold text-neutral-500 uppercase tracking-wider mb-1">
-                    Task
-                  </label>
+                  <label className={LABEL_CLS}>Task</label>
                   <input
                     type="text"
                     required
@@ -658,13 +657,11 @@ export const AdminModals: React.FC<AdminModalsProps> = ({
                       onChangeEditingEntry({ ...editingEntry, task: e.target.value })
                     }
                     placeholder="e.g. NLP / Multimodal"
-                    className="w-full p-2.5 rounded-xl border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-white/[0.03] text-xs text-neutral-900 dark:text-white outline-none focus:border-indigo-500/60"
+                    className={INPUT_CLS}
                   />
                 </div>
                 <div>
-                  <label className="block text-[10px] font-semibold text-neutral-500 uppercase tracking-wider mb-1">
-                    License
-                  </label>
+                  <label className={LABEL_CLS}>License</label>
                   <input
                     type="text"
                     required
@@ -673,16 +670,14 @@ export const AdminModals: React.FC<AdminModalsProps> = ({
                       onChangeEditingEntry({ ...editingEntry, license: e.target.value })
                     }
                     placeholder="e.g. MIT / Apache 2.0"
-                    className="w-full p-2.5 rounded-xl border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-white/[0.03] text-xs text-neutral-900 dark:text-white outline-none focus:border-indigo-500/60"
+                    className={INPUT_CLS}
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[10px] font-semibold text-neutral-500 uppercase tracking-wider mb-1">
-                    Release Year
-                  </label>
+                  <label className={LABEL_CLS}>Release year</label>
                   <input
                     type="number"
                     required
@@ -693,13 +688,11 @@ export const AdminModals: React.FC<AdminModalsProps> = ({
                         year: Number(e.target.value),
                       })
                     }
-                    className="w-full p-2.5 rounded-xl border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-white/[0.03] text-xs text-neutral-900 dark:text-white outline-none focus:border-indigo-500/60"
+                    className={INPUT_CLS}
                   />
                 </div>
                 <div>
-                  <label className="block text-[10px] font-semibold text-neutral-500 uppercase tracking-wider mb-1">
-                    Parameter / Size
-                  </label>
+                  <label className={LABEL_CLS}>Parameter / size</label>
                   <input
                     type="text"
                     required
@@ -708,15 +701,13 @@ export const AdminModals: React.FC<AdminModalsProps> = ({
                       onChangeEditingEntry({ ...editingEntry, size: e.target.value })
                     }
                     placeholder="e.g. 671B / 10M Samples"
-                    className="w-full p-2.5 rounded-xl border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-white/[0.03] text-xs text-neutral-900 dark:text-white outline-none focus:border-indigo-500/60"
+                    className={INPUT_CLS}
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-[10px] font-semibold text-neutral-500 uppercase tracking-wider mb-1">
-                  Summary
-                </label>
+                <label className={LABEL_CLS}>Summary</label>
                 <textarea
                   required
                   value={editingEntry.summary}
@@ -724,15 +715,13 @@ export const AdminModals: React.FC<AdminModalsProps> = ({
                     onChangeEditingEntry({ ...editingEntry, summary: e.target.value })
                   }
                   rows={2}
-                  className="w-full p-2.5 rounded-xl border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-white/[0.03] text-xs text-neutral-900 dark:text-white outline-none focus:border-indigo-500/60 resize-none"
+                  className={`${INPUT_CLS} resize-none`}
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[10px] font-semibold text-neutral-500 uppercase tracking-wider mb-1">
-                    Architecture
-                  </label>
+                  <label className={LABEL_CLS}>Architecture</label>
                   <input
                     type="text"
                     value={editingEntry.architecture}
@@ -743,13 +732,11 @@ export const AdminModals: React.FC<AdminModalsProps> = ({
                       })
                     }
                     placeholder="e.g. Transformer Decoder, MLA"
-                    className="w-full p-2.5 rounded-xl border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-white/[0.03] text-xs text-neutral-900 dark:text-white outline-none focus:border-indigo-500/60"
+                    className={INPUT_CLS}
                   />
                 </div>
                 <div>
-                  <label className="block text-[10px] font-semibold text-neutral-500 uppercase tracking-wider mb-1">
-                    Benchmarks
-                  </label>
+                  <label className={LABEL_CLS}>Benchmarks</label>
                   <input
                     type="text"
                     value={editingEntry.benchmarks}
@@ -760,16 +747,14 @@ export const AdminModals: React.FC<AdminModalsProps> = ({
                       })
                     }
                     placeholder="e.g. MMLU: 88.5%"
-                    className="w-full p-2.5 rounded-xl border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-white/[0.03] text-xs text-neutral-900 dark:text-white outline-none focus:border-indigo-500/60"
+                    className={INPUT_CLS}
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[10px] font-semibold text-neutral-500 uppercase tracking-wider mb-1">
-                    Quickstart / Usage Code
-                  </label>
+                  <label className={LABEL_CLS}>Quickstart / usage code</label>
                   <textarea
                     value={editingEntry.usage}
                     onChange={(e) =>
@@ -777,13 +762,11 @@ export const AdminModals: React.FC<AdminModalsProps> = ({
                     }
                     rows={2}
                     placeholder="pip install ..."
-                    className="w-full p-2.5 rounded-xl border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-white/[0.03] text-xs font-mono text-neutral-900 dark:text-white outline-none focus:border-indigo-500/60 resize-none"
+                    className={`${INPUT_CLS} font-mono resize-none`}
                   />
                 </div>
                 <div>
-                  <label className="block text-[10px] font-semibold text-neutral-500 uppercase tracking-wider mb-1">
-                    Known Limitations
-                  </label>
+                  <label className={LABEL_CLS}>Known limitations</label>
                   <textarea
                     value={editingEntry.limitations}
                     onChange={(e) =>
@@ -794,15 +777,13 @@ export const AdminModals: React.FC<AdminModalsProps> = ({
                     }
                     rows={2}
                     placeholder="Requires high VRAM or API key..."
-                    className="w-full p-2.5 rounded-xl border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-white/[0.03] text-xs text-neutral-900 dark:text-white outline-none focus:border-indigo-500/60 resize-none"
+                    className={`${INPUT_CLS} resize-none`}
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-[10px] font-semibold text-neutral-500 uppercase tracking-wider mb-1">
-                  Official Repository URL
-                </label>
+                <label className={LABEL_CLS}>Official repository URL</label>
                 <input
                   type="url"
                   value={editingEntry.url}
@@ -810,41 +791,41 @@ export const AdminModals: React.FC<AdminModalsProps> = ({
                     onChangeEditingEntry({ ...editingEntry, url: e.target.value })
                   }
                   placeholder="https://github.com/..."
-                  className="w-full p-2.5 rounded-xl border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-white/[0.03] text-xs font-mono text-neutral-900 dark:text-white outline-none focus:border-indigo-500/60"
+                  className={`${INPUT_CLS} font-mono`}
                 />
               </div>
 
-              <label className="flex items-center gap-2 pt-1 text-xs font-medium text-amber-700 dark:text-amber-300 cursor-pointer">
+              <label className="flex items-center gap-2 pt-1 text-xs font-medium text-neutral-800 dark:text-neutral-200 cursor-pointer">
                 <input
                   type="checkbox"
                   checked={editingEntry.popular}
                   onChange={(e) =>
                     onChangeEditingEntry({ ...editingEntry, popular: e.target.checked })
                   }
-                  className="rounded border-neutral-300 text-indigo-600 focus:ring-0 cursor-pointer"
+                  className="rounded border-neutral-300 accent-neutral-950 dark:accent-white cursor-pointer"
                 />
                 <Star size={12} className="fill-amber-400 text-amber-400" />
                 Feature on the homepage
               </label>
 
-              <div className="flex justify-end gap-2 pt-3 border-t border-neutral-200/80 dark:border-white/[0.08]">
+              <div className="flex justify-end gap-2 pt-3 border-t border-neutral-200 dark:border-white/[0.08]">
                 <button
                   type="button"
                   onClick={onCloseEditingEntry}
-                  className="px-4 py-2 rounded-xl text-xs font-medium text-neutral-500 hover:bg-neutral-100 dark:hover:bg-white/10 cursor-pointer"
+                  className={BTN_GHOST}
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={actioningId === editingEntry.name}
-                  className="px-4 py-2 rounded-xl text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-500 cursor-pointer disabled:opacity-50"
+                  className={BTN_PRIMARY}
                 >
                   {actioningId === editingEntry.name
                     ? "Saving..."
                     : editingEntry.isNew
                     ? "Publish resource"
-                    : "Save Changes"}
+                    : "Save changes"}
                 </button>
               </div>
             </form>
@@ -862,35 +843,35 @@ export const AdminModals: React.FC<AdminModalsProps> = ({
             <button
               type="button"
               onClick={onCloseDeleteConfirmEntry}
-              className="absolute top-4 right-4 p-1.5 rounded-full hover:bg-neutral-100 dark:hover:bg-white/10 text-neutral-500 cursor-pointer"
+              className={CLOSE_BTN_CLS}
             >
               <X size={16} />
             </button>
-            <div className="flex items-center gap-3 text-rose-500">
-              <div className="p-2.5 rounded-xl bg-rose-500/12">
-                <Trash2 size={20} />
+            <div className="flex items-center gap-3">
+              <div className="p-2 rounded-md bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/25">
+                <Trash2 size={18} />
               </div>
-              <h3 className="text-base font-semibold text-neutral-900 dark:text-white">
+              <h3 className="text-base font-semibold tracking-[-0.02em] text-neutral-950 dark:text-white">
                 Delete resource
               </h3>
             </div>
             <p className="text-xs text-neutral-500 dark:text-neutral-400 leading-relaxed">
-              Remove <strong className="text-neutral-900 dark:text-white">"{deleteConfirmEntry}"</strong> from the live catalog and all comparison views?
+              Remove <strong className="text-neutral-950 dark:text-white">&ldquo;{deleteConfirmEntry}&rdquo;</strong> from the live catalog and all comparison views?
             </p>
             <div className="flex justify-end gap-2 pt-2">
               <button
                 type="button"
                 onClick={onCloseDeleteConfirmEntry}
-                className="px-4 py-2 rounded-xl text-xs font-medium text-neutral-500 hover:bg-neutral-100 dark:hover:bg-white/10 cursor-pointer"
+                className={BTN_GHOST}
               >
                 Cancel
               </button>
               <button
                 type="button"
                 onClick={() => onConfirmDeleteEntry(deleteConfirmEntry)}
-                className="px-4 py-2 rounded-xl text-xs font-semibold bg-rose-600 hover:bg-rose-500 text-white cursor-pointer"
+                className={BTN_DANGER}
               >
-                Delete Asset
+                Delete asset
               </button>
             </div>
           </div>
@@ -907,23 +888,23 @@ export const AdminModals: React.FC<AdminModalsProps> = ({
             <button
               type="button"
               onClick={onCloseBlockingUser}
-              className="absolute top-4 right-4 p-1.5 rounded-full hover:bg-neutral-100 dark:hover:bg-white/10 text-neutral-500 cursor-pointer"
+              className={CLOSE_BTN_CLS}
             >
               <X size={16} />
             </button>
-            <div className="flex items-center gap-3 text-amber-500">
-              <div className="p-2.5 rounded-xl bg-amber-500/12">
-                <AlertTriangle size={20} />
+            <div className="flex items-center gap-3">
+              <div className="p-2 rounded-md bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/25">
+                <AlertTriangle size={18} />
               </div>
-              <h3 className="text-base font-semibold text-neutral-900 dark:text-white">
-                {blockingUser.isBlocked ? "Lift Account Suspension" : "Suspend Account Access"}
+              <h3 className="text-base font-semibold tracking-[-0.02em] text-neutral-950 dark:text-white">
+                {blockingUser.isBlocked ? "Lift account suspension" : "Suspend account access"}
               </h3>
             </div>
             <p className="text-xs text-neutral-500 dark:text-neutral-400 leading-relaxed">
               {blockingUser.isBlocked ? (
                 <>
                   Restore active access for{" "}
-                  <strong className="text-neutral-900 dark:text-white">
+                  <strong className="text-neutral-950 dark:text-white">
                     {blockingUser.displayName}
                   </strong>
                   ?
@@ -931,7 +912,7 @@ export const AdminModals: React.FC<AdminModalsProps> = ({
               ) : (
                 <>
                   Select suspension duration for{" "}
-                  <strong className="text-neutral-900 dark:text-white">
+                  <strong className="text-neutral-950 dark:text-white">
                     {blockingUser.displayName}
                   </strong>
                   .
@@ -943,39 +924,39 @@ export const AdminModals: React.FC<AdminModalsProps> = ({
                 <button
                   type="button"
                   onClick={() => onExecuteBlock(blockingUser, false, 0)}
-                  className="w-full py-2.5 rounded-xl font-semibold text-xs bg-emerald-600 hover:bg-emerald-500 text-white cursor-pointer"
+                  className="w-full py-2.5 rounded-md font-semibold text-xs bg-emerald-600 hover:bg-emerald-500 text-white cursor-pointer transition-colors"
                 >
-                  Lift Suspension
+                  Lift suspension
                 </button>
               ) : (
                 <>
                   <button
                     type="button"
                     onClick={() => onExecuteBlock(blockingUser, true, 24 * 60 * 60 * 1000)}
-                    className="w-full py-2.5 rounded-xl font-medium text-xs border border-neutral-200 dark:border-white/10 hover:bg-neutral-50 dark:hover:bg-white/[0.05] text-neutral-900 dark:text-white cursor-pointer"
+                    className="w-full py-2.5 rounded-md font-medium text-xs border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#121212] hover:bg-neutral-50 dark:hover:bg-white/[0.06] text-neutral-950 dark:text-white cursor-pointer transition-colors"
                   >
-                    Suspend for 24 Hours
+                    Suspend for 24 hours
                   </button>
                   <button
                     type="button"
                     onClick={() => onExecuteBlock(blockingUser, true, 7 * 24 * 60 * 60 * 1000)}
-                    className="w-full py-2.5 rounded-xl font-medium text-xs border border-neutral-200 dark:border-white/10 hover:bg-neutral-50 dark:hover:bg-white/[0.05] text-neutral-900 dark:text-white cursor-pointer"
+                    className="w-full py-2.5 rounded-md font-medium text-xs border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#121212] hover:bg-neutral-50 dark:hover:bg-white/[0.06] text-neutral-950 dark:text-white cursor-pointer transition-colors"
                   >
-                    Suspend for 7 Days
+                    Suspend for 7 days
                   </button>
                   <button
                     type="button"
                     onClick={() => onExecuteBlock(blockingUser, true, -1)}
-                    className="w-full py-2.5 rounded-xl font-semibold text-xs bg-rose-600 hover:bg-rose-500 text-white cursor-pointer"
+                    className="w-full py-2.5 rounded-md font-semibold text-xs bg-rose-600 hover:bg-rose-500 text-white cursor-pointer transition-colors"
                   >
-                    Suspend Indefinitely
+                    Suspend indefinitely
                   </button>
                 </>
               )}
               <button
                 type="button"
                 onClick={onCloseBlockingUser}
-                className="w-full py-2 rounded-xl text-xs font-medium text-neutral-500 hover:bg-neutral-100 dark:hover:bg-white/10 cursor-pointer"
+                className={`w-full ${BTN_GHOST}`}
               >
                 Cancel
               </button>
@@ -994,57 +975,57 @@ export const AdminModals: React.FC<AdminModalsProps> = ({
             <button
               type="button"
               onClick={onCloseDeleteConfirmUser}
-              className="absolute top-4 right-4 p-1.5 rounded-full hover:bg-neutral-100 dark:hover:bg-white/10 text-neutral-500 cursor-pointer"
+              className={CLOSE_BTN_CLS}
             >
               <X size={16} />
             </button>
-            <div className="flex items-center gap-3 text-rose-500">
-              <div className="p-2.5 rounded-xl bg-rose-500/12">
-                <Trash2 size={20} />
+            <div className="flex items-center gap-3">
+              <div className="p-2 rounded-md bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/25">
+                <Trash2 size={18} />
               </div>
-              <h3 className="text-base font-semibold text-neutral-900 dark:text-white">
+              <h3 className="text-base font-semibold tracking-[-0.02em] text-neutral-950 dark:text-white">
                 {deleteConfirmUser.deletionRequested
-                  ? "Approve User Deletion Request"
-                  : "Permanently Purge Account"}
+                  ? "Approve deletion request"
+                  : "Permanently purge account"}
               </h3>
             </div>
 
             {deleteConfirmUser.deletionRequested && (
-              <div className="p-3 rounded-xl border border-amber-500/30 bg-amber-500/10 text-xs space-y-1 text-amber-800 dark:text-amber-200">
+              <div className="p-3 rounded-lg border border-amber-500/30 bg-amber-500/10 text-xs space-y-1 text-amber-800 dark:text-amber-200">
                 <div className="font-semibold flex items-center gap-1">
                   <AlertTriangle size={12} />
-                  User Deletion Reason:
+                  User deletion reason
                 </div>
                 <p className="italic">
-                  "{deleteConfirmUser.deletionReason || "No specific reason provided."}"
+                  &ldquo;{deleteConfirmUser.deletionReason || "No specific reason provided."}&rdquo;
                 </p>
               </div>
             )}
 
             <p className="text-xs text-neutral-500 dark:text-neutral-400 leading-relaxed">
               Permanently purge{" "}
-              <strong className="text-neutral-900 dark:text-white">
+              <strong className="text-neutral-950 dark:text-white">
                 {deleteConfirmUser.displayName} ({deleteConfirmUser.username})
               </strong>
               ? This executes the admin RPC to remove credentials from{" "}
-              <strong className="text-rose-500">auth.users</strong> and delete all user bookmarks, ratings, chats, and comments.
+              <strong className="text-rose-600 dark:text-rose-400">auth.users</strong> and delete all user bookmarks, ratings, chats, and comments.
             </p>
             <div className="flex justify-end gap-2 pt-2">
               <button
                 type="button"
                 onClick={onCloseDeleteConfirmUser}
-                className="px-4 py-2 rounded-xl text-xs font-medium text-neutral-500 hover:bg-neutral-100 dark:hover:bg-white/10 cursor-pointer"
+                className={BTN_GHOST}
               >
                 Cancel
               </button>
               <button
                 type="button"
                 onClick={() => void onConfirmDeleteUser(deleteConfirmUser)}
-                className="px-4 py-2 rounded-xl text-xs font-semibold bg-rose-600 hover:bg-rose-500 text-white cursor-pointer"
+                className={BTN_DANGER}
               >
                 {deleteConfirmUser.deletionRequested
-                  ? "Approve & Purge Everywhere"
-                  : "Delete Account Everywhere"}
+                  ? "Approve & purge"
+                  : "Delete everywhere"}
               </button>
             </div>
           </div>
@@ -1061,34 +1042,34 @@ export const AdminModals: React.FC<AdminModalsProps> = ({
             <button
               type="button"
               onClick={onCloseDirectDelete}
-              className="absolute top-4 right-4 p-1.5 rounded-full hover:bg-neutral-100 dark:hover:bg-white/10 text-neutral-500 cursor-pointer"
+              className={CLOSE_BTN_CLS}
             >
               <X size={16} />
             </button>
-            <div className="flex items-center gap-3 text-rose-500">
-              <div className="p-2.5 rounded-xl bg-rose-500/12">
-                <Trash2 size={20} />
+            <div className="flex items-center gap-3">
+              <div className="p-2 rounded-md bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/25">
+                <Trash2 size={18} />
               </div>
-              <h3 className="text-base font-semibold text-neutral-900 dark:text-white">
-                Purge User by Auth UID
+              <h3 className="text-base font-semibold tracking-[-0.02em] text-neutral-950 dark:text-white">
+                Purge user by Auth UID
               </h3>
             </div>
             <p className="text-xs text-neutral-500 dark:text-neutral-400 leading-relaxed">
               Enter any Supabase User UID to purge their credentials from{" "}
-              <strong className="text-rose-500">auth.users</strong> and all application tables:
+              <strong className="text-rose-600 dark:text-rose-400">auth.users</strong> and all application tables:
             </p>
             <input
               type="text"
               placeholder="e.g. afa9a070-6961-4419-a7b1-291628f94a48"
               value={directDeleteUidInput}
               onChange={(e) => onChangeDirectDeleteUid(e.target.value)}
-              className="w-full px-3 py-2.5 rounded-xl border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-white/[0.03] text-xs font-mono text-neutral-900 dark:text-white outline-none focus:border-rose-500/60"
+              className={`${INPUT_CLS} font-mono focus:border-rose-500 focus:ring-rose-500/15`}
             />
             <div className="flex justify-end gap-2 pt-2">
               <button
                 type="button"
                 onClick={onCloseDirectDelete}
-                className="px-4 py-2 rounded-xl text-xs font-medium text-neutral-500 hover:bg-neutral-100 dark:hover:bg-white/10 cursor-pointer"
+                className={BTN_GHOST}
               >
                 Cancel
               </button>
@@ -1096,9 +1077,9 @@ export const AdminModals: React.FC<AdminModalsProps> = ({
                 type="button"
                 disabled={!directDeleteUidInput.trim()}
                 onClick={() => void onConfirmDirectDelete(directDeleteUidInput)}
-                className="px-4 py-2 rounded-xl text-xs font-semibold bg-rose-600 hover:bg-rose-500 text-white cursor-pointer disabled:opacity-50"
+                className={BTN_DANGER}
               >
-                Purge Account Everywhere
+                Purge account
               </button>
             </div>
           </div>
@@ -1115,27 +1096,27 @@ export const AdminModals: React.FC<AdminModalsProps> = ({
             <button
               type="button"
               onClick={onCloseBatchConfirm}
-              className="absolute top-4 right-4 p-1.5 rounded-full hover:bg-neutral-100 dark:hover:bg-white/10 text-neutral-500 cursor-pointer"
+              className={CLOSE_BTN_CLS}
             >
               <X size={16} />
             </button>
             <div
-              className={`p-2.5 rounded-xl w-fit ${
+              className={`p-2 rounded-md w-fit border ${
                 batchConfirm === "approve"
-                  ? "bg-emerald-500/12 text-emerald-500"
-                  : "bg-rose-500/12 text-rose-500"
+                  ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/25"
+                  : "bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/25"
               }`}
             >
               {batchConfirm === "approve" ? (
-                <CheckCheck size={22} />
+                <CheckCheck size={20} />
               ) : (
-                <AlertTriangle size={22} />
+                <AlertTriangle size={20} />
               )}
             </div>
-            <h3 className="text-base font-semibold text-neutral-900 dark:text-white">
+            <h3 className="text-base font-semibold tracking-[-0.02em] text-neutral-950 dark:text-white">
               {batchConfirm === "approve"
-                ? `Approve All ${pendingCount} Submissions?`
-                : `Purge All ${pendingCount} Submissions?`}
+                ? `Approve all ${pendingCount} submissions?`
+                : `Purge all ${pendingCount} submissions?`}
             </h3>
             <p className="text-xs text-neutral-500 dark:text-neutral-400 leading-relaxed">
               {batchConfirm === "approve"
@@ -1146,7 +1127,7 @@ export const AdminModals: React.FC<AdminModalsProps> = ({
               <button
                 type="button"
                 onClick={onCloseBatchConfirm}
-                className="px-4 py-2 rounded-xl text-xs font-medium text-neutral-500 hover:bg-neutral-100 dark:hover:bg-white/10 cursor-pointer"
+                className={BTN_GHOST}
               >
                 Cancel
               </button>
@@ -1157,15 +1138,11 @@ export const AdminModals: React.FC<AdminModalsProps> = ({
                     ? onConfirmBatchApproveAll
                     : onConfirmBatchRejectAll
                 }
-                className={`px-4 py-2 rounded-xl text-xs font-semibold text-white cursor-pointer ${
-                  batchConfirm === "approve"
-                    ? "bg-indigo-600 hover:bg-indigo-500"
-                    : "bg-rose-600 hover:bg-rose-500"
-                }`}
+                className={batchConfirm === "approve" ? BTN_PRIMARY : BTN_DANGER}
               >
                 {batchConfirm === "approve"
-                  ? `Approve All (${pendingCount})`
-                  : "Purge Submissions"}
+                  ? `Approve all (${pendingCount})`
+                  : "Purge submissions"}
               </button>
             </div>
           </div>
@@ -1182,21 +1159,21 @@ export const AdminModals: React.FC<AdminModalsProps> = ({
             <button
               type="button"
               onClick={onCloseChatManager}
-              className="absolute top-4 right-4 p-1.5 rounded-full hover:bg-neutral-100 dark:hover:bg-white/10 text-neutral-500 cursor-pointer"
+              className={CLOSE_BTN_CLS}
             >
               <X size={16} />
             </button>
 
-            <div className="flex items-center justify-between pr-8 shrink-0">
-              <div className="flex items-center gap-3">
-                <div className="p-2.5 rounded-xl bg-indigo-500/12 text-indigo-600 dark:text-indigo-400">
-                  <MessageSquare size={20} />
+            <div className="flex items-center justify-between pr-8 shrink-0 gap-3 flex-wrap">
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="p-2 rounded-md border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-[#191919] text-neutral-900 dark:text-white shrink-0">
+                  <MessageSquare size={18} />
                 </div>
-                <div>
-                  <h3 className="text-base font-semibold text-neutral-900 dark:text-white">
-                    User Conversations · {chatManagingUser.displayName}
+                <div className="min-w-0">
+                  <h3 className="text-base font-semibold tracking-[-0.02em] text-neutral-950 dark:text-white truncate">
+                    User conversations · {chatManagingUser.displayName}
                   </h3>
-                  <p className="text-xs text-neutral-500 font-mono">
+                  <p className="text-xs text-neutral-500 dark:text-neutral-400 font-mono truncate">
                     {chatManagingUser.username} · {chatManagingUser.userKey}
                   </p>
                 </div>
@@ -1206,33 +1183,33 @@ export const AdminModals: React.FC<AdminModalsProps> = ({
                 <button
                   type="button"
                   onClick={() => onRequestClearAllChats(chatManagingUser)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-rose-600 hover:bg-rose-500 text-white transition-colors cursor-pointer"
+                  className={`${BTN_DANGER} py-1.5 px-3 inline-flex items-center gap-1.5 shrink-0`}
                 >
                   <Trash2 size={13} />
-                  Clear All Chats
+                  Clear all chats
                 </button>
               )}
             </div>
 
-            <div className="flex-1 overflow-y-auto space-y-3 pr-1 py-1 text-xs">
+            <div className="flex-1 overflow-y-auto space-y-2.5 pr-1 py-1 text-xs">
               {loadingUserChats ? (
-                <div className="flex items-center justify-center py-12 gap-2 text-neutral-500">
-                  <RefreshCw size={16} className="animate-spin text-indigo-500" />
+                <div className="flex items-center justify-center py-12 gap-2 text-neutral-500 dark:text-neutral-400">
+                  <RefreshCw size={15} className="animate-spin" />
                   <span>Querying database for user chat sessions...</span>
                 </div>
               ) : userChatsList.length === 0 ? (
-                <div className="flex flex-col items-center justify-center py-12 gap-2 text-center border border-dashed rounded-xl border-neutral-200 dark:border-white/10 bg-neutral-50/50 dark:bg-white/[0.02]">
-                  <MessageSquare size={20} className="text-neutral-400" />
-                  <p className="font-semibold text-sm text-neutral-900 dark:text-white">
+                <div className="flex flex-col items-center justify-center py-12 gap-2 text-center border border-dashed rounded-lg border-neutral-300 dark:border-white/15 bg-neutral-50/50 dark:bg-[#191919]">
+                  <MessageSquare size={18} className="text-neutral-400" />
+                  <p className="font-semibold text-sm text-neutral-950 dark:text-white">
                     No chat records found
                   </p>
-                  <p className="text-xs text-neutral-500 max-w-xs">
+                  <p className="text-xs text-neutral-500 dark:text-neutral-400 max-w-xs">
                     This user currently has zero stored chat sessions.
                   </p>
                 </div>
               ) : (
                 <div className="space-y-2.5">
-                  <div className="flex items-center justify-between text-[11px] text-neutral-500 px-1">
+                  <div className="flex items-center justify-between text-[11px] text-neutral-500 dark:text-neutral-400 px-1">
                     <span>
                       {userChatsList.length} conversation session
                       {userChatsList.length > 1 ? "s" : ""}
@@ -1242,14 +1219,14 @@ export const AdminModals: React.FC<AdminModalsProps> = ({
                   {userChatsList.map((chat) => (
                     <div
                       key={chat.id}
-                      className="p-3.5 rounded-xl border border-neutral-200/80 dark:border-white/[0.08] bg-neutral-50/70 dark:bg-white/[0.02] space-y-2"
+                      className={`p-3.5 ${SUBTLE_BOX} space-y-2`}
                     >
                       <div className="flex items-start justify-between gap-3">
                         <div className="min-w-0">
-                          <h4 className="font-semibold text-xs text-neutral-900 dark:text-white truncate">
+                          <h4 className="font-semibold text-xs text-neutral-950 dark:text-white truncate">
                             {chat.title}
                           </h4>
-                          <div className="flex items-center gap-2 mt-0.5 text-[11px] text-neutral-500 font-mono">
+                          <div className="flex items-center gap-2 mt-0.5 text-[11px] text-neutral-500 dark:text-neutral-400 font-mono flex-wrap">
                             <span className="capitalize">Mode: {chat.mode}</span>
                             <span>·</span>
                             <span>{chat.messages.length} messages</span>
@@ -1263,15 +1240,15 @@ export const AdminModals: React.FC<AdminModalsProps> = ({
                           type="button"
                           disabled={actioningId === chat.id}
                           onClick={() => onDeleteSingleChat(chatManagingUser, chat.id)}
-                          className="p-1.5 rounded-lg text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-500/10 transition-colors cursor-pointer shrink-0 disabled:opacity-50"
+                          className="p-1.5 rounded-md text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-500/10 transition-colors cursor-pointer shrink-0 disabled:opacity-50"
                           title="Delete session"
                         >
                           <Trash2 size={13} />
                         </button>
                       </div>
                       {chat.messages.length > 0 && (
-                        <div className="p-2.5 rounded-lg bg-white dark:bg-[#121212] border border-neutral-200/70 dark:border-white/[0.06] text-[11px] text-neutral-500 line-clamp-2">
-                          <strong className="text-neutral-900 dark:text-white">
+                        <div className="p-2.5 rounded-md bg-white dark:bg-[#121212] border border-neutral-200 dark:border-white/[0.08] text-[11px] text-neutral-500 dark:text-neutral-400 line-clamp-2">
+                          <strong className="text-neutral-950 dark:text-white">
                             {chat.messages[chat.messages.length - 1].role}:
                           </strong>{" "}
                           {chat.messages[chat.messages.length - 1].content.slice(0, 140)}
@@ -1283,14 +1260,14 @@ export const AdminModals: React.FC<AdminModalsProps> = ({
               )}
             </div>
 
-            <div className="flex items-center justify-between pt-3 border-t border-neutral-200/80 dark:border-white/[0.08] shrink-0">
-              <span className="text-[11px] text-neutral-500">
-                Administrative Governance · Permanent Database Clears
+            <div className="flex items-center justify-between pt-3 border-t border-neutral-200 dark:border-white/[0.08] shrink-0">
+              <span className="text-[11px] text-neutral-500 dark:text-neutral-400">
+                Permanent database clears
               </span>
               <button
                 type="button"
                 onClick={onCloseChatManager}
-                className="px-4 py-2 rounded-xl text-xs font-medium text-neutral-500 hover:bg-neutral-100 dark:hover:bg-white/10 cursor-pointer"
+                className={BTN_GHOST}
               >
                 Close
               </button>
@@ -1307,14 +1284,14 @@ export const AdminModals: React.FC<AdminModalsProps> = ({
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center gap-3">
-              <div className="p-2.5 rounded-xl bg-rose-500/12 text-rose-500 shrink-0">
-                <MessageSquareX size={22} />
+              <div className="p-2 rounded-md bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/25 shrink-0">
+                <MessageSquareX size={18} />
               </div>
               <div>
-                <h3 className="text-base font-semibold text-neutral-900 dark:text-white">
-                  Clear User Chat History?
+                <h3 className="text-base font-semibold tracking-[-0.02em] text-neutral-950 dark:text-white">
+                  Clear user chat history?
                 </h3>
-                <p className="text-xs text-neutral-500 mt-0.5">
+                <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
                   Permanent removal from database
                 </p>
               </div>
@@ -1322,22 +1299,22 @@ export const AdminModals: React.FC<AdminModalsProps> = ({
 
             <p className="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed">
               Permanently clear all chat history for{" "}
-              <strong className="text-neutral-900 dark:text-white">
+              <strong className="text-neutral-950 dark:text-white">
                 {clearChatsConfirmUser.displayName}
               </strong>{" "}
               (
-              <code className="font-mono text-[11px] text-indigo-500">
+              <code className="font-mono text-[11px] px-1 py-0.5 rounded bg-neutral-100 dark:bg-[#191919] border border-neutral-200 dark:border-white/10">
                 {clearChatsConfirmUser.username}
               </code>
               )? This action cannot be undone.
             </p>
 
-            <div className="flex justify-end gap-2 pt-3 border-t border-neutral-200/80 dark:border-white/[0.08]">
+            <div className="flex justify-end gap-2 pt-3 border-t border-neutral-200 dark:border-white/[0.08]">
               <button
                 type="button"
                 disabled={actioningId === clearChatsConfirmUser.userKey}
                 onClick={onCloseClearChatsConfirm}
-                className="px-4 py-2 rounded-xl text-xs font-medium text-neutral-500 hover:bg-neutral-100 dark:hover:bg-white/10 cursor-pointer"
+                className={BTN_GHOST}
               >
                 Cancel
               </button>
@@ -1345,11 +1322,11 @@ export const AdminModals: React.FC<AdminModalsProps> = ({
                 type="button"
                 disabled={actioningId === clearChatsConfirmUser.userKey}
                 onClick={() => onConfirmClearAllChats(clearChatsConfirmUser)}
-                className="px-4 py-2 rounded-xl text-xs font-semibold bg-rose-600 hover:bg-rose-500 text-white cursor-pointer disabled:opacity-50"
+                className={BTN_DANGER}
               >
                 {actioningId === clearChatsConfirmUser.userKey
                   ? "Clearing..."
-                  : "Clear Chats from Database"}
+                  : "Clear chats"}
               </button>
             </div>
           </div>
@@ -1363,16 +1340,16 @@ export const AdminModals: React.FC<AdminModalsProps> = ({
             className={`${MODAL_CARD} max-w-2xl max-h-[85vh] flex flex-col overflow-hidden`}
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="px-5 py-4 border-b border-neutral-200/80 dark:border-white/[0.08] flex items-center justify-between shrink-0">
+            <div className="px-5 py-4 border-b border-neutral-200 dark:border-white/[0.08] flex items-center justify-between shrink-0">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-xl bg-indigo-500/12 text-indigo-500 flex items-center justify-center">
-                  <Code size={16} />
+                <div className="w-8 h-8 rounded-md bg-neutral-50 dark:bg-[#191919] border border-neutral-200 dark:border-white/10 text-neutral-900 dark:text-white flex items-center justify-center">
+                  <Code size={15} />
                 </div>
                 <div>
-                  <h3 className="text-sm font-semibold text-neutral-900 dark:text-white">
+                  <h3 className="text-sm font-semibold text-neutral-950 dark:text-white">
                     {inspectingLog.workflow || inspectingLog.action}
                   </h3>
-                  <p className="text-[11px] font-mono text-neutral-500">
+                  <p className="text-[11px] font-mono text-neutral-500 dark:text-neutral-400">
                     ID: {inspectingLog.id} ·{" "}
                     {new Date(inspectingLog.timestamp).toLocaleString()}
                   </p>
@@ -1381,15 +1358,15 @@ export const AdminModals: React.FC<AdminModalsProps> = ({
               <button
                 type="button"
                 onClick={onCloseInspectLog}
-                className="p-1.5 rounded-full hover:bg-neutral-100 dark:hover:bg-white/10 text-neutral-500 cursor-pointer"
+                className="p-1.5 rounded-md hover:bg-neutral-100 dark:hover:bg-white/[0.06] text-neutral-500 hover:text-neutral-950 dark:hover:text-white cursor-pointer"
               >
                 <X size={16} />
               </button>
             </div>
 
             <div className="p-5 flex-1 overflow-y-auto space-y-4 text-xs">
-              <div className="p-3.5 rounded-xl border border-neutral-200/80 dark:border-white/[0.08] bg-neutral-50 dark:bg-white/[0.02] space-y-1">
-                <p className="font-semibold text-neutral-900 dark:text-white">
+              <div className={`p-3.5 ${SUBTLE_BOX} space-y-1`}>
+                <p className="font-semibold text-neutral-950 dark:text-white">
                   {inspectingLog.summary || inspectingLog.action}
                 </p>
                 <p className="text-[11px] text-neutral-500 dark:text-neutral-400 leading-relaxed">
@@ -1399,8 +1376,8 @@ export const AdminModals: React.FC<AdminModalsProps> = ({
 
               <div>
                 <div className="flex items-center justify-between mb-1.5">
-                  <span className="text-[11px] font-semibold text-neutral-500 uppercase tracking-wider">
-                    Full Log Metadata
+                  <span className="text-[11px] font-medium text-neutral-500 dark:text-neutral-400">
+                    Full log metadata
                   </span>
                   <button
                     type="button"
@@ -1411,12 +1388,12 @@ export const AdminModals: React.FC<AdminModalsProps> = ({
                       setCopiedLogJson(true);
                       setTimeout(() => setCopiedLogJson(false), 2000);
                     }}
-                    className="inline-flex items-center gap-1 text-[11px] text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer"
+                    className="inline-flex items-center gap-1 text-[11px] font-medium text-neutral-700 dark:text-neutral-300 hover:text-neutral-950 dark:hover:text-white hover:underline underline-offset-2 cursor-pointer"
                   >
                     {copiedLogJson ? (
                       <>
                         <Check size={12} className="text-emerald-500" />
-                        Copied!
+                        Copied
                       </>
                     ) : (
                       <>
@@ -1426,20 +1403,20 @@ export const AdminModals: React.FC<AdminModalsProps> = ({
                     )}
                   </button>
                 </div>
-                <pre className="p-3.5 rounded-xl border border-neutral-200/80 dark:border-white/[0.08] bg-neutral-950 text-neutral-200 font-mono text-[11px] leading-relaxed overflow-x-auto max-h-[45vh]">
+                <pre className="p-3.5 rounded-lg border border-white/10 bg-neutral-950 text-neutral-200 font-mono text-[11px] leading-relaxed overflow-x-auto max-h-[45vh]">
                   {JSON.stringify(inspectingLog, null, 2)}
                 </pre>
               </div>
             </div>
 
-            <div className="px-5 py-3 border-t border-neutral-200/80 dark:border-white/[0.08] bg-neutral-50/70 dark:bg-white/[0.02] flex items-center justify-between shrink-0 text-xs">
-              <span className="text-neutral-500 font-mono text-[11px]">
+            <div className="px-5 py-3 border-t border-neutral-200 dark:border-white/[0.08] bg-neutral-50/70 dark:bg-[#0e0e0e] flex items-center justify-between shrink-0 text-xs">
+              <span className="text-neutral-500 dark:text-neutral-400 font-mono text-[11px]">
                 Actor: {inspectingLog.adminEmail}
               </span>
               <button
                 type="button"
                 onClick={onCloseInspectLog}
-                className="px-4 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white cursor-pointer"
+                className={BTN_PRIMARY}
               >
                 Close
               </button>
@@ -1458,18 +1435,18 @@ export const AdminModals: React.FC<AdminModalsProps> = ({
             <button
               type="button"
               onClick={onCloseCodebaseSync}
-              className="absolute top-4 right-4 p-1.5 rounded-full hover:bg-neutral-100 dark:hover:bg-white/10 text-neutral-500 cursor-pointer"
+              className={CLOSE_BTN_CLS}
             >
               <X size={16} />
             </button>
 
             <div className="flex items-center gap-3">
-              <div className="p-2.5 rounded-xl bg-indigo-500/12 text-indigo-500">
-                <Terminal size={22} />
+              <div className="p-2 rounded-md border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-[#191919] text-neutral-900 dark:text-white">
+                <Terminal size={18} />
               </div>
               <div>
-                <h3 className="text-base font-semibold text-neutral-900 dark:text-white">
-                  Codebase & Supabase Sync Center
+                <h3 className="text-base font-semibold tracking-[-0.02em] text-neutral-950 dark:text-white">
+                  Codebase & Supabase sync center
                 </h3>
                 <p className="text-xs text-neutral-500 dark:text-neutral-400">
                   Synchronize live Supabase catalog rows with static repository files and RLS policies.
@@ -1477,61 +1454,62 @@ export const AdminModals: React.FC<AdminModalsProps> = ({
               </div>
             </div>
 
-            <div className="p-3.5 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-xs text-indigo-800 dark:text-indigo-200 space-y-1.5">
-              <div className="flex items-center gap-1.5 font-semibold">
+            <div className={`p-3.5 ${SUBTLE_BOX} text-xs text-neutral-700 dark:text-neutral-300 space-y-1.5`}>
+              <div className="flex items-center gap-1.5 font-semibold text-neutral-950 dark:text-white">
                 <Info size={14} />
                 <span>How resources load</span>
               </div>
               <p className="leading-relaxed">
                 AiVerze bundles verified entries statically in{" "}
-                <code className="font-mono">src/data.ts</code> for instant first paint, while live submissions and admin approvals persist directly in Supabase <code className="font-mono">public.entries</code>.
+                <code className="font-mono text-[11px]">src/data.ts</code> for instant first paint, while live submissions and admin approvals persist directly in Supabase{" "}
+                <code className="font-mono text-[11px]">public.entries</code>.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-              <div className="p-3.5 rounded-xl border border-neutral-200/80 dark:border-white/[0.08] bg-neutral-50 dark:bg-white/[0.02] space-y-1">
-                <span className="text-[10px] font-semibold text-neutral-500 uppercase tracking-wider">
-                  Live Directory
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-px bg-neutral-200 dark:bg-white/10 border border-neutral-200 dark:border-white/10 rounded-lg overflow-hidden text-xs">
+              <div className="p-3.5 bg-white dark:bg-[#121212] space-y-1">
+                <span className="text-[11px] font-medium text-neutral-500 dark:text-neutral-400">
+                  Live directory
                 </span>
-                <p className="text-lg font-bold text-neutral-900 dark:text-white tabular-nums">
-                  {approvedCount} resources
+                <p className="text-lg font-semibold tracking-[-0.02em] text-neutral-950 dark:text-white tabular-nums">
+                  {approvedCount}
                 </p>
-                <p className="text-[11px] text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
+                <p className="text-[11px] text-emerald-700 dark:text-emerald-400 flex items-center gap-1">
                   <CheckCircle2 size={12} /> RLS protected
                 </p>
               </div>
 
-              <div className="p-3.5 rounded-xl border border-neutral-200/80 dark:border-white/[0.08] bg-neutral-50 dark:bg-white/[0.02] space-y-1">
-                <span className="text-[10px] font-semibold text-neutral-500 uppercase tracking-wider">
-                  Static Bundle
+              <div className="p-3.5 bg-white dark:bg-[#121212] space-y-1">
+                <span className="text-[11px] font-medium text-neutral-500 dark:text-neutral-400">
+                  Static bundle
                 </span>
-                <p className="text-lg font-bold text-neutral-900 dark:text-white tabular-nums">
-                  {staticBundleCount} resources
+                <p className="text-lg font-semibold tracking-[-0.02em] text-neutral-950 dark:text-white tabular-nums">
+                  {staticBundleCount}
                 </p>
-                <p className="text-[11px] text-indigo-600 dark:text-indigo-400 flex items-center gap-1">
+                <p className="text-[11px] text-neutral-500 dark:text-neutral-400 flex items-center gap-1">
                   <Sparkles size={12} /> Pre-compiled
                 </p>
               </div>
 
-              <div className="p-3.5 rounded-xl border border-neutral-200/80 dark:border-white/[0.08] bg-neutral-50 dark:bg-white/[0.02] space-y-1">
-                <span className="text-[10px] font-semibold text-neutral-500 uppercase tracking-wider">
-                  Pending Queue
+              <div className="p-3.5 bg-white dark:bg-[#121212] space-y-1">
+                <span className="text-[11px] font-medium text-neutral-500 dark:text-neutral-400">
+                  Pending queue
                 </span>
-                <p className="text-lg font-bold text-neutral-900 dark:text-white tabular-nums">
-                  {pendingCount} Items
+                <p className="text-lg font-semibold tracking-[-0.02em] text-neutral-950 dark:text-white tabular-nums">
+                  {pendingCount}
                 </p>
-                <p className="text-[11px] text-neutral-500">Awaiting review</p>
+                <p className="text-[11px] text-neutral-500 dark:text-neutral-400">Awaiting review</p>
               </div>
             </div>
 
             <div className="space-y-2">
               <div className="flex items-center justify-between text-xs">
-                <span className="font-semibold text-neutral-900 dark:text-white">
-                  1. Sync Pending Queue into Static Codebase
+                <span className="font-semibold text-neutral-950 dark:text-white">
+                  1. Sync pending queue into static codebase
                 </span>
-                <span className="text-[11px] text-neutral-500">Terminal</span>
+                <span className="text-[11px] font-mono text-neutral-500 dark:text-neutral-400">Terminal</span>
               </div>
-              <div className="flex items-center justify-between p-3 rounded-xl border border-white/10 bg-neutral-950 text-white font-mono text-xs">
+              <div className="flex items-center justify-between p-3 rounded-lg border border-white/10 bg-neutral-950 text-white font-mono text-xs">
                 <span>npm run approve:pending</span>
                 <button
                   type="button"
@@ -1540,41 +1518,41 @@ export const AdminModals: React.FC<AdminModalsProps> = ({
                     setCopiedSyncCmd(true);
                     setTimeout(() => setCopiedSyncCmd(false), 2000);
                   }}
-                  className="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 transition-colors flex items-center gap-1 cursor-pointer text-xs"
+                  className="px-2.5 py-1 rounded-md bg-white/10 hover:bg-white/20 transition-colors flex items-center gap-1 cursor-pointer text-xs"
                 >
                   {copiedSyncCmd ? (
                     <Check size={12} className="text-emerald-400" />
                   ) : (
                     <Copy size={12} />
                   )}
-                  <span>{copiedSyncCmd ? "Copied!" : "Copy"}</span>
+                  <span>{copiedSyncCmd ? "Copied" : "Copy"}</span>
                 </button>
               </div>
             </div>
 
-            <div className="p-3.5 rounded-xl border border-amber-500/30 bg-amber-500/10 text-xs text-amber-800 dark:text-amber-200 space-y-1.5">
+            <div className="p-3.5 rounded-lg border border-amber-500/30 bg-amber-500/10 text-xs text-amber-800 dark:text-amber-200 space-y-1.5">
               <div className="flex items-center gap-1.5 font-semibold">
                 <AlertTriangle size={14} className="shrink-0" />
-                <span>Supabase SQL Editor Guidance</span>
+                <span>Supabase SQL editor guidance</span>
               </div>
               <p className="leading-relaxed">
-                Ensure <code className="font-mono">supabase/rls_policies.sql</code> has been executed in Supabase Dashboard → SQL Editor so admin approvals pass RLS. For large seed imports over 1 MB, run <code className="font-mono">seed_part1.sql</code> and <code className="font-mono">seed_part2.sql</code> separately.
+                Ensure <code className="font-mono text-[11px]">supabase/all.sql</code> has been executed in Supabase Dashboard → SQL Editor so admin approvals pass RLS. For large seed imports over 1 MB, run <code className="font-mono text-[11px]">seed_part1.sql</code> and <code className="font-mono text-[11px]">seed_part2.sql</code> separately.
               </p>
             </div>
 
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-3 border-t border-neutral-200/80 dark:border-white/[0.08]">
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-3 border-t border-neutral-200 dark:border-white/[0.08]">
               <button
                 type="button"
                 onClick={onExportFullCatalog}
-                className="w-full sm:w-auto px-4 py-2 rounded-xl text-xs font-medium border border-neutral-200 dark:border-white/10 hover:bg-neutral-50 dark:hover:bg-white/[0.05] text-neutral-700 dark:text-neutral-200 transition-colors cursor-pointer inline-flex items-center justify-center gap-1.5"
+                className={`w-full sm:w-auto ${BTN_SECONDARY} inline-flex items-center justify-center gap-1.5`}
               >
                 <Download size={13} />
-                Export Full Catalog JSON
+                Export full catalog JSON
               </button>
               <button
                 type="button"
                 onClick={onCloseCodebaseSync}
-                className="w-full sm:w-auto px-5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white transition-colors cursor-pointer"
+                className={`w-full sm:w-auto ${BTN_PRIMARY}`}
               >
                 Done
               </button>

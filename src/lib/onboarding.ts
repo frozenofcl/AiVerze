@@ -205,8 +205,6 @@ export async function persistOnboardingProfile(
 
   if (options.isGuest) {
     saveGuestOnboarding(profile);
-    const guestId = getOrCreateGuestId();
-    await upsertUserPreferences(preferencesUserKey({ guestId }), profile);
     return;
   }
 

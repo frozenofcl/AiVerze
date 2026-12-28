@@ -45,7 +45,7 @@ function getUserKeyVariants(userKey: string): string[] {
  * Fetch all chat sessions for the authenticated user from Supabase.
  */
 export async function loadUserChats(userKey: string): Promise<ChatSession[]> {
-  if (!userKey) return [];
+  if (!userKey || userKey.startsWith('guest_')) return [];
 
   const keyVariants = getUserKeyVariants(userKey);
 
@@ -94,7 +94,7 @@ export async function loadUserChats(userKey: string): Promise<ChatSession[]> {
  * Save / Upsert a chat session to the database for an account.
  */
 export async function saveUserChat(userKey: string, session: ChatSession): Promise<void> {
-  if (!userKey || !session || !session.id) return;
+  if (!userKey || userKey.startsWith('guest_') || !session || !session.id) return;
 
   // Clean messages: strip transient streaming markers before saving to database
   const cleanMessages = session.messages.map((m) => ({
@@ -131,7 +131,7 @@ export async function saveUserChat(userKey: string, session: ChatSession): Promi
  * Delete a specific chat session for an account.
  */
 export async function deleteUserChat(userKey: string, sessionId: string): Promise<void> {
-  if (!sessionId) return;
+  if (!sessionId || userKey.startsWith('guest_')) return;
   const keyVariants = getUserKeyVariants(userKey);
 
   try {
@@ -153,7 +153,7 @@ export async function deleteUserChat(userKey: string, sessionId: string): Promis
  * Clear all chat sessions for the current account.
  */
 export async function clearAllUserChats(userKey: string): Promise<void> {
-  if (!userKey) return;
+  if (!userKey || userKey.startsWith('guest_')) return;
   const keyVariants = getUserKeyVariants(userKey);
 
   try {

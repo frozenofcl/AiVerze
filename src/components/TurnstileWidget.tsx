@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ShieldCheck, Loader2 } from 'lucide-react';
 import { useTheme } from '../lib/theme';
-import { TURNSTILE_SITE_KEY, loadTurnstileScript, setSessionHumanVerified } from '../lib/turnstile';
+import { TURNSTILE_SITE_KEY, loadTurnstileScript } from '../lib/turnstile';
 
 interface TurnstileWidgetProps {
   siteKey?: string;
@@ -82,7 +82,6 @@ export const TurnstileWidget: React.FC<TurnstileWidgetProps> = ({
             if (!isMounted) return;
             setVerified(true);
             setLoading(false);
-            setSessionHumanVerified(token);
             onVerify(token);
           },
           'expired-callback': () => {

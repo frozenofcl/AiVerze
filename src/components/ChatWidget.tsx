@@ -1,3 +1,4 @@
+import { chatRequest } from "../lib/chatRequest";
 import { VoxLogo, VoxLauncherLabel } from "./VoxLogo";
 import React, { useState, useRef, useEffect, useMemo, useCallback } from 'react';
 import {
@@ -38,7 +39,6 @@ import {
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { useAuth } from './AuthContext';
-import { getSessionTurnstileToken, clearSessionTurnstileToken } from '../lib/turnstile';
 import type { Entry } from '../types';
 import { EntryLogo } from './EcosystemLogo';
 import {
@@ -1044,7 +1044,7 @@ export const ChatWidget: React.FC<ChatWidgetProps> = ({
       const modeConfig = CHAT_MODES.find((m) => m.id === mode) || CHAT_MODES[0];
       const requestMessages = messages.filter((m) => m.role !== 'error');
 
-      const response = await fetch('/api/chat', {
+      const response = await chatRequest({
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         signal: controller.signal,
@@ -1053,7 +1053,6 @@ export const ChatWidget: React.FC<ChatWidgetProps> = ({
           userName: userName || undefined,
           model: modeConfig.model,
           stream: true,
-          turnstileToken: getSessionTurnstileToken() || undefined,
         }),
       });
 
@@ -1063,9 +1062,6 @@ export const ChatWidget: React.FC<ChatWidgetProps> = ({
           const errData = await response.json();
           if (errData?.error) errMessage = errData.error;
         } catch {}
-        if (response.status === 403) {
-          clearSessionTurnstileToken();
-        }
         throw new Error(errMessage);
       }
 

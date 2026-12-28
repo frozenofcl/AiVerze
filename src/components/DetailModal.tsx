@@ -1,3 +1,4 @@
+import { safeHttpUrl } from '../lib/safeHttpUrl';
 import { EntryLogo } from "./EcosystemLogo";
 import React, { useState, useEffect, useMemo, useRef } from "react";
 import {
@@ -184,7 +185,13 @@ function CompareTable({
   );
 }
 
-function generateCodeSnippets(entry: Entry): Record<CodeLang, string> {
+function generateCodeSnippets(source: Entry): Record<CodeLang, string> {
+  // These identifiers appear in JS, Python, shell and JSON literals.
+  const identifier = (value: string) => value.replace(/[^a-zA-Z0-9._ /-]/g, '').trim();
+  const entry = {
+    ...source, name: identifier(source.name), org: identifier(source.org || ''),
+    url: safeHttpUrl(source.url).replaceAll("'", '%27'),
+  };
   const slug = entry.name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
   const nameLower = entry.name.toLowerCase();
   const orgLower = (entry.org || "").toLowerCase();
@@ -347,7 +354,7 @@ console.log(response.choices[0].message.content);`;
     jsSnippet = `// JavaScript / Node.js for ${entry.name}
 // Package: npm install ${slug}
 // Documentation: ${entry.url || "https://github.com"}
-console.log("Explore ${entry.name} documentation at: ${entry.url || "official repository"}");`;
+console.log(${JSON.stringify(`Explore ${entry.name} documentation at: ${entry.url || "official repository"}`)});`;
   } else {
     jsSnippet = `// Node.js Inference via Hugging Face SDK
 import { HfInference } from "@huggingface/inference";
@@ -409,10 +416,10 @@ curl https://api.mistral.ai/v1/chat/completions \\
   }'`;
   } else if (isFramework || isDataset) {
     curlSnippet = `# Check official repository & release metadata
-curl -sL "${entry.url || "https://github.com"}" | head -n 30`;
+curl -gsL --proto '=http,https' --proto-redir '=http,https' -- '${entry.url || "https://github.com"}' | head -n 30`;
   } else {
     curlSnippet = `# Hugging Face Serverless Inference Code examples
-curl https://api-inference.huggingface.co/models/${entry.org ? `${entry.org}/${entry.name}` : entry.name} \\
+curl 'https://api-inference.huggingface.co/models/${entry.org ? `${entry.org}/${entry.name}` : entry.name}' \\
   -H "Authorization: Bearer $HF_TOKEN" \\
   -H "Content-Type: application/json" \\
   -d '{"inputs": "Explain core intuition behind this architecture."}'
@@ -498,8 +505,9 @@ export const DetailModal: React.FC<DetailModalProps> = ({
   };
 
   const sourceKey = (url: string) => url.trim().replace(/\/+$/, "");
-  const seen = new Set([sourceKey(entry.url || "")]);
+  const seen = new Set([sourceKey(safeHttpUrl(entry.url))]);
   const sources = entry.citations.filter(({ url }) => {
+    if (!safeHttpUrl(url)) return false;
     const key = sourceKey(url);
     if (seen.has(key)) return false;
     seen.add(key);
@@ -543,9 +551,9 @@ export const DetailModal: React.FC<DetailModalProps> = ({
             )}
           </div>
           <div className="col-span-full flex flex-wrap items-center gap-2 lg:col-span-1 [&>a]:h-8 [&>button]:h-8">
-          {entry.url && (
+          {safeHttpUrl(entry.url) && (
             <a
-              href={entry.url}
+              href={safeHttpUrl(entry.url)}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-semibold border border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#191919] text-neutral-700 dark:text-neutral-200 hover:bg-neutral-50 dark:hover:bg-white/[0.06] transition-all shadow-2xs"
@@ -716,7 +724,7 @@ export const DetailModal: React.FC<DetailModalProps> = ({
                         {sources.map((c, i) => (
                           <a
                             key={i}
-                            href={c.url}
+                            href={safeHttpUrl(c.url)}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl border border-neutral-200/70 dark:border-white/[0.07] bg-neutral-50/80 dark:bg-[#191919] hover:bg-neutral-100 dark:hover:bg-[#222222] hover:border-indigo-300 dark:hover:border-indigo-500/30 transition-colors group"

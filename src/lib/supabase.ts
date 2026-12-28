@@ -59,6 +59,7 @@ function rowToProfile(row: PreferencesRow): OnboardingProfile {
 export async function fetchUserPreferences(
   userKey: string,
 ): Promise<OnboardingProfile | null> {
+  if (userKey.startsWith("guest_")) return null;
   const { data, error } = await supabase
     .from("user_preferences")
     .select("role, interests, referral_source, updated_at")
@@ -77,6 +78,7 @@ export async function upsertUserPreferences(
   userKey: string,
   profile: OnboardingProfile,
 ): Promise<void> {
+  if (userKey.startsWith("guest_")) return;
   const { error } = await supabase.from("user_preferences").upsert(
     {
       user_key: userKey,
@@ -113,9 +115,9 @@ export async function fetchProfileByUsername(
 ): Promise<PublicBuilderProfile | null> {
   const targetHandle = username.replace(/^@/, "").toLowerCase();
 
-  // Query user_preferences table
+  // Query builder_profiles table
   const { data, error } = await supabase
-    .from("user_preferences")
+    .from("builder_profiles")
     .select("user_key, role, interests, referral_source");
 
   if (error) {
@@ -171,7 +173,7 @@ export async function checkUsernameAvailable(
   const cleanUsername = username.startsWith("@") ? username : `@${username}`;
 
   const { data, error } = await supabase
-    .from("user_preferences")
+    .from("builder_profiles")
     .select("user_key, referral_source");
 
   if (error) {
@@ -242,15 +244,14 @@ export function getOAuthAvatarUrl(user: any): string | undefined {
 
 /**
  * Verifies if a user has platform administrator privileges.
- * Relies on hardcoded platform owner email or server-controlled app_metadata.
+ * Relies on the platform owner UUID or server-controlled app_metadata.
  * Strictly avoids user-writable user_metadata.
  */
 export function isAdminUser(
-  user?: { email?: string | null; app_metadata?: Record<string, any> } | null
+  user?: { id?: string; email?: string | null; app_metadata?: Record<string, unknown> } | null
 ): boolean {
   if (!user) return false;
-  const email = user.email?.toLowerCase().trim();
-  if (email === 'frozennheart47@gmail.com' || email === 'sabareeshgm47@gmail.com') return true;
+  if (user.id === '20f48b0a-737d-4b78-9098-847a8ba450e8') return true;
   if (user.app_metadata && user.app_metadata.role === 'admin') return true;
   return false;
 }

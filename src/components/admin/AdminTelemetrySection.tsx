@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import type { Entry } from "../../types";
 import type { SiteAnnouncement } from "../../lib/announcements";
+import { useTheme } from "../../lib/theme";
 import type { UserProfile } from "./types";
 
 interface AdminTelemetrySectionProps {
@@ -24,11 +25,11 @@ interface AdminTelemetrySectionProps {
 }
 
 const CATEGORY_SERIES = [
-  { type: "Model", label: "Models & LLMs", stroke: "#8b5cf6", dot: "bg-violet-500" },
-  { type: "Platform", label: "Platforms & Compute", stroke: "#0ea5e9", dot: "bg-sky-500" },
-  { type: "Dataset", label: "Datasets & Corpora", stroke: "#10b981", dot: "bg-emerald-500" },
-  { type: "AI", label: "AI Applications", stroke: "#f43f5e", dot: "bg-rose-500" },
-  { type: "Framework", label: "Frameworks & Libraries", stroke: "#f59e0b", dot: "bg-amber-500" },
+  { type: "Model", label: "Models & LLMs" },
+  { type: "Platform", label: "Platforms & Compute" },
+  { type: "Dataset", label: "Datasets & Corpora" },
+  { type: "AI", label: "AI Applications" },
+  { type: "Framework", label: "Frameworks & Libraries" },
 ] as const;
 
 export const AdminTelemetrySection: React.FC<AdminTelemetrySectionProps> = ({
@@ -42,7 +43,13 @@ export const AdminTelemetrySection: React.FC<AdminTelemetrySectionProps> = ({
   onExportJson,
   onJumpToInfrastructure,
 }) => {
+  const { resolvedTheme } = useTheme();
+  const isAmoled = resolvedTheme === "amoled";
   const [hoveredType, setHoveredType] = useState<string | null>(null);
+
+  const chartColors = isAmoled
+    ? ["#f5f5f5", "#c4c4c4", "#939393", "#6b6b6b", "#454545"]
+    : ["#171717", "#484848", "#737373", "#999999", "#c4c4c4"];
 
   const total = approvedEntries.length;
   const radius = 58;
@@ -52,20 +59,20 @@ export const AdminTelemetrySection: React.FC<AdminTelemetrySectionProps> = ({
     Array<{
       type: string;
       label: string;
-      stroke: string;
-      dot: string;
+      color: string;
       count: number;
       pct: number;
       dashLength: number;
       dashOffset: number;
     }>
-  >((acc, cat) => {
+  >((acc, cat, idx) => {
     const count = typeCounts[cat.type] || 0;
     const pct = total > 0 ? Math.round((count / total) * 100) : 0;
     const dashLength = total > 0 ? (count / total) * circumference : 0;
     const prevSum = acc.reduce((sum, s) => sum + s.dashLength, 0);
     acc.push({
       ...cat,
+      color: chartColors[idx % chartColors.length],
       count,
       pct,
       dashLength,
@@ -83,60 +90,60 @@ export const AdminTelemetrySection: React.FC<AdminTelemetrySectionProps> = ({
   const suspendedCount = users.filter((u) => u.isBlocked).length;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       <div>
-        <h2 className="text-lg font-semibold tracking-tight text-neutral-900 dark:text-white">
-          Cloud Telemetry & Analytics
+        <h2 className="text-lg font-semibold tracking-[-0.02em] text-neutral-950 dark:text-white">
+          Cloud telemetry & analytics
         </h2>
-        <p className="text-xs text-neutral-500 dark:text-neutral-400">
+        <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
           Real-time catalog taxonomy distribution, task domain coverage, and cold-storage backup snapshots.
         </p>
       </div>
 
-      {/* KPI Tiles */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+      {/* Hairline-Divided KPI Strip */}
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-px bg-neutral-200 dark:bg-white/10 border border-neutral-200 dark:border-white/10 rounded-lg overflow-hidden">
         {[
           {
-            label: "Active Catalog",
+            label: "Active catalog",
             value: approvedEntries.length,
             sub: "Verified live assets",
-            accent: "text-indigo-600 dark:text-indigo-400",
+            valueClass: "text-neutral-950 dark:text-white",
           },
           {
-            label: "Review Queue",
+            label: "Review queue",
             value: pendingEntries.length,
             sub: "Awaiting audit",
-            accent: "text-amber-600 dark:text-amber-400",
+            valueClass: pendingEntries.length > 0 ? "text-amber-700 dark:text-amber-400" : "text-neutral-950 dark:text-white",
           },
           {
             label: "Builders",
             value: users.length,
             sub: "Registered accounts",
-            accent: "text-emerald-600 dark:text-emerald-400",
+            valueClass: "text-neutral-950 dark:text-white",
           },
           {
             label: "Featured",
             value: featuredCount,
             sub: "Spotlighted on home",
-            accent: "text-violet-600 dark:text-violet-400",
-            icon: <Star size={12} className="inline fill-amber-400 text-amber-400 mr-1" />,
+            valueClass: "text-neutral-950 dark:text-white",
+            icon: <Star size={11} className="inline fill-amber-400 text-amber-400 mr-1 -mt-0.5" />,
           },
           {
             label: "Suspended",
             value: suspendedCount,
             sub: "Access restricted",
-            accent: "text-rose-600 dark:text-rose-400",
+            valueClass: suspendedCount > 0 ? "text-rose-700 dark:text-rose-400" : "text-neutral-950 dark:text-white",
           },
         ].map((item) => (
           <div
             key={item.label}
-            className="p-4 rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#121212] flex flex-col justify-between"
+            className="p-4 bg-white dark:bg-[#121212] flex flex-col justify-between"
           >
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
+            <p className="text-[11px] font-medium text-neutral-500 dark:text-neutral-400">
               {item.label}
             </p>
             <div className="my-2">
-              <span className={`text-2xl sm:text-3xl font-bold tabular-nums ${item.accent}`}>
+              <span className={`text-2xl font-semibold tracking-[-0.03em] tabular-nums ${item.valueClass}`}>
                 {item.value.toLocaleString()}
               </span>
             </div>
@@ -151,17 +158,17 @@ export const AdminTelemetrySection: React.FC<AdminTelemetrySectionProps> = ({
       {/* Bento Charts Row */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
         {/* Interactive Donut Chart: Category Distribution */}
-        <div className="lg:col-span-5 p-5 rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#121212] space-y-4">
-          <div className="flex items-center justify-between">
+        <div className="lg:col-span-5 p-5 rounded-lg border border-neutral-200 dark:border-white/10 bg-white dark:bg-[#121212] space-y-4">
+          <div className="flex items-center justify-between pb-3 border-b border-neutral-100 dark:border-white/[0.08]">
             <div>
-              <h3 className="text-sm font-semibold text-neutral-900 dark:text-white">
-                Catalog Mix
+              <h3 className="text-sm font-semibold text-neutral-950 dark:text-white">
+                Catalog mix
               </h3>
               <p className="text-[11px] text-neutral-500 dark:text-neutral-400">
                 Hover a ring slice or category to inspect
               </p>
             </div>
-            <span className="text-xs font-mono font-medium text-neutral-500 dark:text-neutral-400">
+            <span className="text-xs font-mono tabular-nums text-neutral-500 dark:text-neutral-400">
               {total} total
             </span>
           </div>
@@ -169,7 +176,7 @@ export const AdminTelemetrySection: React.FC<AdminTelemetrySectionProps> = ({
           <div className="flex flex-col sm:flex-row items-center gap-6 pt-1">
             {/* SVG Donut */}
             <div className="relative w-40 h-40 shrink-0 flex items-center justify-center">
-              <svg viewBox="0 0 150 150" className="w-full h-full -rotate-90">
+              <svg viewBox="0 0 150 150" className="w-full h-full -rotate-90" aria-hidden="true">
                 <circle
                   cx="75"
                   cy="75"
@@ -189,7 +196,7 @@ export const AdminTelemetrySection: React.FC<AdminTelemetrySectionProps> = ({
                       cy="75"
                       r={radius}
                       fill="none"
-                      stroke={seg.stroke}
+                      stroke={seg.color}
                       strokeWidth={isHovered ? 20 : 16}
                       strokeDasharray={`${seg.dashLength} ${circumference}`}
                       strokeDashoffset={seg.dashOffset}
@@ -197,23 +204,23 @@ export const AdminTelemetrySection: React.FC<AdminTelemetrySectionProps> = ({
                       onMouseEnter={() => setHoveredType(seg.type)}
                       onMouseLeave={() => setHoveredType(null)}
                       className="transition-all duration-200 cursor-pointer"
-                      style={{ opacity: dimmed ? 0.35 : 1 }}
+                      style={{ opacity: dimmed ? 0.3 : 1 }}
                     />
                   );
                 })}
               </svg>
               <div className="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none px-3">
-                <span className="text-2xl font-bold tabular-nums text-neutral-900 dark:text-white">
+                <span className="text-2xl font-semibold tracking-[-0.03em] tabular-nums text-neutral-950 dark:text-white">
                   {activeSegment ? activeSegment.count : total}
                 </span>
                 <span className="text-[10px] font-medium text-neutral-500 dark:text-neutral-400 truncate max-w-[92px]">
-                  {activeSegment ? `${activeSegment.type} (${activeSegment.pct}%)` : "Live Assets"}
+                  {activeSegment ? `${activeSegment.type} (${activeSegment.pct}%)` : "Live assets"}
                 </span>
               </div>
             </div>
 
             {/* Interactive Legend */}
-            <div className="flex-1 w-full space-y-2">
+            <div className="flex-1 w-full space-y-1">
               {segments.map((seg) => {
                 const isHovered = hoveredType === seg.type;
                 return (
@@ -221,14 +228,17 @@ export const AdminTelemetrySection: React.FC<AdminTelemetrySectionProps> = ({
                     key={seg.type}
                     onMouseEnter={() => setHoveredType(seg.type)}
                     onMouseLeave={() => setHoveredType(null)}
-                    className={`flex items-center justify-between px-2.5 py-1.5 rounded-xl text-xs transition-colors cursor-pointer ${
+                    className={`flex items-center justify-between px-2.5 py-1.5 rounded-md text-xs transition-colors cursor-pointer ${
                       isHovered
-                        ? "bg-neutral-100 dark:bg-white/[0.07]"
-                        : "hover:bg-neutral-50 dark:hover:bg-white/[0.03]"
+                        ? "bg-neutral-100 dark:bg-white/[0.08]"
+                        : "hover:bg-neutral-50 dark:hover:bg-white/[0.04]"
                     }`}
                   >
                     <div className="flex items-center gap-2 min-w-0">
-                      <span className={`w-2.5 h-2.5 rounded-full shrink-0 ${seg.dot}`} />
+                      <span
+                        className="size-2.5 rounded-full shrink-0"
+                        style={{ backgroundColor: seg.color }}
+                      />
                       <span className="font-medium text-neutral-800 dark:text-neutral-200 truncate">
                         {seg.label}
                       </span>
@@ -244,17 +254,17 @@ export const AdminTelemetrySection: React.FC<AdminTelemetrySectionProps> = ({
         </div>
 
         {/* Top Tasks Bar Chart */}
-        <div className="lg:col-span-7 p-5 rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#121212] space-y-4">
-          <div className="flex items-center justify-between">
+        <div className="lg:col-span-7 p-5 rounded-lg border border-neutral-200 dark:border-white/10 bg-white dark:bg-[#121212] space-y-4">
+          <div className="flex items-center justify-between pb-3 border-b border-neutral-100 dark:border-white/[0.08]">
             <div>
-              <h3 className="text-sm font-semibold text-neutral-900 dark:text-white">
-                Top Tasks
+              <h3 className="text-sm font-semibold text-neutral-950 dark:text-white">
+                Top tasks
               </h3>
               <p className="text-[11px] text-neutral-500 dark:text-neutral-400">
                 Leading functional specialties across verified catalog entries
               </p>
             </div>
-            <span className="text-xs font-mono text-neutral-500 dark:text-neutral-400">
+            <span className="text-xs font-mono tabular-nums text-neutral-500 dark:text-neutral-400">
               {taskCounts.length} domains
             </span>
           </div>
@@ -275,7 +285,7 @@ export const AdminTelemetrySection: React.FC<AdminTelemetrySectionProps> = ({
                   </div>
                   <div className="w-full h-2 rounded-full bg-neutral-100 dark:bg-white/[0.06] overflow-hidden">
                     <div
-                      className="h-full rounded-full bg-gradient-to-r from-indigo-500 via-violet-500 to-cyan-500 transition-all duration-300"
+                      className="h-full rounded-full bg-neutral-800 dark:bg-neutral-300 transition-all duration-300"
                       style={{ width: `${barPct}%` }}
                     />
                   </div>
@@ -287,12 +297,12 @@ export const AdminTelemetrySection: React.FC<AdminTelemetrySectionProps> = ({
       </div>
 
       {/* Cold Storage Snapshot Vault */}
-      <div className="p-5 rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#121212] space-y-4">
+      <div className="p-5 rounded-lg border border-neutral-200 dark:border-white/10 bg-white dark:bg-[#121212] space-y-4">
         <div>
-          <h3 className="text-sm font-semibold text-neutral-900 dark:text-white">
-            Database Snapshots & Cold Storage
+          <h3 className="text-sm font-semibold text-neutral-950 dark:text-white">
+            Database snapshots & cold storage
           </h3>
-          <p className="text-[11px] text-neutral-500 dark:text-neutral-400">
+          <p className="text-[11px] text-neutral-500 dark:text-neutral-400 mt-0.5">
             Download point-in-time JSON backups or jump into the live Supabase table explorer.
           </p>
         </div>
@@ -301,11 +311,11 @@ export const AdminTelemetrySection: React.FC<AdminTelemetrySectionProps> = ({
           <button
             type="button"
             onClick={() => onExportJson(approvedEntries, "aiverse_catalog_approved")}
-            className="p-3.5 rounded-xl border border-neutral-200/80 dark:border-white/[0.08] hover:border-indigo-500/40 bg-neutral-50/50 dark:bg-white/[0.02] text-left cursor-pointer transition-all"
+            className="p-3.5 rounded-lg border border-neutral-200 dark:border-white/10 hover:border-neutral-400 dark:hover:border-white/25 bg-neutral-50/70 dark:bg-[#191919] text-left cursor-pointer transition-colors"
           >
-            <FileJson size={18} className="text-violet-500 mb-2" />
-            <p className="text-xs font-semibold text-neutral-900 dark:text-white">
-              Catalog Assets
+            <FileJson size={16} className="text-neutral-700 dark:text-neutral-300 mb-2" />
+            <p className="text-xs font-semibold text-neutral-950 dark:text-white">
+              Catalog assets
             </p>
             <p className="text-[11px] text-neutral-500 dark:text-neutral-400 mt-0.5">
               {approvedEntries.length} verified tools
@@ -315,11 +325,11 @@ export const AdminTelemetrySection: React.FC<AdminTelemetrySectionProps> = ({
           <button
             type="button"
             onClick={() => onExportJson(users, "aiverse_builders_directory")}
-            className="p-3.5 rounded-xl border border-neutral-200/80 dark:border-white/[0.08] hover:border-emerald-500/40 bg-neutral-50/50 dark:bg-white/[0.02] text-left cursor-pointer transition-all"
+            className="p-3.5 rounded-lg border border-neutral-200 dark:border-white/10 hover:border-neutral-400 dark:hover:border-white/25 bg-neutral-50/70 dark:bg-[#191919] text-left cursor-pointer transition-colors"
           >
-            <Users size={18} className="text-emerald-500 mb-2" />
-            <p className="text-xs font-semibold text-neutral-900 dark:text-white">
-              Builder Directory
+            <Users size={16} className="text-neutral-700 dark:text-neutral-300 mb-2" />
+            <p className="text-xs font-semibold text-neutral-950 dark:text-white">
+              Builder directory
             </p>
             <p className="text-[11px] text-neutral-500 dark:text-neutral-400 mt-0.5">
               {users.length} accounts
@@ -329,11 +339,11 @@ export const AdminTelemetrySection: React.FC<AdminTelemetrySectionProps> = ({
           <button
             type="button"
             onClick={() => onExportJson(pendingEntries, "aiverse_pending_queue")}
-            className="p-3.5 rounded-xl border border-neutral-200/80 dark:border-white/[0.08] hover:border-amber-500/40 bg-neutral-50/50 dark:bg-white/[0.02] text-left cursor-pointer transition-all"
+            className="p-3.5 rounded-lg border border-neutral-200 dark:border-white/10 hover:border-neutral-400 dark:hover:border-white/25 bg-neutral-50/70 dark:bg-[#191919] text-left cursor-pointer transition-colors"
           >
-            <Server size={18} className="text-amber-500 mb-2" />
-            <p className="text-xs font-semibold text-neutral-900 dark:text-white">
-              Review Queue
+            <Server size={16} className="text-neutral-700 dark:text-neutral-300 mb-2" />
+            <p className="text-xs font-semibold text-neutral-950 dark:text-white">
+              Review queue
             </p>
             <p className="text-[11px] text-neutral-500 dark:text-neutral-400 mt-0.5">
               {pendingEntries.length} pending items
@@ -354,11 +364,11 @@ export const AdminTelemetrySection: React.FC<AdminTelemetrySectionProps> = ({
                 "aiverse_complete_system_backup",
               )
             }
-            className="p-3.5 rounded-xl border border-neutral-200/80 dark:border-white/[0.08] hover:border-sky-500/40 bg-neutral-50/50 dark:bg-white/[0.02] text-left cursor-pointer transition-all"
+            className="p-3.5 rounded-lg border border-neutral-200 dark:border-white/10 hover:border-neutral-400 dark:hover:border-white/25 bg-neutral-50/70 dark:bg-[#191919] text-left cursor-pointer transition-colors"
           >
-            <Database size={18} className="text-sky-500 mb-2" />
-            <p className="text-xs font-semibold text-neutral-900 dark:text-white">
-              Full Cloud Snapshot
+            <Database size={16} className="text-neutral-700 dark:text-neutral-300 mb-2" />
+            <p className="text-xs font-semibold text-neutral-950 dark:text-white">
+              Full cloud snapshot
             </p>
             <p className="text-[11px] text-neutral-500 dark:text-neutral-400 mt-0.5">
               Complete JSON bundle
@@ -368,14 +378,14 @@ export const AdminTelemetrySection: React.FC<AdminTelemetrySectionProps> = ({
           <button
             type="button"
             onClick={onJumpToInfrastructure}
-            className="p-3.5 rounded-xl border border-indigo-500/30 bg-indigo-50/70 dark:bg-indigo-500/10 hover:border-indigo-500/60 text-left cursor-pointer transition-all"
+            className="p-3.5 rounded-lg border border-neutral-950 dark:border-white bg-neutral-950 text-white hover:bg-neutral-800 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200 text-left cursor-pointer transition-colors"
           >
-            <Activity size={18} className="text-indigo-600 dark:text-indigo-400 mb-2" />
-            <p className="text-xs font-semibold text-indigo-700 dark:text-indigo-300">
-              Supabase Console
+            <Activity size={16} className="mb-2" />
+            <p className="text-xs font-semibold">
+              Supabase console
             </p>
-            <p className="text-[11px] text-indigo-600/80 dark:text-indigo-300/70 mt-0.5">
-              Live DB & Storage explorer
+            <p className="text-[11px] text-neutral-300 dark:text-neutral-600 mt-0.5">
+              Live DB & storage explorer
             </p>
           </button>
         </div>

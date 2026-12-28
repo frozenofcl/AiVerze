@@ -7,7 +7,7 @@ on:
   workflow_dispatch: # Allows manual trigger anytime from GitHub Actions tab
 
 permissions:
-  contents: write
+  contents: read
 
 # Both syncs write github_action_logs.json.
 concurrency:
@@ -15,36 +15,87 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  ai-radar:
-    if: github.ref_type == 'branch'
+  generate:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
     timeout-minutes: 45
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          ref: ${{ github.ref }}
-          fetch-depth: 0
+          persist-credentials: false
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version-file: '.nvmrc'
           cache: npm
 
       - name: Install dependencies
-        run: npm ci --no-audit --no-fund
+        run: npm ci --ignore-scripts --no-audit --no-fund
 
       - name: Run AI Radar Sync
         env:
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
-          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          RADAR_QUEUE_PATH: ${{ runner.temp }}/queue.json
         run: node scripts/ai_radar.js
 
       - name: Verify compilation
         run: npx tsc -b
 
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: generated
+          retention-days: 1
+          if-no-files-found: error
+          path: |
+            src/data.ts
+            public/data.json
+            public/data/
+            AI_RADAR.md
+            README.md
+            supabase/seed_entries.sql
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: pending
+          path: ${{ runner.temp }}/queue.json
+          if-no-files-found: error
+          retention-days: 1
+
+  submit:
+    needs: generate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: pending
+          path: ${{ runner.temp }}/pending
+      - run: node scripts/submit-radar.js "$RUNNER_TEMP/pending/queue.json"
+        env:
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+
+  publish:
+    needs: generate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: generated
+          path: ${{ runner.temp }}/generated
+      - name: Copy expected output files
+        run: |
+          cd "$RUNNER_TEMP/generated"
+          cp --parents src/data.ts public/data.json public/data/*.json public/data/latest_added_model.txt AI_RADAR.md README.md supabase/seed_entries.sql "$GITHUB_WORKSPACE/"
       - name: Commit and push AI radar intelligence updates
         run: bash scripts/publish-sync.sh radar

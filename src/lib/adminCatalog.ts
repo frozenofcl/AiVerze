@@ -183,7 +183,7 @@ export function formatCatalogDbError(
 
   if (isRlsViolation) {
     const accountHint = adminEmail ? ` for ${adminEmail}` : "";
-    return `${baseMessage} — Run supabase/rls_policies.sql (or supabase/all.sql) in your Supabase SQL Editor to grant admin permissions${accountHint}.`;
+    return `${baseMessage} — Run supabase/all.sql in your Supabase SQL Editor to grant admin permissions${accountHint}.`;
   }
   return baseMessage;
 }

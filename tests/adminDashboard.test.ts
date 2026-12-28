@@ -89,13 +89,13 @@ describe('Admin Dashboard Optimistic Invariants', () => {
   it('formats RLS 42501 errors with actionable SQL remediation guidance', () => {
     const formatted = formatCatalogDbError(
       { code: '42501', message: 'new row violates row-level security policy for table "entries"' },
-      'sabareeshgm47@gmail.com',
+      'frozennheart47@gmail.com',
     );
     expect(formatted).toContain('new row violates row-level security policy for table "entries"');
-    expect(formatted).toContain('supabase/rls_policies.sql');
-    expect(formatted).toContain('sabareeshgm47@gmail.com');
+    expect(formatted).toContain('supabase/all.sql');
+    expect(formatted).toContain('frozennheart47@gmail.com');
 
-    const generic = formatCatalogDbError({ message: 'Network timeout' }, 'sabareeshgm47@gmail.com');
+    const generic = formatCatalogDbError({ message: 'Network timeout' }, 'frozennheart47@gmail.com');
     expect(generic).toBe('Network timeout');
   });
 

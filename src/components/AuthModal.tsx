@@ -5,7 +5,6 @@ import { useAuth } from './AuthContext';
 import { useTokens, useTheme } from '../lib/theme';
 import { supabase } from '../lib/supabase';
 import { TurnstileWidget } from './TurnstileWidget';
-import { isSessionHumanVerified } from '../lib/turnstile';
 
 type AuthViewMode = 'signin' | 'signup' | 'forgot' | 'reset';
 
@@ -27,9 +26,7 @@ export const AuthModal: React.FC = () => {
   const [error, setError] = useState<string | null>(null);
   const [forgotEmailSent, setForgotEmailSent] = useState(false);
   const [resetPasswordSuccess, setResetPasswordSuccess] = useState(false);
-  const [turnstileToken, setTurnstileToken] = useState<string | null>(() =>
-    isSessionHumanVerified() ? 'session_verified' : null
-  );
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
 
   // Render-time state reset when modal opens (avoids setState in effect)
   const [trackedOpenKey, setTrackedOpenKey] = useState<string | null>(null);
@@ -47,7 +44,7 @@ export const AuthModal: React.FC = () => {
       setAgreeTerms(false);
       setForgotEmailSent(false);
       setResetPasswordSuccess(false);
-      setTurnstileToken(isSessionHumanVerified() ? 'session_verified' : null);
+      setTurnstileToken(null);
     }
   }
 
@@ -93,14 +90,14 @@ export const AuthModal: React.FC = () => {
 
     try {
       if (mode === 'signin') {
-        const { error: err } = await supabase.auth.signInWithPassword({ email, password });
+        const { error: err } = await supabase.auth.signInWithPassword({ email, password, options: { captchaToken: turnstileToken ?? undefined } });
         if (err) throw err;
         closeAuthModal();
       } else if (mode === 'signup') {
         const { error: err } = await supabase.auth.signUp({
           email,
           password,
-          options: { data: { firstName: firstName.trim(), lastName: lastName.trim() } },
+          options: { captchaToken: turnstileToken ?? undefined, data: { firstName: firstName.trim(), lastName: lastName.trim() } },
         });
         if (err) throw err;
         closeAuthModal();
@@ -111,6 +108,7 @@ export const AuthModal: React.FC = () => {
           return;
         }
         const { error: err } = await supabase.auth.resetPasswordForEmail(email.trim(), {
+          captchaToken: turnstileToken ?? undefined,
           redirectTo: typeof window !== 'undefined' ? `${window.location.origin}/` : 'https://aiverse.frozenn.in/',
         });
         if (err) throw err;
@@ -136,6 +134,7 @@ export const AuthModal: React.FC = () => {
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : 'Something went wrong. Please try again.');
     } finally {
+      setTurnstileToken(null);
       setLoading(false);
     }
   };

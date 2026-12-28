@@ -1,3 +1,4 @@
+import { safeHttpUrl } from '../../lib/safeHttpUrl';
 import { EntryLogo } from "../EcosystemLogo";
 import React from "react";
 import {
@@ -85,24 +86,24 @@ export const AdminDirectorySection: React.FC<AdminDirectorySectionProps> = ({
   return (
     <div className="space-y-4">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div>
-          <h2 className="text-lg font-semibold tracking-tight text-neutral-900 dark:text-white">
-            Catalog Directory
+          <h2 className="text-lg font-semibold tracking-[-0.02em] text-neutral-950 dark:text-white">
+            Catalog directory
           </h2>
-          <p className="text-xs text-neutral-500 dark:text-neutral-400">
+          <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
             All {approvedEntries.length} verified models, frameworks, datasets, platforms, and AI apps in the live registry.
           </p>
         </div>
         <div className="flex items-center gap-2">
-          <div className="flex items-center border border-neutral-200 dark:border-white/10 rounded-xl p-0.5 bg-neutral-100/80 dark:bg-white/[0.04]">
+          <div className="flex items-center border border-neutral-200 dark:border-white/10 rounded-md p-0.5 bg-neutral-100 dark:bg-[#191919]">
             <button
               type="button"
               onClick={() => onViewModeChange("table")}
-              className={`px-2.5 py-1 rounded-lg text-xs font-medium inline-flex items-center gap-1 cursor-pointer transition-colors ${
+              className={`px-2.5 py-1 rounded-[5px] text-xs font-medium inline-flex items-center gap-1 cursor-pointer transition-colors ${
                 catalogViewMode === "table"
-                  ? "bg-white dark:bg-[#191919] text-neutral-900 dark:text-white shadow-xs"
-                  : "text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white"
+                  ? "bg-white dark:bg-[#121212] text-neutral-950 dark:text-white border border-neutral-200/80 dark:border-white/10 font-semibold"
+                  : "text-neutral-500 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white border border-transparent"
               }`}
             >
               <List size={13} />
@@ -111,10 +112,10 @@ export const AdminDirectorySection: React.FC<AdminDirectorySectionProps> = ({
             <button
               type="button"
               onClick={() => onViewModeChange("grid")}
-              className={`px-2.5 py-1 rounded-lg text-xs font-medium inline-flex items-center gap-1 cursor-pointer transition-colors ${
+              className={`px-2.5 py-1 rounded-[5px] text-xs font-medium inline-flex items-center gap-1 cursor-pointer transition-colors ${
                 catalogViewMode === "grid"
-                  ? "bg-white dark:bg-[#191919] text-neutral-900 dark:text-white shadow-xs"
-                  : "text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white"
+                  ? "bg-white dark:bg-[#121212] text-neutral-950 dark:text-white border border-neutral-200/80 dark:border-white/10 font-semibold"
+                  : "text-neutral-500 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white border border-transparent"
               }`}
             >
               <LayoutGrid size={13} />
@@ -124,28 +125,28 @@ export const AdminDirectorySection: React.FC<AdminDirectorySectionProps> = ({
           <button
             type="button"
             onClick={onExportCatalog}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium border border-neutral-200 dark:border-white/10 bg-white dark:bg-[#121212] hover:bg-neutral-50 dark:hover:bg-white/[0.05] text-neutral-700 dark:text-neutral-200 cursor-pointer transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#121212] hover:bg-neutral-50 dark:hover:bg-white/[0.06] hover:border-neutral-400 dark:hover:border-white/25 text-neutral-800 dark:text-neutral-200 cursor-pointer transition-colors"
           >
             <Download size={13} />
-            Export Catalog
+            Export catalog
           </button>
         </div>
       </div>
 
       {/* Filters Bar */}
-      <div className="p-3.5 rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#121212] space-y-3">
+      <div className="p-3.5 rounded-lg border border-neutral-200 dark:border-white/10 bg-white dark:bg-[#121212] space-y-3">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <div className="relative flex-1 max-w-md w-full">
             <Search
               size={14}
-              className="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400"
+              className="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400 dark:text-neutral-500"
             />
             <input
               type="text"
               value={directorySearch}
               onChange={(e) => onSearchChange(e.target.value)}
               placeholder="Search active catalog by name, org, or task..."
-              className="w-full pl-9 pr-3 py-2 rounded-xl border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-white/[0.03] focus:bg-white dark:focus:bg-[#191919] text-xs text-neutral-900 dark:text-white outline-none focus:border-indigo-500/60"
+              className="w-full pl-9 pr-3 py-1.5 rounded-md border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#121212] text-xs text-neutral-950 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-neutral-500 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15"
             />
           </div>
 
@@ -153,9 +154,9 @@ export const AdminDirectorySection: React.FC<AdminDirectorySectionProps> = ({
             <select
               value={directoryTaskFilter}
               onChange={(e) => onTaskFilterChange(e.target.value)}
-              className="px-3 py-2 rounded-xl border border-neutral-200 dark:border-white/10 bg-white dark:bg-[#191919] text-xs text-neutral-700 dark:text-neutral-200 outline-none cursor-pointer"
+              className="px-3 py-1.5 rounded-md border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#191919] text-xs font-medium text-neutral-800 dark:text-neutral-200 outline-none focus:border-indigo-500 cursor-pointer hover:border-neutral-400 dark:hover:border-white/25 transition-colors"
             >
-              <option value="All Tasks">All Tasks</option>
+              <option value="All Tasks">All tasks</option>
               {taskCounts.map(([taskName]) => (
                 <option key={taskName} value={taskName}>
                   {taskName}
@@ -166,20 +167,20 @@ export const AdminDirectorySection: React.FC<AdminDirectorySectionProps> = ({
             <select
               value={directorySortBy}
               onChange={(e) => onSortByChange(e.target.value as CatalogSortBy)}
-              className="px-3 py-2 rounded-xl border border-neutral-200 dark:border-white/10 bg-white dark:bg-[#191919] text-xs text-neutral-700 dark:text-neutral-200 outline-none cursor-pointer"
+              className="px-3 py-1.5 rounded-md border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#191919] text-xs font-medium text-neutral-800 dark:text-neutral-200 outline-none focus:border-indigo-500 cursor-pointer hover:border-neutral-400 dark:hover:border-white/25 transition-colors"
             >
               <option value="recent">Sort: Default</option>
               <option value="name">Sort: Name A–Z</option>
-              <option value="year">Sort: Release Year</option>
+              <option value="year">Sort: Release year</option>
             </select>
 
             <button
               type="button"
               onClick={onToggleFeaturedOnly}
-              className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium border transition-colors cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium border transition-colors cursor-pointer ${
                 directoryFeaturedOnly
-                  ? "bg-amber-500/12 border-amber-500/35 text-amber-700 dark:text-amber-300"
-                  : "border-neutral-200 dark:border-white/10 text-neutral-600 dark:text-neutral-300 hover:bg-neutral-50 dark:hover:bg-white/[0.04]"
+                  ? "bg-neutral-950 text-white border-neutral-950 dark:bg-white dark:text-neutral-950 dark:border-white font-semibold"
+                  : "border-neutral-300 dark:border-white/15 bg-white dark:bg-[#121212] text-neutral-700 dark:text-neutral-300 hover:bg-neutral-50 dark:hover:bg-white/[0.06]"
               }`}
             >
               <Star
@@ -192,8 +193,8 @@ export const AdminDirectorySection: React.FC<AdminDirectorySectionProps> = ({
         </div>
 
         {/* Category Pills */}
-        <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-neutral-100 dark:border-white/[0.06]">
-          <span className="text-[11px] font-medium text-neutral-400 mr-1">Category:</span>
+        <div className="flex flex-wrap items-center gap-1.5 pt-2.5 border-t border-neutral-100 dark:border-white/[0.08]">
+          <span className="text-[11px] font-medium text-neutral-500 dark:text-neutral-400 mr-1">Category</span>
           {(["All", "Model", "Framework", "Dataset", "Platform", "AI"] as const).map(
             (type) => {
               const isSelected = directoryTypeFilter === type;
@@ -202,16 +203,20 @@ export const AdminDirectorySection: React.FC<AdminDirectorySectionProps> = ({
                   key={type}
                   type="button"
                   onClick={() => onTypeFilterChange(type)}
-                  className={`inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] font-medium transition-colors cursor-pointer border ${
+                  className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-medium transition-colors cursor-pointer border ${
                     isSelected
-                      ? "bg-neutral-900 text-white border-neutral-900 dark:bg-white dark:text-black dark:border-white font-semibold"
-                      : "bg-transparent text-neutral-600 dark:text-neutral-400 border-neutral-200 dark:border-white/10 hover:border-neutral-300 dark:hover:border-white/25"
+                      ? "bg-neutral-950 text-white border-neutral-950 dark:bg-white dark:text-neutral-950 dark:border-white font-semibold"
+                      : "bg-transparent text-neutral-600 dark:text-neutral-400 border-neutral-200 dark:border-white/10 hover:border-neutral-400 dark:hover:border-white/25 hover:text-neutral-950 dark:hover:text-white"
                   }`}
                 >
-                  <span>{type === "All" ? "All Types" : type}</span>
+                  <span>{type === "All" ? "All types" : type}</span>
                   {type !== "All" && (
-                    <span className="text-[10px] opacity-70 font-mono">
-                      ({typeCounts[type] || 0})
+                    <span
+                      className={`text-[10px] font-mono tabular-nums ${
+                        isSelected ? "text-neutral-300 dark:text-neutral-600" : "text-neutral-400 dark:text-neutral-500"
+                      }`}
+                    >
+                      {typeCounts[type] || 0}
                     </span>
                   )}
                 </button>
@@ -220,7 +225,7 @@ export const AdminDirectorySection: React.FC<AdminDirectorySectionProps> = ({
           )}
           <div className="ml-auto text-[11px] text-neutral-500 dark:text-neutral-400 tabular-nums">
             Showing{" "}
-            <strong className="text-neutral-900 dark:text-white">
+            <strong className="font-mono text-neutral-950 dark:text-white">
               {filteredApproved.length}
             </strong>{" "}
             of {approvedEntries.length}
@@ -235,13 +240,13 @@ export const AdminDirectorySection: React.FC<AdminDirectorySectionProps> = ({
             {paginatedApproved.map((entry) => (
               <div
                 key={entry.name}
-                className="p-4 rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#121212] hover:border-neutral-300 dark:hover:border-white/20 transition-all flex flex-col justify-between space-y-3"
+                className="p-4 rounded-lg border border-neutral-200 dark:border-white/10 bg-white dark:bg-[#121212] hover:border-neutral-400 dark:hover:border-white/25 hover:bg-neutral-50/40 dark:hover:bg-[#171717] transition-colors flex flex-col justify-between space-y-3"
               >
                 <div>
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex items-center gap-1.5 flex-wrap">
                       <span
-                        className={`text-[10px] font-medium px-2 py-0.5 rounded-full border ${typeBadge(
+                        className={`text-[10px] font-medium px-2 py-0.5 rounded-md border ${typeBadge(
                           entry.type,
                           t,
                         )}`}
@@ -255,11 +260,11 @@ export const AdminDirectorySection: React.FC<AdminDirectorySectionProps> = ({
                     <button
                       type="button"
                       onClick={() => onTogglePopular(entry)}
-                      className="p-1 rounded-lg hover:bg-neutral-100 dark:hover:bg-white/[0.06] transition-colors cursor-pointer"
+                      className="p-1 rounded-md hover:bg-neutral-100 dark:hover:bg-white/[0.06] transition-colors cursor-pointer"
                       title={entry.popular ? "Featured (click to unfeature)" : "Feature"}
                     >
                       <Star
-                        size={15}
+                        size={14}
                         className={
                           entry.popular
                             ? "fill-amber-400 text-amber-400"
@@ -271,16 +276,17 @@ export const AdminDirectorySection: React.FC<AdminDirectorySectionProps> = ({
                   <button
                     type="button"
                     onClick={() => onViewEntry?.(entry)}
-                    className="mt-2 font-semibold text-sm text-neutral-900 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400 cursor-pointer text-left line-clamp-1 transition-colors"
+                    className="mt-2.5 inline-flex items-center gap-2 font-semibold text-sm text-neutral-950 dark:text-white hover:underline underline-offset-2 cursor-pointer text-left max-w-full"
                   >
-                    <EntryLogo entry={entry} size={20} /> {entry.name}
+                    <EntryLogo entry={entry} size={20} />
+                    <span className="truncate">{entry.name}</span>
                   </button>
-                  <p className="mt-1 text-xs text-neutral-500 dark:text-neutral-400 line-clamp-2 leading-relaxed">
+                  <p className="mt-1.5 text-xs text-neutral-500 dark:text-neutral-400 line-clamp-2 leading-relaxed">
                     {entry.summary || "No summary description provided."}
                   </p>
                 </div>
 
-                <div className="pt-2.5 border-t border-neutral-100 dark:border-white/[0.06] flex items-center justify-between text-[11px] text-neutral-500 dark:text-neutral-400">
+                <div className="pt-2.5 border-t border-neutral-100 dark:border-white/[0.08] flex items-center justify-between text-[11px] text-neutral-500 dark:text-neutral-400">
                   <div className="flex items-center gap-2 truncate">
                     <span>{entry.task}</span>
                     <span>·</span>
@@ -290,17 +296,17 @@ export const AdminDirectorySection: React.FC<AdminDirectorySectionProps> = ({
                     <button
                       type="button"
                       onClick={() => onViewEntry?.(entry)}
-                      className="p-1.5 rounded-lg hover:bg-neutral-100 dark:hover:bg-white/[0.07] text-neutral-500 hover:text-indigo-500 cursor-pointer"
+                      className="p-1.5 rounded-md hover:bg-neutral-100 dark:hover:bg-white/[0.06] text-neutral-500 hover:text-neutral-950 dark:hover:text-white cursor-pointer transition-colors"
                       title="View resource details"
                     >
                       <Eye size={13} />
                     </button>
                     {entry.url && (
                       <a
-                        href={entry.url}
+                        href={safeHttpUrl(entry.url) || undefined}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="p-1.5 rounded-lg hover:bg-neutral-100 dark:hover:bg-white/[0.07] text-neutral-500 hover:text-indigo-500"
+                        className="p-1.5 rounded-md hover:bg-neutral-100 dark:hover:bg-white/[0.06] text-neutral-500 hover:text-neutral-950 dark:hover:text-white transition-colors"
                         title="Open documentation"
                       >
                         <ExternalLink size={13} />
@@ -309,7 +315,7 @@ export const AdminDirectorySection: React.FC<AdminDirectorySectionProps> = ({
                     <button
                       type="button"
                       onClick={() => onEditEntry(entry)}
-                      className="p-1.5 rounded-lg hover:bg-neutral-100 dark:hover:bg-white/[0.07] text-neutral-500 hover:text-indigo-500 cursor-pointer"
+                      className="p-1.5 rounded-md hover:bg-neutral-100 dark:hover:bg-white/[0.06] text-neutral-500 hover:text-neutral-950 dark:hover:text-white cursor-pointer transition-colors"
                       title="Edit specs"
                     >
                       <Edit size={13} />
@@ -317,7 +323,7 @@ export const AdminDirectorySection: React.FC<AdminDirectorySectionProps> = ({
                     <button
                       type="button"
                       onClick={() => onDeleteEntry(entry.name)}
-                      className="p-1.5 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-500/10 text-rose-500 cursor-pointer"
+                      className="p-1.5 rounded-md hover:bg-rose-50 dark:hover:bg-rose-500/10 text-rose-600 dark:text-rose-400 cursor-pointer transition-colors"
                       title="Delete from catalog"
                     >
                       <Trash2 size={13} />
@@ -335,26 +341,26 @@ export const AdminDirectorySection: React.FC<AdminDirectorySectionProps> = ({
             totalPages={totalPages}
             onPageChange={onPageChange}
             onPageSizeChange={onPageSizeChange}
-            label="Cards per page:"
+            label="Cards per page"
           />
         </div>
       ) : (
-        <div className="rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#121212] overflow-hidden">
+        <div className="rounded-lg border border-neutral-200 dark:border-white/10 bg-white dark:bg-[#121212] overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-neutral-200/80 dark:border-white/[0.07] bg-neutral-50/80 dark:bg-white/[0.02] text-[11px] font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
-                  <th className="px-4 py-3">Resource</th>
-                  <th className="px-3 py-3">Organization</th>
-                  <th className="px-3 py-3">Category</th>
-                  <th className="px-3 py-3">Task</th>
-                  <th className="px-3 py-3">License</th>
-                  <th className="px-3 py-3">Year</th>
-                  <th className="px-3 py-3 text-center">Featured</th>
-                  <th className="px-4 py-3 text-right">Actions</th>
+                <tr className="border-b border-neutral-200 dark:border-white/10 bg-neutral-50/80 dark:bg-[#0e0e0e] text-[11px] font-medium text-neutral-500 dark:text-neutral-400">
+                  <th className="px-4 py-2.5">Resource</th>
+                  <th className="px-3 py-2.5">Organization</th>
+                  <th className="px-3 py-2.5">Category</th>
+                  <th className="px-3 py-2.5">Task</th>
+                  <th className="px-3 py-2.5">License</th>
+                  <th className="px-3 py-2.5">Year</th>
+                  <th className="px-3 py-2.5 text-center">Featured</th>
+                  <th className="px-4 py-2.5 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-neutral-100 dark:divide-white/[0.05] text-xs">
+              <tbody className="divide-y divide-neutral-100 dark:divide-white/[0.06] text-xs">
                 {paginatedApproved.map((entry) => (
                   <tr
                     key={entry.name}
@@ -364,9 +370,10 @@ export const AdminDirectorySection: React.FC<AdminDirectorySectionProps> = ({
                       <button
                         type="button"
                         onClick={() => onViewEntry?.(entry)}
-                        className="text-neutral-900 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400 cursor-pointer text-left transition-colors"
+                        className="inline-flex items-center gap-2 text-neutral-950 dark:text-white hover:underline underline-offset-2 cursor-pointer text-left"
                       >
-                        <EntryLogo entry={entry} size={20} /> {entry.name}
+                        <EntryLogo entry={entry} size={20} />
+                        <span>{entry.name}</span>
                       </button>
                     </td>
                     <td className="px-3 py-3 text-neutral-500 dark:text-neutral-400">
@@ -374,7 +381,7 @@ export const AdminDirectorySection: React.FC<AdminDirectorySectionProps> = ({
                     </td>
                     <td className="px-3 py-3">
                       <span
-                        className={`text-[10px] font-medium px-2 py-0.5 rounded-full border ${typeBadge(
+                        className={`text-[10px] font-medium px-2 py-0.5 rounded-md border ${typeBadge(
                           entry.type,
                           t,
                         )}`}
@@ -396,7 +403,7 @@ export const AdminDirectorySection: React.FC<AdminDirectorySectionProps> = ({
                         type="button"
                         onClick={() => onTogglePopular(entry)}
                         disabled={actioningId === entry.name}
-                        className="p-1 rounded-lg hover:bg-neutral-100 dark:hover:bg-white/[0.07] transition-colors cursor-pointer"
+                        className="p-1 rounded-md hover:bg-neutral-100 dark:hover:bg-white/[0.06] transition-colors cursor-pointer"
                         title={entry.popular ? "Featured (click to unfeature)" : "Feature"}
                       >
                         <Star
@@ -414,7 +421,7 @@ export const AdminDirectorySection: React.FC<AdminDirectorySectionProps> = ({
                         <button
                           type="button"
                           onClick={() => onEditEntry(entry)}
-                          className="p-1.5 rounded-lg hover:bg-neutral-100 dark:hover:bg-white/[0.07] text-indigo-600 dark:text-indigo-400 transition-colors cursor-pointer"
+                          className="p-1.5 rounded-md hover:bg-neutral-100 dark:hover:bg-white/[0.06] text-neutral-600 dark:text-neutral-300 hover:text-neutral-950 dark:hover:text-white transition-colors cursor-pointer"
                           title="Edit specs"
                         >
                           <Edit size={13} />
@@ -423,7 +430,7 @@ export const AdminDirectorySection: React.FC<AdminDirectorySectionProps> = ({
                           type="button"
                           onClick={() => onDeleteEntry(entry.name)}
                           disabled={actioningId === entry.name}
-                          className="p-1.5 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-500/10 text-rose-600 dark:text-rose-400 transition-colors cursor-pointer disabled:opacity-50"
+                          className="p-1.5 rounded-md hover:bg-rose-50 dark:hover:bg-rose-500/10 text-rose-600 dark:text-rose-400 transition-colors cursor-pointer disabled:opacity-50"
                           title="Delete resource"
                         >
                           <Trash2 size={13} />
@@ -443,7 +450,7 @@ export const AdminDirectorySection: React.FC<AdminDirectorySectionProps> = ({
             totalPages={totalPages}
             onPageChange={onPageChange}
             onPageSizeChange={onPageSizeChange}
-            label="Rows per page:"
+            label="Rows per page"
             embedded
           />
         </div>
@@ -474,10 +481,10 @@ const PaginationFooter: React.FC<PaginationFooterProps> = ({
   embedded,
 }) => (
   <div
-    className={`flex flex-col sm:flex-row items-center justify-between gap-3 px-4 py-3 text-xs text-neutral-500 dark:text-neutral-400 ${
+    className={`flex flex-col sm:flex-row items-center justify-between gap-3 px-4 py-2.5 text-xs text-neutral-500 dark:text-neutral-400 ${
       embedded
-        ? "border-t border-neutral-200/80 dark:border-white/[0.07] bg-neutral-50/70 dark:bg-white/[0.02]"
-        : "rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#121212]"
+        ? "border-t border-neutral-200 dark:border-white/10 bg-neutral-50/70 dark:bg-[#0e0e0e]"
+        : "rounded-lg border border-neutral-200 dark:border-white/10 bg-white dark:bg-[#121212]"
     }`}
   >
     <div className="flex items-center gap-2">
@@ -485,7 +492,7 @@ const PaginationFooter: React.FC<PaginationFooterProps> = ({
       <select
         value={directoryPageSize}
         onChange={(e) => onPageSizeChange(Number(e.target.value))}
-        className="px-2 py-1 rounded-lg border border-neutral-200 dark:border-white/10 bg-white dark:bg-[#191919] text-xs text-neutral-900 dark:text-white outline-none cursor-pointer"
+        className="px-2 py-1 rounded-md border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#191919] text-xs font-mono text-neutral-950 dark:text-white outline-none cursor-pointer"
       >
         <option value={15}>15</option>
         <option value={20}>20</option>
@@ -493,7 +500,7 @@ const PaginationFooter: React.FC<PaginationFooterProps> = ({
       </select>
     </div>
 
-    <div className="flex items-center gap-3 tabular-nums">
+    <div className="flex items-center gap-3 font-mono tabular-nums">
       <span>
         {totalCount === 0 ? 0 : (directoryPage - 1) * directoryPageSize + 1}–
         {Math.min(directoryPage * directoryPageSize, totalCount)} of {totalCount}
@@ -503,7 +510,8 @@ const PaginationFooter: React.FC<PaginationFooterProps> = ({
           type="button"
           onClick={() => onPageChange(Math.max(1, directoryPage - 1))}
           disabled={directoryPage === 1}
-          className="p-1.5 rounded-lg hover:bg-neutral-200/70 dark:hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
+          aria-label="Previous page"
+          className="p-1.5 rounded-md border border-transparent hover:border-neutral-200 dark:hover:border-white/10 hover:bg-neutral-100 dark:hover:bg-white/[0.06] disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
         >
           <ChevronLeft size={15} />
         </button>
@@ -511,7 +519,8 @@ const PaginationFooter: React.FC<PaginationFooterProps> = ({
           type="button"
           onClick={() => onPageChange(Math.min(totalPages, directoryPage + 1))}
           disabled={directoryPage >= totalPages}
-          className="p-1.5 rounded-lg hover:bg-neutral-200/70 dark:hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
+          aria-label="Next page"
+          className="p-1.5 rounded-md border border-transparent hover:border-neutral-200 dark:hover:border-white/10 hover:bg-neutral-100 dark:hover:bg-white/[0.06] disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
         >
           <ChevronRight size={15} />
         </button>

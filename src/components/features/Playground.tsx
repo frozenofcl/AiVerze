@@ -1,6 +1,6 @@
+import { chatRequest } from "../../lib/chatRequest";
 import React, { useState } from "react";
 import { useAuth } from "../AuthContext";
-import { getSessionTurnstileToken } from "../../lib/turnstile";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import {
@@ -30,8 +30,8 @@ interface ModelResponse {
 const MODELS = [
   { id: "openai/gpt-oss-20b", label: "GPT OSS 20B", badge: "Fast", org: "OpenAI OSS" },
   { id: "openai/gpt-oss-120b", label: "GPT OSS 120B", badge: "Frontier", org: "OpenAI OSS" },
-  { id: "qwen/qwen3.6-27b", label: "Qwen 3.6 27B", badge: "Reasoning", org: "Alibaba" },
-  { id: "groq/compound", label: "Groq Compound", badge: "LPU", org: "Groq" },
+  { id: "qwen/qwen3.8-27b", label: "Qwen 3.8 27B", badge: "Reasoning", org: "Alibaba" },
+  { id: "llama-3.3-70b-versatile", label: "Llama 3.3 70B", badge: "LPU", org: "Groq" },
 ];
 
 const TEMPLATES = [
@@ -115,7 +115,7 @@ export const Playground: React.FC = () => {
     selectedModels.forEach(async (modelId) => {
       const startTime = performance.now();
       try {
-        const res = await fetch("/api/chat", {
+        const res = await chatRequest({
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -124,7 +124,6 @@ export const Playground: React.FC = () => {
             messages: [{ role: "user", content: prompt }],
             model: modelId,
             systemInstruction: systemInstruction.trim() || undefined,
-            turnstileToken: getSessionTurnstileToken() || undefined,
           }),
         });
 

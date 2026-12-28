@@ -84,7 +84,7 @@ export const AdminCommandPalette: React.FC<AdminCommandPaletteProps> = ({
         subtitle: `Manage ${users.length} builder accounts, roles, chats, and suspensions`,
         keywords: "users iam accounts roles builders",
         badge: `${users.length}`,
-        icon: <Users size={15} className="text-sky-500" />,
+        icon: <Users size={14} />,
         onSelect: () => onNavigate("users"),
       },
       {
@@ -94,7 +94,7 @@ export const AdminCommandPalette: React.FC<AdminCommandPaletteProps> = ({
         subtitle: "Review and process user account purge requests",
         keywords: "deletion requests purge gdpr security",
         badge: pendingDeletionCount > 0 ? `${pendingDeletionCount} pending` : undefined,
-        icon: <ShieldAlert size={15} className="text-rose-500" />,
+        icon: <ShieldAlert size={14} className={pendingDeletionCount > 0 ? "text-rose-500" : undefined} />,
         onSelect: () => onNavigate("deletion_requests"),
       },
       {
@@ -104,7 +104,7 @@ export const AdminCommandPalette: React.FC<AdminCommandPaletteProps> = ({
         subtitle: `Audit ${pendingEntries.length} pending community & Daily Pulse submissions`,
         keywords: "review queue pending submissions approve pulse",
         badge: pendingEntries.length > 0 ? `${pendingEntries.length} waiting` : "Pristine",
-        icon: <Server size={15} className="text-amber-500" />,
+        icon: <Server size={14} className={pendingEntries.length > 0 ? "text-amber-500" : undefined} />,
         onSelect: () => onNavigate("submissions"),
       },
       {
@@ -114,7 +114,7 @@ export const AdminCommandPalette: React.FC<AdminCommandPaletteProps> = ({
         subtitle: `Browse, feature, edit, or delete ${approvedEntries.length} published resources`,
         keywords: "catalog directory entries models frameworks datasets",
         badge: `${approvedEntries.length}`,
-        icon: <Layers size={15} className="text-violet-500" />,
+        icon: <Layers size={14} />,
         onSelect: () => onNavigate("directory"),
       },
       {
@@ -123,7 +123,7 @@ export const AdminCommandPalette: React.FC<AdminCommandPaletteProps> = ({
         title: "Cloud Telemetry & Quotas",
         subtitle: "Distribution charts, task domains, and cold storage snapshots",
         keywords: "analytics telemetry charts metrics stats",
-        icon: <BarChart3 size={15} className="text-emerald-500" />,
+        icon: <BarChart3 size={14} />,
         onSelect: () => onNavigate("analytics"),
       },
       {
@@ -132,7 +132,7 @@ export const AdminCommandPalette: React.FC<AdminCommandPaletteProps> = ({
         title: "Supabase & Storage Console",
         subtitle: "Live database tables, buckets, latency telemetry, and RPC health",
         keywords: "supabase postgres storage buckets rpc",
-        icon: <Database size={15} className="text-cyan-500" />,
+        icon: <Database size={14} />,
         onSelect: () => onNavigate("infrastructure"),
       },
       {
@@ -141,7 +141,7 @@ export const AdminCommandPalette: React.FC<AdminCommandPaletteProps> = ({
         title: "Site announcements",
         subtitle: "Configure global announcement banner and call-to-action link",
         keywords: "announcement broadcast banner alert notice",
-        icon: <Megaphone size={15} className="text-fuchsia-500" />,
+        icon: <Megaphone size={14} />,
         onSelect: () => onNavigate("announcements"),
       },
       {
@@ -150,7 +150,7 @@ export const AdminCommandPalette: React.FC<AdminCommandPaletteProps> = ({
         title: "Audit & CI/CD Pipeline Logs",
         subtitle: "Inspect admin governance actions, AI Radar, and Leaderboard runs",
         keywords: "audit logs pipeline radar leaderboard github actions",
-        icon: <History size={15} className="text-indigo-500" />,
+        icon: <History size={14} />,
         onSelect: () => onNavigate("audit"),
       },
     ];
@@ -162,7 +162,7 @@ export const AdminCommandPalette: React.FC<AdminCommandPaletteProps> = ({
         title: "Add a resource",
         subtitle: "Publish a verified model, framework, dataset, or platform",
         keywords: "add new create publish asset entry",
-        icon: <Plus size={15} className="text-emerald-500" />,
+        icon: <Plus size={14} />,
         onSelect: onAddAsset,
       },
       ...(pendingEntries.length > 0
@@ -173,7 +173,7 @@ export const AdminCommandPalette: React.FC<AdminCommandPaletteProps> = ({
               title: `Batch Approve All (${pendingEntries.length})`,
               subtitle: "Publish every pending submission to the live catalog",
               keywords: "batch approve all publish queue",
-              icon: <CheckCheck size={15} className="text-sky-500" />,
+              icon: <CheckCheck size={14} />,
               onSelect: onBatchApproveAll,
             },
           ]
@@ -184,7 +184,7 @@ export const AdminCommandPalette: React.FC<AdminCommandPaletteProps> = ({
         title: "Open Codebase & Supabase Sync Center",
         subtitle: "Inspect bundle diff and copy CLI sync command",
         keywords: "sync codebase seed sql",
-        icon: <Terminal size={15} className="text-violet-500" />,
+        icon: <Terminal size={14} />,
         onSelect: onOpenSyncCenter,
       },
       {
@@ -193,7 +193,7 @@ export const AdminCommandPalette: React.FC<AdminCommandPaletteProps> = ({
         title: "Refresh Live Telemetry",
         subtitle: "Re-query Supabase tables, pending queue, and audit logs",
         keywords: "refresh reload sync fetch",
-        icon: <RefreshCw size={15} className="text-cyan-500" />,
+        icon: <RefreshCw size={14} />,
         onSelect: onRefreshData,
       },
       {
@@ -202,7 +202,7 @@ export const AdminCommandPalette: React.FC<AdminCommandPaletteProps> = ({
         title: "Export Full Cloud Backup JSON",
         subtitle: "Download catalog, users, pending queue, and broadcast config",
         keywords: "export backup download json snapshot",
-        icon: <Download size={15} className="text-amber-500" />,
+        icon: <Download size={14} />,
         onSelect: onExportFullSnapshot,
       },
       {
@@ -211,7 +211,7 @@ export const AdminCommandPalette: React.FC<AdminCommandPaletteProps> = ({
         title: "Purge User by Auth UID",
         subtitle: "Directly remove a user from auth.users and all related tables",
         keywords: "delete purge uid auth user",
-        icon: <Trash2 size={15} className="text-rose-500" />,
+        icon: <Trash2 size={14} className="text-rose-500" />,
         onSelect: onOpenDirectPurge,
       },
     ];
@@ -236,7 +236,7 @@ export const AdminCommandPalette: React.FC<AdminCommandPaletteProps> = ({
         subtitle: `${entry.type} · ${entry.org || "Independent"} · ${entry.task}`,
         keywords: `${entry.name} ${entry.org || ""} ${entry.task}`,
         badge: "Pending",
-        icon: <Activity size={15} className="text-amber-500" />,
+        icon: <Activity size={14} className="text-amber-500" />,
         onSelect: () => onReviewSubmission(entry),
       }));
 
@@ -255,7 +255,7 @@ export const AdminCommandPalette: React.FC<AdminCommandPaletteProps> = ({
         subtitle: `${profile.username} · ${profile.role}`,
         keywords: `${profile.displayName} ${profile.username} ${profile.role}`,
         badge: profile.isBlocked ? "Suspended" : "Active",
-        icon: <UserCheck size={15} className="text-emerald-500" />,
+        icon: <UserCheck size={14} />,
         onSelect: () => onInspectUser(profile),
       }));
 
@@ -274,7 +274,7 @@ export const AdminCommandPalette: React.FC<AdminCommandPaletteProps> = ({
         subtitle: `${entry.type} · ${entry.org || "Independent"} · ${entry.task}`,
         keywords: `${entry.name} ${entry.org || ""} ${entry.task}`,
         badge: entry.popular ? "Featured" : "Live",
-        icon: <Layers size={15} className="text-violet-500" />,
+        icon: <Layers size={14} />,
         onSelect: () => onInspectCatalogEntry(entry),
       }));
 
@@ -345,19 +345,22 @@ export const AdminCommandPalette: React.FC<AdminCommandPaletteProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center pt-[12vh] px-4 bg-black/60 backdrop-blur-md animate-[fadeIn_0.15s_ease-out]"
+      className="fixed inset-0 z-50 flex items-start justify-center p-4 pt-[8vh] sm:pt-[12vh] bg-black/60 dark:bg-black/75 backdrop-blur-sm animate-[fadeIn_0.15s_ease-out]"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Admin command palette"
       onClick={() => {
         setQuery("");
         onClose();
       }}
     >
       <div
-        className="w-full max-w-2xl rounded-2xl border border-neutral-200 dark:border-white/10 bg-white dark:bg-[#121212] shadow-2xl overflow-hidden"
+        className="w-full max-w-2xl rounded-xl border border-neutral-200 dark:border-white/10 bg-white dark:bg-[#121212] text-neutral-950 dark:text-neutral-50 shadow-2xl overflow-hidden text-left"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Search Input */}
-        <div className="flex items-center gap-3 px-4 py-3.5 border-b border-neutral-200/80 dark:border-white/[0.08]">
-          <Search size={17} className="text-neutral-400 shrink-0" />
+        <div className="flex items-center gap-3 px-4 py-3.5 border-b border-neutral-200 dark:border-white/[0.08]">
+          <Search size={16} className="text-neutral-400 dark:text-neutral-500 shrink-0" />
           <input
             type="text"
             autoFocus
@@ -368,7 +371,7 @@ export const AdminCommandPalette: React.FC<AdminCommandPaletteProps> = ({
             }}
             onKeyDown={handleKeyDown}
             placeholder="Search pages, actions, users or resources…"
-            className="w-full bg-transparent text-sm text-neutral-900 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-neutral-500 outline-none"
+            className="w-full bg-transparent text-sm text-neutral-950 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-neutral-500 outline-none"
           />
           {query && (
             <button
@@ -377,36 +380,40 @@ export const AdminCommandPalette: React.FC<AdminCommandPaletteProps> = ({
                 setQuery("");
                 setActiveIndex(0);
               }}
-              className="p-1 rounded-md text-neutral-400 hover:text-neutral-700 dark:hover:text-white cursor-pointer"
+              className="p-1 rounded-md text-neutral-400 hover:text-neutral-950 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-white/[0.06] cursor-pointer transition-colors"
+              aria-label="Clear search"
             >
               <X size={14} />
             </button>
           )}
-          <kbd className="hidden sm:inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-neutral-100 dark:bg-white/8 text-[10px] font-mono text-neutral-500 dark:text-neutral-400 border border-neutral-200 dark:border-white/10">
+          <kbd className="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-[#191919] text-[10px] font-mono text-neutral-500 dark:text-neutral-400 shrink-0">
             ESC
           </kbd>
         </div>
 
         {/* Results */}
-        <div className="max-h-[58vh] overflow-y-auto p-2 space-y-3">
+        <div className="max-h-[58vh] overflow-y-auto p-1.5">
           {allItems.length === 0 ? (
             <div className="py-12 text-center space-y-1.5">
-              <Command size={24} className="mx-auto text-neutral-400 opacity-60" />
+              <Command size={20} className="mx-auto text-neutral-400 dark:text-neutral-500" />
               <p className="text-xs font-medium text-neutral-700 dark:text-neutral-300">
-                No commands or records match "{query}"
+                No commands or records match &ldquo;{query}&rdquo;
               </p>
-              <p className="text-[11px] text-neutral-500">
+              <p className="text-[11px] text-neutral-500 dark:text-neutral-400">
                 Try searching for a section, user name, or catalog model.
               </p>
             </div>
           ) : (
-            groups.map((groupName) => {
+            groups.map((groupName, gIdx) => {
               const itemsInGroup = allItems.filter((i) => i.group === groupName);
               if (itemsInGroup.length === 0) return null;
 
               return (
-                <div key={groupName} className="space-y-1">
-                  <p className="px-2.5 pt-1 text-[10px] font-semibold uppercase tracking-widest text-neutral-400 dark:text-neutral-500">
+                <div
+                  key={groupName}
+                  className={gIdx > 0 ? "pt-2 mt-1.5 border-t border-neutral-100 dark:border-white/[0.06]" : ""}
+                >
+                  <p className="px-2.5 pt-1 pb-1 text-[11px] font-medium text-neutral-500 dark:text-neutral-400">
                     {groupName}
                   </p>
                   <div className="space-y-0.5">
@@ -419,32 +426,34 @@ export const AdminCommandPalette: React.FC<AdminCommandPaletteProps> = ({
                           type="button"
                           onMouseEnter={() => setActiveIndex(idx)}
                           onClick={() => runSelection(item)}
-                          className={`w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl text-left transition-colors cursor-pointer ${
+                          className={`w-full flex items-center justify-between gap-3 px-2.5 py-2 rounded-md text-left transition-colors cursor-pointer ${
                             isActive
-                              ? "bg-indigo-50 dark:bg-white/[0.08] text-neutral-900 dark:text-white"
+                              ? "bg-neutral-100 dark:bg-white/[0.08] text-neutral-950 dark:text-white"
                               : "text-neutral-700 dark:text-neutral-300 hover:bg-neutral-50 dark:hover:bg-white/[0.04]"
                           }`}
                         >
                           <div className="flex items-center gap-3 min-w-0">
-                            <div className="w-8 h-8 rounded-lg bg-neutral-100 dark:bg-white/[0.06] border border-neutral-200/80 dark:border-white/[0.08] flex items-center justify-center shrink-0">
+                            <span className="w-7 h-7 rounded-md bg-neutral-50 dark:bg-[#191919] border border-neutral-200 dark:border-white/10 text-neutral-600 dark:text-neutral-400 flex items-center justify-center shrink-0">
                               {item.icon}
-                            </div>
+                            </span>
                             <div className="min-w-0">
-                              <p className="text-xs font-semibold truncate">{item.title}</p>
-                              <p className="text-[11px] text-neutral-500 dark:text-neutral-400 truncate">
+                              <p className="text-[13px] font-semibold tracking-[-0.01em] truncate text-neutral-950 dark:text-white leading-snug">
+                                {item.title}
+                              </p>
+                              <p className="text-[11px] text-neutral-500 dark:text-neutral-400 truncate leading-snug">
                                 {item.subtitle}
                               </p>
                             </div>
                           </div>
                           <div className="flex items-center gap-2 shrink-0">
                             {item.badge && (
-                              <span className="px-2 py-0.5 rounded-full text-[10px] font-medium bg-neutral-100 dark:bg-white/[0.08] text-neutral-600 dark:text-neutral-300 border border-neutral-200/80 dark:border-white/[0.08]">
+                              <span className="px-1.5 py-0.5 rounded text-[10px] font-mono font-medium bg-neutral-50 dark:bg-[#191919] text-neutral-600 dark:text-neutral-300 border border-neutral-200 dark:border-white/10">
                                 {item.badge}
                               </span>
                             )}
                             <ArrowRight
                               size={13}
-                              className={`transition-opacity ${isActive ? "opacity-80 text-indigo-500 dark:text-indigo-400" : "opacity-0"}`}
+                              className={`transition-opacity ${isActive ? "opacity-70 text-neutral-950 dark:text-white" : "opacity-0"}`}
                             />
                           </div>
                         </button>
@@ -458,18 +467,18 @@ export const AdminCommandPalette: React.FC<AdminCommandPaletteProps> = ({
         </div>
 
         {/* Footer Hints */}
-        <div className="px-4 py-2.5 border-t border-neutral-200/80 dark:border-white/[0.08] bg-neutral-50/80 dark:bg-white/[0.02] flex items-center justify-between text-[11px] text-neutral-500 dark:text-neutral-400">
+        <div className="px-4 py-2.5 border-t border-neutral-200 dark:border-white/[0.08] bg-neutral-50/70 dark:bg-[#0e0e0e] flex items-center justify-between text-[11px] text-neutral-500 dark:text-neutral-400">
           <div className="flex items-center gap-3">
-            <span className="inline-flex items-center gap-1">
-              <kbd className="px-1.5 py-0.5 rounded bg-white dark:bg-white/10 border border-neutral-200 dark:border-white/10 font-mono text-[10px]">↑↓</kbd>
+            <span className="inline-flex items-center gap-1.5">
+              <kbd className="px-1 py-0.5 rounded bg-white dark:bg-[#191919] border border-neutral-200 dark:border-white/10 font-mono text-[10px] leading-none text-neutral-600 dark:text-neutral-300">↑↓</kbd>
               Navigate
             </span>
-            <span className="inline-flex items-center gap-1">
-              <kbd className="px-1.5 py-0.5 rounded bg-white dark:bg-white/10 border border-neutral-200 dark:border-white/10 font-mono text-[10px]">↵</kbd>
+            <span className="inline-flex items-center gap-1.5">
+              <kbd className="px-1 py-0.5 rounded bg-white dark:bg-[#191919] border border-neutral-200 dark:border-white/10 font-mono text-[10px] leading-none text-neutral-600 dark:text-neutral-300">↵</kbd>
               Execute
             </span>
           </div>
-          <span className="font-mono text-[10px]">AiVerze Command Palette</span>
+          <span className="font-mono text-[10px]">Admin command palette</span>
         </div>
       </div>
     </div>

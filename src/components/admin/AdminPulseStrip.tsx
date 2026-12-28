@@ -5,7 +5,6 @@ import {
   Clock,
   Layers,
   ShieldAlert,
-  Sparkles,
   Users,
 } from "lucide-react";
 import type { NavSectionId } from "./types";
@@ -36,58 +35,42 @@ export const AdminPulseStrip: React.FC<AdminPulseStripProps> = ({
   const cards = [
     {
       id: "submissions" as NavSectionId,
-      label: "Review Queue",
+      label: "Review queue",
       value: pendingCount,
-      hint: pendingCount > 0 ? "Awaiting approval" : "100% caught up",
-      icon: <Clock size={16} />,
-      accent:
-        pendingCount > 0
-          ? "from-amber-500/20 via-orange-500/10 to-transparent text-amber-600 dark:text-amber-400 border-amber-500/25"
-          : "from-emerald-500/15 via-teal-500/5 to-transparent text-emerald-600 dark:text-emerald-400 border-emerald-500/20",
-      pillColor:
-        pendingCount > 0
-          ? "bg-amber-500/15 text-amber-600 dark:text-amber-300"
-          : "bg-emerald-500/15 text-emerald-600 dark:text-emerald-300",
+      hint: pendingCount > 0 ? "Awaiting approval" : "Up to date",
+      icon: <Clock size={14} />,
+      statusDot: pendingCount > 0 ? "bg-amber-500" : "bg-emerald-500",
+      statusText: pendingCount > 0 ? "Action needed" : undefined,
+      statusColor: "text-amber-700 dark:text-amber-400",
     },
     {
       id: "directory" as NavSectionId,
-      label: "Live Catalog",
+      label: "Live catalog",
       value: approvedCount,
       hint: `${featuredCount} featured spotlights`,
-      icon: <Layers size={16} />,
-      accent:
-        "from-violet-500/15 via-indigo-500/5 to-transparent text-violet-600 dark:text-violet-400 border-violet-500/20",
-      pillColor: "bg-violet-500/15 text-violet-600 dark:text-violet-300",
+      icon: <Layers size={14} />,
     },
     {
       id: "users" as NavSectionId,
-      label: "Registered Builders",
+      label: "Registered builders",
       value: totalUsers,
       hint: suspendedUsers > 0 ? `${suspendedUsers} suspended` : "All accounts active",
-      icon: <Users size={16} />,
-      accent:
-        "from-sky-500/15 via-cyan-500/5 to-transparent text-sky-600 dark:text-sky-400 border-sky-500/20",
-      pillColor: "bg-sky-500/15 text-sky-600 dark:text-sky-300",
+      icon: <Users size={14} />,
     },
     {
       id: (deletionCount > 0 ? "deletion_requests" : "audit") as NavSectionId,
-      label: deletionCount > 0 ? "Deletion Alerts" : "Pipeline Events",
+      label: deletionCount > 0 ? "Deletion alerts" : "Pipeline events",
       value: deletionCount > 0 ? deletionCount : pipelineCount,
-      hint: deletionCount > 0 ? "Requires admin review" : "AI Radar & Sync logs",
-      icon: deletionCount > 0 ? <ShieldAlert size={16} /> : <Activity size={16} />,
-      accent:
-        deletionCount > 0
-          ? "from-rose-500/20 via-red-500/10 to-transparent text-rose-600 dark:text-rose-400 border-rose-500/30"
-          : "from-indigo-500/15 via-blue-500/5 to-transparent text-indigo-600 dark:text-indigo-400 border-indigo-500/20",
-      pillColor:
-        deletionCount > 0
-          ? "bg-rose-500/15 text-rose-600 dark:text-rose-300"
-          : "bg-indigo-500/15 text-indigo-600 dark:text-indigo-300",
+      hint: deletionCount > 0 ? "Requires admin review" : "AI Radar & sync logs",
+      icon: deletionCount > 0 ? <ShieldAlert size={14} /> : <Activity size={14} />,
+      statusDot: deletionCount > 0 ? "bg-rose-500" : undefined,
+      statusText: deletionCount > 0 ? "Review" : undefined,
+      statusColor: "text-rose-700 dark:text-rose-400",
     },
   ];
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
+    <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-px bg-neutral-200 dark:bg-white/10 border border-neutral-200 dark:border-white/10 rounded-lg overflow-hidden">
       {cards.map((card) => {
         const isCurrent = activeNav === card.id;
         return (
@@ -95,45 +78,57 @@ export const AdminPulseStrip: React.FC<AdminPulseStripProps> = ({
             key={card.id}
             type="button"
             onClick={() => onSelectSection(card.id)}
-            className={`group relative overflow-hidden rounded-2xl border p-4 text-left transition-all duration-200 cursor-pointer bg-white dark:bg-[#121212] ${
+            className={`group relative p-4 sm:p-5 text-left transition-colors cursor-pointer ${
               isCurrent
-                ? "border-indigo-500/50 dark:border-indigo-400/50 shadow-sm ring-1 ring-indigo-500/20"
-                : "border-neutral-200/80 dark:border-white/[0.07] hover:border-neutral-300 dark:hover:border-white/20 hover:-translate-y-0.5"
+                ? "bg-neutral-50 dark:bg-[#191919]"
+                : "bg-white dark:bg-[#121212] hover:bg-neutral-50/80 dark:hover:bg-[#171717]"
             }`}
           >
-            {/* Ambient corner gradient */}
-            <div
-              className={`pointer-events-none absolute inset-0 bg-gradient-to-br opacity-60 dark:opacity-50 ${card.accent.split(" ").slice(0, 3).join(" ")}`}
-            />
+            {isCurrent && (
+              <span
+                aria-hidden="true"
+                className="absolute inset-x-0 bottom-0 h-0.5 bg-neutral-950 dark:bg-white"
+              />
+            )}
 
-            <div className="relative flex items-start justify-between gap-2">
-              <div className="space-y-1">
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
-                  {card.label}
-                </span>
-                <div className="flex items-baseline gap-2">
-                  <span className="text-2xl font-bold tracking-tight tabular-nums text-neutral-900 dark:text-white">
-                    {card.value.toLocaleString()}
-                  </span>
-                  {card.id === "submissions" && pendingCount > 0 && (
-                    <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-amber-600 dark:text-amber-300">
-                      <Sparkles size={10} />
-                      Action needed
-                    </span>
-                  )}
-                </div>
-              </div>
-
-              <div className={`p-2 rounded-xl border border-current/15 ${card.pillColor}`}>
+            <div className="flex items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-neutral-500 dark:text-neutral-400">
+                {card.statusDot && (
+                  <span className={`w-1.5 h-1.5 rounded-full ${card.statusDot}`} />
+                )}
+                {card.label}
+              </span>
+              <span
+                className={`transition-colors ${
+                  isCurrent
+                    ? "text-neutral-950 dark:text-white"
+                    : "text-neutral-400 dark:text-neutral-500 group-hover:text-neutral-700 dark:group-hover:text-neutral-300"
+                }`}
+              >
                 {card.icon}
-              </div>
+              </span>
             </div>
 
-            <div className="relative mt-3 flex items-center justify-between text-[11px] text-neutral-500 dark:text-neutral-400">
+            <div className="mt-2.5 flex items-baseline gap-2">
+              <span className="text-2xl font-semibold tracking-[-0.03em] tabular-nums text-neutral-950 dark:text-white">
+                {card.value.toLocaleString()}
+              </span>
+              {card.statusText && (
+                <span className={`text-[11px] font-medium ${card.statusColor}`}>
+                  {card.statusText}
+                </span>
+              )}
+            </div>
+
+            <div className="mt-2 flex items-center justify-between text-[11px] text-neutral-500 dark:text-neutral-400">
               <span>{card.hint}</span>
               <ArrowUpRight
                 size={13}
-                className="opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all text-neutral-700 dark:text-white"
+                className={`transition-all ${
+                  isCurrent
+                    ? "opacity-70 text-neutral-950 dark:text-white"
+                    : "opacity-0 -translate-x-1 group-hover:opacity-70 group-hover:translate-x-0 text-neutral-700 dark:text-neutral-300"
+                }`}
               />
             </div>
           </button>

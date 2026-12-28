@@ -1,3 +1,4 @@
+import { safeHttpUrl } from '../lib/safeHttpUrl';
 import { EntryLogo } from "./EcosystemLogo";
 import React, { useEffect, useState } from "react";
 import {
@@ -295,7 +296,7 @@ export const DailyPulseSection: React.FC<DailyPulseSectionProps> = ({
               )}
               {spotlight.url && (
                 <a
-                  href={spotlight.url}
+                  href={safeHttpUrl(spotlight.url) || undefined}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={`px-5 py-2.5 rounded-xl text-xs font-medium border transition-all flex items-center justify-center gap-2 cursor-pointer ${
@@ -319,7 +320,7 @@ export const DailyPulseSection: React.FC<DailyPulseSectionProps> = ({
             trendingData.models.slice(0, 6).map((m) => (
               <a
                 key={m.id}
-                href={m.url}
+                href={safeHttpUrl(m.url) || undefined}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={`group p-5 rounded-2xl border transition-all duration-200 flex flex-col justify-between cursor-pointer ${
@@ -383,7 +384,7 @@ export const DailyPulseSection: React.FC<DailyPulseSectionProps> = ({
             trendingData.papers.slice(0, 4).map((p, idx) => (
               <a
                 key={idx}
-                href={p.url}
+                href={safeHttpUrl(p.url) || undefined}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={`group p-5 rounded-2xl border transition-all duration-200 flex flex-col justify-between cursor-pointer ${
@@ -573,7 +574,7 @@ export const DailyPulseSection: React.FC<DailyPulseSectionProps> = ({
                         {linksHealth.issues.slice(0, 4).map((issue) => (
                           <a
                             key={issue.name}
-                            href={issue.url}
+                            href={safeHttpUrl(issue.url) || undefined}
                             target="_blank"
                             rel="noopener noreferrer"
                             className={`flex items-center justify-between gap-2 px-3 py-2 rounded-xl border text-[11px] transition-colors ${

@@ -92,7 +92,6 @@
 
 ## 🛡️ System & Ecosystem Health
 - **Sample Link Health Check**: `23/25` healthy verified (`2` flagged / timed out)
-- **Dependency Security**: `44` advisories flagged across `579` dependencies (`3` critical, `26` high)
 
 ---
 *Generated automatically by GitHub Actions AI Radar & Ecosystem Sync.*
