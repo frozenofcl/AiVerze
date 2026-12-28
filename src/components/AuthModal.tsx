@@ -191,7 +191,7 @@ export const AuthModal: React.FC = () => {
         </button>
 
         <div className="mb-5 flex items-center gap-2 text-lg font-semibold tracking-tight text-neutral-950 dark:text-white">
-          <Logo className="size-8 scale-150" /> AiVerze
+          <Logo className="h-4 w-auto" /> AiVerze
         </div>
         <div key={mode}>
           {/* ── SIGN UP FORM ──────────────────────────────────── */}

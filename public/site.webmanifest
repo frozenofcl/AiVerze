@@ -12,19 +12,25 @@
   "icons": [
     {
       "src": "/icon.png",
-      "sizes": "1912x1912",
+      "sizes": "1024x1024",
       "type": "image/png",
       "purpose": "any"
     },
     {
+      "src": "/icon.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
       "src": "/icond.png",
-      "sizes": "1207x1207",
+      "sizes": "1024x1024",
       "type": "image/png",
       "purpose": "any"
     },
     {
       "src": "/iconl.png",
-      "sizes": "3343x3343",
+      "sizes": "1024x1024",
       "type": "image/png",
       "purpose": "any"
     }

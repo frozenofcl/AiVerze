@@ -2079,7 +2079,7 @@ const Inner: React.FC = () => {
           <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4 lg:grid-cols-[2fr_repeat(4,1fr)]">
             <div className="col-span-full lg:col-span-1">
               <a href="/dashboard" className="inline-flex items-center gap-2 text-2xl font-bold tracking-tight">
-                <Logo className="size-9 scale-150" /> AiVerze
+                <Logo className="h-5 w-auto" /> AiVerze
               </a>
               <p className="mt-5 max-w-60 text-sm leading-6 text-neutral-600 dark:text-neutral-400">
                 Explore {entries.length.toLocaleString()} AI resources and find tools for your next project.
@@ -2369,7 +2369,7 @@ const App: React.FC = () => {
     const isDark = resolvedTheme === "amoled";
     const iconPath = isDark ? "/icond.png" : "/iconl.png";
 
-    const iconLinks = document.querySelectorAll<HTMLLinkElement>("link[rel*='icon']");
+    const iconLinks = document.querySelectorAll<HTMLLinkElement>("link[data-theme-favicon]");
     if (iconLinks.length > 0) {
       iconLinks.forEach((link) => {
         link.removeAttribute("media");
@@ -2379,6 +2379,7 @@ const App: React.FC = () => {
       const link = document.createElement("link");
       link.rel = "icon";
       link.type = "image/png";
+      link.setAttribute("data-theme-favicon", "");
       link.href = iconPath;
       document.head.appendChild(link);
     }

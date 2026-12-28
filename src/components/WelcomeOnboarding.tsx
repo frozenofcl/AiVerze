@@ -495,7 +495,7 @@ export const WelcomeOnboarding: React.FC<WelcomeOnboardingProps> = ({
           {isEdit ? (
             <header className="mb-5 pr-10 text-left">
               <div className="flex items-center gap-3 mb-2">
-                <Logo className="w-9 h-9 shrink-0 text-indigo-600 dark:text-indigo-400" />
+                <Logo className="h-4 w-auto shrink-0 text-indigo-600 dark:text-indigo-400" />
                 <div className="min-w-0">
                   <p className="text-[11px] font-medium text-neutral-500 dark:text-neutral-400">
                     Preferences & Profile
@@ -517,7 +517,7 @@ export const WelcomeOnboarding: React.FC<WelcomeOnboardingProps> = ({
             <header className="mb-6" aria-live="polite">
               <div className="mb-6 flex items-center justify-between">
                 <div className="flex items-center gap-2 text-lg font-semibold tracking-tight text-neutral-950 dark:text-white">
-                  <Logo className="size-8 scale-150" /> AiVerze
+                  <Logo className="h-4 w-auto" /> AiVerze
                 </div>
                 <span className="text-xs text-neutral-600 dark:text-neutral-400">Step {stepIndex + 1} of {steps.length}</span>
               </div>

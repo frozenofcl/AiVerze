@@ -305,20 +305,98 @@ h1, h2 { text-wrap: balance; }
 }
 .vox-next { grid-column: 3; }
 
-.nav-brand .nav-letter {
-  max-width: 0;
-  overflow: hidden;
-  opacity: 0;
-  transition: max-width 75ms ease, opacity 75ms ease;
-  transition-delay: calc((4 - var(--step)) * 75ms);
+.nav-brand {
+  -webkit-tap-highlight-color: transparent;
 }
-.nav-brand:is(:hover, :focus-visible) .nav-letter {
-  max-width: 1em;
+.nav-brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  line-height: 1;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease;
+}
+.nav-brand:active .nav-brand-lockup {
+  transform: scale(0.96);
+  opacity: 0.78;
+}
+.nav-brand-mark {
+  display: block;
+  height: 15px;
+  width: auto;
+  flex-shrink: 0;
+  transform: translate3d(0, 0, 0);
+  transition: transform 340ms cubic-bezier(0.32, 0.72, 0, 1);
+  will-change: transform;
+}
+.nav-brand-divider {
+  width: 1px;
+  height: 14px;
+  flex-shrink: 0;
+  background-color: currentColor;
+  opacity: 0;
+  transform: translate3d(-6px, 0, 0) scaleY(0.25);
+  transition:
+    opacity 180ms ease,
+    transform 280ms cubic-bezier(0.32, 0.72, 0, 1);
+  will-change: transform, opacity;
+}
+.nav-brand-word {
+  display: inline-block;
+  font-family: "Poppins", "Geist Variable", system-ui, -apple-system, sans-serif;
+  font-size: 15.5px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  white-space: nowrap;
+  opacity: 0;
+  clip-path: inset(0 100% 0 0);
+  transform: translate3d(-8px, 0, 0);
+  transition:
+    opacity 180ms ease,
+    clip-path 300ms cubic-bezier(0.32, 0.72, 0, 1),
+    transform 300ms cubic-bezier(0.32, 0.72, 0, 1);
+  will-change: clip-path, transform, opacity;
+}
+
+/* Desktop center track: rest AV dead-center, glide smoothly into full lockup */
+@media (min-width: 1024px) {
+  .nav-brand-mark {
+    transform: translate3d(38px, 0, 0);
+  }
+}
+
+.nav-brand:is(:hover, :focus-visible) .nav-brand-mark {
+  transform: translate3d(0, 0, 0);
+  transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.nav-brand:is(:hover, :focus-visible) .nav-brand-divider {
+  opacity: 0.22;
+  transform: translate3d(0, 0, 0) scaleY(1);
+  transition:
+    opacity 260ms ease 60ms,
+    transform 360ms cubic-bezier(0.16, 1, 0.3, 1) 40ms;
+}
+.nav-brand:is(:hover, :focus-visible) .nav-brand-word {
   opacity: 1;
-  transition-delay: calc(var(--step) * 75ms);
+  clip-path: inset(0 0% 0 0);
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity 260ms ease 70ms,
+    clip-path 420ms cubic-bezier(0.16, 1, 0.3, 1) 50ms,
+    transform 420ms cubic-bezier(0.16, 1, 0.3, 1) 50ms;
+}
+.nav-brand:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+  border-radius: 8px;
 }
 @media (prefers-reduced-motion: reduce) {
-  .nav-brand .nav-letter { transition: none; }
+  .nav-brand-lockup,
+  .nav-brand-mark,
+  .nav-brand-divider,
+  .nav-brand-word {
+    transition: none !important;
+  }
 }
 
 .account-label {

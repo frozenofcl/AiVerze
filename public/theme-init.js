@@ -6,7 +6,7 @@
           document.documentElement.style.backgroundColor = isDark ? "#0a0a0a" : "#ffffff";
           document.querySelector('meta[name="theme-color"]').content = isDark ? "#0a0a0a" : "#ffffff";
           var href = isDark ? "/icond.png" : "/iconl.png";
-          var links = document.querySelectorAll("link[rel*='icon']:not([rel='apple-touch-icon'])");
+          var links = document.querySelectorAll("link[data-theme-favicon]");
           links.forEach(function(l) {
             l.removeAttribute("media");
             l.href = href;

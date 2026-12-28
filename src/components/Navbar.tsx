@@ -1,4 +1,5 @@
 import { GraduationCap as LearnIcon } from "lucide-react";
+import { Logo } from "./Logo";
 import { VoxLogo } from "./VoxLogo";
 import React, { useState, useEffect, useRef, useMemo } from "react";
 import { createPortal } from "react-dom";
@@ -282,15 +283,12 @@ export const Navbar: React.FC<NavbarProps> = ({
               }
             }}
             aria-label="AiVerze Home Dashboard"
-            className="nav-brand flex h-11 w-24 shrink-0 items-center justify-start text-neutral-950 dark:text-white lg:col-start-2 lg:row-start-1 lg:justify-center"
+            className="nav-brand flex h-11 w-32 shrink-0 items-center justify-start text-neutral-950 dark:text-white lg:col-start-2 lg:row-start-1 lg:w-36 lg:justify-center"
           >
-            <span aria-hidden="true" className="flex items-center text-[1.35rem] leading-none font-bold tracking-tight">
-              <span className="-translate-y-px rotate-180">V</span>
-              <span className="nav-letter" style={{ "--step": 0 } as React.CSSProperties}>i</span>
-              <span>V</span>
-              {Array.from("erze", (letter, i) => (
-                <span key={i} className="nav-letter" style={{ "--step": i + 1 } as React.CSSProperties}>{letter}</span>
-              ))}
+            <span aria-hidden="true" className="nav-brand-lockup">
+              <Logo className="nav-brand-mark" />
+              <span className="nav-brand-divider" />
+              <span className="nav-brand-word">AiVerze</span>
             </span>
           </a>
           <div className="hidden items-center gap-1 lg:col-start-1 lg:row-start-1 lg:flex xl:gap-3">
