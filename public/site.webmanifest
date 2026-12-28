@@ -1,0 +1,32 @@
+{
+  "name": "AiVerze — AI Knowledge Encyclopedia & Model Directory",
+  "short_name": "AiVerze",
+  "description": "Discover and compare verified AI models, tools, frameworks, platforms, and datasets with benchmarks, licenses, and ecosystem maps.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0a0a0a",
+  "theme_color": "#0a0a0a",
+  "categories": ["technology", "education", "developer", "reference"],
+  "icons": [
+    {
+      "src": "/icon.png",
+      "sizes": "1912x1912",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icond.png",
+      "sizes": "1207x1207",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/iconl.png",
+      "sizes": "3343x3343",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

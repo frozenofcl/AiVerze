@@ -13,20 +13,60 @@
       "displayName": "AI Asset Directory",
       "type": "text/html",
       "url": "https://aiverse.frozenn.in/entries",
-      "description": "Index of 570+ verified foundation models, datasets, frameworks, and AI platforms.",
-      "tags": ["ai", "models", "benchmarks", "catalog"],
+      "description": "Index of 1,103 verified foundation models, AI tools, datasets, frameworks, and platforms.",
+      "tags": [
+        "ai",
+        "models",
+        "benchmarks",
+        "catalog"
+      ],
       "representativeQueries": [
         "Find reasoning models and benchmark comparisons",
         "Explore open source machine learning frameworks"
       ]
     },
     {
+      "identifier": "urn:air:aiverse.frozenn.in:catalog:labs",
+      "displayName": "AI Ecosystems & Labs",
+      "type": "text/html",
+      "url": "https://aiverse.frozenn.in/labs",
+      "description": "Organization-level AI ecosystems grouping models, frameworks, platforms, and datasets by lab.",
+      "tags": [
+        "labs",
+        "ecosystems",
+        "organizations"
+      ],
+      "representativeQueries": [
+        "Compare all models released by Anthropic, OpenAI, or Google DeepMind"
+      ]
+    },
+    {
+      "identifier": "urn:air:aiverse.frozenn.in:catalog:leaderboard",
+      "displayName": "Frontier Benchmark Leaderboard",
+      "type": "text/html",
+      "url": "https://aiverse.frozenn.in/leaderboard",
+      "description": "Live benchmark evaluations, intelligence index, API pricing, throughput, and latency rankings.",
+      "tags": [
+        "leaderboard",
+        "benchmarks",
+        "pricing",
+        "latency"
+      ],
+      "representativeQueries": [
+        "Which frontier model has the highest Intelligence Index?"
+      ]
+    },
+    {
       "identifier": "urn:air:aiverse.frozenn.in:api:catalog-feed",
       "displayName": "Catalog JSON Feed",
       "type": "application/json",
-      "url": "https://aiverse.frozenn.in/data/data.json",
-      "description": "Structured JSON database of verified AI entries with benchmark metrics and citations.",
-      "tags": ["api", "json", "data-feed"],
+      "url": "https://aiverse.frozenn.in/data.json",
+      "description": "Structured JSON database of 1,103 verified AI entries with benchmark metrics and citations.",
+      "tags": [
+        "api",
+        "json",
+        "data-feed"
+      ],
       "representativeQueries": [
         "Download verified AI models dataset in JSON format"
       ]
@@ -36,8 +76,12 @@
       "displayName": "LLMs Navigation Guide",
       "type": "text/markdown",
       "url": "https://aiverse.frozenn.in/llms.txt",
-      "description": "Agent-oriented navigation index adhering to llmstxt.org specification.",
-      "tags": ["documentation", "llms-txt", "agentic"],
+      "description": "Agent-oriented navigation index adhering to the llmstxt.org specification.",
+      "tags": [
+        "documentation",
+        "llms-txt",
+        "agentic"
+      ],
       "representativeQueries": [
         "Read agent navigation instructions and sitemap"
       ]

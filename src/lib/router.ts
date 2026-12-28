@@ -416,34 +416,44 @@ export function useAppRouter() {
 }
 
 /**
- * Generates SEO meta tags, title, and description for any route.
+ * Generates SEO meta tags, title, description, canonical path, and robots directive for any route.
  */
-export function getRouteSeo(route: AppRoute, entryName?: string | null) {
-  let title = "AiVerze - The Ultimate AI Tool & Model Directory";
+export function getRouteSeo(
+  route: AppRoute,
+  entryName?: string | null,
+  entrySummary?: string | null
+) {
+  let title = "AiVerze — Universal AI Knowledge Directory & Model Ecosystem";
   let desc =
-    "AiVerze is a comprehensive, open-source guide to AI tools, models, datasets, and frameworks. Search, compare, and discover the best AI technologies.";
+    "Explore 1,100+ verified AI models, tools, frameworks, platforms, and datasets with live benchmarks, licenses, ecosystem maps, and interactive comparisons.";
   let path = "/";
+  let robots = "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
 
   switch (route.type) {
     case "dashboard":
       title = "AiVerze — Universal AI Knowledge Directory & Model Ecosystem";
       desc =
-        "Explore verified AI models, architectures, benchmark evaluations, licenses, and ecosystem telemetry on AiVerze.";
-      path = typeof window !== "undefined" && window.location.pathname.startsWith("/dashboard") ? "/dashboard" : "/";
+        "Explore 1,100+ verified AI models, architectures, benchmark evaluations, licenses, and ecosystem telemetry on AiVerze.";
+      path = "/";
       break;
 
     case "entries":
       if (route.tab === "ecosystems") {
-        title = "AI Ecosystems Map & Labs Directory | AiVerze";
-        desc = "Explore leading AI organizations, labs, and their ecosystems of models, frameworks, and datasets.";
+        title = route.ecosystem
+          ? `${route.ecosystem} AI Ecosystem & Models | AiVerze Labs`
+          : "AI Ecosystems Map & Labs Directory | AiVerze";
+        desc = route.ecosystem
+          ? `Explore foundation models, frameworks, datasets, and platforms released by ${route.ecosystem} on AiVerze.`
+          : "Explore leading AI organizations, labs, and their ecosystems of models, frameworks, and datasets.";
         path = route.ecosystem ? `/labs/${encodeURIComponent(route.ecosystem)}` : "/labs";
       } else if (route.tab === "saved") {
         title = "Saved Bookmarks & Resources | AiVerze";
         desc = "Your saved and bookmarked AI tools, frameworks, and models on AiVerze.";
         path = "/entries?tab=saved";
+        robots = "noindex, nofollow";
       } else {
         title = "AI Catalog Directory | AiVerze";
-        desc = "Explore our comprehensive directory of language models, frameworks, datasets, platforms, and AI apps.";
+        desc = "Explore 1,100+ verified language models, frameworks, datasets, platforms, and AI apps with benchmarks and citations.";
         path = "/entries";
       }
       break;
@@ -452,6 +462,7 @@ export function getRouteSeo(route: AppRoute, entryName?: string | null) {
       title = "Administrator Cloud Console | AiVerze";
       desc = "Platform administration console for managing database catalog, cloud storage, review queues, and IAM governance.";
       path = route.section ? `/admin?section=${route.section}` : "/admin";
+      robots = "noindex, nofollow";
       break;
 
     case "features":
@@ -469,7 +480,7 @@ export function getRouteSeo(route: AppRoute, entryName?: string | null) {
         path = "/features/playground";
       } else {
         title = "Features Suite | AiVerze";
-        desc = "Explore category dashboards, system capacity metrics, spotlight highlights, values prop overlays, and all integrated capabilities.";
+        desc = "Explore category dashboards, system capacity metrics, spotlight highlights, comparison arena, wizard, and playground.";
         path = "/features";
       }
       break;
@@ -487,7 +498,7 @@ export function getRouteSeo(route: AppRoute, entryName?: string | null) {
 
     case "chat":
       title = "Vox AI Technical Assistant | AI Studio | AiVerze";
-      desc = "Chat with Vox, the flagship AI research assistant on AiVerze covering 330+ models, benchmarks, and architectures.";
+      desc = "Chat with Vox, the flagship AI research assistant on AiVerze covering 1,100+ verified AI models, benchmarks, and architectures.";
       path = "/chat";
       break;
 
@@ -513,10 +524,17 @@ export function getRouteSeo(route: AppRoute, entryName?: string | null) {
   }
 
   if (entryName) {
-    title = `${entryName} - Technical Specs & Details | AiVerze`;
-    desc = `Technical specifications, architecture details, benchmarks, and code templates for ${entryName} on AiVerze.`;
-    path = `${path}${path.includes("?") ? "&" : "?"}entry=${encodeURIComponent(entryName)}`;
+    title = `${entryName} - Technical Specs, Benchmarks & License | AiVerze`;
+    const trimmedSummary = entrySummary ? entrySummary.trim() : "";
+    desc =
+      trimmedSummary.length >= 20
+        ? trimmedSummary.length > 160
+          ? `${trimmedSummary.slice(0, 157).trimEnd()}...`
+          : trimmedSummary
+        : `Technical specifications, architecture details, benchmarks, and code templates for ${entryName} on AiVerze.`;
+    path = `/entries?entry=${encodeURIComponent(entryName)}`;
+    robots = "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
   }
 
-  return { title, desc, path };
+  return { title, desc, path, robots };
 }

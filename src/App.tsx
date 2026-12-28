@@ -130,7 +130,10 @@ const Inner: React.FC = () => {
   const [taskFilters, setTaskFilters] = useState<string[]>(() => staticTaskFilters || ["All Tasks"]);
   const [isLoading, setIsLoading] = useState(false);
   
-  const [searchInput, setSearchInput] = useState("");
+  const [searchInput, setSearchInput] = useState(() => {
+    if (typeof window === "undefined") return "";
+    return new URLSearchParams(window.location.search).get("q") || "";
+  });
   const debouncedSearch = useDebouncedValue(searchInput, 220);
   const [bookmarks, setBookmarks] = useState<string[]>([]);
   const [savedOnly, setSavedOnly] = useState(false);
@@ -775,36 +778,82 @@ const Inner: React.FC = () => {
 
   // Dynamic SEO handler using centralized router SEO generator
   useEffect(() => {
-    const seo = getRouteSeo(route, selected?.name);
+    const seo = getRouteSeo(route, selected?.name, selected?.summary);
+    const fullUrl = `https://aiverse.frozenn.in${seo.path}`;
     document.title = seo.title;
 
-    // Update Meta Description
-    const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) {
-      metaDesc.setAttribute("content", seo.desc);
-    }
+    const setMeta = (selector: string, attrName: "name" | "property", attrValue: string, content: string) => {
+      let el = document.querySelector(selector);
+      if (!el) {
+        el = document.createElement("meta");
+        el.setAttribute(attrName, attrValue);
+        document.head.appendChild(el);
+      }
+      el.setAttribute("content", content);
+    };
 
-    // Update Open Graph tags
-    const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute("content", seo.title);
+    // Primary & Robots Meta Tags
+    setMeta('meta[name="description"]', "name", "description", seo.desc);
+    setMeta('meta[name="robots"]', "name", "robots", seo.robots);
+    setMeta('meta[name="googlebot"]', "name", "googlebot", seo.robots);
 
-    const ogDesc = document.querySelector('meta[property="og:description"]');
-    if (ogDesc) ogDesc.setAttribute("content", seo.desc);
+    // Open Graph tags
+    setMeta('meta[property="og:title"]', "property", "og:title", seo.title);
+    setMeta('meta[property="og:description"]', "property", "og:description", seo.desc);
+    setMeta('meta[property="og:url"]', "property", "og:url", fullUrl);
 
-    const ogUrl = document.querySelector('meta[property="og:url"]');
-    if (ogUrl) ogUrl.setAttribute("content", `https://aiverse.frozenn.in${seo.path}`);
+    // Twitter / X tags
+    setMeta('meta[name="twitter:title"]', "name", "twitter:title", seo.title);
+    setMeta('meta[name="twitter:description"]', "name", "twitter:description", seo.desc);
+    setMeta('meta[name="twitter:url"]', "name", "twitter:url", fullUrl);
 
-    // Update Canonical URL
+    // Canonical URL
     let canonical = document.querySelector('link[rel="canonical"]');
     if (!canonical) {
       canonical = document.createElement("link");
       canonical.setAttribute("rel", "canonical");
       document.head.appendChild(canonical);
     }
-    const currentLoc = typeof window !== "undefined" ? window.location.pathname : "";
-    const canonicalPath = currentLoc.startsWith("/dashboard") ? "/dashboard" : seo.path;
-    canonical.setAttribute("href", `https://aiverse.frozenn.in${canonicalPath}`);
-  }, [route, selected?.name]);
+    canonical.setAttribute("href", fullUrl);
+
+    // Dynamic Entry JSON-LD Structured Data
+    const jsonLdId = "aiverse-entry-jsonld";
+    const existingLd = document.getElementById(jsonLdId);
+    if (selected) {
+      const schemaType =
+        selected.type === "Dataset"
+          ? "Dataset"
+          : selected.type === "Model"
+            ? "TechArticle"
+            : "SoftwareApplication";
+      const payload: Record<string, unknown> = {
+        "@context": "https://schema.org",
+        "@type": schemaType,
+        name: selected.name,
+        description: selected.summary,
+        url: fullUrl,
+        ...(selected.url ? { sameAs: selected.url } : {}),
+        ...(selected.org ? { author: { "@type": "Organization", name: selected.org } } : {}),
+        ...(selected.license ? { license: selected.license } : {}),
+        ...(selected.year ? { datePublished: String(selected.year) } : {}),
+        isPartOf: {
+          "@type": "DataCatalog",
+          name: "AiVerze AI Asset Catalog",
+          url: "https://aiverse.frozenn.in/entries",
+        },
+      };
+      if (schemaType === "SoftwareApplication") {
+        payload.applicationCategory = selected.task || "AI Application";
+      }
+      const scriptEl = existingLd || document.createElement("script");
+      scriptEl.id = jsonLdId;
+      scriptEl.setAttribute("type", "application/ld+json");
+      scriptEl.textContent = JSON.stringify(payload);
+      if (!existingLd) document.head.appendChild(scriptEl);
+    } else if (existingLd) {
+      existingLd.remove();
+    }
+  }, [route, selected]);
 
   useEffect(() => {
     setCurrentPage(1);

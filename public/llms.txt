@@ -1,22 +1,28 @@
 # AiVerze
 
-> The citation-backed AI Knowledge Encyclopedia. An authoritative directory of foundation models, machine learning frameworks, open datasets, and AI platforms.
+> The citation-backed AI Knowledge Encyclopedia. An authoritative directory of 1,103 verified foundation models, machine learning frameworks, open datasets, and AI platforms.
 
 ## Core Resources
 
-- [Dashboard](https://aiverse.frozenn.in/dashboard): Live ecosystem telemetry, trending foundation models, and tool of the day.
-- [AI Asset Catalog](https://aiverse.frozenn.in/entries): Comprehensive database of 1,100+ verified artificial intelligence models, benchmarks, and licenses.
-- [AI Ecosystems](https://aiverse.frozenn.in/labs): Curated family trees and provenances across leading labs (OpenAI, Anthropic, Google DeepMind, Meta, Mistral, and more).
-- [Leaderboard](https://aiverse.frozenn.in/leaderboard): Independent evaluations and benchmark matrices including MMLU, SWE-bench, and HumanEval.
+- [Dashboard](https://aiverse.frozenn.in/): Live ecosystem telemetry, trending foundation models, and tool of the day.
+- [AI Asset Catalog](https://aiverse.frozenn.in/entries): Comprehensive database of 1,103 verified artificial intelligence models, benchmarks, and licenses.
+- [AI Ecosystems & Labs](https://aiverse.frozenn.in/labs): Curated family trees and provenances across leading labs (OpenAI, Anthropic, Google DeepMind, Meta AI, Mistral AI, Alibaba Qwen, and more).
+- [Leaderboard](https://aiverse.frozenn.in/leaderboard): Independent evaluations and benchmark matrices including Intelligence Index, pricing, throughput, and latency.
 - [Compare Arena](https://aiverse.frozenn.in/features/compare): Side-by-side technical comparison of reasoning models and coding architectures.
+- [AI Discovery Wizard](https://aiverse.frozenn.in/features/wizard): Interactive finder recommending models, frameworks, and datasets for your stack.
 - [Model Playground](https://aiverse.frozenn.in/features/playground): Interactive testing and token streaming sandbox.
+- [Learn AI](https://aiverse.frozenn.in/learn): Interactive lessons explaining how LLMs work and how to train a small model.
+- [AiVerze Academy](https://aiverse.frozenn.in/academy): Guided AI paths, short lessons, and hands-on experiments.
+- [Vox AI Assistant](https://aiverse.frozenn.in/chat): Technical research assistant covering 1,103 verified AI entries.
 
-## Data Feeds & APIs
+## Data Feeds & Discovery
 
-- [Catalog Dataset Feed](https://aiverse.frozenn.in/data/data.json): Complete machine-readable JSON catalog of verified AI models and platforms.
+- [Catalog JSON Feed](https://aiverse.frozenn.in/data.json): Complete machine-readable JSON catalog of verified AI models, tools, frameworks, platforms, and datasets.
 - [ARD Manifest](https://aiverse.frozenn.in/.well-known/ard.json): Machine-readable Agentic Resource Discovery manifest.
-- [Sitemap](https://aiverse.frozenn.in/sitemap.xml): Search engine and crawler XML sitemap index.
+- [Sitemap](https://aiverse.frozenn.in/sitemap.xml): XML sitemap indexing core pages, lab ecosystems, and catalog entries.
 
 ## Project & Community
 
-- [GitHub Repository](https://github.com/frozenofcl/AiVerse): Open-source codebase, technical issue tracker, and contribution guide.
+- [GitHub Repository](https://github.com/frozenofcl/AiVerze): Open-source codebase, issue tracker, and contribution guide.
+- [Privacy Policy](https://aiverse.frozenn.in/privacy): Data handling and privacy commitments.
+- [Terms of Service](https://aiverse.frozenn.in/terms): Terms governing usage and catalog contributions.

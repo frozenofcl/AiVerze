@@ -2,10 +2,14 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <!-- Dynamic Theme-Aware Favicons -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Dynamic Theme-Aware Favicons & App Manifest -->
     <link id="favicon-dark" rel="icon" type="image/png" href="/icond.png" media="(prefers-color-scheme: dark)" />
     <link id="favicon-light" rel="icon" type="image/png" href="/iconl.png" media="(prefers-color-scheme: light)" />
     <link id="favicon-default" rel="icon" type="image/png" href="/iconl.png" />
+    <link rel="apple-touch-icon" href="/icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#0a0a0a" />
     <script>
       (function() {
@@ -16,7 +20,7 @@
           document.documentElement.style.backgroundColor = isDark ? "#0a0a0a" : "#ffffff";
           document.querySelector('meta[name="theme-color"]').content = isDark ? "#0a0a0a" : "#ffffff";
           var href = isDark ? "/icond.png" : "/iconl.png";
-          var links = document.querySelectorAll("link[rel*='icon']");
+          var links = document.querySelectorAll("link[rel*='icon']:not([rel='apple-touch-icon'])");
           links.forEach(function(l) {
             l.removeAttribute("media");
             l.href = href;
@@ -24,68 +28,119 @@
         } catch (e) {}
       })();
     </script>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    
-    <!-- Basic SEO -->
-    <meta name="description" content="Find AI models, tools and datasets, compare results and learn how AI works." />
-    <meta name="keywords" content="AI, Artificial Intelligence, Machine Learning, Encyclopedia, Neural Networks, Technology" />
+    <!-- Primary SEO -->
+    <title>AiVerze — Universal AI Knowledge Directory & Model Ecosystem</title>
+    <meta name="description" content="Explore 1,100+ verified AI models, tools, frameworks, platforms, and datasets with live benchmarks, licenses, ecosystem maps, and interactive comparisons." />
+    <meta name="keywords" content="AI directory, AI models, LLM leaderboard, AI tools, open-source AI, AI frameworks, AI datasets, machine learning benchmarks, generative AI, AiVerze" />
     <meta name="author" content="AiVerze" />
+    <meta name="language" content="English" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+
+    <!-- Canonical & Discovery -->
+    <link rel="canonical" href="https://aiverse.frozenn.in/" />
+    <link rel="sitemap" type="application/xml" href="https://aiverse.frozenn.in/sitemap.xml" />
+    <link rel="ard" href="https://aiverse.frozenn.in/.well-known/ard.json" />
+    <link rel="alternate" type="text/markdown" href="https://aiverse.frozenn.in/llms.txt" title="AiVerze LLMs Navigation Guide" />
 
     <!-- Open Graph / Facebook / WhatsApp / LinkedIn -->
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AiVerze" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:url" content="https://aiverse.frozenn.in/" />
-    <meta property="og:title" content="AiVerze - AI Directory" />
-    <meta property="og:description" content="Find AI models, tools and datasets, compare results and learn how AI works." />
-    <meta property="og:image" content="/card.png" />
+    <meta property="og:title" content="AiVerze — Universal AI Knowledge Directory & Model Ecosystem" />
+    <meta property="og:description" content="Explore 1,100+ verified AI models, tools, frameworks, platforms, and datasets with live benchmarks, licenses, ecosystem maps, and interactive comparisons." />
+    <meta property="og:image" content="https://aiverse.frozenn.in/card.png" />
+    <meta property="og:image:secure_url" content="https://aiverse.frozenn.in/card.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="2400" />
+    <meta property="og:image:height" content="1260" />
+    <meta property="og:image:alt" content="AiVerze — Universal AI Knowledge Directory & Model Ecosystem" />
 
-    <!-- Twitter / Social Cards -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content="https://aiverse.frozenn.in/" />
-    <meta property="twitter:title" content="AiVerze - AI Directory" />
-    <meta property="twitter:description" content="Find AI models, tools and datasets, compare results and learn how AI works." />
-    <meta property="twitter:image" content="/card.png" />
+    <!-- Twitter / X Cards -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://aiverse.frozenn.in/" />
+    <meta name="twitter:title" content="AiVerze — Universal AI Knowledge Directory & Model Ecosystem" />
+    <meta name="twitter:description" content="Explore 1,100+ verified AI models, tools, frameworks, platforms, and datasets with live benchmarks, licenses, ecosystem maps, and interactive comparisons." />
+    <meta name="twitter:image" content="https://aiverse.frozenn.in/card.png" />
+    <meta name="twitter:image:alt" content="AiVerze — Universal AI Knowledge Directory & Model Ecosystem" />
 
-    <!-- Advanced SEO & Agentic Resource Discovery -->
-    <link rel="canonical" href="https://aiverse.frozenn.in/" />
-    <link rel="ard" href="/.well-known/ard.json" />
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-    <meta name="language" content="English">
-    
-    <!-- Apple/Mobile Optimization -->
+    <!-- Apple / Mobile Optimization -->
     <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="AiVerze" />
     <meta name="application-name" content="AiVerze" />
-    
+
     <!-- Structured Data (JSON-LD) -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "WebSite",
-      "name": "AiVerze",
-      "url": "https://aiverse.frozenn.in/",
-      "description": "Find AI models, tools and datasets, compare results and learn how AI works.",
-      "potentialAction": {
-        "@type": "SearchAction",
-        "target": "https://aiverse.frozenn.in/?q={search_term_string}",
-        "query-input": "required name=search_term_string"
-      }
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://aiverse.frozenn.in/#website",
+          "name": "AiVerze",
+          "alternateName": "AiVerse",
+          "url": "https://aiverse.frozenn.in/",
+          "description": "Explore 1,100+ verified AI models, tools, frameworks, platforms, and datasets with live benchmarks, licenses, ecosystem maps, and interactive comparisons.",
+          "inLanguage": "en-US",
+          "publisher": { "@id": "https://aiverse.frozenn.in/#organization" },
+          "potentialAction": {
+            "@type": "SearchAction",
+            "target": {
+              "@type": "EntryPoint",
+              "urlTemplate": "https://aiverse.frozenn.in/entries?q={search_term_string}"
+            },
+            "query-input": "required name=search_term_string"
+          }
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://aiverse.frozenn.in/#organization",
+          "name": "AiVerze",
+          "url": "https://aiverse.frozenn.in/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://aiverse.frozenn.in/icon.png",
+            "width": 1912,
+            "height": 1912
+          },
+          "sameAs": [
+            "https://github.com/frozenofcl/AiVerze"
+          ]
+        },
+        {
+          "@type": "DataCatalog",
+          "@id": "https://aiverse.frozenn.in/#catalog",
+          "name": "AiVerze AI Asset Catalog",
+          "url": "https://aiverse.frozenn.in/entries",
+          "description": "Citation-backed machine-readable directory of verified foundation models, AI apps, frameworks, platforms, and datasets.",
+          "creator": { "@id": "https://aiverse.frozenn.in/#organization" },
+          "dataset": {
+            "@type": "Dataset",
+            "name": "AiVerze Catalog JSON Feed",
+            "description": "Structured JSON feed of verified AI entries, licenses, architectures, benchmarks, and citations.",
+            "url": "https://aiverse.frozenn.in/data.json",
+            "encodingFormat": "application/json",
+            "license": "https://github.com/frozenofcl/AiVerze/blob/main/LICENSE"
+          }
+        }
+      ]
     }
     </script>
 
     <!-- Preconnect & Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://iajivjjzfvkhullzfsom.supabase.co" crossorigin>
-    <link rel="dns-prefetch" href="https://iajivjjzfvkhullzfsom.supabase.co">
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://iajivjjzfvkhullzfsom.supabase.co" crossorigin />
+    <link rel="dns-prefetch" href="https://iajivjjzfvkhullzfsom.supabase.co" />
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
     <noscript>
-      <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+      <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
     </noscript>
-    
-    <title>AiVerze - AI Directory</title>
   </head>
   <body>
     <div id="root"></div>
