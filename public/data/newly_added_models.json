@@ -1,136 +1,933 @@
 [
   {
     "date": "2026-12-28",
-    "status": "queued_in_review_list",
+    "status": "approved_in_catalog",
     "assets": [
       {
-        "name": "GPT-4o (2024-08-06)",
+        "name": "GPT-Live-1.2",
+        "org": "OpenAI",
         "type": "Model",
-        "summary": "The 2024-08-06 version of GPT-4o offers improved performance in structured outputs, with the ability to supply a JSON schema in the respone_format. Read more here.",
+        "task": "Audio",
+        "license": "Proprietary",
+        "year": 2026,
+        "size": "Realtime Multimodal API",
+        "summary": "OpenAI's real-time voice and audio model featuring native full-duplex video support for live camera and screen-sharing conversations with natural interruption handling.",
+        "architecture": "Low-latency native multimodal speech-and-vision streaming architecture supporting full-duplex turn-taking.",
+        "usage": "Available via the OpenAI Realtime API and ChatGPT live voice/video sessions.",
+        "benchmarks": "Supports simultaneous live video frames, audio streaming, and mid-sentence barge-in via Realtime API.",
+        "limitations": "Cloud API access only; subject to OpenAI rate limits and usage-based audio/video token billing.",
+        "url": "https://openai.com",
+        "citations": [
+          {
+            "text": "OpenAI Official Website",
+            "url": "https://openai.com"
+          }
+        ],
+        "popular": true,
+        "approved": true,
+        "description": "OpenAI's real-time voice and audio model featuring native full-duplex video support for live camera and screen-sharing conversations with natural interruption handling."
+      },
+      {
+        "name": "Gemini Hydrogen",
+        "org": "Google DeepMind",
+        "type": "Model",
         "task": "NLP",
         "license": "Proprietary",
         "year": 2026,
-        "org": "OpenAI",
-        "size": "128k Context · Available via API",
-        "architecture": "Modern foundation model hosted on OpenRouter with native 128k Context support and structured output generation.",
-        "usage": "import OpenAI from \"openai\";\nconst openai = new OpenAI({\n  baseURL: \"https://openrouter.ai/api/v1\",\n  apiKey: process.env.OPENROUTER_API_KEY\n});\nconst response = await openai.chat.completions.create({\n  model: \"openai/gpt-4o-2024-08-06\",\n  messages: [{ role: \"user\", content: \"Hello!\" }]\n});",
-        "benchmarks": "Context Window: 128k Context, Available across global OpenRouter inference nodes.",
-        "limitations": "Requires OpenRouter API key and token credits.",
-        "popular": false,
-        "approved": false,
-        "submitted_by": "daily-pulse-bot",
-        "url": "https://openrouter.ai/openai/gpt-4o-2024-08-06",
+        "size": "1M Context · Proprietary Model",
+        "summary": "Google DeepMind's high-efficiency Gemini 4 tier engineered for fast everyday coding, tunable thinking depth, and high-throughput multimodal agentic workflows.",
+        "architecture": "Dense multimodal Transformer with tunable reasoning budgets and large-context attention.",
+        "usage": "Accessible through Google AI Studio, Vertex AI, and the Gemini API.",
+        "benchmarks": "Optimized for low-latency coding and parallel subagent execution in the Gemini 4 lineup.",
+        "limitations": "Proprietary cloud model subject to Google API quotas and billing tiers.",
+        "url": "https://deepmind.google",
         "citations": [
           {
-            "text": "GPT-4o (2024-08-06) on OpenRouter",
-            "url": "https://openrouter.ai/openai/gpt-4o-2024-08-06"
+            "text": "Google DeepMind Official Website",
+            "url": "https://deepmind.google"
           }
         ],
-        "description": "The 2024-08-06 version of GPT-4o offers improved performance in structured outputs, with the ability to supply a JSON schema in the respone_format. Read more here."
-      }
-    ]
-  },
-  {
-    "date": "2026-12-27",
-    "status": "queued_in_review_list",
-    "assets": [
+        "popular": true,
+        "approved": true,
+        "description": "Google DeepMind's high-efficiency Gemini 4 tier engineered for fast everyday coding, tunable thinking depth, and high-throughput multimodal agentic workflows."
+      },
       {
-        "name": "Qwen2.5 72B Instruct",
+        "name": "Gemini 4 Live Translate",
+        "org": "Google DeepMind",
         "type": "Model",
-        "summary": "Qwen2.5 72B is the latest series of Qwen large language models.",
+        "task": "Audio",
+        "license": "Proprietary",
+        "year": 2026,
+        "size": "Realtime Speech API",
+        "summary": "Google's real-time speech-to-speech translation model built on the Gemini Live API, preserving speaker tone and offering a multi-voice library across 70+ languages.",
+        "architecture": "Streaming multimodal audio translation pipeline integrated with the Gemini Live API.",
+        "usage": "Invoke via the Gemini Live API for bidirectional speech-to-speech translation streams.",
+        "benchmarks": "Low-latency real-time speech translation across 70+ languages with tone preservation.",
+        "limitations": "Requires active streaming connection and Gemini API credentials; proprietary weights.",
+        "url": "https://deepmind.google",
+        "citations": [
+          {
+            "text": "Google DeepMind Official Website",
+            "url": "https://deepmind.google"
+          }
+        ],
+        "popular": false,
+        "approved": true,
+        "description": "Google's real-time speech-to-speech translation model built on the Gemini Live API, preserving speaker tone and offering a multi-voice library across 70+ languages."
+      },
+      {
+        "name": "Seedance 2.5",
+        "org": "ByteDance",
+        "type": "Model",
+        "task": "Video Generation",
+        "license": "Proprietary",
+        "year": 2026,
+        "size": "Up to 30s HD Video",
+        "summary": "ByteDance's multimodal video generation model supporting multi-reference inputs (images, video, and audio clips) to synthesize up to 30-second cinematic clips with native dual-channel audio.",
+        "architecture": "Joint audio-video diffusion transformer with multi-reference conditioning for characters, motion, and sound.",
+        "usage": "Accessible through ByteDance Seed and Dreamina creative platforms.",
+        "benchmarks": "Generates up to 30-second single-pass clips with synchronized dialogue, SFX, and music.",
+        "limitations": "Proprietary service subject to platform credit limits and content moderation policies.",
+        "url": "https://seed.bytedance.com",
+        "citations": [
+          {
+            "text": "ByteDance Seed Portal",
+            "url": "https://seed.bytedance.com"
+          }
+        ],
+        "popular": true,
+        "approved": true,
+        "description": "ByteDance's multimodal video generation model supporting multi-reference inputs (images, video, and audio clips) to synthesize up to 30-second cinematic clips with native dual-channel audio."
+      },
+      {
+        "name": "Wan 3.0",
+        "org": "Alibaba (Qwen)",
+        "type": "Model",
+        "task": "Video Generation",
+        "license": "Proprietary",
+        "year": 2026,
+        "size": "Up to 30s Video",
+        "summary": "Alibaba's flagship video generation model offering realistic human expression, long-form 30-second continuous takes, and unified text, image, video, and audio conditioning.",
+        "architecture": "Multimodal spatio-temporal video diffusion transformer with multi-source reference integration.",
+        "usage": "Documentation and releases available via Alibaba Cloud Model Studio and github.com/AlibabaCloud-Official/Wan3.0.",
+        "benchmarks": "Supports continuous 30-second high-definition generation with multi-source conditioning.",
+        "limitations": "High compute demand for long-duration HD synthesis; API usage billed by duration and resolution.",
+        "url": "https://github.com/AlibabaCloud-Official/Wan3.0",
+        "citations": [
+          {
+            "text": "AlibabaCloud-Official/Wan3.0 on GitHub",
+            "url": "https://github.com/AlibabaCloud-Official/Wan3.0"
+          }
+        ],
+        "popular": true,
+        "approved": true,
+        "description": "Alibaba's flagship video generation model offering realistic human expression, long-form 30-second continuous takes, and unified text, image, video, and audio conditioning."
+      },
+      {
+        "name": "Kling 4.0",
+        "org": "Kuaishou",
+        "type": "Model",
+        "task": "Video Generation",
+        "license": "Proprietary",
+        "year": 2026,
+        "size": "Extended Video Synthesis",
+        "summary": "Kuaishou's AI video generator focused on realistic physics simulation, complex motion tracking, keyframe orchestration, and Omni-Reference character consistency.",
+        "architecture": "Diffusion-based video generation architecture with physics priors and multi-keyframe/Omni-Reference control.",
+        "usage": "Access through the Kling AI web app or KlingAI Open Platform API.",
+        "benchmarks": "Extended single-scene video synthesis with consistent subject tracking and keyframe control.",
+        "limitations": "Proprietary hosted model with tier-based generation credits and queue times.",
+        "url": "https://klingai.com",
+        "citations": [
+          {
+            "text": "Kling AI Official Website",
+            "url": "https://klingai.com"
+          },
+          {
+            "text": "KlingAI Open Platform",
+            "url": "https://open.klingai.com"
+          }
+        ],
+        "popular": true,
+        "approved": true,
+        "description": "Kuaishou's AI video generator focused on realistic physics simulation, complex motion tracking, keyframe orchestration, and Omni-Reference character consistency."
+      },
+      {
+        "name": "Muse Video 2",
+        "org": "Meta AI",
+        "type": "Model",
+        "task": "Video Generation",
+        "license": "Proprietary",
+        "year": 2026,
+        "size": "Audio-Video Generator",
+        "summary": "Meta AI's high-fidelity video generation model (released alongside Muse Image 2) engineered for realistic textures, synchronized native audio, and multi-aspect ratio synthesis.",
+        "architecture": "Joint audiovisual diffusion architecture supporting iterative editing loops and flexible aspect ratios.",
+        "usage": "Accessible through Meta AI creative products and supported partner APIs.",
+        "benchmarks": "High aesthetic realism and built-in editing workflows across multiple aspect ratios.",
+        "limitations": "Closed hosted model with usage policies and no downloadable base weights.",
+        "url": "https://meta.ai",
+        "citations": [
+          {
+            "text": "Meta AI Official Website",
+            "url": "https://meta.ai"
+          }
+        ],
+        "popular": true,
+        "approved": true,
+        "description": "Meta AI's high-fidelity video generation model (released alongside Muse Image 2) engineered for realistic textures, synchronized native audio, and multi-aspect ratio synthesis."
+      },
+      {
+        "name": "GPT Image 2.6",
+        "org": "OpenAI",
+        "type": "Model",
+        "task": "Image Generation",
+        "license": "Proprietary",
+        "year": 2026,
+        "size": "Flare & Sunburst Variants",
+        "summary": "OpenAI's image generation and editing model family (including Flare and Sunburst variants) supporting intricate multi-clause prompts, markup-based edits, SVG outputs, and looping GIFs.",
+        "architecture": "Multimodal image synthesis and editing architecture tuned for typography, layout fidelity, and vector/animated exports.",
+        "usage": "Available via the OpenAI Image Generation API and ChatGPT.",
+        "benchmarks": "Leading prompt adherence and composition complexity across text-to-image evaluations.",
+        "limitations": "Proprietary API subject to per-image pricing and safety filtering.",
+        "url": "https://platform.openai.com/docs/guides/image-generation",
+        "citations": [
+          {
+            "text": "OpenAI Image Generation Guide",
+            "url": "https://platform.openai.com/docs/guides/image-generation"
+          },
+          {
+            "text": "OpenAI Terms of Use",
+            "url": "https://openai.com/policies/terms-of-use"
+          }
+        ],
+        "popular": true,
+        "approved": true,
+        "description": "OpenAI's image generation and editing model family (including Flare and Sunburst variants) supporting intricate multi-clause prompts, markup-based edits, SVG outputs, and looping GIFs."
+      },
+      {
+        "name": "FLUX 3.1",
+        "org": "Black Forest Labs",
+        "type": "Model",
+        "task": "Image Generation",
+        "license": "Open Weights",
+        "year": 2026,
+        "size": "4K Image & Video Family",
+        "summary": "Black Forest Labs' FLUX 3.1 image and video model suite delivering fast 4K rendering, accurate layout structure, crisp typography, and multi-reference subject consistency.",
+        "architecture": "Rectified flow transformer family optimized for high-resolution image and video generation.",
+        "usage": "Deploy via Black Forest Labs APIs, partner inference providers, or open-weights tiers per BFL licensing.",
+        "benchmarks": "High-speed 4K rendering with strong typography and multi-reference fidelity.",
+        "limitations": "Commercial usage terms vary across open-weights and API licensing tiers.",
+        "url": "https://bfl.ai",
+        "citations": [
+          {
+            "text": "Black Forest Labs Official Site",
+            "url": "https://bfl.ai"
+          },
+          {
+            "text": "BFL Licensing & Pricing",
+            "url": "https://bfl.ai/pricing"
+          }
+        ],
+        "popular": true,
+        "approved": true,
+        "description": "Black Forest Labs' FLUX 3.1 image and video model suite delivering fast 4K rendering, accurate layout structure, crisp typography, and multi-reference subject consistency."
+      },
+      {
+        "name": "Stable Audio 3.0",
+        "org": "Stability AI",
+        "type": "Model",
+        "task": "Audio",
+        "license": "Open Weights",
+        "year": 2026,
+        "size": "Small / Medium / Large",
+        "summary": "Stability AI's open-weight latent diffusion model family (Small, Medium, and Large) for fast variable-length music generation, sound effects, and multi-segment audio inpainting.",
+        "architecture": "Latent diffusion transformer paired with a semantic-acoustic autoencoder for variable-length stereo audio.",
+        "usage": "git clone https://github.com/Stability-AI/stable-audio-3",
+        "benchmarks": "Fast consumer-GPU inference with multi-segment inpainting across three model scales.",
+        "limitations": "Open weights governed by Stability AI license terms; code repository licensed separately under MIT.",
+        "url": "https://github.com/Stability-AI/stable-audio-3",
+        "citations": [
+          {
+            "text": "Stability-AI/stable-audio-3 on GitHub",
+            "url": "https://github.com/Stability-AI/stable-audio-3"
+          },
+          {
+            "text": "Stability AI License Portal",
+            "url": "https://stability.ai/license"
+          }
+        ],
+        "popular": true,
+        "approved": true,
+        "description": "Stability AI's open-weight latent diffusion model family (Small, Medium, and Large) for fast variable-length music generation, sound effects, and multi-segment audio inpainting."
+      },
+      {
+        "name": "ElevenLabs Music v2",
+        "org": "ElevenLabs",
+        "type": "Model",
+        "task": "Audio",
+        "license": "Proprietary",
+        "year": 2026,
+        "size": "Commercial Cloud Model",
+        "summary": "ElevenLabs' AI music generation model for producing full-length studio songs from text prompts, with section-by-section arranging, multilingual vocals, and audio referencing.",
+        "architecture": "Long-form neural music synthesis model with section-level structural conditioning and voice-safe licensing.",
+        "usage": "Available through ElevenLabs Music web studio and API.",
+        "benchmarks": "Generates cohesive full-length multilingual tracks with commercially cleared training rights.",
+        "limitations": "Proprietary cloud service requiring paid credits for commercial export tiers.",
+        "url": "https://elevenlabs.io",
+        "citations": [
+          {
+            "text": "ElevenLabs Official Website",
+            "url": "https://elevenlabs.io"
+          }
+        ],
+        "popular": true,
+        "approved": true,
+        "description": "ElevenLabs' AI music generation model for producing full-length studio songs from text prompts, with section-by-section arranging, multilingual vocals, and audio referencing."
+      },
+      {
+        "name": "Lyria 3.5",
+        "org": "Google DeepMind",
+        "type": "Model",
+        "task": "Audio",
+        "license": "Proprietary",
+        "year": 2026,
+        "size": "Cloud Music Model",
+        "summary": "Google DeepMind's music generation model inside the Gemini ecosystem, turning text prompts or photo inputs into cohesive multi-minute musical sketches and scored tracks.",
+        "architecture": "Multimodal audio generation architecture supporting text and image conditioning with SynthID-compatible workflows.",
+        "usage": "Accessible within Gemini music generation experiences and Google AI developer tools.",
+        "benchmarks": "Produces multi-minute tracks with coherent instrumentation and arrangement directly from prompts.",
+        "limitations": "Closed hosted model subject to Google AI service limits and export policies.",
+        "url": "https://gemini.google",
+        "citations": [
+          {
+            "text": "Google Gemini Official Site",
+            "url": "https://gemini.google"
+          }
+        ],
+        "popular": false,
+        "approved": true,
+        "description": "Google DeepMind's music generation model inside the Gemini ecosystem, turning text prompts or photo inputs into cohesive multi-minute musical sketches and scored tracks."
+      },
+      {
+        "name": "TinyASR",
+        "org": "TelegramMessenger",
+        "type": "Model",
+        "task": "Audio",
+        "license": "GPL-3.0",
+        "year": 2026,
+        "size": "Compact ASR Weights",
+        "summary": "Compact open-source automatic speech recognition model published by TelegramMessenger on Hugging Face for efficient on-device and lightweight transcription.",
+        "architecture": "Lightweight encoder-decoder automatic speech recognition architecture with open weights.",
+        "usage": "Download weights and inspect model files at https://huggingface.co/TelegramMessenger/TinyASR.",
+        "benchmarks": "Hugging Face Likes: 757 (released December 2026)",
+        "limitations": "Copyleft GPL-3.0 license requires compliance for derivative software distribution.",
+        "url": "https://huggingface.co/TelegramMessenger/TinyASR",
+        "citations": [
+          {
+            "text": "TelegramMessenger/TinyASR on Hugging Face",
+            "url": "https://huggingface.co/TelegramMessenger/TinyASR"
+          }
+        ],
+        "popular": false,
+        "approved": true,
+        "description": "Compact open-source automatic speech recognition model published by TelegramMessenger on Hugging Face for efficient on-device and lightweight transcription."
+      },
+      {
+        "name": "Agent-Venus-35BA3B",
+        "org": "InclusionAI",
+        "type": "Model",
+        "task": "Multimodal",
+        "license": "Apache-2.0",
+        "year": 2026,
+        "size": "35B total / 3B active MoE",
+        "summary": "Open-weights sparse Mixture-of-Experts multimodal agent model by InclusionAI activating 3B of 35B parameters for image-text reasoning and agentic workflows.",
+        "architecture": "Sparse MoE image-text-to-text Transformer (35B total, 3B active parameters per token).",
+        "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\n\nmodel = AutoModelForCausalLM.from_pretrained(\"inclusionAI/Agent-Venus-35BA3B\", device_map=\"auto\")\ntokenizer = AutoTokenizer.from_pretrained(\"inclusionAI/Agent-Venus-35BA3B\")",
+        "benchmarks": "Hugging Face Likes: 208, Downloads: 5,713",
+        "limitations": "Sparse MoE weights still require sufficient RAM/VRAM to load total parameters.",
+        "url": "https://huggingface.co/inclusionAI/Agent-Venus-35BA3B",
+        "citations": [
+          {
+            "text": "inclusionAI/Agent-Venus-35BA3B on Hugging Face",
+            "url": "https://huggingface.co/inclusionAI/Agent-Venus-35BA3B"
+          }
+        ],
+        "popular": false,
+        "approved": true,
+        "description": "Open-weights sparse Mixture-of-Experts multimodal agent model by InclusionAI activating 3B of 35B parameters for image-text reasoning and agentic workflows."
+      },
+      {
+        "name": "Claude Duet",
+        "org": "Anthropic",
+        "type": "AI",
+        "task": "Productivity",
+        "license": "Proprietary",
+        "year": 2026,
+        "size": "Cloud Proactive Agent",
+        "summary": "Anthropic's proactive AI agent app designed to run background tasks, monitor email and calendars, operate via a remote virtual browser, and message users when input is needed.",
+        "architecture": "Persistent background agent runtime powered by Claude models with virtual browser automation and connector integrations.",
+        "usage": "Available through Claude subscription plans and claude.com.",
+        "benchmarks": "Built for asynchronous, multi-step personal and knowledge-work automation with human-in-the-loop prompts.",
+        "limitations": "Proprietary cloud service; requires explicit permissions for connected apps and background tasks.",
+        "url": "https://claude.com",
+        "citations": [
+          {
+            "text": "Claude Official Website",
+            "url": "https://claude.com"
+          }
+        ],
+        "popular": true,
+        "approved": true,
+        "description": "Anthropic's proactive AI agent app designed to run background tasks, monitor email and calendars, operate via a remote virtual browser, and message users when input is needed."
+      },
+      {
+        "name": "Grok Build",
+        "org": "xAI",
+        "type": "AI",
         "task": "AI Coding",
         "license": "Proprietary",
         "year": 2026,
-        "org": "Alibaba (Qwen)",
-        "size": "33k Context · Available via API",
-        "architecture": "Modern foundation model hosted on OpenRouter with native 33k Context support and structured output generation.",
-        "usage": "import OpenAI from \"openai\";\nconst openai = new OpenAI({\n  baseURL: \"https://openrouter.ai/api/v1\",\n  apiKey: process.env.OPENROUTER_API_KEY\n});\nconst response = await openai.chat.completions.create({\n  model: \"qwen/qwen-2.5-72b-instruct\",\n  messages: [{ role: \"user\", content: \"Hello!\" }]\n});",
-        "benchmarks": "Context Window: 33k Context, Available across global OpenRouter inference nodes.",
-        "limitations": "Requires OpenRouter API key and token credits.",
-        "popular": false,
-        "approved": false,
-        "submitted_by": "daily-pulse-bot",
-        "url": "https://openrouter.ai/qwen/qwen-2.5-72b-instruct",
+        "size": "Desktop & CLI Suite",
+        "summary": "xAI's unified AI software development ecosystem combining terminal UI coding workflows, multi-agent workspaces, and integrated editor tooling tied to Grok models.",
+        "architecture": "Multi-agent coding IDE and terminal client integrating xAI Grok models and Cursor developer stack components.",
+        "usage": "Accessible via grok.com and supported xAI/Grok subscription tiers.",
+        "benchmarks": "Supports parallel agentic coding workspaces directly across terminal and IDE workflows.",
+        "limitations": "Proprietary platform tied to X/Grok account access and model usage quotas.",
+        "url": "https://grok.com",
         "citations": [
           {
-            "text": "Qwen2.5 72B Instruct on OpenRouter",
-            "url": "https://openrouter.ai/qwen/qwen-2.5-72b-instruct"
+            "text": "Grok Official Website",
+            "url": "https://grok.com"
           }
         ],
-        "description": "Qwen2.5 72B is the latest series of Qwen large language models."
+        "popular": true,
+        "approved": true,
+        "description": "xAI's unified AI software development ecosystem combining terminal UI coding workflows, multi-agent workspaces, and integrated editor tooling tied to Grok models."
       },
       {
-        "name": "bing-chat-sydney",
-        "type": "Dataset",
-        "summary": "Bing Chat (\"Sydney\") Conversations (Nov 2022 – Mar 2024) This dataset contains 4,567 deduplicated conversations (24,475 messages; 12,717 turn rows; 11,210 complete input-output pairs) from Microsoft Bing Chat (\"Sydney\") and early Microsoft Copilot captured between November 2022 and March 2024, paired with 7,478 local source screenshots. Every record preserves verbatim user prompts and assistant replies, Unicode emojis, search queries, citation lists, follow-up suggestions… See the full description on the dataset page:.",
-        "task": "Computer Vision",
-        "license": "Open Data",
-        "year": 2026,
-        "org": "stdlogits",
-        "size": "10K<n<100K",
-        "architecture": "Parquet / Arrow structured tabular & tokenized dataset.",
-        "usage": "from datasets import load_dataset\n\ndataset = load_dataset(\"stdlogits/bing-chat-sydney\")",
-        "benchmarks": "Hugging Face Likes: 27, Downloads: 337",
-        "limitations": "Subject to licensing compliance and dataset-specific terms of use.",
-        "popular": false,
-        "approved": false,
-        "submitted_by": "daily-pulse-bot",
-        "url": "https://huggingface.co/datasets/stdlogits/bing-chat-sydney",
-        "citations": [
-          {
-            "text": "stdlogits/bing-chat-sydney on Hugging Face Datasets",
-            "url": "https://huggingface.co/datasets/stdlogits/bing-chat-sydney"
-          }
-        ],
-        "description": "Bing Chat (\"Sydney\") Conversations (Nov 2022 – Mar 2024) This dataset contains 4,567 deduplicated conversations (24,475 messages; 12,717 turn rows; 11,210 complete input-output pairs) from Microsoft Bing Chat (\"Sydney\") and early Microsoft Copilot captured between November 2022 and March 2024, paired with 7,478 local source screenshots. Every record preserves verbatim user prompts and assistant replies, Unicode emojis, search queries, citation lists, follow-up suggestions… See the full description on the dataset page:."
-      }
-    ]
-  },
-  {
-    "date": "2026-12-27",
-    "status": "queued_in_review_list",
-    "assets": [
-      {
-        "name": "Llama 3.2 3B Instruct",
-        "type": "Model",
-        "summary": "Llama 3.2 3B is a 3-billion-parameter multilingual large language model, optimized for advanced natural language processing tasks like dialogue generation, reasoning, and summarization.",
-        "task": "NLP",
+        "name": "ChatGPT Dots",
+        "org": "OpenAI",
+        "type": "AI",
+        "task": "Productivity",
         "license": "Proprietary",
         "year": 2026,
-        "org": "Meta AI",
-        "size": "131k Context · Available via API",
-        "architecture": "Modern foundation model hosted on OpenRouter with native 131k Context support and structured output generation.",
-        "usage": "import OpenAI from \"openai\";\nconst openai = new OpenAI({\n  baseURL: \"https://openrouter.ai/api/v1\",\n  apiKey: process.env.OPENROUTER_API_KEY\n});\nconst response = await openai.chat.completions.create({\n  model: \"meta-llama/llama-3.2-3b-instruct\",\n  messages: [{ role: \"user\", content: \"Hello!\" }]\n});",
-        "benchmarks": "Context Window: 131k Context, Available across global OpenRouter inference nodes.",
-        "limitations": "Requires OpenRouter API key and token credits.",
-        "popular": false,
-        "approved": false,
-        "submitted_by": "daily-pulse-bot",
-        "url": "https://openrouter.ai/meta-llama/llama-3.2-3b-instruct",
+        "size": "Background Assistant",
+        "summary": "OpenAI's persistent always-on background assistants in ChatGPT that execute asynchronous workflows like CRM syncing, scheduled monitoring, and proactive reminders.",
+        "architecture": "Event-driven background orchestration layer inside ChatGPT Enterprise and Pro workspaces.",
+        "usage": "Configure and manage active Dots directly inside supported ChatGPT plans.",
+        "benchmarks": "Designed for continuous asynchronous workflows beyond interactive chat prompting.",
+        "limitations": "Availability depends on ChatGPT Pro/Enterprise plans and connected workspace integrations.",
+        "url": "https://chatgpt.com",
         "citations": [
           {
-            "text": "Llama 3.2 3B Instruct on OpenRouter",
-            "url": "https://openrouter.ai/meta-llama/llama-3.2-3b-instruct"
+            "text": "ChatGPT Official Website",
+            "url": "https://chatgpt.com"
           }
         ],
-        "description": "Llama 3.2 3B is a 3-billion-parameter multilingual large language model, optimized for advanced natural language processing tasks like dialogue generation, reasoning, and summarization."
+        "popular": true,
+        "approved": true,
+        "description": "OpenAI's persistent always-on background assistants in ChatGPT that execute asynchronous workflows like CRM syncing, scheduled monitoring, and proactive reminders."
+      },
+      {
+        "name": "T3 Code",
+        "org": "Ping Labs",
+        "type": "AI",
+        "task": "AI Coding",
+        "license": "MIT",
+        "year": 2026,
+        "size": "Open-Source Desktop/Mobile",
+        "summary": "Open-source control room for orchestrating and supervising coding agents such as Claude Code and Codex from any desktop or mobile device.",
+        "architecture": "Cross-device multi-agent session manager wrapping local and remote CLI coding harnesses.",
+        "usage": "git clone https://github.com/pingdotgg/t3code",
+        "benchmarks": "GitHub Stars: 114,675",
+        "limitations": "Requires underlying coding agent CLIs and valid model provider credentials.",
+        "url": "https://t3.codes",
+        "citations": [
+          {
+            "text": "T3 Code Official Site",
+            "url": "https://t3.codes"
+          },
+          {
+            "text": "pingdotgg/t3code on GitHub",
+            "url": "https://github.com/pingdotgg/t3code"
+          }
+        ],
+        "popular": true,
+        "approved": true,
+        "description": "Open-source control room for orchestrating and supervising coding agents such as Claude Code and Codex from any desktop or mobile device."
+      },
+      {
+        "name": "MoneyPrinterTurbo",
+        "org": "harry0703",
+        "type": "AI",
+        "task": "Video Generation",
+        "license": "MIT",
+        "year": 2024,
+        "size": "Open-Source App",
+        "summary": "Open-source automated short-video generator that turns a topic or keyword into scripted, voiced, captioned HD short videos using LLMs and media pipelines.",
+        "architecture": "Pipeline orchestrating LLM scriptwriting, TTS narration, stock media retrieval, subtitle alignment, and FFmpeg assembly.",
+        "usage": "git clone https://github.com/harry0703/MoneyPrinterTurbo",
+        "benchmarks": "GitHub Stars: 151,110, Forks: 24,440",
+        "limitations": "Video quality depends on configured LLM, TTS, and stock media API providers.",
+        "url": "https://github.com/harry0703/MoneyPrinterTurbo",
+        "citations": [
+          {
+            "text": "harry0703/MoneyPrinterTurbo on GitHub",
+            "url": "https://github.com/harry0703/MoneyPrinterTurbo"
+          }
+        ],
+        "popular": true,
+        "approved": true,
+        "description": "Open-source automated short-video generator that turns a topic or keyword into scripted, voiced, captioned HD short videos using LLMs and media pipelines."
+      },
+      {
+        "name": "TradingAgents",
+        "org": "TauricResearch",
+        "type": "AI",
+        "task": "Research",
+        "license": "Apache-2.0",
+        "year": 2024,
+        "size": "Multi-Agent Research Suite",
+        "summary": "Open-source multi-agent financial research framework simulating analyst, researcher, trader, and risk-management roles for systematic market analysis.",
+        "architecture": "Role-based multi-agent LLM graph coordinating technical, fundamental, sentiment, and risk debate agents.",
+        "usage": "git clone https://github.com/TauricResearch/TradingAgents",
+        "benchmarks": "GitHub Stars: 127,611, Forks: 24,293",
+        "limitations": "Intended for research and simulation; not financial advice and dependent on market data feeds.",
+        "url": "https://tauric.ai",
+        "citations": [
+          {
+            "text": "Tauric Research Official Site",
+            "url": "https://tauric.ai"
+          },
+          {
+            "text": "TauricResearch/TradingAgents on GitHub",
+            "url": "https://github.com/TauricResearch/TradingAgents"
+          }
+        ],
+        "popular": true,
+        "approved": true,
+        "description": "Open-source multi-agent financial research framework simulating analyst, researcher, trader, and risk-management roles for systematic market analysis."
+      },
+      {
+        "name": "career-ops",
+        "org": "career-ops-hq",
+        "type": "AI",
+        "task": "Productivity",
+        "license": "MIT",
+        "year": 2026,
+        "size": "Local CLI Agent",
+        "summary": "Open-source local AI job search agent that scores job postings against your CV, tailors ATS-friendly resumes and cover letters, preps interviews, and tracks applications.",
+        "architecture": "Local-first agent skill suite running inside Claude Code, Codex, and other AI CLIs with a shared hiring map.",
+        "usage": "git clone https://github.com/career-ops-hq/career-ops",
+        "benchmarks": "GitHub Stars: 91,179, Forks: 16,430",
+        "limitations": "Requires manual user review before final submission and an active AI coding CLI.",
+        "url": "https://career-ops.org",
+        "citations": [
+          {
+            "text": "career-ops Official Site",
+            "url": "https://career-ops.org"
+          },
+          {
+            "text": "career-ops-hq/career-ops on GitHub",
+            "url": "https://github.com/career-ops-hq/career-ops"
+          }
+        ],
+        "popular": true,
+        "approved": true,
+        "description": "Open-source local AI job search agent that scores job postings against your CV, tailors ATS-friendly resumes and cover letters, preps interviews, and tracks applications."
+      },
+      {
+        "name": "last30days-skill",
+        "org": "mvanhorn",
+        "type": "AI",
+        "task": "Research",
+        "license": "MIT",
+        "year": 2026,
+        "size": "AI Agent Skill",
+        "summary": "Open-source agentic social search skill that researches any topic over recent history across Reddit, X, YouTube, TikTok, Hacker News, Polymarket, and 15+ sources.",
+        "architecture": "Portable agent skill orchestrating parallel social and forum scrapers/APIs with synthesis prompts.",
+        "usage": "git clone https://github.com/mvanhorn/last30days-skill",
+        "benchmarks": "GitHub Stars: 88,233, Forks: 7,847",
+        "limitations": "Source coverage depends on API access, rate limits, and anti-scraping changes on social platforms.",
+        "url": "https://github.com/mvanhorn/last30days-skill",
+        "citations": [
+          {
+            "text": "mvanhorn/last30days-skill on GitHub",
+            "url": "https://github.com/mvanhorn/last30days-skill"
+          }
+        ],
+        "popular": true,
+        "approved": true,
+        "description": "Open-source agentic social search skill that researches any topic over recent history across Reddit, X, YouTube, TikTok, Hacker News, Polymarket, and 15+ sources."
+      },
+      {
+        "name": "ARTEX",
+        "org": "BaaRai",
+        "type": "AI",
+        "task": "AI Coding",
+        "license": "AGPL-3.0",
+        "year": 2026,
+        "size": "Self-Hosted System",
+        "summary": "Self-hosted, model-agnostic autonomous AI penetration testing system producing evidence-backed security findings (community AGPL-3.0 continuation of Autumn-27/ARTEX).",
+        "architecture": "Modular agentic security scanner with sandboxed exploit verification and evidence logging.",
+        "usage": "git clone https://github.com/BaaRai/ARTEX",
+        "benchmarks": "GitHub Stars: 55,501, Forks: 19,857",
+        "limitations": "Strictly for authorized security testing; requires isolated infrastructure and AGPL-3.0 compliance.",
+        "url": "https://github.com/BaaRai/ARTEX",
+        "citations": [
+          {
+            "text": "BaaRai/ARTEX on GitHub",
+            "url": "https://github.com/BaaRai/ARTEX"
+          }
+        ],
+        "popular": false,
+        "approved": true,
+        "description": "Self-hosted, model-agnostic autonomous AI penetration testing system producing evidence-backed security findings (community AGPL-3.0 continuation of Autumn-27/ARTEX)."
+      },
+      {
+        "name": "freefall",
+        "org": "walidboulanouar",
+        "type": "AI",
+        "task": "Productivity",
+        "license": "MIT",
+        "year": 2026,
+        "size": "macOS Desktop Agent",
+        "summary": "Open-source voice and screen agent for macOS that listens to natural speech and performs UI clicks and actions with any supported LLM.",
+        "architecture": "macOS accessibility and screen-capture vision loop paired with voice input and pluggable model backends.",
+        "usage": "git clone https://github.com/walidboulanouar/freefall",
+        "benchmarks": "GitHub Stars: 45,707, Forks: 7,513",
+        "limitations": "macOS-only desktop permissions required; actions depend on visual grounding reliability.",
+        "url": "https://freefall.run",
+        "citations": [
+          {
+            "text": "freefall Official Site",
+            "url": "https://freefall.run"
+          },
+          {
+            "text": "walidboulanouar/freefall on GitHub",
+            "url": "https://github.com/walidboulanouar/freefall"
+          }
+        ],
+        "popular": false,
+        "approved": true,
+        "description": "Open-source voice and screen agent for macOS that listens to natural speech and performs UI clicks and actions with any supported LLM."
+      },
+      {
+        "name": "Vibe-Trading",
+        "org": "HKUDS",
+        "type": "AI",
+        "task": "Research",
+        "license": "MIT",
+        "year": 2026,
+        "size": "Personal Trading Agent",
+        "summary": "Open-source personal trading research agent by HKUDS combining market data workflows, strategy exploration, and LLM-assisted analysis.",
+        "architecture": "Modular Python agent toolkit integrating market connectors, analytical tools, and conversational prompts.",
+        "usage": "git clone https://github.com/HKUDS/Vibe-Trading",
+        "benchmarks": "GitHub Stars: 44,416, Forks: 6,961",
+        "limitations": "Experimental research tool; financial markets carry risk and require human oversight.",
+        "url": "https://vibetrading.wiki/",
+        "citations": [
+          {
+            "text": "Vibe-Trading Docs",
+            "url": "https://vibetrading.wiki/"
+          },
+          {
+            "text": "HKUDS/Vibe-Trading on GitHub",
+            "url": "https://github.com/HKUDS/Vibe-Trading"
+          }
+        ],
+        "popular": false,
+        "approved": true,
+        "description": "Open-source personal trading research agent by HKUDS combining market data workflows, strategy exploration, and LLM-assisted analysis."
+      },
+      {
+        "name": "MRNote",
+        "org": "MRNote",
+        "type": "AI",
+        "task": "Productivity",
+        "license": "AGPL-3.0",
+        "year": 2026,
+        "size": "Open-Source AI Workspace",
+        "summary": "Collaborative open-source AI workspace unifying writing, drawing, planning, and full Word, Excel, PowerPoint, and PDF editing (successor to MR Office).",
+        "architecture": "Web-based collaborative editor suite integrating open-source document engines with AI assistance.",
+        "usage": "git clone https://github.com/mrnote-ai/MRNote",
+        "benchmarks": "GitHub Stars: 4,657, Forks: 275",
+        "limitations": "Self-hosting complex office converters requires container resources; AGPL-3.0 license.",
+        "url": "https://mr-note.com",
+        "citations": [
+          {
+            "text": "MRNote Official Site",
+            "url": "https://mr-note.com"
+          },
+          {
+            "text": "mrnote-ai/MRNote on GitHub",
+            "url": "https://github.com/mrnote-ai/MRNote"
+          }
+        ],
+        "popular": false,
+        "approved": true,
+        "description": "Collaborative open-source AI workspace unifying writing, drawing, planning, and full Word, Excel, PowerPoint, and PDF editing (successor to MR Office)."
+      },
+      {
+        "name": "ECC",
+        "org": "affaan-m",
+        "type": "Framework",
+        "task": "AI Coding",
+        "license": "MIT",
+        "year": 2026,
+        "size": "Agent Harness Toolkit",
+        "summary": "Open-source agent harness performance optimization system providing skills, instincts, memory, security checks, and research-first workflows for Claude Code, Codex, OpenCode, and Cursor.",
+        "architecture": "Modular skill, memory, hook, and security-guardrail layer designed to sit across popular coding agent harnesses.",
+        "usage": "git clone https://github.com/affaan-m/ECC",
+        "benchmarks": "GitHub Stars: 330,611, Forks: 48,144",
+        "limitations": "Behavior varies by host coding harness and configured LLM capabilities.",
+        "url": "https://ecc.tools",
+        "citations": [
+          {
+            "text": "ECC Official Site",
+            "url": "https://ecc.tools"
+          },
+          {
+            "text": "affaan-m/ECC on GitHub",
+            "url": "https://github.com/affaan-m/ECC"
+          }
+        ],
+        "popular": true,
+        "approved": true,
+        "description": "Open-source agent harness performance optimization system providing skills, instincts, memory, security checks, and research-first workflows for Claude Code, Codex, OpenCode, and Cursor."
+      },
+      {
+        "name": "Agno",
+        "org": "Agno",
+        "type": "Framework",
+        "task": "MLOps",
+        "license": "Apache-2.0",
+        "year": 2022,
+        "size": "Python Agent Framework",
+        "summary": "Lightweight open-source Python platform for building proactive AI agents and multi-agent teams with memory, knowledge bases, structured outputs, and session storage (formerly Phidata).",
+        "architecture": "Fast Python agent runtime supporting vector RAG knowledge bases, tool execution, storage adapters, and monitoring.",
+        "usage": "pip install agno",
+        "benchmarks": "GitHub Stars: 43,644, Forks: 6,504",
+        "limitations": "Production deployments require external vector databases and observability configuration.",
+        "url": "https://docs.agno.com",
+        "citations": [
+          {
+            "text": "Agno Documentation",
+            "url": "https://docs.agno.com"
+          },
+          {
+            "text": "agno-agi/agno on GitHub",
+            "url": "https://github.com/agno-agi/agno"
+          }
+        ],
+        "popular": true,
+        "approved": true,
+        "description": "Lightweight open-source Python platform for building proactive AI agents and multi-agent teams with memory, knowledge bases, structured outputs, and session storage (formerly Phidata)."
+      },
+      {
+        "name": "Mastra",
+        "org": "Mastra",
+        "type": "Framework",
+        "task": "MLOps",
+        "license": "Apache-2.0",
+        "year": 2024,
+        "size": "TypeScript Agent Framework",
+        "summary": "Modern open-source TypeScript framework for building AI applications, stateful workflows, RAG pipelines, and tool-calling agents with built-in memory, evals, and local dev UI.",
+        "architecture": "TypeScript-native agent engine with Zod-typed tools, branching workflows, memory adapters, and tracing (Apache-2.0 core; separate license for ee/ enterprise features).",
+        "usage": "npm create mastra@latest",
+        "benchmarks": "GitHub Stars: 30,400, Forks: 3,267",
+        "limitations": "Enterprise features under ee/ directories use the separate Mastra Enterprise License.",
+        "url": "https://mastra.ai",
+        "citations": [
+          {
+            "text": "Mastra Official Site",
+            "url": "https://mastra.ai"
+          },
+          {
+            "text": "mastra-ai/mastra on GitHub",
+            "url": "https://github.com/mastra-ai/mastra"
+          }
+        ],
+        "popular": true,
+        "approved": true,
+        "description": "Modern open-source TypeScript framework for building AI applications, stateful workflows, RAG pipelines, and tool-calling agents with built-in memory, evals, and local dev UI."
+      },
+      {
+        "name": "Stagehand",
+        "org": "Browserbase",
+        "type": "Framework",
+        "task": "AI Coding",
+        "license": "MIT",
+        "year": 2024,
+        "size": "Browser Automation SDK",
+        "summary": "Open-source AI browser automation SDK by Browserbase enabling agents to extract data and interact with live websites using natural-language actions mixed with deterministic code.",
+        "architecture": "Semantic DOM automation layer built for reliable LLM-driven navigation across Playwright/CDP sessions.",
+        "usage": "npm install @browserbasehq/stagehand",
+        "benchmarks": "GitHub Stars: 26,433, Forks: 1,904",
+        "limitations": "Token latency and accuracy depend on chosen vision/LLM provider and complex page structures.",
+        "url": "https://stagehand.dev",
+        "citations": [
+          {
+            "text": "Stagehand Official Site",
+            "url": "https://stagehand.dev"
+          },
+          {
+            "text": "browserbase/stagehand on GitHub",
+            "url": "https://github.com/browserbase/stagehand"
+          }
+        ],
+        "popular": true,
+        "approved": true,
+        "description": "Open-source AI browser automation SDK by Browserbase enabling agents to extract data and interact with live websites using natural-language actions mixed with deterministic code."
+      },
+      {
+        "name": "Omnigent",
+        "org": "Omnigent",
+        "type": "Framework",
+        "task": "MLOps",
+        "license": "Apache-2.0",
+        "year": 2026,
+        "size": "Agent Meta-Harness",
+        "summary": "Open-source AI agent framework and meta-harness that orchestrates Claude Code, Codex, Cursor, Pi, and custom agents behind a unified sandboxed API with real-time collaboration.",
+        "architecture": "Swappable meta-harness layer enforcing sandboxing, policy controls, and multi-device session syncing.",
+        "usage": "git clone https://github.com/omnigent-ai/omnigent",
+        "benchmarks": "GitHub Stars: 11,960",
+        "limitations": "Requires Docker/sandbox infrastructure and valid credentials for orchestrated agent backends.",
+        "url": "https://omnigent.ai",
+        "citations": [
+          {
+            "text": "Omnigent Official Site",
+            "url": "https://omnigent.ai"
+          },
+          {
+            "text": "omnigent-ai/omnigent on GitHub",
+            "url": "https://github.com/omnigent-ai/omnigent"
+          }
+        ],
+        "popular": false,
+        "approved": true,
+        "description": "Open-source AI agent framework and meta-harness that orchestrates Claude Code, Codex, Cursor, Pi, and custom agents behind a unified sandboxed API with real-time collaboration."
+      },
+      {
+        "name": "vercel-labs/ui",
+        "org": "Vercel",
+        "type": "Framework",
+        "task": "AI Coding",
+        "license": "Apache-2.0",
+        "year": 2026,
+        "size": "TypeScript UI Behavior SDK",
+        "summary": "Open-source library of UI behaviors by Vercel Labs enabling AI agents to construct, control, and drive interactive next-generation user interfaces.",
+        "architecture": "Composable TypeScript behavior primitives exposing structured state and actions to agent loops.",
+        "usage": "git clone https://github.com/vercel-labs/ui",
+        "benchmarks": "GitHub Stars: 9,307, Forks: 360",
+        "limitations": "Evolving ecosystem; requires frontend integration with supported component systems.",
+        "url": "https://ui-sdk.dev",
+        "citations": [
+          {
+            "text": "UI SDK Official Site",
+            "url": "https://ui-sdk.dev"
+          },
+          {
+            "text": "vercel-labs/ui on GitHub",
+            "url": "https://github.com/vercel-labs/ui"
+          }
+        ],
+        "popular": false,
+        "approved": true,
+        "description": "Open-source library of UI behaviors by Vercel Labs enabling AI agents to construct, control, and drive interactive next-generation user interfaces."
+      },
+      {
+        "name": "Vercel Eve",
+        "org": "Vercel",
+        "type": "Framework",
+        "task": "MLOps",
+        "license": "Apache-2.0",
+        "year": 2026,
+        "size": "TypeScript Agent Framework",
+        "summary": "Open-source filesystem-first framework by Vercel for building durable production AI agents where instructions live in Markdown and tools are implemented in TypeScript.",
+        "architecture": "Declarative file-based project structure compiled into durable long-running agent services with sandboxing.",
+        "usage": "git clone https://github.com/vercel/eve",
+        "benchmarks": "GitHub Stars: 6,330",
+        "limitations": "Best suited for TypeScript/Node.js teams; newer ecosystem compared to mature Python stacks.",
+        "url": "https://eve.dev",
+        "citations": [
+          {
+            "text": "Vercel Eve Official Site",
+            "url": "https://eve.dev"
+          },
+          {
+            "text": "vercel/eve on GitHub",
+            "url": "https://github.com/vercel/eve"
+          }
+        ],
+        "popular": true,
+        "approved": true,
+        "description": "Open-source filesystem-first framework by Vercel for building durable production AI agents where instructions live in Markdown and tools are implemented in TypeScript."
+      },
+      {
+        "name": "shadcn-ui/lint",
+        "org": "shadcn-ui",
+        "type": "Framework",
+        "task": "AI Coding",
+        "license": "MIT",
+        "year": 2026,
+        "size": "Design-System Linter",
+        "summary": "Open-source agent-first linter for Tailwind CSS design systems allowing teams to codify design rules that coding agents can automatically verify.",
+        "architecture": "Static analysis CLI verifying Tailwind class usage and design-token constraints during agent loops.",
+        "usage": "git clone https://github.com/shadcn-ui/lint",
+        "benchmarks": "GitHub Stars: 3,893, Forks: 90",
+        "limitations": "Focused specifically on Tailwind CSS and shadcn-style design systems.",
+        "url": "https://github.com/shadcn-ui/lint",
+        "citations": [
+          {
+            "text": "shadcn-ui/lint on GitHub",
+            "url": "https://github.com/shadcn-ui/lint"
+          }
+        ],
+        "popular": false,
+        "approved": true,
+        "description": "Open-source agent-first linter for Tailwind CSS design systems allowing teams to codify design rules that coding agents can automatically verify."
+      },
+      {
+        "name": "Firecrawl",
+        "org": "Firecrawl",
+        "type": "Platform",
+        "task": "MLOps",
+        "license": "AGPL-3.0",
+        "year": 2024,
+        "size": "Web Data API Platform",
+        "summary": "Open-source web data and scraping infrastructure built for LLMs and AI agents, converting JavaScript-heavy websites into clean Markdown, structured JSON, and hosted browser sessions.",
+        "architecture": "Distributed crawling, rendering, extraction, and remote browser CDP infrastructure with self-hosted and cloud tiers.",
+        "usage": "git clone https://github.com/firecrawl/firecrawl",
+        "benchmarks": "GitHub Stars: 224,719, Forks: 11,728",
+        "limitations": "Cloud usage is credit-metered; self-hosting requires Redis/worker infrastructure and AGPL-3.0 compliance.",
+        "url": "https://firecrawl.dev",
+        "citations": [
+          {
+            "text": "Firecrawl Official Site",
+            "url": "https://firecrawl.dev"
+          },
+          {
+            "text": "firecrawl/firecrawl on GitHub",
+            "url": "https://github.com/firecrawl/firecrawl"
+          }
+        ],
+        "popular": true,
+        "approved": true,
+        "description": "Open-source web data and scraping infrastructure built for LLMs and AI agents, converting JavaScript-heavy websites into clean Markdown, structured JSON, and hosted browser sessions."
       },
       {
         "name": "Riemann-8K-SFT",
+        "org": "WaltonFuture",
         "type": "Dataset",
-        "summary": "Riemann-8K Paper · GitHub · Qwen3.8-27B checkpoint · Source formalization · Citation Riemann-8K contains 8,058 examples for supervised fine-tuning on Lean 4 theorem proving. We turned 4,139 theorems from a formalization of the Riemann hypothesis into 4,782 exercises. Each example pairs a teacher model’s reasoning with a formal answer that Lean verified in the original context. Fine-tuning on these examples more than doubled mean pass@1 for Qwen3.8-27B, Muse-Glimmer-30B and… See the full description on the dataset page:.",
-        "task": "NLP",
+        "task": "Research",
         "license": "Open Data",
         "year": 2026,
-        "org": "WaltonFuture",
         "size": "1K<n<10K",
-        "architecture": "Parquet / Arrow structured tabular & tokenized dataset.",
+        "summary": "Supervised fine-tuning dataset of 8K formalization and mathematical reasoning examples published alongside the Riemann-8K checkpoint and paper.",
+        "architecture": "Curated SFT instruction corpus targeting mathematical reasoning and formal proof synthesis.",
         "usage": "from datasets import load_dataset\n\ndataset = load_dataset(\"WaltonFuture/Riemann-8K-SFT\")",
-        "benchmarks": "Hugging Face Likes: 41, Downloads: 840",
-        "limitations": "Subject to licensing compliance and dataset-specific terms of use.",
-        "popular": false,
-        "approved": false,
-        "submitted_by": "daily-pulse-bot",
+        "benchmarks": "Hugging Face Likes: 76, Downloads: 840",
+        "limitations": "Confirm licensing terms on the dataset card before downstream commercial deployment.",
         "url": "https://huggingface.co/datasets/WaltonFuture/Riemann-8K-SFT",
         "citations": [
           {
@@ -138,13 +935,519 @@
             "url": "https://huggingface.co/datasets/WaltonFuture/Riemann-8K-SFT"
           }
         ],
-        "description": "Riemann-8K Paper · GitHub · Qwen3.8-27B checkpoint · Source formalization · Citation Riemann-8K contains 8,058 examples for supervised fine-tuning on Lean 4 theorem proving. We turned 4,139 theorems from a formalization of the Riemann hypothesis into 4,782 exercises. Each example pairs a teacher model’s reasoning with a formal answer that Lean verified in the original context. Fine-tuning on these examples more than doubled mean pass@1 for Qwen3.8-27B, Muse-Glimmer-30B and… See the full description on the dataset page:."
+        "popular": false,
+        "approved": true,
+        "description": "Supervised fine-tuning dataset of 8K formalization and mathematical reasoning examples published alongside the Riemann-8K checkpoint and paper."
+      },
+      {
+        "name": "Claude Opus 5.6",
+        "org": "Anthropic",
+        "type": "Model",
+        "task": "Research",
+        "license": "Proprietary",
+        "year": 2026,
+        "size": "1M Context · Proprietary Model",
+        "summary": "Anthropic's December 2026 flagship model for demanding reasoning, software engineering, spatial intelligence, and long-horizon autonomous workflows with a 1M-token context window.",
+        "architecture": "Frontier multimodal Transformer with extended thinking budgets, routing-based safety safeguards, and agentic tool execution.",
+        "usage": "Available via Claude API, claude.ai, Amazon Bedrock, and OpenRouter.",
+        "benchmarks": "Intelligence Index v5.1: 65 (#1), FrontierCode 2.0: 56% to 57.6%, Context Window: 1M tokens.",
+        "limitations": "Cloud API access subject to Anthropic pricing ($4/$20 per 1M tokens standard) and routing-based safety mitigations.",
+        "url": "https://artificialanalysis.ai/models/claude-opus-5-6",
+        "citations": [
+          {
+            "text": "Claude Opus 5.6 on Artificial Analysis",
+            "url": "https://artificialanalysis.ai/models/claude-opus-5-6"
+          },
+          {
+            "text": "Anthropic Official Website",
+            "url": "https://anthropic.com"
+          }
+        ],
+        "popular": true,
+        "approved": true,
+        "description": "Anthropic's December 2026 flagship model for demanding reasoning, software engineering, spatial intelligence, and long-horizon autonomous workflows with a 1M-token context window."
+      },
+      {
+        "name": "Claude Sonnet 5.6",
+        "org": "Anthropic",
+        "type": "Model",
+        "task": "AI Coding",
+        "license": "Proprietary",
+        "year": 2026,
+        "size": "1M Context · Proprietary Model",
+        "summary": "Anthropic's balanced Sonnet 5.6 model built for high-volume coding, agentic tasks, and everyday professional knowledge work with a 1M-token context window.",
+        "architecture": "Efficiency-tuned multimodal frontier Transformer supporting extended context and agentic tool calling.",
+        "usage": "Available via Claude API, claude.ai (default free-tier model), Amazon Bedrock, and OpenRouter.",
+        "benchmarks": "Context Window: 1M tokens, Artificial Analysis Intelligence Index: 45.9.",
+        "limitations": "Cloud API access subject to rate limits and standard Sonnet tier pricing ($2/$10 per 1M tokens).",
+        "url": "https://artificialanalysis.ai/models/claude-sonnet-5-6",
+        "citations": [
+          {
+            "text": "Claude Sonnet 5.6 on Artificial Analysis",
+            "url": "https://artificialanalysis.ai/models/claude-sonnet-5-6"
+          },
+          {
+            "text": "Anthropic Official Website",
+            "url": "https://anthropic.com"
+          }
+        ],
+        "popular": true,
+        "approved": true,
+        "description": "Anthropic's balanced Sonnet 5.6 model built for high-volume coding, agentic tasks, and everyday professional knowledge work with a 1M-token context window."
+      },
+      {
+        "name": "GPT-6.2 Cyber",
+        "org": "OpenAI",
+        "type": "Model",
+        "task": "AI Coding",
+        "license": "Proprietary",
+        "year": 2026,
+        "size": "1.05M Context · Restricted API",
+        "summary": "OpenAI's specialized cybersecurity model derived from the GPT-6 family, built for authorized vulnerability discovery, binary patch generation, and exploit verification without source code.",
+        "architecture": "Security-tuned frontier Transformer operating with Private Safety Processing, IP allowlisting, and Codex/emulator verification.",
+        "usage": "Restricted to vetted Daybreak Red participants via OpenAI API, Codex, and Amazon Bedrock.",
+        "benchmarks": "ExploitBench Plus: 82.7%, Context Window: 1,050k tokens.",
+        "limitations": "Heavily restricted access requiring vetting and strict organizational security controls.",
+        "url": "https://openrouter.ai/openai/gpt-6.2-cyber",
+        "citations": [
+          {
+            "text": "GPT-6.2 Cyber on OpenRouter",
+            "url": "https://openrouter.ai/openai/gpt-6.2-cyber"
+          },
+          {
+            "text": "OpenAI Official Website",
+            "url": "https://openai.com"
+          }
+        ],
+        "popular": true,
+        "approved": true,
+        "description": "OpenAI's specialized cybersecurity model derived from the GPT-6 family, built for authorized vulnerability discovery, binary patch generation, and exploit verification without source code."
+      },
+      {
+        "name": "Kimi K3.2 Flash",
+        "org": "Moonshot AI",
+        "type": "Model",
+        "task": "Multimodal",
+        "license": "Proprietary",
+        "year": 2026,
+        "size": "1M Context · Flash Tier",
+        "summary": "Moonshot AI's high-speed Flash-tier multimodal model supporting a 1M-token context window with native image and video input for cost-efficient agentic and coding workflows.",
+        "architecture": "Latency-optimized multimodal Transformer with aggressive context caching and long-context attention.",
+        "usage": "Available via Moonshot AI API and OpenRouter (moonshotai/kimi-k3.2-flash).",
+        "benchmarks": "Artificial Analysis Intelligence Index: 43.7, Context Window: 1,049k tokens.",
+        "limitations": "Cloud API access subject to provider rate limits and usage-based billing ($0.30/$1.20 per 1M tokens).",
+        "url": "https://artificialanalysis.ai/models/kimi-k3-2-flash",
+        "citations": [
+          {
+            "text": "Kimi K3.2 Flash on Artificial Analysis",
+            "url": "https://artificialanalysis.ai/models/kimi-k3-2-flash"
+          },
+          {
+            "text": "Kimi K3.2 Flash on OpenRouter",
+            "url": "https://openrouter.ai/moonshotai/kimi-k3.2-flash"
+          }
+        ],
+        "popular": true,
+        "approved": true,
+        "description": "Moonshot AI's high-speed Flash-tier multimodal model supporting a 1M-token context window with native image and video input for cost-efficient agentic and coding workflows."
+      },
+      {
+        "name": "SubQ Savant 1.5",
+        "org": "Subquadratic",
+        "type": "Model",
+        "task": "Research",
+        "license": "Proprietary",
+        "year": 2026,
+        "size": "4.19M Context · Subquadratic",
+        "summary": "Ultra-long-context reasoning model by Subquadratic supporting a 4.19M-token context window with efficient subquadratic sequence scaling.",
+        "architecture": "Subquadratic long-sequence neural architecture engineered for multi-million-token context ingestion.",
+        "usage": "Available through OpenRouter (subquadratic/subq-savant-1.5) and provider endpoints.",
+        "benchmarks": "Artificial Analysis Intelligence Index: 37.4, Context Window: 4,194k tokens.",
+        "limitations": "Proprietary hosted API requiring credits and latency tuning for ultra-long prompts.",
+        "url": "https://artificialanalysis.ai/models/subq-savant-1-5",
+        "citations": [
+          {
+            "text": "SubQ Savant 1.5 on Artificial Analysis",
+            "url": "https://artificialanalysis.ai/models/subq-savant-1-5"
+          },
+          {
+            "text": "SubQ Savant 1.5 on OpenRouter",
+            "url": "https://openrouter.ai/subquadratic/subq-savant-1.5"
+          }
+        ],
+        "popular": false,
+        "approved": true,
+        "description": "Ultra-long-context reasoning model by Subquadratic supporting a 4.19M-token context window with efficient subquadratic sequence scaling."
+      },
+      {
+        "name": "Ling 3.3 Flash",
+        "org": "InclusionAI",
+        "type": "Model",
+        "task": "Research",
+        "license": "Proprietary",
+        "year": 2026,
+        "size": "1M Context · Flash Model",
+        "summary": "InclusionAI's fast reasoning and research model benchmarked on Artificial Analysis with a 1M-token context window for high-throughput enterprise workloads.",
+        "architecture": "Efficiency-focused long-context neural architecture optimized for reasoning speed.",
+        "usage": "Explore benchmarks and inference providers at https://artificialanalysis.ai/models/ling-3-3-flash.",
+        "benchmarks": "Artificial Analysis Intelligence Index: 41.1, Context Window: 1,049k tokens.",
+        "limitations": "API availability and pricing vary across hosted inference providers.",
+        "url": "https://artificialanalysis.ai/models/ling-3-3-flash",
+        "citations": [
+          {
+            "text": "Ling 3.3 Flash on Artificial Analysis",
+            "url": "https://artificialanalysis.ai/models/ling-3-3-flash"
+          }
+        ],
+        "popular": false,
+        "approved": true,
+        "description": "InclusionAI's fast reasoning and research model benchmarked on Artificial Analysis with a 1M-token context window for high-throughput enterprise workloads."
+      },
+      {
+        "name": "Hy4.1 flash",
+        "org": "Tencent",
+        "type": "Model",
+        "task": "Multimodal",
+        "license": "Proprietary",
+        "year": 2026,
+        "size": "1M Context · Cloud API",
+        "summary": "Tencent's multimodal Hy4.1 flash foundation model offering a 1M-token context window for fast document, visual, and conversational inference via OpenRouter.",
+        "architecture": "Long-context multimodal foundation model tuned for low-latency cloud API serving.",
+        "usage": "Call via OpenRouter API using model ID \"tencent/hy4.1-flash\".",
+        "benchmarks": "Context Window: 1,049k tokens; available across global OpenRouter inference nodes.",
+        "limitations": "Requires OpenRouter API key and token credits.",
+        "url": "https://openrouter.ai/tencent/hy4.1-flash",
+        "citations": [
+          {
+            "text": "Hy4.1 flash on OpenRouter",
+            "url": "https://openrouter.ai/tencent/hy4.1-flash"
+          }
+        ],
+        "popular": false,
+        "approved": true,
+        "description": "Tencent's multimodal Hy4.1 flash foundation model offering a 1M-token context window for fast document, visual, and conversational inference via OpenRouter."
+      },
+      {
+        "name": "ZONOS3-Small",
+        "org": "Zyphra",
+        "type": "Model",
+        "task": "Multimodal",
+        "license": "Apache-2.0",
+        "year": 2026,
+        "size": "Compact Open Weights",
+        "summary": "Zyphra's Apache-2.0 open-weights any-to-any multimodal model engineered for efficient local inference and audio/multimodal generation workflows.",
+        "architecture": "Compact open-weights any-to-any neural architecture developed by Zyphra.",
+        "usage": "Download weights and examples from https://huggingface.co/Zyphra/ZONOS3-Small.",
+        "benchmarks": "Hugging Face Likes: 279, Downloads: 91,850",
+        "limitations": "Requires GPU VRAM or quantization for optimal throughput.",
+        "url": "https://huggingface.co/Zyphra/ZONOS3-Small",
+        "citations": [
+          {
+            "text": "Zyphra/ZONOS3-Small on Hugging Face",
+            "url": "https://huggingface.co/Zyphra/ZONOS3-Small"
+          }
+        ],
+        "popular": false,
+        "approved": true,
+        "description": "Zyphra's Apache-2.0 open-weights any-to-any multimodal model engineered for efficient local inference and audio/multimodal generation workflows."
+      },
+      {
+        "name": "FLiTo",
+        "org": "Apple",
+        "type": "Model",
+        "task": "Computer Vision",
+        "license": "Apple AMLR",
+        "year": 2026,
+        "size": "Image-to-3D Weights",
+        "summary": "Apple's open image-to-3D reconstruction model released under the Apple AMLR license for transforming 2D visuals into structured 3D representations.",
+        "architecture": "Open-weights neural image-to-3D architecture developed by Apple.",
+        "usage": "Inspect weights and usage guide at https://huggingface.co/apple/FLiTo.",
+        "benchmarks": "Hugging Face Likes: 1,118, Downloads: 102,513",
+        "limitations": "Subject to Apple AMLR license terms and GPU memory requirements.",
+        "url": "https://huggingface.co/apple/FLiTo",
+        "citations": [
+          {
+            "text": "apple/FLiTo on Hugging Face",
+            "url": "https://huggingface.co/apple/FLiTo"
+          }
+        ],
+        "popular": true,
+        "approved": true,
+        "description": "Apple's open image-to-3D reconstruction model released under the Apple AMLR license for transforming 2D visuals into structured 3D representations."
+      },
+      {
+        "name": "ActionMeshV2",
+        "org": "Meta AI",
+        "type": "Model",
+        "task": "Computer Vision",
+        "license": "Open Weights",
+        "year": 2026,
+        "size": "Image-to-3D Weights",
+        "summary": "Meta AI's second-generation image-to-3D mesh generation model supporting dynamic 3D asset reconstruction with open weights on Hugging Face.",
+        "architecture": "Open-weights neural 3D mesh synthesis and animation architecture by Meta AI.",
+        "usage": "Access model weights and instructions at https://huggingface.co/facebook/ActionMeshV2.",
+        "benchmarks": "Hugging Face Likes: 384, Downloads: 2,868",
+        "limitations": "Check repository license terms before commercial use; GPU required for fast generation.",
+        "url": "https://huggingface.co/facebook/ActionMeshV2",
+        "citations": [
+          {
+            "text": "facebook/ActionMeshV2 on Hugging Face",
+            "url": "https://huggingface.co/facebook/ActionMeshV2"
+          }
+        ],
+        "popular": false,
+        "approved": true,
+        "description": "Meta AI's second-generation image-to-3D mesh generation model supporting dynamic 3D asset reconstruction with open weights on Hugging Face."
+      },
+      {
+        "name": "SmolSwarm-9B",
+        "org": "Hugging Face",
+        "type": "Model",
+        "task": "NLP",
+        "license": "Apache-2.0",
+        "year": 2026,
+        "size": "9B params",
+        "summary": "Hugging Face's Apache-2.0 9B open-weights language model designed for lightweight multi-agent swarm orchestration and efficient local execution.",
+        "architecture": "9B-parameter dense Transformer language model published by HuggingFaceSwarms.",
+        "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\n\nmodel = AutoModelForCausalLM.from_pretrained(\"HuggingFaceSwarms/SmolSwarm-9B\", device_map=\"auto\")\ntokenizer = AutoTokenizer.from_pretrained(\"HuggingFaceSwarms/SmolSwarm-9B\")",
+        "benchmarks": "Hugging Face Likes: 516, Downloads: 3,978",
+        "limitations": "Requires ~18GB VRAM in BF16 or quantization for consumer GPUs.",
+        "url": "https://huggingface.co/HuggingFaceSwarms/SmolSwarm-9B",
+        "citations": [
+          {
+            "text": "HuggingFaceSwarms/SmolSwarm-9B on Hugging Face",
+            "url": "https://huggingface.co/HuggingFaceSwarms/SmolSwarm-9B"
+          }
+        ],
+        "popular": false,
+        "approved": true,
+        "description": "Hugging Face's Apache-2.0 9B open-weights language model designed for lightweight multi-agent swarm orchestration and efficient local execution."
+      },
+      {
+        "name": "Comfy-Tatami",
+        "org": "Comfy-Org",
+        "type": "Model",
+        "task": "Image Generation",
+        "license": "Apache-2.0",
+        "year": 2026,
+        "size": "Open Weights (Image-to-Image)",
+        "summary": "Comfy-Org's widely adopted Apache-2.0 image-to-image model packaged natively for ComfyUI node workflows with nearly 1M Hugging Face downloads.",
+        "architecture": "Apache-2.0 image-to-image generative model optimized for modular ComfyUI pipelines.",
+        "usage": "Download weights for ComfyUI at https://huggingface.co/Comfy-Org/Comfy-Tatami.",
+        "benchmarks": "Hugging Face Likes: 487, Downloads: 924,609",
+        "limitations": "Requires ComfyUI setup and compatible GPU VRAM.",
+        "url": "https://huggingface.co/Comfy-Org/Comfy-Tatami",
+        "citations": [
+          {
+            "text": "Comfy-Org/Comfy-Tatami on Hugging Face",
+            "url": "https://huggingface.co/Comfy-Org/Comfy-Tatami"
+          }
+        ],
+        "popular": false,
+        "approved": true,
+        "description": "Comfy-Org's widely adopted Apache-2.0 image-to-image model packaged natively for ComfyUI node workflows with nearly 1M Hugging Face downloads."
+      },
+      {
+        "name": "neutts-mini-1",
+        "org": "neuphonic",
+        "type": "Model",
+        "task": "Audio",
+        "license": "Open Weights",
+        "year": 2026,
+        "size": "Compact TTS Weights",
+        "summary": "Neuphonic's compact text-to-speech model designed for low-latency local voice synthesis and embedded audio pipelines.",
+        "architecture": "Lightweight neural text-to-speech architecture with open weights.",
+        "usage": "Inspect model card and weights at https://huggingface.co/neuphonic/neutts-mini-1.",
+        "benchmarks": "Hugging Face Likes: 473, Downloads: 9,539",
+        "limitations": "Verify custom license conditions on Hugging Face prior to commercial deployment.",
+        "url": "https://huggingface.co/neuphonic/neutts-mini-1",
+        "citations": [
+          {
+            "text": "neuphonic/neutts-mini-1 on Hugging Face",
+            "url": "https://huggingface.co/neuphonic/neutts-mini-1"
+          }
+        ],
+        "popular": false,
+        "approved": true,
+        "description": "Neuphonic's compact text-to-speech model designed for low-latency local voice synthesis and embedded audio pipelines."
+      },
+      {
+        "name": "NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
+        "org": "NVIDIA",
+        "type": "Model",
+        "task": "NLP",
+        "license": "Open Weights",
+        "year": 2026,
+        "size": "4B params · BF16",
+        "summary": "NVIDIA Nemotron Labs' compact 4B BF16 research language model released on Hugging Face for efficient experimentation and local inference.",
+        "architecture": "4B-parameter dense Transformer language model in BF16 precision by NVIDIA.",
+        "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\n\nmodel = AutoModelForCausalLM.from_pretrained(\"nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16\", device_map=\"auto\")\ntokenizer = AutoTokenizer.from_pretrained(\"nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16\")",
+        "benchmarks": "Hugging Face Likes: 330, Downloads: 7,023",
+        "limitations": "Research release with custom NVIDIA model terms; compact capacity limits broad world knowledge.",
+        "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
+        "citations": [
+          {
+            "text": "nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16 on Hugging Face",
+            "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16"
+          }
+        ],
+        "popular": false,
+        "approved": true,
+        "description": "NVIDIA Nemotron Labs' compact 4B BF16 research language model released on Hugging Face for efficient experimentation and local inference."
+      },
+      {
+        "name": "GPQA",
+        "org": "Idavidrein",
+        "type": "Dataset",
+        "task": "Research",
+        "license": "CC-BY-4.0",
+        "year": 2023,
+        "size": "1K<n<10K",
+        "summary": "Graduate-Level Google-Proof Q&A benchmark consisting of PhD-written multiple-choice questions across biology, physics, and chemistry widely used to evaluate frontier AI reasoning.",
+        "architecture": "Curated multiple-choice benchmark dataset (including GPQA Diamond subset) formatted for Hugging Face Datasets.",
+        "usage": "from datasets import load_dataset\n\ndataset = load_dataset(\"Idavidrein/gpqa\")",
+        "benchmarks": "Hugging Face Likes: 1,314, Downloads: 123,243",
+        "limitations": "Small evaluation set intended strictly for benchmarking, never training data ingestion.",
+        "url": "https://huggingface.co/datasets/Idavidrein/gpqa",
+        "citations": [
+          {
+            "text": "Idavidrein/gpqa on Hugging Face Datasets",
+            "url": "https://huggingface.co/datasets/Idavidrein/gpqa"
+          }
+        ],
+        "popular": true,
+        "approved": true,
+        "description": "Graduate-Level Google-Proof Q&A benchmark consisting of PhD-written multiple-choice questions across biology, physics, and chemistry widely used to evaluate frontier AI reasoning."
+      },
+      {
+        "name": "CyberSecurity-100B",
+        "org": "WhitzardAgent",
+        "type": "Dataset",
+        "task": "AI Coding",
+        "license": "Apache-2.0",
+        "year": 2026,
+        "size": "10M<n<100M",
+        "summary": "Large-scale Apache-2.0 cybersecurity training corpus by WhitzardAgent built for training defensive security models and code-auditing agents.",
+        "architecture": "Parquet/Arrow large-scale tokenized cybersecurity text and code corpus.",
+        "usage": "from datasets import load_dataset\n\ndataset = load_dataset(\"WhitzardAgent/CyberSecurity-100B\")",
+        "benchmarks": "Hugging Face Likes: 351, Downloads: 8,070",
+        "limitations": "Requires substantial storage and streaming pipelines for full-scale pretraining.",
+        "url": "https://huggingface.co/datasets/WhitzardAgent/CyberSecurity-100B",
+        "citations": [
+          {
+            "text": "WhitzardAgent/CyberSecurity-100B on Hugging Face Datasets",
+            "url": "https://huggingface.co/datasets/WhitzardAgent/CyberSecurity-100B"
+          }
+        ],
+        "popular": false,
+        "approved": true,
+        "description": "Large-scale Apache-2.0 cybersecurity training corpus by WhitzardAgent built for training defensive security models and code-auditing agents."
+      },
+      {
+        "name": "tinkerbench",
+        "org": "Thinking Machines",
+        "type": "Dataset",
+        "task": "Research",
+        "license": "Open Data",
+        "year": 2026,
+        "size": "n<1K",
+        "summary": "Curated evaluation benchmark released by Thinking Machines on Hugging Face for testing model capabilities and experimental workflows.",
+        "architecture": "Structured evaluation dataset packaged for Hugging Face Datasets.",
+        "usage": "from datasets import load_dataset\n\ndataset = load_dataset(\"thinkingmachines/tinkerbench\")",
+        "benchmarks": "Hugging Face Likes: 257, Downloads: 2,810",
+        "limitations": "Review custom dataset license terms on Hugging Face before downstream redistribution.",
+        "url": "https://huggingface.co/datasets/thinkingmachines/tinkerbench",
+        "citations": [
+          {
+            "text": "thinkingmachines/tinkerbench on Hugging Face Datasets",
+            "url": "https://huggingface.co/datasets/thinkingmachines/tinkerbench"
+          }
+        ],
+        "popular": false,
+        "approved": true,
+        "description": "Curated evaluation benchmark released by Thinking Machines on Hugging Face for testing model capabilities and experimental workflows."
+      },
+      {
+        "name": "SWE-Decision",
+        "org": "uchicagobooth",
+        "type": "Dataset",
+        "task": "AI Coding",
+        "license": "Apache-2.0",
+        "year": 2026,
+        "size": "10M<n<100M",
+        "summary": "Software engineering decision-making dataset published by Chicago Booth under Apache-2.0 for studying agentic engineering choices and trade-offs.",
+        "architecture": "Structured Parquet/Arrow dataset for training and evaluating software engineering decision models.",
+        "usage": "from datasets import load_dataset\n\ndataset = load_dataset(\"uchicagobooth/SWE-Decision\")",
+        "benchmarks": "Hugging Face Likes: 187, Downloads: 4,967",
+        "limitations": "Verify schema and domain scope when transferring results to arbitrary enterprise codebases.",
+        "url": "https://huggingface.co/datasets/uchicagobooth/SWE-Decision",
+        "citations": [
+          {
+            "text": "uchicagobooth/SWE-Decision on Hugging Face Datasets",
+            "url": "https://huggingface.co/datasets/uchicagobooth/SWE-Decision"
+          }
+        ],
+        "popular": false,
+        "approved": true,
+        "description": "Software engineering decision-making dataset published by Chicago Booth under Apache-2.0 for studying agentic engineering choices and trade-offs."
+      },
+      {
+        "name": "OpenVFX",
+        "org": "OpenVFX",
+        "type": "Framework",
+        "task": "AI Coding",
+        "license": "zlib",
+        "year": 2026,
+        "size": "WebGL/Canvas Library + MCP",
+        "summary": "Open-source 2D and 3D game visual effects library built for developers and AI coding agents: describe an effect in plain English to get working TypeScript or JavaScript.",
+        "architecture": "3D-first WebGL/Three.js and Canvas 2D VFX library with natural-language search API and remote MCP server.",
+        "usage": "npm install openvfx\n// Remote MCP server: https://openvfx.ai/mcp",
+        "benchmarks": "Open-source zlib library with ready-to-use customizable effects for WebGL, Three.js, Phaser, and Canvas 2D.",
+        "limitations": "Focused on browser/JS game VFX workflows rather than offline cinema rendering.",
+        "url": "https://openvfx.ai/",
+        "citations": [
+          {
+            "text": "OpenVFX Official Site",
+            "url": "https://openvfx.ai/"
+          },
+          {
+            "text": "open-era/OpenVFX on GitHub",
+            "url": "https://github.com/open-era/OpenVFX"
+          }
+        ],
+        "popular": false,
+        "approved": true,
+        "description": "Open-source 2D and 3D game visual effects library built for developers and AI coding agents: describe an effect in plain English to get working TypeScript or JavaScript."
+      },
+      {
+        "name": "offr",
+        "org": "Martin",
+        "type": "AI",
+        "task": "Productivity",
+        "license": "Proprietary",
+        "year": 2026,
+        "size": "Desktop, Mobile & Web",
+        "summary": "Real-time AI interview assistant that listens to live interview questions and drafts suggested answers grounded in your resume, target role, and notes across Mac, Windows, iPhone, and web.",
+        "architecture": "Cross-platform real-time speech transcription and resume-grounded RAG response engine.",
+        "usage": "Sign up at https://offr.now (15 free minutes, then pay-per-minute without a subscription).",
+        "benchmarks": "Supports live audio detection across Mac, Windows, iPhone, and browser sessions.",
+        "limitations": "Paid proprietary tool ($2.99/hour billed by the minute after 15 free minutes).",
+        "url": "https://offr.now",
+        "citations": [
+          {
+            "text": "offr Official Website",
+            "url": "https://offr.now"
+          }
+        ],
+        "popular": false,
+        "approved": true,
+        "description": "Real-time AI interview assistant that listens to live interview questions and drafts suggested answers grounded in your resume, target role, and notes across Mac, Windows, iPhone, and web."
       }
     ]
   },
   {
     "date": "2026-12-27",
-    "status": "queued_in_review_list",
+    "status": "approved_in_catalog",
     "assets": [
       {
         "name": "Qwen2.5 Coder 32B Instruct",
@@ -175,7 +1478,7 @@
   },
   {
     "date": "2026-12-27",
-    "status": "queued_in_review_list",
+    "status": "approved_in_catalog",
     "assets": [
       {
         "name": "GPT-4o (2024-11-20)",
@@ -256,7 +1559,7 @@
   },
   {
     "date": "2026-12-26",
-    "status": "queued_in_review_list",
+    "status": "approved_in_catalog",
     "assets": [
       {
         "name": "Nova Micro 1.0",
@@ -287,7 +1590,7 @@
   },
   {
     "date": "2026-12-26",
-    "status": "queued_in_review_list",
+    "status": "approved_in_catalog",
     "assets": [
       {
         "name": "Llama 3.3 70B Instruct",
@@ -343,7 +1646,7 @@
   },
   {
     "date": "2026-12-26",
-    "status": "queued_in_review_list",
+    "status": "approved_in_catalog",
     "assets": [
       {
         "name": "Qwen2.5 VL 72B Instruct",
@@ -424,7 +1727,7 @@
   },
   {
     "date": "2026-12-26",
-    "status": "queued_in_review_list",
+    "status": "approved_in_catalog",
     "assets": [
       {
         "name": "Nano Banana Pro (Gemini 3 Pro Image Preview)",
@@ -455,7 +1758,7 @@
   },
   {
     "date": "2026-12-25",
-    "status": "queued_in_review_list",
+    "status": "approved_in_catalog",
     "assets": [
       {
         "name": "Tencent Hy4",
@@ -515,7 +1818,7 @@
   },
   {
     "date": "2026-12-25",
-    "status": "queued_in_review_list",
+    "status": "approved_in_catalog",
     "assets": [
       {
         "name": "Ling 3.3 Flash",
@@ -600,7 +1903,7 @@
   },
   {
     "date": "2026-12-25",
-    "status": "queued_in_review_list",
+    "status": "approved_in_catalog",
     "assets": [
       {
         "name": "Tencent Hy4 Flash",
@@ -710,7 +2013,7 @@
   },
   {
     "date": "2026-12-25",
-    "status": "queued_in_review_list",
+    "status": "approved_in_catalog",
     "assets": [
       {
         "name": "Kimi K3.2 Flash",
@@ -795,7 +2098,7 @@
   },
   {
     "date": "2026-12-24",
-    "status": "queued_in_review_list",
+    "status": "approved_in_catalog",
     "assets": [
       {
         "name": "dfs-flash1",
@@ -905,7 +2208,7 @@
   },
   {
     "date": "2026-12-24",
-    "status": "queued_in_review_list",
+    "status": "approved_in_catalog",
     "assets": [
       {
         "name": "Ling 3.0 Tiny",
@@ -1015,7 +2318,7 @@
   },
   {
     "date": "2026-12-24",
-    "status": "queued_in_review_list",
+    "status": "approved_in_catalog",
     "assets": [
       {
         "name": "Solar Open2 250B",
@@ -1125,7 +2428,7 @@
   },
   {
     "date": "2026-12-23",
-    "status": "queued_in_review_list",
+    "status": "approved_in_catalog",
     "assets": [
       {
         "name": "Nemotron 3.5 Bolt 74B-A9B",
@@ -1235,7 +2538,7 @@
   },
   {
     "date": "2026-12-23",
-    "status": "queued_in_review_list",
+    "status": "approved_in_catalog",
     "assets": [
       {
         "name": "Jamba 1.7 Large",
@@ -1320,7 +2623,7 @@
   },
   {
     "date": "2026-12-23",
-    "status": "queued_in_review_list",
+    "status": "approved_in_catalog",
     "assets": [
       {
         "name": "MiniCPM5-1B",
@@ -1405,7 +2708,7 @@
   },
   {
     "date": "2026-12-23",
-    "status": "queued_in_review_list",
+    "status": "approved_in_catalog",
     "assets": [
       {
         "name": "Mercury 2.5",
@@ -1515,7 +2818,7 @@
   },
   {
     "date": "2026-12-22",
-    "status": "queued_in_review_list",
+    "status": "approved_in_catalog",
     "assets": [
       {
         "name": "Sarvam 30B",
@@ -1625,7 +2928,7 @@
   },
   {
     "date": "2026-12-22",
-    "status": "queued_in_review_list",
+    "status": "approved_in_catalog",
     "assets": [
       {
         "name": "Claude Opus 5.6",
@@ -1710,7 +3013,7 @@
   },
   {
     "date": "2026-12-22",
-    "status": "queued_in_review_list",
+    "status": "approved_in_catalog",
     "assets": [
       {
         "name": "Claude Sonnet 5.6",
@@ -1795,7 +3098,7 @@
   },
   {
     "date": "2026-12-21",
-    "status": "queued_in_review_list",
+    "status": "approved_in_catalog",
     "assets": [
       {
         "name": "SubQ Savant 1.5",
@@ -1880,7 +3183,7 @@
   },
   {
     "date": "2026-12-21",
-    "status": "queued_in_review_list",
+    "status": "approved_in_catalog",
     "assets": [
       {
         "name": "Gemma 4 E2B",
@@ -1940,7 +3243,7 @@
   },
   {
     "date": "2026-12-21",
-    "status": "queued_in_review_list",
+    "status": "approved_in_catalog",
     "assets": [
       {
         "name": "Ministral 3 14B",
@@ -2000,7 +3303,7 @@
   },
   {
     "date": "2026-12-20",
-    "status": "queued_in_review_list",
+    "status": "approved_in_catalog",
     "assets": [
       {
         "name": "Magistral Small 1.2",
@@ -2110,7 +3413,7 @@
   },
   {
     "date": "2026-12-20",
-    "status": "queued_in_review_list",
+    "status": "approved_in_catalog",
     "assets": [
       {
         "name": "Qwen3.5 Omni Flash",
@@ -2170,7 +3473,7 @@
   },
   {
     "date": "2026-12-20",
-    "status": "queued_in_review_list",
+    "status": "approved_in_catalog",
     "assets": [
       {
         "name": "NVIDIA Nemotron Nano 12B v2 VL",
@@ -2230,7 +3533,7 @@
   },
   {
     "date": "2026-12-20",
-    "status": "queued_in_review_list",
+    "status": "approved_in_catalog",
     "assets": [
       {
         "name": "Gemma 4 26B A4B",
@@ -2340,7 +3643,7 @@
   },
   {
     "date": "2026-12-19",
-    "status": "queued_in_review_list",
+    "status": "approved_in_catalog",
     "assets": [
       {
         "name": "Ling-3.0-flash-Fin",
@@ -2425,7 +3728,7 @@
   },
   {
     "date": "2026-12-19",
-    "status": "queued_in_review_list",
+    "status": "approved_in_catalog",
     "assets": [
       {
         "name": "Beam 1.0",
@@ -22336,6 +23639,151 @@
         "popular": false,
         "approved": true,
         "description": "Inkling 2 Mini is an open-weight multimodal looped transformer from Thinking Machines Lab, with 3.4B active parameters out of 26.4B total (MoE). Its middle layers run three times w.",
+        "submitted_by": "daily-pulse-bot"
+      }
+    ]
+  },
+  {
+    "date": "2026-11-20",
+    "status": "approved",
+    "assets": [
+      {
+        "name": "Qwen3.5 397B A17B",
+        "org": "Alibaba (Qwen)",
+        "type": "Model",
+        "task": "Research",
+        "license": "Open Weights",
+        "year": 2026,
+        "size": "262k Context · Open Model",
+        "summary": "Frontier Research model by Alibaba benchmarked on Artificial Analysis and a verified 262k Context window.",
+        "architecture": "Open-weights frontier neural architecture developed by Alibaba, featuring native 262k Context token window support and optimized reasoning chains.",
+        "usage": "Explore benchmarks and inference providers directly on Artificial Analysis: https://artificialanalysis.ai/models/qwen3-5-397b-a17b",
+        "benchmarks": "Context Window: 262k Context, Benchmarked on Artificial Analysis Leaderboard",
+        "limitations": "Requires multi-GPU tensor-parallel nodes or local quantization for high-throughput deployment.",
+        "url": "https://artificialanalysis.ai/models/qwen3-5-397b-a17b",
+        "citations": [
+          {
+            "url": "https://artificialanalysis.ai/models/qwen3-5-397b-a17b",
+            "text": "Qwen3.5 397B A17B on Artificial Analysis Benchmark"
+          },
+          {
+            "url": "https://artificialanalysis.ai/models/qwen3-5-397b-a17b/providers",
+            "text": "Qwen3.5 397B A17B Inference Providers"
+          }
+        ],
+        "popular": false,
+        "approved": true,
+        "description": "Frontier Research model by Alibaba benchmarked on Artificial Analysis and a verified 262k Context window.",
+        "submitted_by": "daily-pulse-bot"
+      },
+      {
+        "name": "SmolVLM2-256M-Video-Instruct",
+        "org": "Hugging Face",
+        "type": "Model",
+        "task": "Multimodal",
+        "license": "Apache-2.0",
+        "year": 2026,
+        "size": "256M params",
+        "summary": "Open-weights Multimodal model developed by Hugging Face.",
+        "architecture": "HuggingFaceTB image text to text architecture with community-tuned weights.",
+        "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\n\nmodel = AutoModelForCausalLM.from_pretrained(\"HuggingFaceTB/SmolVLM2-256M-Video-Instruct\", device_map=\"auto\")\ntokenizer = AutoTokenizer.from_pretrained(\"HuggingFaceTB/SmolVLM2-256M-Video-Instruct\")",
+        "benchmarks": "Trending Score: 124, Likes: 298, Downloads: 45,338",
+        "limitations": "Requires GPU VRAM or quantization for efficient local deployment.",
+        "url": "https://huggingface.co/HuggingFaceTB/SmolVLM2-256M-Video-Instruct",
+        "citations": [
+          {
+            "url": "https://huggingface.co/HuggingFaceTB/SmolVLM2-256M-Video-Instruct",
+            "text": "HuggingFaceTB/SmolVLM2-256M-Video-Instruct on Hugging Face"
+          }
+        ],
+        "popular": false,
+        "approved": true,
+        "description": "Open-weights Multimodal model developed by Hugging Face.",
+        "submitted_by": "daily-pulse-bot"
+      }
+    ]
+  },
+  {
+    "date": "2026-11-20",
+    "status": "approved",
+    "assets": [
+      {
+        "name": "Inkling",
+        "org": "Thinking Machines",
+        "type": "Model",
+        "task": "Research",
+        "license": "Open Weights",
+        "year": 2026,
+        "size": "1000k Context · Open Model",
+        "summary": "Frontier Research model by Thinking Machines benchmarked on Artificial Analysis with an Intelligence Index of 12.5 and a verified 1000k Context window.",
+        "architecture": "Open-weights frontier neural architecture developed by Thinking Machines, featuring native 1000k Context token window support and optimized reasoning chains.",
+        "usage": "Explore benchmarks and inference providers directly on Artificial Analysis: https://artificialanalysis.ai/models/inkling",
+        "benchmarks": "Context Window: 1000k Context, Intelligence Index: 12.5, Benchmarked on Artificial Analysis Leaderboard",
+        "limitations": "Requires multi-GPU tensor-parallel nodes or local quantization for high-throughput deployment.",
+        "url": "https://artificialanalysis.ai/models/inkling",
+        "citations": [
+          {
+            "url": "https://artificialanalysis.ai/models/inkling",
+            "text": "Inkling on Artificial Analysis Benchmark"
+          },
+          {
+            "url": "https://artificialanalysis.ai/models/inkling/providers",
+            "text": "Inkling Inference Providers"
+          }
+        ],
+        "popular": false,
+        "approved": true,
+        "description": "Frontier Research model by Thinking Machines benchmarked on Artificial Analysis with an Intelligence Index of 12.5 and a verified 1000k Context window.",
+        "submitted_by": "daily-pulse-bot"
+      },
+      {
+        "name": "Pixtral Large 2502",
+        "org": "Mistral AI",
+        "type": "Model",
+        "task": "Multimodal",
+        "license": "Proprietary",
+        "year": 2026,
+        "size": "128k Context · Available via API",
+        "summary": "Pixtral Large 2502 is the February 2025 version of Mistral AI's large multimodal model, following Pixtral Large 2411. It accep.",
+        "architecture": "Modern foundation model hosted on OpenRouter with native 128k Context support and structured output generation.",
+        "usage": "import OpenAI from \"openai\";\r\nconst openai = new OpenAI({\r\n  baseURL: \"https://openrouter.ai/api/v1\",\r\n  apiKey: process.env.OPENROUTER_API_KEY\r\n});\r\nconst response = await openai.chat.completions.create({\r\n  model: \"mistralai/pixtral-large-2502\",\r\n  messages: [{ role: \"user\", content: \"Hello!\" }]\r\n});",
+        "benchmarks": "Context Window: 128k Context, Available across global OpenRouter inference nodes.",
+        "limitations": "Requires OpenRouter API key and token credits.",
+        "url": "https://openrouter.ai/mistralai/pixtral-large-2502",
+        "citations": [
+          {
+            "url": "https://openrouter.ai/mistralai/pixtral-large-2502",
+            "text": "Mistral: Pixtral Large 2502 on OpenRouter"
+          }
+        ],
+        "popular": false,
+        "approved": true,
+        "description": "Pixtral Large 2502 is the February 2025 version of Mistral AI's large multimodal model, following Pixtral Large 2411. It accep.",
+        "submitted_by": "daily-pulse-bot"
+      },
+      {
+        "name": "DaisyRose-27B",
+        "org": "RadixArk",
+        "type": "Model",
+        "task": "Multimodal",
+        "license": "Apache-2.0",
+        "year": 2026,
+        "size": "27B params",
+        "summary": "DaisyRose 27B is an open-weight multimodal reasoning model from RadixArk, trained from Qwen3.8 27B using reinforcement learning only on lo.",
+        "architecture": "RadixArk image text to text architecture with community-tuned weights.",
+        "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\r\n\r\nmodel = AutoModelForCausalLM.from_pretrained(\"RadixArk/DaisyRose-27B\", device_map=\"auto\")\r\ntokenizer = AutoTokenizer.from_pretrained(\"RadixArk/DaisyRose-27B\")",
+        "benchmarks": "Context Window: 262k Context, Available across global OpenRouter inference nodes.",
+        "limitations": "Requires GPU VRAM or quantization for efficient local deployment.",
+        "url": "https://huggingface.co/RadixArk/DaisyRose-27B",
+        "citations": [
+          {
+            "url": "https://huggingface.co/RadixArk/DaisyRose-27B",
+            "text": "RadixArk/DaisyRose-27B on Hugging Face"
+          }
+        ],
+        "popular": false,
+        "approved": true,
+        "description": "DaisyRose 27B is an open-weight multimodal reasoning model from RadixArk, trained from Qwen3.8 27B using reinforcement learning only on lo.",
         "submitted_by": "daily-pulse-bot"
       }
     ]

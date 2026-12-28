@@ -263,7 +263,7 @@ async function fetchOpenRouterModels() {
     return (data.data || [])
       .filter(m => {
         const id = String(m.id || '');
-        if (!id || /:(?:free|tee|extended|beta|floor|nitro|online|exacto)$/i.test(id)) return false;
+        if (!id || /:(?:free|tee|extended|beta|floor|nitro|online|exacto|batch)$/i.test(id)) return false;
         if (/^(?:~|stealth\/|openrouter\/)/i.test(id)) return false;
         if (/always redirects to the latest model/i.test(m.description || '')) return false;
         return true;

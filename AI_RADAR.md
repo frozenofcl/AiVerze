@@ -6,16 +6,9 @@
 
 ---
 
-## 📥 Newly Queued Assets for Review (1)
+## 📥 Newly Queued Assets for Review (0)
 
-> Discovered automatically by Daily Pulse and queued in the Request List for manual administrator verification before public release.
-
-### **GPT-4o (2024-08-06)** (`Model` • *OpenAI*)
-> The 2024-08-06 version of GPT-4o offers improved performance in structured outputs, with the ability to supply a JSON schema in the respone_format. Read more here.
-
-- 🏷️ **Domain & License**: `NLP` • `Proprietary` (2026)
-- ⚡ **Metrics**: `Context Window: 128k Context, Available across global OpenRouter inference nodes.`
-- 🔗 **Resource Link**: [https://openrouter.ai/openai/gpt-4o-2024-08-06](https://openrouter.ai/openai/gpt-4o-2024-08-06)
+> Pending review queue is clean. **56** new verified entries were approved and synced into the catalog and Supabase on `2026-12-28`, and duplicate/noise items (including `GPT-4o (2024-08-06)`, `Qwen2.5 72B Instruct`, and `Llama 3.2 3B Instruct`) were pruned.
 
 ---
 
@@ -63,9 +56,9 @@
 ---
 
 ## 📊 AiVerse Catalog Overview
-- **Total Registered Assets**: `1047`
-- **Featured / Starred Tools**: `378`
-- **Asset Breakdown**: **Datasets**: 144 • **AIs**: 103 • **Frameworks**: 82 • **Platforms**: 68 • **Models**: 650
+- **Total Registered Assets**: `1103`
+- **Featured / Starred Tools**: `408`
+- **Asset Breakdown**: **Datasets**: 149 • **AIs**: 116 • **Frameworks**: 91 • **Platforms**: 69 • **Models**: 678
 
 ---
 

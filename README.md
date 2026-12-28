@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  An open-source, verifiable atlas of 576+ foundation models, frameworks, datasets, and platforms — complete with live benchmark telemetry, ecosystem family trees, interactive model playground, and native Agentic Resource Discovery.
+  An open-source, verifiable atlas of 1,100+ foundation models, frameworks, datasets, and platforms — complete with live benchmark telemetry, ecosystem family trees, interactive model playground, and native Agentic Resource Discovery.
 </p>
 
 <p align="center">
@@ -40,7 +40,7 @@ The artificial intelligence landscape moves at breakneck speed. Generic link dir
 
 **AiVerse solves this by treating AI knowledge as an engineering artifact:**
 
-1. 📚 **Citation-Backed Encyclopedia**: Over 576+ verified AI assets. Every entry details parameter classes, context windows, license terms, benchmark scores, architectural blueprints, and direct provenance links.
+1. 📚 **Citation-Backed Encyclopedia**: Over 1,100+ verified AI assets. Every entry details parameter classes, context windows, license terms, benchmark scores, architectural blueprints, and direct provenance links.
 2. 📊 **Frontier Intelligence Leaderboard**: Ingests live benchmark flight data from Artificial Analysis and OpenRouter, tracking Intelligence Index, cost-per-task, time-to-first-token, throughput, and Briefcase Elo across top reasoning models.
 3. 🌳 **Model Ecosystem Portfolios**: Traces hierarchical lineage across major AI labs (DeepSeek, OpenAI, Anthropic, Google Gemini, Meta Llama, Mistral, Alibaba Qwen, Kimi, Microsoft Phi).
 4. 🤖 **Built for Both Humans & Autonomous Agents**: Native compliance with [Agentic Resource Discovery (ARD 1.0)](https://agenticresourcediscovery.org) and [llms.txt](https://llmstxt.org), allowing coding agents (Claude Code, Cursor, Windsurf, Devin) to index, query, and verify catalog tools via standard endpoints.
@@ -54,9 +54,9 @@ The artificial intelligence landscape moves at breakneck speed. Generic link dir
 ### ⚡ AiVerse AI Radar (2026-12-28)
 | Metric | Status / Count |
 | :--- | :--- |
-| 📥 **Queued for Review** | **GPT-4o (2024-08-06)** (`Model`) |
+| 📥 **Queued for Review** | **0** pending (56 approved & synced on `2026-12-28`) |
 | 🌟 **Tool of the Day** | **Hello-Agents** (Datawhale) — [Explore](https://github.com/datawhalechina/hello-agents) |
-| 🗄️ **Catalog Entries** | **1047** AI assets tracked (378 featured) |
+| 🗄️ **Catalog Entries** | **1103** AI assets tracked (408 featured) |
 | 🔥 **Top Trending Model** | [JT-35B-Flash](https://artificialanalysis.ai/models/jt-35b-flash) |
 | 📜 **Top Daily Paper** | [Speak, Plan, Switch: A Benchmark and Interactive A...](https://huggingface.co/papers/2612.37610) |
 | 🛡️ **Catalog Links Checked** | **25/25** operational |
@@ -72,7 +72,7 @@ The artificial intelligence landscape moves at breakneck speed. Generic link dir
 ### 1. 🗄️ Comprehensive Verified Catalog
 * **Granular Taxonomy**: Filter dynamically across `AI`, `Model`, `Dataset`, `Framework`, and `Platform`.
 * **Deep Architectural Profiles**: Inspect parameter scale, tokenizer architecture, training dataset lineage, context windows (from 8k to 1M+ tokens), and evaluation metrics.
-* **Instant Command Palette (`⌘K` / `Ctrl+K`)**: Rapid keyboard-first fuzzy search across all 576+ models, creators, and tags with zero lag.
+* **Instant Command Palette (`⌘K` / `Ctrl+K`)**: Rapid keyboard-first fuzzy search across all 1,100+ models, creators, and tags with zero lag.
 
 ### 2. 🏆 AI Frontier Benchmark Leaderboard
 * Ingests real-world telemetry across top frontier models (Claude Fable 5.2, GPT-6.2 Astra, Gemini 4 Carbon, Claude Opus 5.5, Llama 3.3).
