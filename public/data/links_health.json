@@ -1,32 +1,17 @@
 {
-  "timestamp": "2026-12-29T05:35:32.690Z",
+  "timestamp": "2026-12-29T06:30:01.827Z",
   "checked": 25,
-  "healthy": 20,
-  "broken": 5,
+  "healthy": 23,
+  "broken": 2,
   "issues": [
     {
-      "name": "Pi",
-      "url": "https://pi.ai",
-      "status": 403
+      "name": "Microsoft Copilot",
+      "url": "https://copilot.microsoft.com",
+      "status": 405
     },
     {
-      "name": "Gamma",
-      "url": "https://gamma.app",
-      "status": 403
-    },
-    {
-      "name": "GPT-3.5 Turbo",
-      "url": "https://platform.openai.com/docs/models/gpt-3-5-turbo",
-      "status": 404
-    },
-    {
-      "name": "Arena-Hard-Auto",
-      "url": "https://github.com/sunshanghai/arena-hard-auto",
-      "status": 404
-    },
-    {
-      "name": "ERNIE Bot",
-      "url": "https://yiyan.baidu.com",
+      "name": "Google Antigravity",
+      "url": "https://deepmind.google/technologies/antigravity",
       "status": 404
     }
   ]

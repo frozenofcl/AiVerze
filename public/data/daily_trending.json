@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-29T05:35:32.424Z",
+  "timestamp": "2026-12-29T06:30:01.667Z",
   "models": [
     {
       "id": "JT-35B-Flash",
@@ -58,7 +58,7 @@
     {
       "id": "zai-org/GLM-5.4",
       "author": "Zhipu AI (THUDM)",
-      "likes": 1234,
+      "likes": 1248,
       "downloads": 16497,
       "pipeline_tag": "text-generation",
       "url": "https://huggingface.co/zai-org/GLM-5.4",
@@ -67,7 +67,7 @@
     {
       "id": "TelegramMessenger/TinyASR",
       "author": "TelegramMessenger",
-      "likes": 1204,
+      "likes": 1232,
       "downloads": 0,
       "pipeline_tag": "automatic-speech-recognition",
       "url": "https://huggingface.co/TelegramMessenger/TinyASR",
@@ -76,7 +76,7 @@
     {
       "id": "meta-models/Muse-Glimmer-1.5-30B",
       "author": "Meta AI",
-      "likes": 2302,
+      "likes": 2315,
       "downloads": 90848,
       "pipeline_tag": "image-text-to-text",
       "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
@@ -85,7 +85,7 @@
     {
       "id": "Qwen/Qwen4-35B-A3B",
       "author": "Alibaba (Qwen)",
-      "likes": 12176,
+      "likes": 12187,
       "downloads": 582664,
       "pipeline_tag": "image-text-to-text",
       "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
@@ -94,9 +94,17 @@
   ],
   "papers": [
     {
+      "title": "Team Agents for Multi-User Collaboration: Coordination Mechanisms and Governance",
+      "summary": "Large language model (LLM) agents fall short in group workflows because single-user designs overlook distributed knowledge, diverging goals, and asymmetric deci...",
+      "upvotes": 3,
+      "arxiv_id": "2612.42483",
+      "url": "https://huggingface.co/papers/2612.42483",
+      "githubRepo": "https://github.com/hw082/awesome-team-agents"
+    },
+    {
       "title": "Improving Generalist Policies via Contrastive Flow at Test-Time",
       "summary": "ContrastFlow, a training-free test-time method, improves robot action generation by masking attended visual tokens and amplifying contrast in velocity predictions during flow integration, enhancing multiple vision-language-action and world action models on out-of-distribution and real-world manipulation tasks.",
-      "upvotes": 4,
+      "upvotes": 5,
       "arxiv_id": "2612.27445",
       "url": "https://huggingface.co/papers/2612.27445",
       "githubRepo": "https://github.com/dwipddalal/ContrastFlow"
@@ -124,14 +132,6 @@
       "arxiv_id": "2612.41890",
       "url": "https://huggingface.co/papers/2612.41890",
       "githubRepo": "https://github.com/NARUTO-2024/Chronicle"
-    },
-    {
-      "title": "TerraWeld: Persistent 3D Worlds from Imperfect Generated Views",
-      "summary": "World generation requires high-quality novel views as well as persistent 3D reconstructions that preserve scene structure and texture detail at novel viewpoints...",
-      "upvotes": 11,
-      "arxiv_id": "2612.42213",
-      "url": "https://huggingface.co/papers/2612.42213",
-      "githubRepo": null
     }
   ],
   "sources": [

@@ -4,6 +4,91 @@
     "status": "queued_in_review_list",
     "assets": [
       {
+        "name": "Tencent Hy4",
+        "type": "Model",
+        "summary": "Frontier Research model by Tencent benchmarked on Artificial Analysis with an Intelligence Index of 32.2 and a verified 1049k Context window.",
+        "task": "Research",
+        "license": "Open Weights",
+        "year": 2026,
+        "org": "Tencent",
+        "size": "1049k Context · Open Model",
+        "architecture": "Open-weights frontier neural architecture developed by Tencent, featuring native 1049k Context token window support and optimized reasoning chains.",
+        "usage": "Explore benchmarks and inference providers directly on Artificial Analysis: https://artificialanalysis.ai/models/tencent-hy4",
+        "benchmarks": "Context Window: 1049k Context, Intelligence Index: 32.2, Benchmarked on Artificial Analysis Leaderboard",
+        "limitations": "Requires multi-GPU tensor-parallel nodes or local quantization for high-throughput deployment.",
+        "popular": false,
+        "approved": false,
+        "submitted_by": "daily-pulse-bot",
+        "url": "https://artificialanalysis.ai/models/tencent-hy4",
+        "citations": [
+          {
+            "text": "Tencent Hy4 on Artificial Analysis Benchmark",
+            "url": "https://artificialanalysis.ai/models/tencent-hy4"
+          },
+          {
+            "text": "Tencent Hy4 Inference Providers",
+            "url": "https://artificialanalysis.ai/models/tencent-hy4/providers"
+          }
+        ],
+        "description": "Frontier Research model by Tencent benchmarked on Artificial Analysis with an Intelligence Index of 32.2 and a verified 1049k Context window."
+      },
+      {
+        "name": "Qwen3.5 Plus 2026-02-15",
+        "type": "Model",
+        "summary": "The Qwen3.5 native vision-language series Plus models are built on a hybrid architecture that integrates linear attention mechanisms with sparse mixture-of-experts models, achieving higher inference efficiency.",
+        "task": "NLP",
+        "license": "Proprietary",
+        "year": 2026,
+        "org": "Alibaba (Qwen)",
+        "size": "1000k Context · Available via API",
+        "architecture": "Modern foundation model hosted on OpenRouter with native 1000k Context support and structured output generation.",
+        "usage": "import OpenAI from \"openai\";\nconst openai = new OpenAI({\n  baseURL: \"https://openrouter.ai/api/v1\",\n  apiKey: process.env.OPENROUTER_API_KEY\n});\nconst response = await openai.chat.completions.create({\n  model: \"qwen/qwen3.5-plus-02-15\",\n  messages: [{ role: \"user\", content: \"Hello!\" }]\n});",
+        "benchmarks": "Context Window: 1000k Context, Available across global OpenRouter inference nodes.",
+        "limitations": "Requires OpenRouter API key and token credits.",
+        "popular": false,
+        "approved": false,
+        "submitted_by": "daily-pulse-bot",
+        "url": "https://openrouter.ai/qwen/qwen3.5-plus-02-15",
+        "citations": [
+          {
+            "text": "Qwen3.5 Plus 2026-02-15 on OpenRouter",
+            "url": "https://openrouter.ai/qwen/qwen3.5-plus-02-15"
+          }
+        ],
+        "description": "The Qwen3.5 native vision-language series Plus models are built on a hybrid architecture that integrates linear attention mechanisms with sparse mixture-of-experts models, achieving higher inference efficiency."
+      },
+      {
+        "name": "annas_archive_index_2026-02-08_raw",
+        "type": "Dataset",
+        "summary": "Anna’s Archive Index — Raw Records This is not a eulogy. On 16 December 2026, Anna’s Archive was locked out of its servers. The operators said it appeared to be an enforcement action. No agency or rights-holder has claimed responsibility. Anna's Archive is gone. This dataset is what remains of the index. Anna’s Archive was the largest free catalogue of books and academic papers ever assembled. The same material fed big labs AI training sets. Anthropic settled an… See the full description on the dataset page:.",
+        "task": "NLP",
+        "license": "Open Data",
+        "year": 2026,
+        "org": "maurienne-ai",
+        "size": "Curated Dataset",
+        "architecture": "Parquet / Arrow structured tabular & tokenized dataset.",
+        "usage": "from datasets import load_dataset\n\ndataset = load_dataset(\"maurienne-ai/annas_archive_index_2026-02-08_raw\")",
+        "benchmarks": "Hugging Face Likes: 223, Downloads: 4,385",
+        "limitations": "Subject to licensing compliance and dataset-specific terms of use.",
+        "popular": false,
+        "approved": false,
+        "submitted_by": "daily-pulse-bot",
+        "url": "https://huggingface.co/datasets/maurienne-ai/annas_archive_index_2026-02-08_raw",
+        "citations": [
+          {
+            "text": "maurienne-ai/annas_archive_index_2026-02-08_raw on Hugging Face Datasets",
+            "url": "https://huggingface.co/datasets/maurienne-ai/annas_archive_index_2026-02-08_raw"
+          }
+        ],
+        "description": "Anna’s Archive Index — Raw Records This is not a eulogy. On 16 December 2026, Anna’s Archive was locked out of its servers. The operators said it appeared to be an enforcement action. No agency or rights-holder has claimed responsibility. Anna's Archive is gone. This dataset is what remains of the index. Anna’s Archive was the largest free catalogue of books and academic papers ever assembled. The same material fed big labs AI training sets. Anthropic settled an… See the full description on the dataset page:."
+      }
+    ]
+  },
+  {
+    "date": "2026-12-29",
+    "status": "queued_in_review_list",
+    "assets": [
+      {
         "name": "Tencent Hy4 Flash",
         "type": "Model",
         "summary": "Frontier Research model by Tencent benchmarked on Artificial Analysis with an Intelligence Index of 22.3 and a verified 1049k Context window.",
@@ -23795,91 +23880,6 @@
         "popular": false,
         "approved": true,
         "description": "DaisyRose 27B is an open-weight multimodal reasoning model from RadixArk, trained from Qwen3.8 27B using reinforcement learning only on lo.",
-        "submitted_by": "daily-pulse-bot"
-      }
-    ]
-  },
-  {
-    "date": "2026-11-21",
-    "status": "approved",
-    "assets": [
-      {
-        "name": "K2 Horizon 7B",
-        "org": "Institute of Foundation Models",
-        "type": "Model",
-        "task": "Research",
-        "license": "Open Weights",
-        "year": 2026,
-        "size": "524k Context · Open Model",
-        "summary": "Frontier Research model by Institute of Foundation Models benchmarked on Artificial Analysis with an Intelligence Index of 10.6 and a verified 524k Context window.",
-        "architecture": "Open-weights frontier neural architecture developed by Institute of Foundation Models, featuring native 524k Context token window support and optimized reasoning chains.",
-        "usage": "Explore benchmarks and inference providers directly on Artificial Analysis: https://artificialanalysis.ai/models/k2-horizon-7b",
-        "benchmarks": "Context Window: 524k Context, Intelligence Index: 10.6, Benchmarked on Artificial Analysis Leaderboard",
-        "limitations": "Requires multi-GPU tensor-parallel nodes or local quantization for high-throughput deployment.",
-        "url": "https://artificialanalysis.ai/models/k2-horizon-7b",
-        "citations": [
-          {
-            "url": "https://artificialanalysis.ai/models/k2-horizon-7b",
-            "text": "K2 Horizon 7B on Artificial Analysis Benchmark"
-          },
-          {
-            "url": "https://artificialanalysis.ai/models/k2-horizon-7b/providers",
-            "text": "K2 Horizon 7B Inference Providers"
-          }
-        ],
-        "popular": false,
-        "approved": true,
-        "description": "Frontier Research model by Institute of Foundation Models benchmarked on Artificial Analysis with an Intelligence Index of 10.6 and a verified 524k Context window.",
-        "submitted_by": "daily-pulse-bot"
-      },
-      {
-        "name": "Inkling-2-Mini",
-        "org": "Thinking Machines",
-        "type": "Model",
-        "task": "Multimodal",
-        "license": "Apache-2.0",
-        "year": 2026,
-        "size": "Open Weights",
-        "summary": "Inkling 2 Mini is an open-weight multimodal looped transformer from Thinking Machines Lab, with 3.4B active parameters out of 26.4B total (MoE). Its middle layers run three times w.",
-        "architecture": "thinkingmachines image text to text architecture with community-tuned weights.",
-        "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\n\nmodel = AutoModelForCausalLM.from_pretrained(\"thinkingmachines/Inkling-2-Mini\", device_map=\"auto\")\ntokenizer = AutoTokenizer.from_pretrained(\"thinkingmachines/Inkling-2-Mini\")",
-        "benchmarks": "Context Window: 1049k Context, Available across global OpenRouter inference nodes.",
-        "limitations": "Requires GPU VRAM or quantization for efficient local deployment.",
-        "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
-        "citations": [
-          {
-            "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
-            "text": "thinkingmachines/Inkling-2-Mini on Hugging Face"
-          }
-        ],
-        "popular": false,
-        "approved": true,
-        "description": "Inkling 2 Mini is an open-weight multimodal looped transformer from Thinking Machines Lab, with 3.4B active parameters out of 26.4B total (MoE). Its middle layers run three times w.",
-        "submitted_by": "daily-pulse-bot"
-      },
-      {
-        "name": "enterpriseops-gym-v1.1",
-        "org": "ServiceNow",
-        "type": "Platform",
-        "task": "Multimodal",
-        "license": "Community Hosted",
-        "year": 2026,
-        "size": "STATIC Platform",
-        "summary": "Interactive multimodal showcase hosted by ServiceNow on Hugging Face Spaces.",
-        "architecture": "STATIC cloud runtime container with interactive browser interface.",
-        "usage": "Launch and explore the platform directly in your browser: https://huggingface.co/spaces/ServiceNow-AI/enterpriseops-gym-v1.1",
-        "benchmarks": "Trending Score: 20, Community Likes: 21",
-        "limitations": "Cloud container subject to community traffic quotas and queue times.",
-        "url": "https://huggingface.co/spaces/ServiceNow-AI/enterpriseops-gym-v1.1",
-        "citations": [
-          {
-            "url": "https://huggingface.co/spaces/ServiceNow-AI/enterpriseops-gym-v1.1",
-            "text": "ServiceNow-AI/enterpriseops-gym-v1.1 on Hugging Face Spaces"
-          }
-        ],
-        "popular": false,
-        "approved": true,
-        "description": "Interactive multimodal showcase hosted by ServiceNow on Hugging Face Spaces.",
         "submitted_by": "daily-pulse-bot"
       }
     ]
