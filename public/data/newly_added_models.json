@@ -1,5 +1,115 @@
 [
   {
+    "date": "2026-12-29",
+    "status": "queued_in_review_list",
+    "assets": [
+      {
+        "name": "Tencent Hy4 Flash",
+        "type": "Model",
+        "summary": "Frontier Research model by Tencent benchmarked on Artificial Analysis with an Intelligence Index of 22.3 and a verified 1049k Context window.",
+        "task": "Research",
+        "license": "Open Weights",
+        "year": 2026,
+        "org": "Tencent",
+        "size": "1049k Context · Open Model",
+        "architecture": "Open-weights frontier neural architecture developed by Tencent, featuring native 1049k Context token window support and optimized reasoning chains.",
+        "usage": "Explore benchmarks and inference providers directly on Artificial Analysis: https://artificialanalysis.ai/models/tencent-hy4-flash",
+        "benchmarks": "Context Window: 1049k Context, Intelligence Index: 22.3, Benchmarked on Artificial Analysis Leaderboard",
+        "limitations": "Requires multi-GPU tensor-parallel nodes or local quantization for high-throughput deployment.",
+        "popular": false,
+        "approved": false,
+        "submitted_by": "daily-pulse-bot",
+        "url": "https://artificialanalysis.ai/models/tencent-hy4-flash",
+        "citations": [
+          {
+            "text": "Tencent Hy4 Flash on Artificial Analysis Benchmark",
+            "url": "https://artificialanalysis.ai/models/tencent-hy4-flash"
+          },
+          {
+            "text": "Tencent Hy4 Flash Inference Providers",
+            "url": "https://artificialanalysis.ai/models/tencent-hy4-flash/providers"
+          }
+        ],
+        "description": "Frontier Research model by Tencent benchmarked on Artificial Analysis with an Intelligence Index of 22.3 and a verified 1049k Context window."
+      },
+      {
+        "name": "Gemini 3.1 Pro Preview Custom Tools",
+        "type": "Model",
+        "summary": "Gemini 3.1 Pro Preview Custom Tools is a variant of Gemini 3.1 Pro that improves tool selection behavior by preventing overuse of a general bash tool when more efficient third-party.",
+        "task": "NLP",
+        "license": "Proprietary",
+        "year": 2026,
+        "org": "Google DeepMind",
+        "size": "1049k Context · Available via API",
+        "architecture": "Modern foundation model hosted on OpenRouter with native 1049k Context support and structured output generation.",
+        "usage": "import OpenAI from \"openai\";\nconst openai = new OpenAI({\n  baseURL: \"https://openrouter.ai/api/v1\",\n  apiKey: process.env.OPENROUTER_API_KEY\n});\nconst response = await openai.chat.completions.create({\n  model: \"google/gemini-3.1-pro-preview-customtools\",\n  messages: [{ role: \"user\", content: \"Hello!\" }]\n});",
+        "benchmarks": "Context Window: 1049k Context, Available across global OpenRouter inference nodes.",
+        "limitations": "Requires OpenRouter API key and token credits.",
+        "popular": false,
+        "approved": false,
+        "submitted_by": "daily-pulse-bot",
+        "url": "https://openrouter.ai/google/gemini-3.1-pro-preview-customtools",
+        "citations": [
+          {
+            "text": "Gemini 3.1 Pro Preview Custom Tools on OpenRouter",
+            "url": "https://openrouter.ai/google/gemini-3.1-pro-preview-customtools"
+          }
+        ],
+        "description": "Gemini 3.1 Pro Preview Custom Tools is a variant of Gemini 3.1 Pro that improves tool selection behavior by preventing overuse of a general bash tool when more efficient third-party."
+      },
+      {
+        "name": "daughter-eim1",
+        "type": "Model",
+        "summary": "Open-weights NLP model developed by Sauers.",
+        "task": "NLP",
+        "license": "Open Weights",
+        "year": 2026,
+        "org": "Sauers",
+        "size": "Open Weights",
+        "architecture": "Sauers text generation architecture with open weights.",
+        "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\n\nmodel = AutoModelForCausalLM.from_pretrained(\"Sauers/daughter-eim1\", device_map=\"auto\")\ntokenizer = AutoTokenizer.from_pretrained(\"Sauers/daughter-eim1\")",
+        "benchmarks": "Hugging Face Likes: 311, Downloads: 3,500",
+        "limitations": "Requires GPU VRAM or quantization for efficient local deployment.",
+        "popular": false,
+        "approved": false,
+        "submitted_by": "daily-pulse-bot",
+        "url": "https://huggingface.co/Sauers/daughter-eim1",
+        "citations": [
+          {
+            "text": "Sauers/daughter-eim1 on Hugging Face",
+            "url": "https://huggingface.co/Sauers/daughter-eim1"
+          }
+        ],
+        "description": "Open-weights NLP model developed by Sauers."
+      },
+      {
+        "name": "LLScenes",
+        "type": "Dataset",
+        "summary": "2,000 editable Blender scenes modeled by coding agents from real-world scans. Yuheng Liu1,4, Yuelin Xin1,4, Baihan Yang2,4 Chen Wang3,4 Xin Lin2,4 Tiexin Li4 Xinke Li4 1UC Irvine 2UC San Diego 3University of Pennsylvania 4LLLab Denotes equal contribution. Build With Us We’d love your help growing LLScenes. We plan… See the full description on the dataset page:.",
+        "task": "NLP",
+        "license": "Open Data",
+        "year": 2026,
+        "org": "lllab",
+        "size": "Curated Dataset",
+        "architecture": "Parquet / Arrow structured tabular & tokenized dataset.",
+        "usage": "from datasets import load_dataset\n\ndataset = load_dataset(\"lllab/LLScenes\")",
+        "benchmarks": "Hugging Face Likes: 246, Downloads: 29,731",
+        "limitations": "Subject to licensing compliance and dataset-specific terms of use.",
+        "popular": false,
+        "approved": false,
+        "submitted_by": "daily-pulse-bot",
+        "url": "https://huggingface.co/datasets/lllab/LLScenes",
+        "citations": [
+          {
+            "text": "lllab/LLScenes on Hugging Face Datasets",
+            "url": "https://huggingface.co/datasets/lllab/LLScenes"
+          }
+        ],
+        "description": "2,000 editable Blender scenes modeled by coding agents from real-world scans. Yuheng Liu1,4, Yuelin Xin1,4, Baihan Yang2,4 Chen Wang3,4 Xin Lin2,4 Tiexin Li4 Xinke Li4 1UC Irvine 2UC San Diego 3University of Pennsylvania 4LLLab Denotes equal contribution. Build With Us We’d love your help growing LLScenes. We plan… See the full description on the dataset page:."
+      }
+    ]
+  },
+  {
     "date": "2026-12-28",
     "status": "queued_in_review_list",
     "assets": [
@@ -23770,95 +23880,6 @@
         "popular": false,
         "approved": true,
         "description": "Interactive multimodal showcase hosted by ServiceNow on Hugging Face Spaces.",
-        "submitted_by": "daily-pulse-bot"
-      }
-    ]
-  },
-  {
-    "date": "2026-11-20",
-    "status": "approved",
-    "assets": [
-      {
-        "name": "Granite 4.2 30B",
-        "org": "IBM",
-        "type": "Model",
-        "task": "Research",
-        "license": "Open Weights",
-        "year": 2026,
-        "size": "131k Context · Open Model",
-        "summary": "Frontier Research model by IBM benchmarked on Artificial Analysis with an Intelligence Index of 5.5 and a verified 131k Context window.",
-        "architecture": "Open-weights frontier neural architecture developed by IBM, featuring native 131k Context token window support and optimized reasoning chains.",
-        "usage": "Explore benchmarks and inference providers directly on Artificial Analysis: https://artificialanalysis.ai/models/granite-4-2-30b",
-        "benchmarks": "Context Window: 131k Context, Intelligence Index: 5.5, Benchmarked on Artificial Analysis Leaderboard",
-        "limitations": "Requires multi-GPU tensor-parallel nodes or local quantization for high-throughput deployment.",
-        "url": "https://artificialanalysis.ai/models/granite-4-2-30b",
-        "citations": [
-          {
-            "url": "https://artificialanalysis.ai/models/granite-4-2-30b",
-            "text": "Granite 4.2 30B on Artificial Analysis Benchmark"
-          },
-          {
-            "url": "https://artificialanalysis.ai/models/granite-4-2-30b/providers",
-            "text": "Granite 4.2 30B Inference Providers"
-          }
-        ],
-        "popular": false,
-        "approved": true,
-        "description": "Frontier Research model by IBM benchmarked on Artificial Analysis with an Intelligence Index of 5.5 and a verified 131k Context window.",
-        "submitted_by": "daily-pulse-bot"
-      },
-      {
-        "name": "GPT-6.2 Sol",
-        "org": "OpenAI",
-        "type": "Model",
-        "task": "Research",
-        "license": "Proprietary",
-        "year": 2026,
-        "size": "1000k Context · Proprietary Model",
-        "summary": "GPT-6.2 Sol is an upgrade to GPT-6.1 Sol from OpenAI, positioned below the flagship GPT-6.2 Astra in the GPT-6.2 series. It is an efficient, versatile model for everyday work, suit.",
-        "architecture": "Proprietary frontier neural architecture developed by OpenAI, featuring native 1000k Context token window support and optimized reasoning chains.",
-        "usage": "Explore benchmarks and inference providers directly on Artificial Analysis: https://artificialanalysis.ai/models/gpt-6-2-sol",
-        "benchmarks": "Context Window: 1000k Context, Intelligence Index: 55.6, Benchmarked on Artificial Analysis Leaderboard",
-        "limitations": "Cloud API access subject to provider rate limits and compute quotas.",
-        "url": "https://artificialanalysis.ai/models/gpt-6-2-sol",
-        "citations": [
-          {
-            "url": "https://artificialanalysis.ai/models/gpt-6-2-sol",
-            "text": "GPT-6.2 Sol on Artificial Analysis Benchmark"
-          },
-          {
-            "url": "https://artificialanalysis.ai/models/gpt-6-2-sol/providers",
-            "text": "GPT-6.2 Sol Inference Providers"
-          }
-        ],
-        "popular": false,
-        "approved": true,
-        "description": "GPT-6.2 Sol is an upgrade to GPT-6.1 Sol from OpenAI, positioned below the flagship GPT-6.2 Astra in the GPT-6.2 series. It is an efficient, versatile model for everyday work, suit.",
-        "submitted_by": "daily-pulse-bot"
-      },
-      {
-        "name": "Inkling-2-Mini",
-        "org": "Thinking Machines",
-        "type": "Model",
-        "task": "Multimodal",
-        "license": "Apache-2.0",
-        "year": 2026,
-        "size": "Open Weights",
-        "summary": "Inkling 2 Mini is an open-weight multimodal looped transformer from Thinking Machines Lab, with 3.4B active parameters out of 26.4B total (MoE). Its middle layers run three times w.",
-        "architecture": "thinkingmachines image text to text architecture with community-tuned weights.",
-        "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\n\nmodel = AutoModelForCausalLM.from_pretrained(\"thinkingmachines/Inkling-2-Mini\", device_map=\"auto\")\ntokenizer = AutoTokenizer.from_pretrained(\"thinkingmachines/Inkling-2-Mini\")",
-        "benchmarks": "Context Window: 1049k Context, Available across global OpenRouter inference nodes.",
-        "limitations": "Requires GPU VRAM or quantization for efficient local deployment.",
-        "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
-        "citations": [
-          {
-            "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
-            "text": "thinkingmachines/Inkling-2-Mini on Hugging Face"
-          }
-        ],
-        "popular": false,
-        "approved": true,
-        "description": "Inkling 2 Mini is an open-weight multimodal looped transformer from Thinking Machines Lab, with 3.4B active parameters out of 26.4B total (MoE). Its middle layers run three times w.",
         "submitted_by": "daily-pulse-bot"
       }
     ]

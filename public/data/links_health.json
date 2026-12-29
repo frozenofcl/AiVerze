@@ -1,7 +1,33 @@
 {
-  "timestamp": "2026-12-28T23:36:31.571Z",
+  "timestamp": "2026-12-29T05:35:32.690Z",
   "checked": 25,
-  "healthy": 25,
-  "broken": 0,
-  "issues": []
+  "healthy": 20,
+  "broken": 5,
+  "issues": [
+    {
+      "name": "Pi",
+      "url": "https://pi.ai",
+      "status": 403
+    },
+    {
+      "name": "Gamma",
+      "url": "https://gamma.app",
+      "status": 403
+    },
+    {
+      "name": "GPT-3.5 Turbo",
+      "url": "https://platform.openai.com/docs/models/gpt-3-5-turbo",
+      "status": 404
+    },
+    {
+      "name": "Arena-Hard-Auto",
+      "url": "https://github.com/sunshanghai/arena-hard-auto",
+      "status": 404
+    },
+    {
+      "name": "ERNIE Bot",
+      "url": "https://yiyan.baidu.com",
+      "status": 404
+    }
+  ]
 }
