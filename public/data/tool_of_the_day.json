@@ -1,27 +1,31 @@
 {
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "tool": {
-    "name": "Hello-Agents",
-    "org": "Datawhale",
+    "name": "Prompt Engineering Guide",
+    "org": "DAIR.AI",
     "type": "AI",
     "task": "Education",
-    "license": "Source Available",
-    "year": 2025,
-    "size": "Interactive Curriculum",
-    "summary": "Open-source AI agent engineering curriculum and hands-on learning toolkit teaching ReAct, tool use, memory, and multi-agent systems from first principles.",
-    "architecture": "Progressive chapter-by-chapter Python agent implementations and interactive learning guides.",
-    "usage": "git clone https://github.com/datawhalechina/hello-agents",
-    "benchmarks": "GitHub Stars: 90,226",
-    "limitations": "Educational codebase primarily authored in Chinese with code examples.",
-    "url": "https://github.com/datawhalechina/hello-agents",
+    "license": "MIT",
+    "year": 2022,
+    "size": "Educational Hub",
+    "summary": "Comprehensive open-source learning guide by DAIR.AI covering prompt engineering, context engineering, RAG, chain-of-thought, and AI agents.",
+    "architecture": "Structured open educational curriculum with interactive notebooks, research summaries, and lessons.",
+    "usage": "Browse guides at https://www.promptingguide.ai",
+    "benchmarks": "GitHub Stars: 80,920",
+    "limitations": "Educational resource rather than a standalone inference runtime.",
+    "url": "https://www.promptingguide.ai",
     "popular": true,
     "citations": [
       {
-        "text": "Hello-Agents Official Site",
-        "url": "https://github.com/datawhalechina/hello-agents"
+        "text": "Prompt Engineering Guide Official Site",
+        "url": "https://www.promptingguide.ai"
+      },
+      {
+        "text": "dair-ai/Prompt-Engineering-Guide on GitHub",
+        "url": "https://github.com/dair-ai/Prompt-Engineering-Guide"
       }
     ],
     "approved": true,
-    "description": "Open-source AI agent engineering curriculum and hands-on learning toolkit teaching ReAct, tool use, memory, and multi-agent systems from first principles."
+    "description": "Comprehensive open-source learning guide by DAIR.AI covering prompt engineering, context engineering, RAG, chain-of-thought, and AI agents."
   }
 }

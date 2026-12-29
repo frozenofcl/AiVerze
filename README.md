@@ -51,16 +51,16 @@ The artificial intelligence landscape moves at breakneck speed. Generic link dir
 ## ⚡ AiVerse Daily AI Radar
 
 <!-- AI_RADAR:START -->
-### ⚡ AiVerse AI Radar (2026-12-28)
+### ⚡ AiVerse AI Radar (2026-12-29)
 | Metric | Status / Count |
 | :--- | :--- |
-| 📥 **Queued for Review** | **Beam 1.0** (`Model`), **Subquadratic: SubQ Savant 1.5** (`Model`), **Muse-Glimmer-1.5-30B** (`Model`), **OpenFrontier-10K** (`Dataset`) |
-| 🌟 **Tool of the Day** | **Hello-Agents** (Datawhale) — [Explore](https://github.com/datawhalechina/hello-agents) |
+| 📥 **Queued for Review** | **Tencent Hy4 Flash** (`Model`), **Gemini 3.1 Pro Preview Custom Tools** (`Model`), **daughter-eim1** (`Model`), **LLScenes** (`Dataset`) |
+| 🌟 **Tool of the Day** | **Prompt Engineering Guide** (DAIR.AI) — [Explore](https://www.promptingguide.ai) |
 | 🗄️ **Catalog Entries** | **1103** AI assets tracked (408 featured) |
 | 🔥 **Top Trending Model** | [JT-35B-Flash](https://artificialanalysis.ai/models/jt-35b-flash) |
-| 📜 **Top Daily Paper** | [Towards Everyday Egocentric Assistants: Benchmarki...](https://huggingface.co/papers/2612.32646) |
-| 🛡️ **Catalog Links Checked** | **23/25** operational |
-| 🕒 **Last Synchronized** | `Mon, 28 Dec 2026 13:51:43 GMT` |
+| 📜 **Top Daily Paper** | [Improving Generalist Policies via Contrastive Flow...](https://huggingface.co/papers/2612.27445) |
+| 🛡️ **Catalog Links Checked** | **20/25** operational |
+| 🕒 **Last Synchronized** | `Tue, 29 Dec 2026 05:35:34 GMT` |
 
 *Full intelligence metrics and paper summaries available in [AI_RADAR.md](AI_RADAR.md).*
 <!-- AI_RADAR:END -->
