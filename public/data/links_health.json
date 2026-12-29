@@ -1,18 +1,18 @@
 {
-  "timestamp": "2026-12-29T06:30:01.827Z",
+  "timestamp": "2026-12-29T15:34:07.090Z",
   "checked": 25,
   "healthy": 23,
   "broken": 2,
   "issues": [
     {
-      "name": "Microsoft Copilot",
-      "url": "https://copilot.microsoft.com",
-      "status": 405
+      "name": "Lovable.dev",
+      "url": "https://lovable.dev",
+      "status": 403
     },
     {
-      "name": "Google Antigravity",
-      "url": "https://deepmind.google/technologies/antigravity",
-      "status": 404
+      "name": "Mistral Le Chat",
+      "url": "https://chat.mistral.ai",
+      "status": 403
     }
   ]
 }
