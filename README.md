@@ -54,13 +54,13 @@ The artificial intelligence landscape moves at breakneck speed. Generic link dir
 ### ⚡ AiVerse AI Radar (2026-12-29)
 | Metric | Status / Count |
 | :--- | :--- |
-| 📥 **Queued for Review** | **Nova 2 Lite** (`Model`), **MUEcontent** (`Dataset`) |
+| 📥 **Queued for Review** | **Qwen2.5 VL 72B Instruct** (`Model`), **Orpheus_Hearing** (`Dataset`) |
 | 🌟 **Tool of the Day** | **Prompt Engineering Guide** (DAIR.AI) — [Explore](https://www.promptingguide.ai) |
 | 🗄️ **Catalog Entries** | **1103** AI assets tracked (408 featured) |
 | 🔥 **Top Trending Model** | [JT-35B-Flash](https://artificialanalysis.ai/models/jt-35b-flash) |
-| 📜 **Top Daily Paper** | [Position Without Positional Embeddings: A Directio...](https://huggingface.co/papers/2612.41896) |
-| 🛡️ **Catalog Links Checked** | **23/25** operational |
-| 🕒 **Last Synchronized** | `Tue, 29 Dec 2026 15:34:07 GMT` |
+| 📜 **Top Daily Paper** | [Should Chinese Open-Weight Language Models Be Trus...](https://huggingface.co/papers/2612.45073) |
+| 🛡️ **Catalog Links Checked** | **24/25** operational |
+| 🕒 **Last Synchronized** | `Tue, 29 Dec 2026 22:33:29 GMT` |
 
 *Full intelligence metrics and paper summaries available in [AI_RADAR.md](AI_RADAR.md).*
 <!-- AI_RADAR:END -->

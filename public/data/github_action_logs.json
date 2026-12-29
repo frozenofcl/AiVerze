@@ -1,5 +1,42 @@
 [
   {
+    "id": "action_1798583609125_u2get",
+    "created_at": "2026-12-29T22:33:29.125Z",
+    "timestamp": "2026-12-29T22:33:29.125Z",
+    "workflow": "AI Radar & Ecosystem Sync",
+    "action": "AI_RADAR_SYNC",
+    "status": "success",
+    "actor_email": "github-actions[bot]",
+    "summary": "AI Radar pulse executed: 1103 entries audited, 2 new asset(s) queued",
+    "details": "Ingested 2 asset(s): Qwen2.5 VL 72B Instruct, Orpheus_Hearing. Checked health for 25 links (1 broken). Trending: 10 models, 5 papers. Duration: 5209ms.",
+    "metadata": {
+      "totalCatalogEntries": 1103,
+      "newlyIngestedCount": 2,
+      "newlyIngested": [
+        {
+          "name": "Qwen2.5 VL 72B Instruct",
+          "type": "Model",
+          "org": "Alibaba (Qwen)"
+        },
+        {
+          "name": "Orpheus_Hearing",
+          "type": "Dataset",
+          "org": "BOB12311"
+        }
+      ],
+      "brokenLinks": 1,
+      "trendingModels": 10,
+      "trendingPapers": 5,
+      "trendingCount": 15,
+      "durationMs": 5209,
+      "runId": "52628324993",
+      "runNumber": "242",
+      "sha": "cbbf425",
+      "ref": "refs/heads/main",
+      "workflow": "AI Radar & Ecosystem Sync"
+    }
+  },
+  {
     "id": "action_1798558447974_ch5nd",
     "created_at": "2026-12-29T15:34:07.974Z",
     "timestamp": "2026-12-29T15:34:07.974Z",
@@ -3793,27 +3830,6 @@
       "sha": "99b2116",
       "ref": "refs/heads/main",
       "workflow": "AI Radar & Ecosystem Sync"
-    }
-  },
-  {
-    "id": "action_1796267812703_qnja1",
-    "created_at": "2026-12-03T03:16:52.703Z",
-    "timestamp": "2026-12-03T03:16:52.703Z",
-    "workflow": "Leaderboard Sync",
-    "action": "LEADERBOARD_SYNC",
-    "status": "success",
-    "actor_email": "github-actions[bot]",
-    "summary": "Leaderboard Sync completed: 295 benchmarked frontier models active",
-    "details": "Ingested live flight data from Artificial Analysis and OpenRouter. Compiled into src/data/leaderboardData.ts in 456ms.",
-    "metadata": {
-      "totalModels": 295,
-      "durationMs": 456,
-      "targetFile": "src/data/leaderboardData.ts",
-      "runId": "47026323564",
-      "runNumber": "19",
-      "sha": "132d175",
-      "ref": "refs/heads/main",
-      "workflow": "Leaderboard Sync"
     }
   }
 ]

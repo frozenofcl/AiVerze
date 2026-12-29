@@ -1,5 +1,57 @@
 [
   {
+    "name": "Orpheus_Hearing",
+    "type": "Dataset",
+    "summary": "Orpheus Dataset: Enhanced Audio-to-ABC Notation Conversion This dataset was specifically designed to train models for converting audio signals into ABC music notation, leveraging a customized workflow and mutation mechanisms specially designed with music theory. It includes diverse musical scores, covering various styles and complexities, formatted to ensure consistency and usability in model training. The data has been carefully processed, cleaned, and augmented to support… See the full description on the dataset page:.",
+    "task": "Audio",
+    "license": "MIT",
+    "year": 2026,
+    "org": "BOB12311",
+    "size": "10K<n<100K",
+    "architecture": "Parquet / Arrow structured tabular & tokenized dataset.",
+    "usage": "from datasets import load_dataset\n\ndataset = load_dataset(\"BOB12311/Orpheus_Hearing\")",
+    "benchmarks": "Hugging Face Likes: 95, Downloads: 12,451",
+    "limitations": "Subject to licensing compliance and dataset-specific terms of use.",
+    "popular": false,
+    "approved": false,
+    "submitted_by": "daily-pulse-bot",
+    "url": "https://huggingface.co/datasets/BOB12311/Orpheus_Hearing",
+    "citations": [
+      {
+        "text": "BOB12311/Orpheus_Hearing on Hugging Face Datasets",
+        "url": "https://huggingface.co/datasets/BOB12311/Orpheus_Hearing"
+      }
+    ],
+    "description": "Orpheus Dataset: Enhanced Audio-to-ABC Notation Conversion This dataset was specifically designed to train models for converting audio signals into ABC music notation, leveraging a customized workflow and mutation mechanisms specially designed with music theory. It includes diverse musical scores, covering various styles and complexities, formatted to ensure consistency and usability in model training. The data has been carefully processed, cleaned, and augmented to support… See the full description on the dataset page:.",
+    "created_at": "2026-12-29T22:33:27.603Z"
+  },
+  {
+    "name": "Qwen2.5 VL 72B Instruct",
+    "type": "Model",
+    "summary": "Qwen2.5-VL is proficient in recognizing common objects such as flowers, birds, fish, and insects. It is also highly capable of analyzing texts, charts, icons, graphics, and layouts within images.",
+    "task": "Multimodal",
+    "license": "Proprietary",
+    "year": 2026,
+    "org": "Alibaba (Qwen)",
+    "size": "128k Context · Available via API",
+    "architecture": "Modern foundation model hosted on OpenRouter with native 128k Context support and structured output generation.",
+    "usage": "import OpenAI from \"openai\";\nconst openai = new OpenAI({\n  baseURL: \"https://openrouter.ai/api/v1\",\n  apiKey: process.env.OPENROUTER_API_KEY\n});\nconst response = await openai.chat.completions.create({\n  model: \"qwen/qwen2.5-vl-72b-instruct\",\n  messages: [{ role: \"user\", content: \"Hello!\" }]\n});",
+    "benchmarks": "Context Window: 128k Context, Available across global OpenRouter inference nodes.",
+    "limitations": "Requires OpenRouter API key and token credits.",
+    "popular": false,
+    "approved": false,
+    "submitted_by": "daily-pulse-bot",
+    "url": "https://openrouter.ai/qwen/qwen2.5-vl-72b-instruct",
+    "citations": [
+      {
+        "text": "Qwen2.5 VL 72B Instruct on OpenRouter",
+        "url": "https://openrouter.ai/qwen/qwen2.5-vl-72b-instruct"
+      }
+    ],
+    "description": "Qwen2.5-VL is proficient in recognizing common objects such as flowers, birds, fish, and insects. It is also highly capable of analyzing texts, charts, icons, graphics, and layouts within images.",
+    "created_at": "2026-12-29T22:33:27.603Z"
+  },
+  {
     "name": "MUEcontent",
     "type": "Dataset",
     "summary": "Mirror of e-content published on the Marwadi University student portal, last updated on 22/12/2026, further e-content not added.",
