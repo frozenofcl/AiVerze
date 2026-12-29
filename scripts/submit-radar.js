@@ -19,9 +19,24 @@ const payload = rows.map(row => {
     approved: false, popular: false, submitted_by: 'daily-pulse-bot' };
 });
 if (payload.length) {
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  const url = new URL('/rest/v1/entries?on_conflict=name', process.env.VITE_SUPABASE_URL);
-  if (!key || url.protocol !== 'https:') throw Error('Missing database configuration');
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
+  const baseUrl = process.env.VITE_SUPABASE_URL?.trim();
+  const missing = [
+    !baseUrl && 'VITE_SUPABASE_URL',
+    !key && 'SUPABASE_SERVICE_ROLE_KEY',
+  ].filter(Boolean);
+  if (missing.length) {
+    throw Error(`Missing database configuration: ${missing.join(', ')}. Configure GitHub Actions secrets or variables as documented in docs/security-rollout.md.`);
+  }
+  let url;
+  try {
+    url = new URL('/rest/v1/entries?on_conflict=name', baseUrl);
+  } catch {
+    throw Error('Invalid VITE_SUPABASE_URL: expected an absolute HTTPS Supabase project URL');
+  }
+  if (url.protocol !== 'https:' || url.username || url.password) {
+    throw Error('Invalid VITE_SUPABASE_URL: expected an HTTPS project URL without embedded credentials');
+  }
   const result = await fetch(url, {
     method: 'POST', redirect: 'error', signal: AbortSignal.timeout(15000),
     headers: { apikey: key, Authorization: 'Bearer ' + key, 'Content-Type': 'application/json',

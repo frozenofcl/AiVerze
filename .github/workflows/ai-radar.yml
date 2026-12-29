@@ -37,7 +37,7 @@ jobs:
 
       - name: Run AI Radar Sync
         env:
-          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL || vars.VITE_SUPABASE_URL || secrets.SUPABASE_URL || vars.SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
           RADAR_QUEUE_PATH: ${{ runner.temp }}/queue.json
         run: node scripts/ai_radar.js
@@ -75,9 +75,10 @@ jobs:
         with:
           name: pending
           path: ${{ runner.temp }}/pending
-      - run: node scripts/submit-radar.js "$RUNNER_TEMP/pending/queue.json"
+      - name: Submit pending radar entries
+        run: node scripts/submit-radar.js "$RUNNER_TEMP/pending/queue.json"
         env:
-          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL || vars.VITE_SUPABASE_URL || secrets.SUPABASE_URL || vars.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
 
   publish:

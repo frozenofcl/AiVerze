@@ -7,6 +7,18 @@
 5. Review the Supabase security advisor and test a real signed-in chat, tutor question, submission and moderator action. Verify the public profile response omits account and moderation data. The two public views use caller privileges. Only the underlying private views use owner rights to project public fields and aggregate counts. Do not grant writes on either view.
 6. Check both scheduled workflows on the default branch. The Radar database job alone requires the service key. It only submits pending entries. Publishing uses a separate job with repository write permission.
 
+## GitHub Actions: AI Radar configuration
+
+In the repository's **Settings → Secrets and variables → Actions**, configure the following repository secrets:
+
+| Name | Value |
+| --- | --- |
+| `VITE_SUPABASE_URL` | Supabase project URL (e.g. `https://your-project.supabase.co`) |
+| `VITE_SUPABASE_ANON_KEY` | Supabase project anon key for reading the public catalog |
+| `SUPABASE_SERVICE_ROLE_KEY` | Server-only Supabase service role key for the isolated submission job |
+
+The public project URL may instead be an Actions repository variable named `VITE_SUPABASE_URL` or `SUPABASE_URL`. A secret named `SUPABASE_URL` is also accepted. Never put the service role key in a public variable, Vite environment variable, or committed file. The local `.env` and Vercel environment settings do not automatically apply to GitHub Actions. After configuring the values, run **AI Radar & Ecosystem Sync** on the default branch from the Actions tab.
+
 ## Limits and tests
 
 Chat uses a fresh Turnstile token per request and a shared database limit of 40 requests per account per calendar minute. All chat modes share the quota. Submissions require sign-in and allow five successful pending inserts per account per hour. Guest preferences and conversations stay on the device.
