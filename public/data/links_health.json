@@ -1,7 +1,18 @@
 {
-  "timestamp": "2026-12-30T12:29:30.946Z",
+  "timestamp": "2026-12-30T20:30:37.967Z",
   "checked": 25,
-  "healthy": 25,
-  "broken": 0,
-  "issues": []
+  "healthy": 23,
+  "broken": 2,
+  "issues": [
+    {
+      "name": "Lovable.dev",
+      "url": "https://lovable.dev",
+      "status": 403
+    },
+    {
+      "name": "Perplexity",
+      "url": "https://www.perplexity.ai",
+      "status": 403
+    }
+  ]
 }

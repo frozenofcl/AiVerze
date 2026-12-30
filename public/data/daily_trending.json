@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-30T12:29:30.681Z",
+  "timestamp": "2026-12-30T20:30:37.812Z",
   "models": [
     {
       "id": "JT-35B-Flash",
@@ -58,45 +58,69 @@
     {
       "id": "TelegramMessenger/TinyASR",
       "author": "TelegramMessenger",
-      "likes": 2483,
+      "likes": 2919,
       "downloads": 0,
       "pipeline_tag": "automatic-speech-recognition",
       "url": "https://huggingface.co/TelegramMessenger/TinyASR",
       "source": "Hugging Face"
     },
     {
-      "id": "zai-org/GLM-5.4",
-      "author": "Zhipu AI (THUDM)",
-      "likes": 1378,
-      "downloads": 19682,
-      "pipeline_tag": "text-generation",
-      "url": "https://huggingface.co/zai-org/GLM-5.4",
-      "source": "Hugging Face"
-    },
-    {
       "id": "FermionResearch/Neutrino-2",
       "author": "FermionResearch",
-      "likes": 1064,
-      "downloads": 17366,
+      "likes": 1121,
+      "downloads": 19361,
       "pipeline_tag": "text-generation",
       "url": "https://huggingface.co/FermionResearch/Neutrino-2",
       "source": "Hugging Face"
     },
     {
-      "id": "meta-models/Muse-Glimmer-1.5-30B",
-      "author": "Meta AI",
-      "likes": 2455,
-      "downloads": 99263,
-      "pipeline_tag": "image-text-to-text",
-      "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+      "id": "zai-org/GLM-5.4",
+      "author": "Zhipu AI (THUDM)",
+      "likes": 1399,
+      "downloads": 23342,
+      "pipeline_tag": "text-generation",
+      "url": "https://huggingface.co/zai-org/GLM-5.4",
+      "source": "Hugging Face"
+    },
+    {
+      "id": "openbmb/MiniCPM-o-5_5",
+      "author": "OpenBMB",
+      "likes": 679,
+      "downloads": 702,
+      "pipeline_tag": "any-to-any",
+      "url": "https://huggingface.co/openbmb/MiniCPM-o-5_5",
       "source": "Hugging Face"
     }
   ],
   "papers": [
     {
+      "title": "Astreon: Sensor-Agnostic Self-Supervised Learning for Multi-Band Astronomical Imaging",
+      "summary": "Astronomical surveys observe the sky at different wavelengths, spatial resolutions, and depths. These differences complicate the transfer of learned representat...",
+      "upvotes": 3,
+      "arxiv_id": "2612.45362",
+      "url": "https://huggingface.co/papers/2612.45362",
+      "githubRepo": null
+    },
+    {
+      "title": "MapNavBench: Diagnosing Navigation with Vision-Language Models under Map-to-World Gaps",
+      "summary": "MapNavBench measures how well vision-language agents with tool access navigate from human-oriented maps to real-world buildings, revealing failures with simplified or outdated maps and improvement when position is supplied.",
+      "upvotes": 2,
+      "arxiv_id": "2612.45578",
+      "url": "https://huggingface.co/papers/2612.45578",
+      "githubRepo": "https://github.com/muxin-zhou/MapNavBench"
+    },
+    {
+      "title": "Omni-Flow: A Decoupled Inference Framework for Compound Multimodal Models",
+      "summary": "Modern large multimodal models have evolved into rapidly iterating compound systems dynamically composing encoders, language backbones, diffusion/flow-matching ...",
+      "upvotes": 0,
+      "arxiv_id": "2606.31093",
+      "url": "https://huggingface.co/papers/2606.31093",
+      "githubRepo": "https://github.com/meituan-longcat/omni-flow"
+    },
+    {
       "title": "Cast: Locality-Aware Co-location for Efficient Multi-Agent LLM Serving",
       "summary": "Multi-agent systems repeatedly invoke identifiable agents over growing contexts, creating substantial opportunities for prefix KV reuse. Whether these opportuni...",
-      "upvotes": 6,
+      "upvotes": 9,
       "arxiv_id": "2612.46239",
       "url": "https://huggingface.co/papers/2612.46239",
       "githubRepo": null
@@ -104,34 +128,10 @@
     {
       "title": "DaCapo: Unified Real-Time Character Replacement for Minute-Scale Videos",
       "summary": "Video character replacement swaps people in a source video for reference identities while preserving motion, lighting, bystanders, and lip sync. Existing method...",
-      "upvotes": 8,
+      "upvotes": 10,
       "arxiv_id": "2612.41409",
       "url": "https://huggingface.co/papers/2612.41409",
       "githubRepo": "https://github.com/Mahfaerac/DaCapo"
-    },
-    {
-      "title": "SLALOM: Streaming Localization And Long-term Object Mapping from Video",
-      "summary": "Feed-forward 3D reconstruction models estimate camera motion and scene geometry from RGB video, but typically lack persistent representations of individual obje...",
-      "upvotes": 2,
-      "arxiv_id": "2612.42257",
-      "url": "https://huggingface.co/papers/2612.42257",
-      "githubRepo": null
-    },
-    {
-      "title": "FlashLVSM: A Constant-Time View-Synthesis Transformer",
-      "summary": "FlashLVSM is a constant-time view-synthesis transformer that combines a 3D-expressive latent representation, grouped source-view encoding, target-aware token pruning, and mixed-precision inference to render high-quality novel views at low cost independent of source-view count.",
-      "upvotes": 7,
-      "arxiv_id": "2612.46632",
-      "url": "https://huggingface.co/papers/2612.46632",
-      "githubRepo": "https://github.com/Younggeun-L/flashlvsm"
-    },
-    {
-      "title": "Helpful to the User, Harmless to Others? A Live-Service Benchmark for Helpful and Harmless Web Agents When the Two Conflict",
-      "summary": "Web agents now book, buy, and post for users on real websites, but doing everything a user asks can harm other people. Booking five restaurants for a user who w...",
-      "upvotes": 4,
-      "arxiv_id": "2612.39754",
-      "url": "https://huggingface.co/papers/2612.39754",
-      "githubRepo": "https://github.com/JiHyuk-Byun/h2wa"
     }
   ],
   "sources": [

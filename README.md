@@ -54,13 +54,13 @@ The artificial intelligence landscape moves at breakneck speed. Generic link dir
 ### ⚡ AiVerse AI Radar (2026-12-30)
 | Metric | Status / Count |
 | :--- | :--- |
-| 📥 **Queued for Review** | **Nova Micro 1.0** (`Model`), **bing-chat-sydney** (`Dataset`) |
+| 📥 **Queued for Review** | **Xing4.1-flash** (`Model`), **GPT-4o (2024-11-20)** (`Model`), **MiniCPM-o-5_5** (`Model`) |
 | 🌟 **Tool of the Day** | **Learn Claude Code** (shareAI-lab) — [Explore](https://github.com/shareAI-lab/learn-claude-code) |
 | 🗄️ **Catalog Entries** | **1103** AI assets tracked (408 featured) |
 | 🔥 **Top Trending Model** | [JT-35B-Flash](https://artificialanalysis.ai/models/jt-35b-flash) |
-| 📜 **Top Daily Paper** | [Cast: Locality-Aware Co-location for Efficient Mul...](https://huggingface.co/papers/2612.46239) |
-| 🛡️ **Catalog Links Checked** | **25/25** operational |
-| 🕒 **Last Synchronized** | `Wed, 30 Dec 2026 12:29:31 GMT` |
+| 📜 **Top Daily Paper** | [Astreon: Sensor-Agnostic Self-Supervised Learning ...](https://huggingface.co/papers/2612.45362) |
+| 🛡️ **Catalog Links Checked** | **23/25** operational |
+| 🕒 **Last Synchronized** | `Wed, 30 Dec 2026 20:30:38 GMT` |
 
 *Full intelligence metrics and paper summaries available in [AI_RADAR.md](AI_RADAR.md).*
 <!-- AI_RADAR:END -->
