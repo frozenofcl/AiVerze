@@ -1,5 +1,26 @@
 [
   {
+    "id": "action_1798629876320_ju5wi",
+    "created_at": "2026-12-30T11:24:36.320Z",
+    "timestamp": "2026-12-30T11:24:36.320Z",
+    "workflow": "Leaderboard Sync",
+    "action": "LEADERBOARD_SYNC",
+    "status": "success",
+    "actor_email": "github-actions[bot]",
+    "summary": "Leaderboard Sync completed: 320 benchmarked frontier models active",
+    "details": "Ingested live flight data from Artificial Analysis and OpenRouter. Compiled into src/data/leaderboardData.ts in 498ms.",
+    "metadata": {
+      "totalModels": 320,
+      "durationMs": 498,
+      "targetFile": "src/data/leaderboardData.ts",
+      "runId": "52739883003",
+      "runNumber": "46",
+      "sha": "4871105",
+      "ref": "refs/heads/main",
+      "workflow": "Leaderboard Sync"
+    }
+  },
+  {
     "id": "action_1798605290365_wpg19",
     "created_at": "2026-12-30T04:34:50.365Z",
     "timestamp": "2026-12-30T04:34:50.365Z",
@@ -3803,27 +3824,6 @@
       "sha": "835bfc7",
       "ref": "refs/heads/main",
       "workflow": "AI Radar & Ecosystem Sync"
-    }
-  },
-  {
-    "id": "action_1796360016550_t22mu",
-    "created_at": "2026-12-04T04:53:36.550Z",
-    "timestamp": "2026-12-04T04:53:36.550Z",
-    "workflow": "Leaderboard Sync",
-    "action": "LEADERBOARD_SYNC",
-    "status": "success",
-    "actor_email": "github-actions[bot]",
-    "summary": "Leaderboard Sync completed: 294 benchmarked frontier models active",
-    "details": "Ingested live flight data from Artificial Analysis and OpenRouter. Compiled into src/data/leaderboardData.ts in 537ms.",
-    "metadata": {
-      "totalModels": 294,
-      "durationMs": 537,
-      "targetFile": "src/data/leaderboardData.ts",
-      "runId": "47269711878",
-      "runNumber": "20",
-      "sha": "55c1eef",
-      "ref": "refs/heads/main",
-      "workflow": "Leaderboard Sync"
     }
   }
 ]
