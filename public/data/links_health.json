@@ -1,13 +1,7 @@
 {
-  "timestamp": "2026-12-30T04:34:49.712Z",
+  "timestamp": "2026-12-30T12:29:30.946Z",
   "checked": 25,
-  "healthy": 24,
-  "broken": 1,
-  "issues": [
-    {
-      "name": "Lovable.dev",
-      "url": "https://lovable.dev",
-      "status": 403
-    }
-  ]
+  "healthy": 25,
+  "broken": 0,
+  "issues": []
 }

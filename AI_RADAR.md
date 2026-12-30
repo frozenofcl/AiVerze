@@ -2,34 +2,27 @@
 
 > Continuous multi-platform intelligence and ecosystem radar syncing top models, platforms, frameworks, research papers, catalog metrics, and repository health across Artificial Analysis, OpenRouter, Hugging Face, and GitHub.
 
-*Last Synchronized: `Wed, 30 Dec 2026 04:34:50 GMT`*
+*Last Synchronized: `Wed, 30 Dec 2026 12:29:31 GMT`*
 
 ---
 
-## 📥 Newly Queued Assets for Review (3)
+## 📥 Newly Queued Assets for Review (2)
 
 > Discovered automatically by Daily Pulse and queued in the Request List for manual administrator verification before public release.
 
-### **Llama 3.3 70B Instruct** (`Model` • *Meta AI*)
-> The Meta Llama 3.3 multilingual large language model (LLM) is a pretrained and instruction tuned generative model in 70B (text in/text out).
+### **Nova Micro 1.0** (`Model` • *Amazon Web Services*)
+> Amazon Nova Micro 1.0 is a text-only model that delivers the lowest latency responses in the Amazon Nova family of models at a very low cost.
 
 - 🏷️ **Domain & License**: `NLP` • `Proprietary` (2026)
-- ⚡ **Metrics**: `Context Window: 131k Context, Available across global OpenRouter inference nodes.`
-- 🔗 **Resource Link**: [https://openrouter.ai/meta-llama/llama-3.3-70b-instruct](https://openrouter.ai/meta-llama/llama-3.3-70b-instruct)
+- ⚡ **Metrics**: `Context Window: 128k Context, Available across global OpenRouter inference nodes.`
+- 🔗 **Resource Link**: [https://openrouter.ai/amazon/nova-micro-v1](https://openrouter.ai/amazon/nova-micro-v1)
 
-### **Meta-Llama-3-8B-Instruct** (`Model` • *Meta AI*)
-> Open-weights NLP model developed by Meta AI (8B params).
+### **bing-chat-sydney** (`Dataset` • *stdlogits*)
+> Bing Chat ("Sydney") Conversations (Nov 2022 – Mar 2024) This dataset contains 4,567 deduplicated conversations (24,475 messages; 12,717 turn rows; 11,210 complete input-output pairs) from Microsoft Bing Chat ("Sydney") and early Microsoft Copilot captured between November 2022 and March 2024, paired with 7,478 local source screenshots. Every record preserves verbatim user prompts and assistant replies, Unicode emojis, search queries, citation lists, follow-up suggestions… See the full description on the dataset page:.
 
-- 🏷️ **Domain & License**: `NLP` • `llama3` (2026)
-- ⚡ **Metrics**: `Hugging Face Likes: 8,464, Downloads: 416,951`
-- 🔗 **Resource Link**: [https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct](https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct)
-
-### **yodas3.1** (`Dataset` • *ESPnet*)
-> YODAS v3 Paper YODAS v3 is a large web-crawled dataset containing over 1.1 million hours of audio that were originally released under a CC-BY-3.0 license. The dataset contains audio in over 100 languages. YODAS v3 can be used for a variety of multi-modal tasks, including Automatic Speech Recognition, Text-to-Speech, and Audio Representation Learning. We crawl a distinct set of videos from the v1 and v2 versions of YODAS, to guarantee that there are no overlaps in the data. For… See the full description on the dataset page:.
-
-- 🏷️ **Domain & License**: `Audio` • `CC-BY-4.0` (2026)
-- ⚡ **Metrics**: `Hugging Face Likes: 344, Downloads: 350,665`
-- 🔗 **Resource Link**: [https://huggingface.co/datasets/espnet/yodas3.1](https://huggingface.co/datasets/espnet/yodas3.1)
+- 🏷️ **Domain & License**: `Computer Vision` • `Open Data` (2026)
+- ⚡ **Metrics**: `Hugging Face Likes: 122, Downloads: 577`
+- 🔗 **Resource Link**: [https://huggingface.co/datasets/stdlogits/bing-chat-sydney](https://huggingface.co/datasets/stdlogits/bing-chat-sydney)
 
 ---
 
@@ -54,10 +47,10 @@
 | **Kimi K3.2 Flash** | `OpenRouter` | Moonshot AI (Cloud Model API) | ❤️ 120 · 📥 1,048,576 | [View](https://openrouter.ai/moonshotai/kimi-k3.2-flash) |
 | **Hy4.1 flash** | `OpenRouter` | Tencent (Cloud Model API) | ❤️ 120 · 📥 1,048,576 | [View](https://openrouter.ai/tencent/hy4.1-flash) |
 | **GPT-6.2 Cyber** | `OpenRouter` | OpenAI (Cloud Model API) | ❤️ 120 · 📥 1,050,000 | [View](https://openrouter.ai/openai/gpt-6.2-cyber) |
-| **TelegramMessenger/TinyASR** | `Hugging Face` | TelegramMessenger (automatic-speech-recognition) | ❤️ 2,074 · 📥 0 | [View](https://huggingface.co/TelegramMessenger/TinyASR) |
-| **zai-org/GLM-5.4** | `Hugging Face` | Zhipu AI (THUDM) (text-generation) | ❤️ 1,350 · 📥 19,682 | [View](https://huggingface.co/zai-org/GLM-5.4) |
-| **FermionResearch/Neutrino-2** | `Hugging Face` | FermionResearch (text-generation) | ❤️ 1,029 · 📥 17,366 | [View](https://huggingface.co/FermionResearch/Neutrino-2) |
-| **meta-models/Muse-Glimmer-1.5-30B** | `Hugging Face` | Meta AI (image-text-to-text) | ❤️ 2,424 · 📥 99,263 | [View](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B) |
+| **TelegramMessenger/TinyASR** | `Hugging Face` | TelegramMessenger (automatic-speech-recognition) | ❤️ 2,483 · 📥 0 | [View](https://huggingface.co/TelegramMessenger/TinyASR) |
+| **zai-org/GLM-5.4** | `Hugging Face` | Zhipu AI (THUDM) (text-generation) | ❤️ 1,378 · 📥 19,682 | [View](https://huggingface.co/zai-org/GLM-5.4) |
+| **FermionResearch/Neutrino-2** | `Hugging Face` | FermionResearch (text-generation) | ❤️ 1,064 · 📥 17,366 | [View](https://huggingface.co/FermionResearch/Neutrino-2) |
+| **meta-models/Muse-Glimmer-1.5-30B** | `Hugging Face` | Meta AI (image-text-to-text) | ❤️ 2,455 · 📥 99,263 | [View](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B) |
 
 
 ---
@@ -67,11 +60,11 @@
 
 | Paper | Upvotes | Summary | Link |
 | :--- | :--- | :--- | :--- |
-| **SWE-Xplorer: Scaling Coding Agents through Iterative Tree Search** | 👍 1 | SWE-Xplorer, a tree-search framework for LLM-based coding agents, improves repair accuracy by using additional compute for repeated search iterations, outperforming prior tree-search and single-trajectory agents at lower cost. | [Read](https://huggingface.co/papers/2612.44936) |
-| **When Agents Can Rewrite Model Weights** | 👍 12 | Can an LLM agent improve a model's performance by directly editing its weights? Testing coding agents without gradients, we found improving reasoning difficult:... | [Read](https://huggingface.co/papers/2612.44245) |
-| **Human-Centered Reinforcement Learning** | 👍 3 | The dissertation advances human-centered reinforcement learning to create AI agents that are interpretable, intuitive, and aligned with human expectations and preferences. | [Read](https://huggingface.co/papers/2612.43363) |
-| **LossSlice: Decoupling Context Access from Token Updates in Shared-KV Transformers** | 👍 7 | LossSlice accelerates multi-turn agent fine-tuning and policy updates by updating only supervised positions in upper layers that access context through shared key-value states, while preserving gradients and enabling low-cost depth via repeated read-only layers. | [Read](https://huggingface.co/papers/2612.46746) |
-| **ChangeJEPA: Learning and Planning in the Space of Changes** | 👍 4 | A world model for planning should focus its predictive capacity on the changes that determine whether an agent reaches its goal. Joint-embedding predictive arch... | [Read](https://huggingface.co/papers/2612.32781) |
+| **Cast: Locality-Aware Co-location for Efficient Multi-Agent LLM Serving** | 👍 6 | Multi-agent systems repeatedly invoke identifiable agents over growing contexts, creating substantial opportunities for prefix KV reuse. Whether these opportuni... | [Read](https://huggingface.co/papers/2612.46239) |
+| **DaCapo: Unified Real-Time Character Replacement for Minute-Scale Videos** | 👍 8 | Video character replacement swaps people in a source video for reference identities while preserving motion, lighting, bystanders, and lip sync. Existing method... | [Read](https://huggingface.co/papers/2612.41409) |
+| **SLALOM: Streaming Localization And Long-term Object Mapping from Video** | 👍 2 | Feed-forward 3D reconstruction models estimate camera motion and scene geometry from RGB video, but typically lack persistent representations of individual obje... | [Read](https://huggingface.co/papers/2612.42257) |
+| **FlashLVSM: A Constant-Time View-Synthesis Transformer** | 👍 7 | FlashLVSM is a constant-time view-synthesis transformer that combines a 3D-expressive latent representation, grouped source-view encoding, target-aware token pruning, and mixed-precision inference to render high-quality novel views at low cost independent of source-view count. | [Read](https://huggingface.co/papers/2612.46632) |
+| **Helpful to the User, Harmless to Others? A Live-Service Benchmark for Helpful and Harmless Web Agents When the Two Conflict** | 👍 4 | Web agents now book, buy, and post for users on real websites, but doing everything a user asks can harm other people. Booking five restaurants for a user who w... | [Read](https://huggingface.co/papers/2612.39754) |
 
 
 ---
@@ -84,7 +77,7 @@
 ---
 
 ## 🛡️ System & Ecosystem Health
-- **Sample Link Health Check**: `24/25` healthy verified (`1` flagged / timed out)
+- **Sample Link Health Check**: `25/25` healthy verified (`0` flagged / timed out)
 
 ---
 *Generated automatically by GitHub Actions AI Radar & Ecosystem Sync.*
