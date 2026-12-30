@@ -1,5 +1,83 @@
 [
   {
+    "name": "yodas3.1",
+    "type": "Dataset",
+    "summary": "YODAS v3 Paper YODAS v3 is a large web-crawled dataset containing over 1.1 million hours of audio that were originally released under a CC-BY-3.0 license. The dataset contains audio in over 100 languages. YODAS v3 can be used for a variety of multi-modal tasks, including Automatic Speech Recognition, Text-to-Speech, and Audio Representation Learning. We crawl a distinct set of videos from the v1 and v2 versions of YODAS, to guarantee that there are no overlaps in the data. For… See the full description on the dataset page:.",
+    "task": "Audio",
+    "license": "CC-BY-4.0",
+    "year": 2026,
+    "org": "ESPnet",
+    "size": "1M<n<10M",
+    "architecture": "Parquet / Arrow structured tabular & tokenized dataset.",
+    "usage": "from datasets import load_dataset\n\ndataset = load_dataset(\"espnet/yodas3.1\")",
+    "benchmarks": "Hugging Face Likes: 344, Downloads: 350,665",
+    "limitations": "Subject to licensing compliance and dataset-specific terms of use.",
+    "popular": false,
+    "approved": false,
+    "submitted_by": "daily-pulse-bot",
+    "url": "https://huggingface.co/datasets/espnet/yodas3.1",
+    "citations": [
+      {
+        "text": "espnet/yodas3.1 on Hugging Face Datasets",
+        "url": "https://huggingface.co/datasets/espnet/yodas3.1"
+      }
+    ],
+    "description": "YODAS v3 Paper YODAS v3 is a large web-crawled dataset containing over 1.1 million hours of audio that were originally released under a CC-BY-3.0 license. The dataset contains audio in over 100 languages. YODAS v3 can be used for a variety of multi-modal tasks, including Automatic Speech Recognition, Text-to-Speech, and Audio Representation Learning. We crawl a distinct set of videos from the v1 and v2 versions of YODAS, to guarantee that there are no overlaps in the data. For… See the full description on the dataset page:.",
+    "created_at": "2026-12-30T04:34:48.701Z"
+  },
+  {
+    "name": "Meta-Llama-3-8B-Instruct",
+    "type": "Model",
+    "summary": "Open-weights NLP model developed by Meta AI (8B params).",
+    "task": "NLP",
+    "license": "llama3",
+    "year": 2026,
+    "org": "Meta AI",
+    "size": "8B params",
+    "architecture": "Meta AI text generation architecture with open weights.",
+    "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\n\nmodel = AutoModelForCausalLM.from_pretrained(\"meta-llama/Meta-Llama-3-8B-Instruct\", device_map=\"auto\")\ntokenizer = AutoTokenizer.from_pretrained(\"meta-llama/Meta-Llama-3-8B-Instruct\")",
+    "benchmarks": "Hugging Face Likes: 8,464, Downloads: 416,951",
+    "limitations": "Requires GPU VRAM or quantization for efficient local deployment.",
+    "popular": false,
+    "approved": false,
+    "submitted_by": "daily-pulse-bot",
+    "url": "https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct",
+    "citations": [
+      {
+        "text": "meta-llama/Meta-Llama-3-8B-Instruct on Hugging Face",
+        "url": "https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct"
+      }
+    ],
+    "description": "Open-weights NLP model developed by Meta AI (8B params).",
+    "created_at": "2026-12-30T04:34:48.701Z"
+  },
+  {
+    "name": "Llama 3.3 70B Instruct",
+    "type": "Model",
+    "summary": "The Meta Llama 3.3 multilingual large language model (LLM) is a pretrained and instruction tuned generative model in 70B (text in/text out).",
+    "task": "NLP",
+    "license": "Proprietary",
+    "year": 2026,
+    "org": "Meta AI",
+    "size": "131k Context · Available via API",
+    "architecture": "Modern foundation model hosted on OpenRouter with native 131k Context support and structured output generation.",
+    "usage": "import OpenAI from \"openai\";\nconst openai = new OpenAI({\n  baseURL: \"https://openrouter.ai/api/v1\",\n  apiKey: process.env.OPENROUTER_API_KEY\n});\nconst response = await openai.chat.completions.create({\n  model: \"meta-llama/llama-3.3-70b-instruct\",\n  messages: [{ role: \"user\", content: \"Hello!\" }]\n});",
+    "benchmarks": "Context Window: 131k Context, Available across global OpenRouter inference nodes.",
+    "limitations": "Requires OpenRouter API key and token credits.",
+    "popular": false,
+    "approved": false,
+    "submitted_by": "daily-pulse-bot",
+    "url": "https://openrouter.ai/meta-llama/llama-3.3-70b-instruct",
+    "citations": [
+      {
+        "text": "Llama 3.3 70B Instruct on OpenRouter",
+        "url": "https://openrouter.ai/meta-llama/llama-3.3-70b-instruct"
+      }
+    ],
+    "description": "The Meta Llama 3.3 multilingual large language model (LLM) is a pretrained and instruction tuned generative model in 70B (text in/text out).",
+    "created_at": "2026-12-30T04:34:48.701Z"
+  },
+  {
     "name": "Orpheus_Hearing",
     "type": "Dataset",
     "summary": "Orpheus Dataset: Enhanced Audio-to-ABC Notation Conversion This dataset was specifically designed to train models for converting audio signals into ABC music notation, leveraging a customized workflow and mutation mechanisms specially designed with music theory. It includes diverse musical scores, covering various styles and complexities, formatted to ensure consistency and usability in model training. The data has been carefully processed, cleaned, and augmented to support… See the full description on the dataset page:.",

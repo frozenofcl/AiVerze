@@ -51,16 +51,16 @@ The artificial intelligence landscape moves at breakneck speed. Generic link dir
 ## ⚡ AiVerse Daily AI Radar
 
 <!-- AI_RADAR:START -->
-### ⚡ AiVerse AI Radar (2026-12-29)
+### ⚡ AiVerse AI Radar (2026-12-30)
 | Metric | Status / Count |
 | :--- | :--- |
-| 📥 **Queued for Review** | **Qwen2.5 VL 72B Instruct** (`Model`), **Orpheus_Hearing** (`Dataset`) |
-| 🌟 **Tool of the Day** | **Prompt Engineering Guide** (DAIR.AI) — [Explore](https://www.promptingguide.ai) |
+| 📥 **Queued for Review** | **Llama 3.3 70B Instruct** (`Model`), **Meta-Llama-3-8B-Instruct** (`Model`), **yodas3.1** (`Dataset`) |
+| 🌟 **Tool of the Day** | **Learn Claude Code** (shareAI-lab) — [Explore](https://github.com/shareAI-lab/learn-claude-code) |
 | 🗄️ **Catalog Entries** | **1103** AI assets tracked (408 featured) |
 | 🔥 **Top Trending Model** | [JT-35B-Flash](https://artificialanalysis.ai/models/jt-35b-flash) |
-| 📜 **Top Daily Paper** | [Should Chinese Open-Weight Language Models Be Trus...](https://huggingface.co/papers/2612.45073) |
+| 📜 **Top Daily Paper** | [SWE-Xplorer: Scaling Coding Agents through Iterati...](https://huggingface.co/papers/2612.44936) |
 | 🛡️ **Catalog Links Checked** | **24/25** operational |
-| 🕒 **Last Synchronized** | `Tue, 29 Dec 2026 22:33:29 GMT` |
+| 🕒 **Last Synchronized** | `Wed, 30 Dec 2026 04:34:50 GMT` |
 
 *Full intelligence metrics and paper summaries available in [AI_RADAR.md](AI_RADAR.md).*
 <!-- AI_RADAR:END -->

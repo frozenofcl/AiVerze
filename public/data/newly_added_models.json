@@ -1,5 +1,86 @@
 [
   {
+    "date": "2026-12-30",
+    "status": "queued_in_review_list",
+    "assets": [
+      {
+        "name": "Llama 3.3 70B Instruct",
+        "type": "Model",
+        "summary": "The Meta Llama 3.3 multilingual large language model (LLM) is a pretrained and instruction tuned generative model in 70B (text in/text out).",
+        "task": "NLP",
+        "license": "Proprietary",
+        "year": 2026,
+        "org": "Meta AI",
+        "size": "131k Context · Available via API",
+        "architecture": "Modern foundation model hosted on OpenRouter with native 131k Context support and structured output generation.",
+        "usage": "import OpenAI from \"openai\";\nconst openai = new OpenAI({\n  baseURL: \"https://openrouter.ai/api/v1\",\n  apiKey: process.env.OPENROUTER_API_KEY\n});\nconst response = await openai.chat.completions.create({\n  model: \"meta-llama/llama-3.3-70b-instruct\",\n  messages: [{ role: \"user\", content: \"Hello!\" }]\n});",
+        "benchmarks": "Context Window: 131k Context, Available across global OpenRouter inference nodes.",
+        "limitations": "Requires OpenRouter API key and token credits.",
+        "popular": false,
+        "approved": false,
+        "submitted_by": "daily-pulse-bot",
+        "url": "https://openrouter.ai/meta-llama/llama-3.3-70b-instruct",
+        "citations": [
+          {
+            "text": "Llama 3.3 70B Instruct on OpenRouter",
+            "url": "https://openrouter.ai/meta-llama/llama-3.3-70b-instruct"
+          }
+        ],
+        "description": "The Meta Llama 3.3 multilingual large language model (LLM) is a pretrained and instruction tuned generative model in 70B (text in/text out)."
+      },
+      {
+        "name": "Meta-Llama-3-8B-Instruct",
+        "type": "Model",
+        "summary": "Open-weights NLP model developed by Meta AI (8B params).",
+        "task": "NLP",
+        "license": "llama3",
+        "year": 2026,
+        "org": "Meta AI",
+        "size": "8B params",
+        "architecture": "Meta AI text generation architecture with open weights.",
+        "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\n\nmodel = AutoModelForCausalLM.from_pretrained(\"meta-llama/Meta-Llama-3-8B-Instruct\", device_map=\"auto\")\ntokenizer = AutoTokenizer.from_pretrained(\"meta-llama/Meta-Llama-3-8B-Instruct\")",
+        "benchmarks": "Hugging Face Likes: 8,464, Downloads: 416,951",
+        "limitations": "Requires GPU VRAM or quantization for efficient local deployment.",
+        "popular": false,
+        "approved": false,
+        "submitted_by": "daily-pulse-bot",
+        "url": "https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct",
+        "citations": [
+          {
+            "text": "meta-llama/Meta-Llama-3-8B-Instruct on Hugging Face",
+            "url": "https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct"
+          }
+        ],
+        "description": "Open-weights NLP model developed by Meta AI (8B params)."
+      },
+      {
+        "name": "yodas3.1",
+        "type": "Dataset",
+        "summary": "YODAS v3 Paper YODAS v3 is a large web-crawled dataset containing over 1.1 million hours of audio that were originally released under a CC-BY-3.0 license. The dataset contains audio in over 100 languages. YODAS v3 can be used for a variety of multi-modal tasks, including Automatic Speech Recognition, Text-to-Speech, and Audio Representation Learning. We crawl a distinct set of videos from the v1 and v2 versions of YODAS, to guarantee that there are no overlaps in the data. For… See the full description on the dataset page:.",
+        "task": "Audio",
+        "license": "CC-BY-4.0",
+        "year": 2026,
+        "org": "ESPnet",
+        "size": "1M<n<10M",
+        "architecture": "Parquet / Arrow structured tabular & tokenized dataset.",
+        "usage": "from datasets import load_dataset\n\ndataset = load_dataset(\"espnet/yodas3.1\")",
+        "benchmarks": "Hugging Face Likes: 344, Downloads: 350,665",
+        "limitations": "Subject to licensing compliance and dataset-specific terms of use.",
+        "popular": false,
+        "approved": false,
+        "submitted_by": "daily-pulse-bot",
+        "url": "https://huggingface.co/datasets/espnet/yodas3.1",
+        "citations": [
+          {
+            "text": "espnet/yodas3.1 on Hugging Face Datasets",
+            "url": "https://huggingface.co/datasets/espnet/yodas3.1"
+          }
+        ],
+        "description": "YODAS v3 Paper YODAS v3 is a large web-crawled dataset containing over 1.1 million hours of audio that were originally released under a CC-BY-3.0 license. The dataset contains audio in over 100 languages. YODAS v3 can be used for a variety of multi-modal tasks, including Automatic Speech Recognition, Text-to-Speech, and Audio Representation Learning. We crawl a distinct set of videos from the v1 and v2 versions of YODAS, to guarantee that there are no overlaps in the data. For… See the full description on the dataset page:."
+      }
+    ]
+  },
+  {
     "date": "2026-12-29",
     "status": "queued_in_review_list",
     "assets": [
@@ -23762,91 +23843,6 @@
         "popular": true,
         "approved": true,
         "description": "Google DeepMind's frontier research model featured on the Artificial Analysis leaderboard with an Intelligence Index of 59, Briefcase Elo of 1610, and a massive 1M context window.",
-        "submitted_by": "daily-pulse-bot"
-      }
-    ]
-  },
-  {
-    "date": "2026-11-22",
-    "status": "approved",
-    "assets": [
-      {
-        "name": "Solar Pro 4",
-        "org": "Upstage",
-        "type": "Model",
-        "task": "Research",
-        "license": "Proprietary",
-        "year": 2026,
-        "size": "512k Context · Proprietary Model",
-        "summary": "Frontier Research model by Upstage benchmarked on Artificial Analysis with an Intelligence Index of 14.2 and a verified 512k Context window.",
-        "architecture": "Proprietary frontier neural architecture developed by Upstage, featuring native 512k Context token window support and optimized reasoning chains.",
-        "usage": "Explore benchmarks and inference providers directly on Artificial Analysis: https://artificialanalysis.ai/models/solar-pro-4",
-        "benchmarks": "Context Window: 512k Context, Intelligence Index: 14.2, Benchmarked on Artificial Analysis Leaderboard",
-        "limitations": "Cloud API access subject to provider rate limits and compute quotas.",
-        "url": "https://artificialanalysis.ai/models/solar-pro-4",
-        "citations": [
-          {
-            "url": "https://artificialanalysis.ai/models/solar-pro-4",
-            "text": "Solar Pro 4 on Artificial Analysis Benchmark"
-          },
-          {
-            "url": "https://artificialanalysis.ai/models/solar-pro-4/providers",
-            "text": "Solar Pro 4 Inference Providers"
-          }
-        ],
-        "popular": false,
-        "approved": true,
-        "description": "Frontier Research model by Upstage benchmarked on Artificial Analysis with an Intelligence Index of 14.2 and a verified 512k Context window.",
-        "submitted_by": "daily-pulse-bot"
-      },
-      {
-        "name": "ERNIE-Light-DT-1.0",
-        "org": "Baidu",
-        "type": "Model",
-        "task": "NLP",
-        "license": "Proprietary",
-        "year": 2026,
-        "size": "1024k Context · Available via API",
-        "summary": "ERNIE-Light-DT-1.0 is based on open-source GLM models and includes research findings from Baidu Search's Lightning large model. It features Baidu Sparse Attention (BSA), a unique s.",
-        "architecture": "Modern foundation model hosted on OpenRouter with native 1024k Context support and structured output generation.",
-        "usage": "import OpenAI from \"openai\";\nconst openai = new OpenAI({\n  baseURL: \"https://openrouter.ai/api/v1\",\n  apiKey: process.env.OPENROUTER_API_KEY\n});\nconst response = await openai.chat.completions.create({\n  model: \"baidu/ernie-light-dt-1.0-intl\",\n  messages: [{ role: \"user\", content: \"Hello!\" }]\n});",
-        "benchmarks": "Context Window: 1024k Context, Available across global OpenRouter inference nodes.",
-        "limitations": "Requires OpenRouter API key and token credits.",
-        "url": "https://openrouter.ai/baidu/ernie-light-dt-1.0-intl",
-        "citations": [
-          {
-            "url": "https://openrouter.ai/baidu/ernie-light-dt-1.0-intl",
-            "text": "Baidu: ERNIE-Light-DT-1.0 on OpenRouter"
-          }
-        ],
-        "popular": false,
-        "approved": true,
-        "description": "ERNIE-Light-DT-1.0 is based on open-source GLM models and includes research findings from Baidu Search's Lightning large model. It features Baidu Sparse Attention (BSA), a unique s.",
-        "submitted_by": "daily-pulse-bot"
-      },
-      {
-        "name": "StepAudio-3-Music",
-        "org": "StepFun",
-        "type": "Platform",
-        "task": "Audio",
-        "license": "Community Hosted",
-        "year": 2026,
-        "size": "GRADIO Platform",
-        "summary": "Generative music and vocal synthesis model by StepFun creating controllable multi-track audio compositions.",
-        "architecture": "GRADIO cloud runtime container with interactive browser interface.",
-        "usage": "Launch and explore the platform directly in your browser: https://huggingface.co/spaces/stepfun-ai/StepAudio-3-Music",
-        "benchmarks": "Trending Score: 20, Community Likes: 304",
-        "limitations": "Cloud container subject to community traffic quotas and queue times.",
-        "url": "https://huggingface.co/spaces/stepfun-ai/StepAudio-3-Music",
-        "citations": [
-          {
-            "url": "https://huggingface.co/spaces/stepfun-ai/StepAudio-3-Music",
-            "text": "stepfun-ai/StepAudio-3-Music on Hugging Face Spaces"
-          }
-        ],
-        "popular": false,
-        "approved": true,
-        "description": "Generative music and vocal synthesis model by StepFun creating controllable multi-track audio compositions.",
         "submitted_by": "daily-pulse-bot"
       }
     ]

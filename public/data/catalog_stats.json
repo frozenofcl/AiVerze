@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-29T22:33:28.349Z",
+  "timestamp": "2026-12-30T04:34:49.504Z",
   "totalEntries": 1103,
   "popularEntries": 408,
   "totalUsers": 12,
@@ -91,31 +91,27 @@
     "zlib": 1
   },
   "toolOfTheDay": {
-    "name": "Prompt Engineering Guide",
-    "org": "DAIR.AI",
+    "name": "Learn Claude Code",
+    "org": "shareAI-lab",
     "type": "AI",
     "task": "Education",
     "license": "MIT",
-    "year": 2022,
-    "size": "Educational Hub",
-    "summary": "Comprehensive open-source learning guide by DAIR.AI covering prompt engineering, context engineering, RAG, chain-of-thought, and AI agents.",
-    "architecture": "Structured open educational curriculum with interactive notebooks, research summaries, and lessons.",
-    "usage": "Browse guides at https://www.promptingguide.ai",
-    "benchmarks": "GitHub Stars: 80,920",
-    "limitations": "Educational resource rather than a standalone inference runtime.",
-    "url": "https://www.promptingguide.ai",
+    "year": 2025,
+    "size": "Educational Harness",
+    "summary": "Hands-on open-source agent harness tutorial building a minimal Claude Code-style terminal coding agent from scratch in progressive lessons.",
+    "architecture": "Minimalist bash-centric coding agent educational implementation.",
+    "usage": "git clone https://github.com/shareAI-lab/learn-claude-code",
+    "benchmarks": "GitHub Stars: 81,825",
+    "limitations": "Designed for learning agent harness internals rather than enterprise production deployment.",
+    "url": "https://github.com/shareAI-lab/learn-claude-code",
     "popular": true,
     "citations": [
       {
-        "text": "Prompt Engineering Guide Official Site",
-        "url": "https://www.promptingguide.ai"
-      },
-      {
-        "text": "dair-ai/Prompt-Engineering-Guide on GitHub",
-        "url": "https://github.com/dair-ai/Prompt-Engineering-Guide"
+        "text": "Learn Claude Code Official Site",
+        "url": "https://github.com/shareAI-lab/learn-claude-code"
       }
     ],
     "approved": true,
-    "description": "Comprehensive open-source learning guide by DAIR.AI covering prompt engineering, context engineering, RAG, chain-of-thought, and AI agents."
+    "description": "Hands-on open-source agent harness tutorial building a minimal Claude Code-style terminal coding agent from scratch in progressive lessons."
   }
 }
