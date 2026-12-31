@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-31T02:05:31.290Z",
+  "timestamp": "2026-12-31T12:50:25.898Z",
   "models": [
     {
       "id": "JT-35B-Flash",
@@ -58,34 +58,34 @@
     {
       "id": "TelegramMessenger/TinyASR",
       "author": "TelegramMessenger",
-      "likes": 3127,
+      "likes": 3492,
       "downloads": 0,
       "pipeline_tag": "automatic-speech-recognition",
       "url": "https://huggingface.co/TelegramMessenger/TinyASR",
       "source": "Hugging Face"
     },
     {
-      "id": "FermionResearch/Neutrino-2",
-      "author": "FermionResearch",
-      "likes": 1179,
-      "downloads": 19361,
-      "pipeline_tag": "text-generation",
-      "url": "https://huggingface.co/FermionResearch/Neutrino-2",
-      "source": "Hugging Face"
-    },
-    {
       "id": "openbmb/MiniCPM-o-5_5",
       "author": "OpenBMB",
-      "likes": 750,
+      "likes": 889,
       "downloads": 702,
       "pipeline_tag": "any-to-any",
       "url": "https://huggingface.co/openbmb/MiniCPM-o-5_5",
       "source": "Hugging Face"
     },
     {
+      "id": "FermionResearch/Neutrino-2",
+      "author": "FermionResearch",
+      "likes": 1211,
+      "downloads": 19361,
+      "pipeline_tag": "text-generation",
+      "url": "https://huggingface.co/FermionResearch/Neutrino-2",
+      "source": "Hugging Face"
+    },
+    {
       "id": "Qwen/Qwen4-35B-A3B",
       "author": "Alibaba (Qwen)",
-      "likes": 12502,
+      "likes": 12596,
       "downloads": 620206,
       "pipeline_tag": "image-text-to-text",
       "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
@@ -94,44 +94,44 @@
   ],
   "papers": [
     {
-      "title": "MoganOCR-TR and TurkishOCR-Bench: A Vision-Language OCR Model and a Page-Level Benchmark for Turkish Document Parsing",
-      "summary": "Open OCR models are trained mostly on English and Chinese documents, and the small ones make many errors on Turkish letters, handwriting and degraded scans. Met...",
-      "upvotes": 2,
-      "arxiv_id": "2612.41708",
-      "url": "https://huggingface.co/papers/2612.41708",
-      "githubRepo": "https://github.com/moganai/TurkishOCR-Bench"
+      "title": "Rethinking Scene Graphs in the Foundation Model Era: From Visual Relations to World-State Abstractions",
+      "summary": "Scene graphs were introduced to describe the objects in an image and the relations between them. Researchers have since extended them to environments observed f...",
+      "upvotes": 3,
+      "arxiv_id": "2612.41457",
+      "url": "https://huggingface.co/papers/2612.41457",
+      "githubRepo": "https://github.com/scene-graph/Awesome-Scene-Graph-Generation"
     },
     {
-      "title": "MnemBound: Fragment-Faithful, Event-False Recall in Multi-Tenant Agent Memory",
-      "summary": "A controlled benchmark demonstrates that multi-tenant agent memory can compose individually authorized retrieved fragments into boundary-invalid event recalls, with neither cautious prompting nor per-tenant block rendering materially reducing the failure.",
+      "title": "Image Generation Is Not Pixel Reconstruction",
+      "summary": "Most latent image generators model representations learned for pixel reconstruction, preserving image-specific fine details. Yet image generation is not pixel r...",
       "upvotes": 1,
-      "arxiv_id": "2612.46914",
-      "url": "https://huggingface.co/papers/2612.46914",
-      "githubRepo": "https://github.com/adi271213/mnembound"
-    },
-    {
-      "title": "DesignX: Coding and Generation for Recommendation-Based Visual Design",
-      "summary": "DesignX is a recommendation-based visual design agent that enables professional design creation and decomposes raster images into editable raster, vector, and text elements using a vision-language model, an RGBA diffusion transformer, and a text-attribute predictor.",
-      "upvotes": 23,
-      "arxiv_id": "2612.43775",
-      "url": "https://huggingface.co/papers/2612.43775",
-      "githubRepo": "https://github.com/Aixio-AI/DesignX"
-    },
-    {
-      "title": "Astreon: Sensor-Agnostic Self-Supervised Learning for Multi-Band Astronomical Imaging",
-      "summary": "Astronomical surveys observe the sky at different wavelengths, spatial resolutions, and depths. These differences complicate the transfer of learned representat...",
-      "upvotes": 4,
-      "arxiv_id": "2612.45362",
-      "url": "https://huggingface.co/papers/2612.45362",
+      "arxiv_id": "2612.49053",
+      "url": "https://huggingface.co/papers/2612.49053",
       "githubRepo": null
     },
     {
-      "title": "MapNavBench: Diagnosing Navigation with Vision-Language Models under Map-to-World Gaps",
-      "summary": "MapNavBench measures how well vision-language agents with tool access navigate from human-oriented maps to real-world buildings, revealing failures with simplified or outdated maps and improvement when position is supplied.",
+      "title": "RoboVIF: Do Robots Follow What They Are Shown?",
+      "summary": "RoboVIF is a benchmark for visual instruction following in robotic manipulation that evaluates whether policies follow visual demonstrations across diverse and unseen environments and tasks.",
+      "upvotes": 1,
+      "arxiv_id": "2612.35352",
+      "url": "https://huggingface.co/papers/2612.35352",
+      "githubRepo": "https://github.com/robovif/robovif"
+    },
+    {
+      "title": "Harvesting SWE Benchmarks from Wild Vibe Coding Sessions",
+      "summary": "An automated framework harvests noisy developer-agent interaction logs into executable software engineering tasks with calibrated tests and rubrics, enabling reproducible evaluation of coding agents.",
       "upvotes": 2,
-      "arxiv_id": "2612.45578",
-      "url": "https://huggingface.co/papers/2612.45578",
-      "githubRepo": "https://github.com/muxin-zhou/MapNavBench"
+      "arxiv_id": "2611.02440",
+      "url": "https://huggingface.co/papers/2611.02440",
+      "githubRepo": null
+    },
+    {
+      "title": "The Data Foundations of Multimodal Intelligence: Part 2 Constructing Speech, Audio-Visual, and Embodied Data for Pretraining and Mid-training",
+      "summary": "A survey compares speech, audio-visual, and embodied data for pretraining and mid-training by examining what each sample retains, what the model predicts, and how targets can be verified, thereby informing evaluation splits, redistribution terms, and training exposure comparisons.",
+      "upvotes": 2,
+      "arxiv_id": "2612.47699",
+      "url": "https://huggingface.co/papers/2612.47699",
+      "githubRepo": null
     }
   ],
   "sources": [

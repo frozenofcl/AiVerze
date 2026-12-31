@@ -54,13 +54,13 @@ The artificial intelligence landscape moves at breakneck speed. Generic link dir
 ### ⚡ AiVerse AI Radar (2026-12-31)
 | Metric | Status / Count |
 | :--- | :--- |
-| 📥 **Queued for Review** | **Qwen2.5 Coder 32B Instruct** (`Model`), **MAGI-2** (`Model`), **EthicsAI-K-Culture-VQA** (`Dataset`) |
+| 📥 **Queued for Review** | **Llama 3.2 3B Instruct** (`Model`), **mobius-1-flash** (`Model`) |
 | 🌟 **Tool of the Day** | **Hermes Agent** (Nous Research) — [Explore](https://github.com/NousResearch/hermes-agent) |
 | 🗄️ **Catalog Entries** | **1103** AI assets tracked (408 featured) |
 | 🔥 **Top Trending Model** | [JT-35B-Flash](https://artificialanalysis.ai/models/jt-35b-flash) |
-| 📜 **Top Daily Paper** | [MoganOCR-TR and TurkishOCR-Bench: A Vision-Languag...](https://huggingface.co/papers/2612.41708) |
+| 📜 **Top Daily Paper** | [Rethinking Scene Graphs in the Foundation Model Er...](https://huggingface.co/papers/2612.41457) |
 | 🛡️ **Catalog Links Checked** | **25/25** operational |
-| 🕒 **Last Synchronized** | `Thu, 31 Dec 2026 02:05:32 GMT` |
+| 🕒 **Last Synchronized** | `Thu, 31 Dec 2026 12:50:26 GMT` |
 
 *Full intelligence metrics and paper summaries available in [AI_RADAR.md](AI_RADAR.md).*
 <!-- AI_RADAR:END -->

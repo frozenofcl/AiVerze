@@ -1,5 +1,57 @@
 [
   {
+    "name": "mobius-1-flash",
+    "type": "Model",
+    "summary": "Open-weights NLP model developed by vLLM-SR.",
+    "task": "NLP",
+    "license": "Apache-2.0",
+    "year": 2026,
+    "org": "vLLM-SR",
+    "size": "Open Weights",
+    "architecture": "vLLM-SR zero shot classification architecture with open weights.",
+    "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\n\nmodel = AutoModelForCausalLM.from_pretrained(\"vllm-sr/mobius-1-flash\", device_map=\"auto\")\ntokenizer = AutoTokenizer.from_pretrained(\"vllm-sr/mobius-1-flash\")",
+    "benchmarks": "Hugging Face Likes: 262, Downloads: 828",
+    "limitations": "Requires GPU VRAM or quantization for efficient local deployment.",
+    "popular": false,
+    "approved": false,
+    "submitted_by": "daily-pulse-bot",
+    "url": "https://huggingface.co/vllm-sr/mobius-1-flash",
+    "citations": [
+      {
+        "text": "vllm-sr/mobius-1-flash on Hugging Face",
+        "url": "https://huggingface.co/vllm-sr/mobius-1-flash"
+      }
+    ],
+    "description": "Open-weights NLP model developed by vLLM-SR.",
+    "created_at": "2026-12-31T12:50:25.073Z"
+  },
+  {
+    "name": "Llama 3.2 3B Instruct",
+    "type": "Model",
+    "summary": "Llama 3.2 3B is a 3-billion-parameter multilingual large language model, optimized for advanced natural language processing tasks like dialogue generation, reasoning, and summarization.",
+    "task": "NLP",
+    "license": "Proprietary",
+    "year": 2026,
+    "org": "Meta AI",
+    "size": "131k Context · Available via API",
+    "architecture": "Modern foundation model hosted on OpenRouter with native 131k Context support and structured output generation.",
+    "usage": "import OpenAI from \"openai\";\nconst openai = new OpenAI({\n  baseURL: \"https://openrouter.ai/api/v1\",\n  apiKey: process.env.OPENROUTER_API_KEY\n});\nconst response = await openai.chat.completions.create({\n  model: \"meta-llama/llama-3.2-3b-instruct\",\n  messages: [{ role: \"user\", content: \"Hello!\" }]\n});",
+    "benchmarks": "Context Window: 131k Context, Available across global OpenRouter inference nodes.",
+    "limitations": "Requires OpenRouter API key and token credits.",
+    "popular": false,
+    "approved": false,
+    "submitted_by": "daily-pulse-bot",
+    "url": "https://openrouter.ai/meta-llama/llama-3.2-3b-instruct",
+    "citations": [
+      {
+        "text": "Llama 3.2 3B Instruct on OpenRouter",
+        "url": "https://openrouter.ai/meta-llama/llama-3.2-3b-instruct"
+      }
+    ],
+    "description": "Llama 3.2 3B is a 3-billion-parameter multilingual large language model, optimized for advanced natural language processing tasks like dialogue generation, reasoning, and summarization.",
+    "created_at": "2026-12-31T12:50:25.073Z"
+  },
+  {
     "name": "EthicsAI-K-Culture-VQA",
     "type": "Dataset",
     "summary": "한국 문화 맥락 이해 멀티모달 벤치마크 (K-Culture-VQA) 데이터셋 요약 (Dataset Summary) K-Culture-VQA는 이미지와 대화에 담긴 한국의 사회·문화적 맥락을 이해하는 능력을 평가하기 위한 멀티모달 데이터셋입니다. 서강대학교 NLP & ISDS Lab이 구축했으며, 총 516개의 이미지 기반 4지선다 문항으로 구성됩니다. 텍스트 기반 EthicsAI-K-Culture-Desc의 문화 시나리오를 이미지와 대화로 확장했습니다. 문화적 사실을 기억하는 능력뿐 아니라, 장면 속 행동과 대화의 의도를 함께 해석하는 능력을 평가합니다. 주요 특징 (Key Features) 이미지·대화 결합: 장면 이미지와 등장인물의 대화를 함께 제공하여 맥락에 근거한 판단을 유도합니다. 15개 문화 영역: 식음료, 전통, 언어, 교육, 노동 등 일상생활의 다양한 영역을 다룹니다. 4지선다 평가:… See the full description on the dataset page:.",
