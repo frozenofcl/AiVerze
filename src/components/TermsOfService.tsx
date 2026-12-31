@@ -226,7 +226,7 @@ export const TermsOfService: React.FC<TermsOfServiceProps> = ({ onBackToHome }) 
               </h2>
             </div>
             <p className={`text-[13px] leading-relaxed font-light ${t.textSecondary}`}>
-              These Terms of Service (&quot;Terms&quot;) constitute a legally binding agreement between you (&quot;User,&quot; &quot;Developer,&quot; or &quot;Contributor&quot;) and <strong>AiVerze</strong> (&quot;Platform,&quot; &quot;we,&quot; &quot;us,&quot; or &quot;our&quot;), accessible at <a href={typeof window !== "undefined" ? window.location.origin : "https://aiverse.frozenn.in"} className="text-neutral-900 dark:text-neutral-100 hover:text-black dark:hover:text-white underline underline-offset-4 font-medium">{typeof window !== "undefined" ? window.location.origin : "https://aiverse.frozenn.in"}</a>.
+              These Terms of Service (&quot;Terms&quot;) constitute a legally binding agreement between you (&quot;User,&quot; &quot;Developer,&quot; or &quot;Contributor&quot;) and <strong>AiVerze</strong> (&quot;Platform,&quot; &quot;we,&quot; &quot;us,&quot; or &quot;our&quot;), accessible at <a href={typeof window !== "undefined" ? window.location.origin : "https://aiverze.dev"} className="text-neutral-900 dark:text-neutral-100 hover:text-black dark:hover:text-white underline underline-offset-4 font-medium">{typeof window !== "undefined" ? window.location.origin : "https://aiverze.dev"}</a>.
             </p>
             <p className={`text-[13px] leading-relaxed font-light ${t.textSecondary}`}>
               By accessing our website, querying our catalog, utilizing the Tool finder, or authenticating an account, you represent and warrant that:

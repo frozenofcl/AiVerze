@@ -109,7 +109,7 @@ export const AuthModal: React.FC = () => {
         }
         const { error: err } = await supabase.auth.resetPasswordForEmail(email.trim(), {
           captchaToken: turnstileToken ?? undefined,
-          redirectTo: typeof window !== 'undefined' ? `${window.location.origin}/` : 'https://aiverse.frozenn.in/',
+          redirectTo: typeof window !== 'undefined' ? `${window.location.origin}/` : 'https://aiverze.dev/',
         });
         if (err) throw err;
         setForgotEmailSent(true);

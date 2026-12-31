@@ -6,4 +6,4 @@ Disallow: /api/
 Disallow: /saved
 Disallow: /entries/saved
 
-Sitemap: https://aiverse.frozenn.in/sitemap.xml
+Sitemap: https://aiverze.dev/sitemap.xml

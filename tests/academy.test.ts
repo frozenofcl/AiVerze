@@ -102,7 +102,7 @@ it("fails closed on database outages without leaking internal errors", async () 
 it.each([
   ["mismatched hostname", "evil.example", undefined, undefined],
   ["localhost on Vercel", "localhost", "1", undefined],
-  ["hostname outside allowlist", "preview.example", "1", "aiverse.frozenn.in"],
+  ["hostname outside allowlist", "preview.example", "1", "aiverze.dev"],
 ])("rejects Turnstile %s", async (_label, hostname, vercel, allowlist) => {
   vi.stubEnv("CLOUDFLARE_TURNSTILE_SECRET_KEY", "test");
   vi.stubEnv("VERCEL", vercel ?? "");
@@ -110,7 +110,7 @@ it.each([
   vi.stubGlobal("fetch", vi.fn(async () => Response.json({ success: true, action: "chat", hostname })));
   const req = {
     method: "POST",
-    headers: { host: "aiverse.frozenn.in", authorization: "Bearer test" },
+    headers: { host: "aiverze.dev", authorization: "Bearer test" },
     body: {
       mode: "academy",
       turnstileToken: "valid",

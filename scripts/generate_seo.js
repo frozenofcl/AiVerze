@@ -6,7 +6,7 @@ import { normalizeOrgName } from '../src/lib/catalogCleanupCore.mjs';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const rootDir = path.resolve(__dirname, '..');
-const SITE_URL = 'https://aiverse.frozenn.in';
+const SITE_URL = 'https://aiverze.dev';
 
 function escapeXml(value) {
   return String(value)
@@ -162,13 +162,13 @@ function main() {
     specVersion: '1.0',
     host: {
       displayName: 'AiVerze',
-      identifier: 'urn:air:aiverse.frozenn.in:host:root',
+      identifier: 'urn:air:aiverze.dev:host:root',
       documentationUrl: SITE_URL,
       logoUrl: `${SITE_URL}/icon.png`,
     },
     entries: [
       {
-        identifier: 'urn:air:aiverse.frozenn.in:catalog:ai-assets',
+        identifier: 'urn:air:aiverze.dev:catalog:ai-assets',
         displayName: 'AI Asset Directory',
         type: 'text/html',
         url: `${SITE_URL}/entries`,
@@ -180,7 +180,7 @@ function main() {
         ],
       },
       {
-        identifier: 'urn:air:aiverse.frozenn.in:catalog:labs',
+        identifier: 'urn:air:aiverze.dev:catalog:labs',
         displayName: 'AI Ecosystems & Labs',
         type: 'text/html',
         url: `${SITE_URL}/labs`,
@@ -191,7 +191,7 @@ function main() {
         ],
       },
       {
-        identifier: 'urn:air:aiverse.frozenn.in:catalog:leaderboard',
+        identifier: 'urn:air:aiverze.dev:catalog:leaderboard',
         displayName: 'Frontier Benchmark Leaderboard',
         type: 'text/html',
         url: `${SITE_URL}/leaderboard`,
@@ -202,7 +202,7 @@ function main() {
         ],
       },
       {
-        identifier: 'urn:air:aiverse.frozenn.in:api:catalog-feed',
+        identifier: 'urn:air:aiverze.dev:api:catalog-feed',
         displayName: 'Catalog JSON Feed',
         type: 'application/json',
         url: `${SITE_URL}/data.json`,
@@ -213,7 +213,7 @@ function main() {
         ],
       },
       {
-        identifier: 'urn:air:aiverse.frozenn.in:doc:llms-navigation',
+        identifier: 'urn:air:aiverze.dev:doc:llms-navigation',
         displayName: 'LLMs Navigation Guide',
         type: 'text/markdown',
         url: `${SITE_URL}/llms.txt`,

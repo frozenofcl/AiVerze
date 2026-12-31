@@ -3,16 +3,16 @@
   "specVersion": "1.0",
   "host": {
     "displayName": "AiVerze",
-    "identifier": "urn:air:aiverse.frozenn.in:host:root",
-    "documentationUrl": "https://aiverse.frozenn.in",
-    "logoUrl": "https://aiverse.frozenn.in/icon.png"
+    "identifier": "urn:air:aiverze.dev:host:root",
+    "documentationUrl": "https://aiverze.dev",
+    "logoUrl": "https://aiverze.dev/icon.png"
   },
   "entries": [
     {
-      "identifier": "urn:air:aiverse.frozenn.in:catalog:ai-assets",
+      "identifier": "urn:air:aiverze.dev:catalog:ai-assets",
       "displayName": "AI Asset Directory",
       "type": "text/html",
-      "url": "https://aiverse.frozenn.in/entries",
+      "url": "https://aiverze.dev/entries",
       "description": "Index of 1,103 verified foundation models, AI tools, datasets, frameworks, and platforms.",
       "tags": [
         "ai",
@@ -26,10 +26,10 @@
       ]
     },
     {
-      "identifier": "urn:air:aiverse.frozenn.in:catalog:labs",
+      "identifier": "urn:air:aiverze.dev:catalog:labs",
       "displayName": "AI Ecosystems & Labs",
       "type": "text/html",
-      "url": "https://aiverse.frozenn.in/labs",
+      "url": "https://aiverze.dev/labs",
       "description": "Organization-level AI ecosystems grouping models, frameworks, platforms, and datasets by lab.",
       "tags": [
         "labs",
@@ -41,10 +41,10 @@
       ]
     },
     {
-      "identifier": "urn:air:aiverse.frozenn.in:catalog:leaderboard",
+      "identifier": "urn:air:aiverze.dev:catalog:leaderboard",
       "displayName": "Frontier Benchmark Leaderboard",
       "type": "text/html",
-      "url": "https://aiverse.frozenn.in/leaderboard",
+      "url": "https://aiverze.dev/leaderboard",
       "description": "Live benchmark evaluations, intelligence index, API pricing, throughput, and latency rankings.",
       "tags": [
         "leaderboard",
@@ -57,10 +57,10 @@
       ]
     },
     {
-      "identifier": "urn:air:aiverse.frozenn.in:api:catalog-feed",
+      "identifier": "urn:air:aiverze.dev:api:catalog-feed",
       "displayName": "Catalog JSON Feed",
       "type": "application/json",
-      "url": "https://aiverse.frozenn.in/data.json",
+      "url": "https://aiverze.dev/data.json",
       "description": "Structured JSON database of 1,103 verified AI entries with benchmark metrics and citations.",
       "tags": [
         "api",
@@ -72,10 +72,10 @@
       ]
     },
     {
-      "identifier": "urn:air:aiverse.frozenn.in:doc:llms-navigation",
+      "identifier": "urn:air:aiverze.dev:doc:llms-navigation",
       "displayName": "LLMs Navigation Guide",
       "type": "text/markdown",
-      "url": "https://aiverse.frozenn.in/llms.txt",
+      "url": "https://aiverze.dev/llms.txt",
       "description": "Agent-oriented navigation index adhering to the llmstxt.org specification.",
       "tags": [
         "documentation",

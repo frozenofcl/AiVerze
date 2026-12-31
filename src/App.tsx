@@ -779,7 +779,7 @@ const Inner: React.FC = () => {
   // Dynamic SEO handler using centralized router SEO generator
   useEffect(() => {
     const seo = getRouteSeo(route, selected?.name, selected?.summary);
-    const fullUrl = `https://aiverse.frozenn.in${seo.path}`;
+    const fullUrl = `https://aiverze.dev${seo.path}`;
     document.title = seo.title;
 
     const setMeta = (selector: string, attrName: "name" | "property", attrValue: string, content: string) => {
@@ -839,7 +839,7 @@ const Inner: React.FC = () => {
         isPartOf: {
           "@type": "DataCatalog",
           name: "AiVerze AI Asset Catalog",
-          url: "https://aiverse.frozenn.in/entries",
+          url: "https://aiverze.dev/entries",
         },
       };
       if (schemaType === "SoftwareApplication") {
