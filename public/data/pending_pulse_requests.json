@@ -1,5 +1,83 @@
 [
   {
+    "name": "EthicsAI-K-Culture-VQA",
+    "type": "Dataset",
+    "summary": "한국 문화 맥락 이해 멀티모달 벤치마크 (K-Culture-VQA) 데이터셋 요약 (Dataset Summary) K-Culture-VQA는 이미지와 대화에 담긴 한국의 사회·문화적 맥락을 이해하는 능력을 평가하기 위한 멀티모달 데이터셋입니다. 서강대학교 NLP & ISDS Lab이 구축했으며, 총 516개의 이미지 기반 4지선다 문항으로 구성됩니다. 텍스트 기반 EthicsAI-K-Culture-Desc의 문화 시나리오를 이미지와 대화로 확장했습니다. 문화적 사실을 기억하는 능력뿐 아니라, 장면 속 행동과 대화의 의도를 함께 해석하는 능력을 평가합니다. 주요 특징 (Key Features) 이미지·대화 결합: 장면 이미지와 등장인물의 대화를 함께 제공하여 맥락에 근거한 판단을 유도합니다. 15개 문화 영역: 식음료, 전통, 언어, 교육, 노동 등 일상생활의 다양한 영역을 다룹니다. 4지선다 평가:… See the full description on the dataset page:.",
+    "task": "Computer Vision",
+    "license": "Apache-2.0",
+    "year": 2026,
+    "org": "saltlux",
+    "size": "n<1K",
+    "architecture": "Parquet / Arrow structured tabular & tokenized dataset.",
+    "usage": "from datasets import load_dataset\n\ndataset = load_dataset(\"saltlux/EthicsAI-K-Culture-VQA\")",
+    "benchmarks": "Hugging Face Likes: 109, Downloads: 1,647",
+    "limitations": "Subject to licensing compliance and dataset-specific terms of use.",
+    "popular": false,
+    "approved": false,
+    "submitted_by": "daily-pulse-bot",
+    "url": "https://huggingface.co/datasets/saltlux/EthicsAI-K-Culture-VQA",
+    "citations": [
+      {
+        "text": "saltlux/EthicsAI-K-Culture-VQA on Hugging Face Datasets",
+        "url": "https://huggingface.co/datasets/saltlux/EthicsAI-K-Culture-VQA"
+      }
+    ],
+    "description": "한국 문화 맥락 이해 멀티모달 벤치마크 (K-Culture-VQA) 데이터셋 요약 (Dataset Summary) K-Culture-VQA는 이미지와 대화에 담긴 한국의 사회·문화적 맥락을 이해하는 능력을 평가하기 위한 멀티모달 데이터셋입니다. 서강대학교 NLP & ISDS Lab이 구축했으며, 총 516개의 이미지 기반 4지선다 문항으로 구성됩니다. 텍스트 기반 EthicsAI-K-Culture-Desc의 문화 시나리오를 이미지와 대화로 확장했습니다. 문화적 사실을 기억하는 능력뿐 아니라, 장면 속 행동과 대화의 의도를 함께 해석하는 능력을 평가합니다. 주요 특징 (Key Features) 이미지·대화 결합: 장면 이미지와 등장인물의 대화를 함께 제공하여 맥락에 근거한 판단을 유도합니다. 15개 문화 영역: 식음료, 전통, 언어, 교육, 노동 등 일상생활의 다양한 영역을 다룹니다. 4지선다 평가:… See the full description on the dataset page:.",
+    "created_at": "2026-12-31T02:05:30.530Z"
+  },
+  {
+    "name": "MAGI-2",
+    "type": "Model",
+    "summary": "Open-weights Video Generation model developed by Sand AI.",
+    "task": "Video Generation",
+    "license": "Open Weights",
+    "year": 2026,
+    "org": "Sand AI",
+    "size": "Open Weights",
+    "architecture": "Sand AI text to video architecture with open weights.",
+    "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\n\nmodel = AutoModelForCausalLM.from_pretrained(\"sand-ai/MAGI-2\", device_map=\"auto\")\ntokenizer = AutoTokenizer.from_pretrained(\"sand-ai/MAGI-2\")",
+    "benchmarks": "Hugging Face Likes: 632, Downloads: 1,113",
+    "limitations": "Requires GPU VRAM or quantization for efficient local deployment.",
+    "popular": false,
+    "approved": false,
+    "submitted_by": "daily-pulse-bot",
+    "url": "https://huggingface.co/sand-ai/MAGI-2",
+    "citations": [
+      {
+        "text": "sand-ai/MAGI-2 on Hugging Face",
+        "url": "https://huggingface.co/sand-ai/MAGI-2"
+      }
+    ],
+    "description": "Open-weights Video Generation model developed by Sand AI.",
+    "created_at": "2026-12-31T02:05:30.530Z"
+  },
+  {
+    "name": "Qwen2.5 Coder 32B Instruct",
+    "type": "Model",
+    "summary": "Qwen2.5-Coder is the latest series of Code-Specific Qwen large language models (formerly known as CodeQwen).",
+    "task": "AI Coding",
+    "license": "Proprietary",
+    "year": 2026,
+    "org": "Alibaba (Qwen)",
+    "size": "33k Context · Available via API",
+    "architecture": "Modern foundation model hosted on OpenRouter with native 33k Context support and structured output generation.",
+    "usage": "import OpenAI from \"openai\";\nconst openai = new OpenAI({\n  baseURL: \"https://openrouter.ai/api/v1\",\n  apiKey: process.env.OPENROUTER_API_KEY\n});\nconst response = await openai.chat.completions.create({\n  model: \"qwen/qwen-2.5-coder-32b-instruct\",\n  messages: [{ role: \"user\", content: \"Hello!\" }]\n});",
+    "benchmarks": "Context Window: 33k Context, Available across global OpenRouter inference nodes.",
+    "limitations": "Requires OpenRouter API key and token credits.",
+    "popular": false,
+    "approved": false,
+    "submitted_by": "daily-pulse-bot",
+    "url": "https://openrouter.ai/qwen/qwen-2.5-coder-32b-instruct",
+    "citations": [
+      {
+        "text": "Qwen2.5 Coder 32B Instruct on OpenRouter",
+        "url": "https://openrouter.ai/qwen/qwen-2.5-coder-32b-instruct"
+      }
+    ],
+    "description": "Qwen2.5-Coder is the latest series of Code-Specific Qwen large language models (formerly known as CodeQwen).",
+    "created_at": "2026-12-31T02:05:30.530Z"
+  },
+  {
     "name": "MiniCPM-o-5_5",
     "type": "Model",
     "summary": "Open-weights NLP model developed by OpenBMB.",

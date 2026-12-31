@@ -51,16 +51,16 @@ The artificial intelligence landscape moves at breakneck speed. Generic link dir
 ## ⚡ AiVerse Daily AI Radar
 
 <!-- AI_RADAR:START -->
-### ⚡ AiVerse AI Radar (2026-12-30)
+### ⚡ AiVerse AI Radar (2026-12-31)
 | Metric | Status / Count |
 | :--- | :--- |
-| 📥 **Queued for Review** | **Xing4.1-flash** (`Model`), **GPT-4o (2024-11-20)** (`Model`), **MiniCPM-o-5_5** (`Model`) |
-| 🌟 **Tool of the Day** | **Learn Claude Code** (shareAI-lab) — [Explore](https://github.com/shareAI-lab/learn-claude-code) |
+| 📥 **Queued for Review** | **Qwen2.5 Coder 32B Instruct** (`Model`), **MAGI-2** (`Model`), **EthicsAI-K-Culture-VQA** (`Dataset`) |
+| 🌟 **Tool of the Day** | **Hermes Agent** (Nous Research) — [Explore](https://github.com/NousResearch/hermes-agent) |
 | 🗄️ **Catalog Entries** | **1103** AI assets tracked (408 featured) |
 | 🔥 **Top Trending Model** | [JT-35B-Flash](https://artificialanalysis.ai/models/jt-35b-flash) |
-| 📜 **Top Daily Paper** | [Astreon: Sensor-Agnostic Self-Supervised Learning ...](https://huggingface.co/papers/2612.45362) |
-| 🛡️ **Catalog Links Checked** | **23/25** operational |
-| 🕒 **Last Synchronized** | `Wed, 30 Dec 2026 20:30:38 GMT` |
+| 📜 **Top Daily Paper** | [MoganOCR-TR and TurkishOCR-Bench: A Vision-Languag...](https://huggingface.co/papers/2612.41708) |
+| 🛡️ **Catalog Links Checked** | **25/25** operational |
+| 🕒 **Last Synchronized** | `Thu, 31 Dec 2026 02:05:32 GMT` |
 
 *Full intelligence metrics and paper summaries available in [AI_RADAR.md](AI_RADAR.md).*
 <!-- AI_RADAR:END -->

@@ -1,8 +1,8 @@
-# ⚡ AiVerse AI Radar (2026-12-30)
+# ⚡ AiVerse AI Radar (2026-12-31)
 
 > Continuous multi-platform intelligence and ecosystem radar syncing top models, platforms, frameworks, research papers, catalog metrics, and repository health across Artificial Analysis, OpenRouter, Hugging Face, and GitHub.
 
-*Last Synchronized: `Wed, 30 Dec 2026 20:30:38 GMT`*
+*Last Synchronized: `Thu, 31 Dec 2026 02:05:32 GMT`*
 
 ---
 
@@ -10,37 +10,37 @@
 
 > Discovered automatically by Daily Pulse and queued in the Request List for manual administrator verification before public release.
 
-### **Xing4.1-flash** (`Model` • *China Telecom AI*)
-> Frontier Research model by China Telecom AI benchmarked on Artificial Analysis with an Intelligence Index of 32.6 and a verified 1000k Context window.
+### **Qwen2.5 Coder 32B Instruct** (`Model` • *Alibaba (Qwen)*)
+> Qwen2.5-Coder is the latest series of Code-Specific Qwen large language models (formerly known as CodeQwen).
 
-- 🏷️ **Domain & License**: `Research` • `Open Weights` (2026)
-- ⚡ **Metrics**: `Context Window: 1000k Context, Intelligence Index: 32.6, Benchmarked on Artificial Analysis Leaderboard`
-- 🔗 **Resource Link**: [https://artificialanalysis.ai/models/xing4-1-flash](https://artificialanalysis.ai/models/xing4-1-flash)
+- 🏷️ **Domain & License**: `AI Coding` • `Proprietary` (2026)
+- ⚡ **Metrics**: `Context Window: 33k Context, Available across global OpenRouter inference nodes.`
+- 🔗 **Resource Link**: [https://openrouter.ai/qwen/qwen-2.5-coder-32b-instruct](https://openrouter.ai/qwen/qwen-2.5-coder-32b-instruct)
 
-### **GPT-4o (2024-11-20)** (`Model` • *OpenAI*)
-> The 2024-11-20 version of GPT-4o offers a leveled-up creative writing ability with more natural, engaging, and tailored writing to improve relevance & readability.
+### **MAGI-2** (`Model` • *Sand AI*)
+> Open-weights Video Generation model developed by Sand AI.
 
-- 🏷️ **Domain & License**: `NLP` • `Proprietary` (2026)
-- ⚡ **Metrics**: `Context Window: 128k Context, Available across global OpenRouter inference nodes.`
-- 🔗 **Resource Link**: [https://openrouter.ai/openai/gpt-4o-2024-11-20](https://openrouter.ai/openai/gpt-4o-2024-11-20)
+- 🏷️ **Domain & License**: `Video Generation` • `Open Weights` (2026)
+- ⚡ **Metrics**: `Hugging Face Likes: 632, Downloads: 1,113`
+- 🔗 **Resource Link**: [https://huggingface.co/sand-ai/MAGI-2](https://huggingface.co/sand-ai/MAGI-2)
 
-### **MiniCPM-o-5_5** (`Model` • *OpenBMB*)
-> Open-weights NLP model developed by OpenBMB.
+### **EthicsAI-K-Culture-VQA** (`Dataset` • *saltlux*)
+> 한국 문화 맥락 이해 멀티모달 벤치마크 (K-Culture-VQA) 데이터셋 요약 (Dataset Summary) K-Culture-VQA는 이미지와 대화에 담긴 한국의 사회·문화적 맥락을 이해하는 능력을 평가하기 위한 멀티모달 데이터셋입니다. 서강대학교 NLP & ISDS Lab이 구축했으며, 총 516개의 이미지 기반 4지선다 문항으로 구성됩니다. 텍스트 기반 EthicsAI-K-Culture-Desc의 문화 시나리오를 이미지와 대화로 확장했습니다. 문화적 사실을 기억하는 능력뿐 아니라, 장면 속 행동과 대화의 의도를 함께 해석하는 능력을 평가합니다. 주요 특징 (Key Features) 이미지·대화 결합: 장면 이미지와 등장인물의 대화를 함께 제공하여 맥락에 근거한 판단을 유도합니다. 15개 문화 영역: 식음료, 전통, 언어, 교육, 노동 등 일상생활의 다양한 영역을 다룹니다. 4지선다 평가:… See the full description on the dataset page:.
 
-- 🏷️ **Domain & License**: `NLP` • `Apache-2.0` (2026)
-- ⚡ **Metrics**: `Hugging Face Likes: 679, Downloads: 702`
-- 🔗 **Resource Link**: [https://huggingface.co/openbmb/MiniCPM-o-5_5](https://huggingface.co/openbmb/MiniCPM-o-5_5)
+- 🏷️ **Domain & License**: `Computer Vision` • `Apache-2.0` (2026)
+- ⚡ **Metrics**: `Hugging Face Likes: 109, Downloads: 1,647`
+- 🔗 **Resource Link**: [https://huggingface.co/datasets/saltlux/EthicsAI-K-Culture-VQA](https://huggingface.co/datasets/saltlux/EthicsAI-K-Culture-VQA)
 
 ---
 
 ## 🌟 Featured AI Tool of the Day
-### **Learn Claude Code** (`AI` • *shareAI-lab*)
-> Hands-on open-source agent harness tutorial building a minimal Claude Code-style terminal coding agent from scratch in progressive lessons.
+### **Hermes Agent** (`AI` • *Nous Research*)
+> Self-improving personal AI agent developed by Nous Research that learns user workflows, builds skills, and persists long-term memory across tasks.
 
-- 🏛️ **Architecture**: Minimalist bash-centric coding agent educational implementation.
-- ⚡ **Benchmarks**: `GitHub Stars: 81,825`
-- 🏷️ **Domain & License**: `Education` • `MIT` (Released: 2025)
-- 🔗 **Resource Link**: [https://github.com/shareAI-lab/learn-claude-code](https://github.com/shareAI-lab/learn-claude-code)
+- 🏛️ **Architecture**: Persistent memory and skill-synthesis agent runtime supporting open-weights and API models.
+- ⚡ **Benchmarks**: `GitHub Stars: 274,470`
+- 🏷️ **Domain & License**: `Productivity` • `MIT` (Released: 2025)
+- 🔗 **Resource Link**: [https://github.com/NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent)
 
 ---
 ## 🔥 Multi-Platform AI Model Radar
@@ -54,10 +54,10 @@
 | **Kimi K3.2 Flash** | `OpenRouter` | Moonshot AI (Cloud Model API) | ❤️ 120 · 📥 1,048,576 | [View](https://openrouter.ai/moonshotai/kimi-k3.2-flash) |
 | **Hy4.1 flash** | `OpenRouter` | Tencent (Cloud Model API) | ❤️ 120 · 📥 1,048,576 | [View](https://openrouter.ai/tencent/hy4.1-flash) |
 | **GPT-6.2 Cyber** | `OpenRouter` | OpenAI (Cloud Model API) | ❤️ 120 · 📥 1,050,000 | [View](https://openrouter.ai/openai/gpt-6.2-cyber) |
-| **TelegramMessenger/TinyASR** | `Hugging Face` | TelegramMessenger (automatic-speech-recognition) | ❤️ 2,919 · 📥 0 | [View](https://huggingface.co/TelegramMessenger/TinyASR) |
-| **FermionResearch/Neutrino-2** | `Hugging Face` | FermionResearch (text-generation) | ❤️ 1,121 · 📥 19,361 | [View](https://huggingface.co/FermionResearch/Neutrino-2) |
-| **zai-org/GLM-5.4** | `Hugging Face` | Zhipu AI (THUDM) (text-generation) | ❤️ 1,399 · 📥 23,342 | [View](https://huggingface.co/zai-org/GLM-5.4) |
-| **openbmb/MiniCPM-o-5_5** | `Hugging Face` | OpenBMB (any-to-any) | ❤️ 679 · 📥 702 | [View](https://huggingface.co/openbmb/MiniCPM-o-5_5) |
+| **TelegramMessenger/TinyASR** | `Hugging Face` | TelegramMessenger (automatic-speech-recognition) | ❤️ 3,127 · 📥 0 | [View](https://huggingface.co/TelegramMessenger/TinyASR) |
+| **FermionResearch/Neutrino-2** | `Hugging Face` | FermionResearch (text-generation) | ❤️ 1,179 · 📥 19,361 | [View](https://huggingface.co/FermionResearch/Neutrino-2) |
+| **openbmb/MiniCPM-o-5_5** | `Hugging Face` | OpenBMB (any-to-any) | ❤️ 750 · 📥 702 | [View](https://huggingface.co/openbmb/MiniCPM-o-5_5) |
+| **Qwen/Qwen4-35B-A3B** | `Hugging Face` | Alibaba (Qwen) (image-text-to-text) | ❤️ 12,502 · 📥 620,206 | [View](https://huggingface.co/Qwen/Qwen4-35B-A3B) |
 
 
 ---
@@ -67,11 +67,11 @@
 
 | Paper | Upvotes | Summary | Link |
 | :--- | :--- | :--- | :--- |
-| **Astreon: Sensor-Agnostic Self-Supervised Learning for Multi-Band Astronomical Imaging** | 👍 3 | Astronomical surveys observe the sky at different wavelengths, spatial resolutions, and depths. These differences complicate the transfer of learned representat... | [Read](https://huggingface.co/papers/2612.45362) |
+| **MoganOCR-TR and TurkishOCR-Bench: A Vision-Language OCR Model and a Page-Level Benchmark for Turkish Document Parsing** | 👍 2 | Open OCR models are trained mostly on English and Chinese documents, and the small ones make many errors on Turkish letters, handwriting and degraded scans. Met... | [Read](https://huggingface.co/papers/2612.41708) |
+| **MnemBound: Fragment-Faithful, Event-False Recall in Multi-Tenant Agent Memory** | 👍 1 | A controlled benchmark demonstrates that multi-tenant agent memory can compose individually authorized retrieved fragments into boundary-invalid event recalls, with neither cautious prompting nor per-tenant block rendering materially reducing the failure. | [Read](https://huggingface.co/papers/2612.46914) |
+| **DesignX: Coding and Generation for Recommendation-Based Visual Design** | 👍 23 | DesignX is a recommendation-based visual design agent that enables professional design creation and decomposes raster images into editable raster, vector, and text elements using a vision-language model, an RGBA diffusion transformer, and a text-attribute predictor. | [Read](https://huggingface.co/papers/2612.43775) |
+| **Astreon: Sensor-Agnostic Self-Supervised Learning for Multi-Band Astronomical Imaging** | 👍 4 | Astronomical surveys observe the sky at different wavelengths, spatial resolutions, and depths. These differences complicate the transfer of learned representat... | [Read](https://huggingface.co/papers/2612.45362) |
 | **MapNavBench: Diagnosing Navigation with Vision-Language Models under Map-to-World Gaps** | 👍 2 | MapNavBench measures how well vision-language agents with tool access navigate from human-oriented maps to real-world buildings, revealing failures with simplified or outdated maps and improvement when position is supplied. | [Read](https://huggingface.co/papers/2612.45578) |
-| **Omni-Flow: A Decoupled Inference Framework for Compound Multimodal Models** | 👍 0 | Modern large multimodal models have evolved into rapidly iterating compound systems dynamically composing encoders, language backbones, diffusion/flow-matching ... | [Read](https://huggingface.co/papers/2606.31093) |
-| **Cast: Locality-Aware Co-location for Efficient Multi-Agent LLM Serving** | 👍 9 | Multi-agent systems repeatedly invoke identifiable agents over growing contexts, creating substantial opportunities for prefix KV reuse. Whether these opportuni... | [Read](https://huggingface.co/papers/2612.46239) |
-| **DaCapo: Unified Real-Time Character Replacement for Minute-Scale Videos** | 👍 10 | Video character replacement swaps people in a source video for reference identities while preserving motion, lighting, bystanders, and lip sync. Existing method... | [Read](https://huggingface.co/papers/2612.41409) |
 
 
 ---
@@ -84,7 +84,7 @@
 ---
 
 ## 🛡️ System & Ecosystem Health
-- **Sample Link Health Check**: `23/25` healthy verified (`2` flagged / timed out)
+- **Sample Link Health Check**: `25/25` healthy verified (`0` flagged / timed out)
 
 ---
 *Generated automatically by GitHub Actions AI Radar & Ecosystem Sync.*

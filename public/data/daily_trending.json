@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-30T20:30:37.812Z",
+  "timestamp": "2026-12-31T02:05:31.290Z",
   "models": [
     {
       "id": "JT-35B-Flash",
@@ -58,7 +58,7 @@
     {
       "id": "TelegramMessenger/TinyASR",
       "author": "TelegramMessenger",
-      "likes": 2919,
+      "likes": 3127,
       "downloads": 0,
       "pipeline_tag": "automatic-speech-recognition",
       "url": "https://huggingface.co/TelegramMessenger/TinyASR",
@@ -67,36 +67,60 @@
     {
       "id": "FermionResearch/Neutrino-2",
       "author": "FermionResearch",
-      "likes": 1121,
+      "likes": 1179,
       "downloads": 19361,
       "pipeline_tag": "text-generation",
       "url": "https://huggingface.co/FermionResearch/Neutrino-2",
       "source": "Hugging Face"
     },
     {
-      "id": "zai-org/GLM-5.4",
-      "author": "Zhipu AI (THUDM)",
-      "likes": 1399,
-      "downloads": 23342,
-      "pipeline_tag": "text-generation",
-      "url": "https://huggingface.co/zai-org/GLM-5.4",
-      "source": "Hugging Face"
-    },
-    {
       "id": "openbmb/MiniCPM-o-5_5",
       "author": "OpenBMB",
-      "likes": 679,
+      "likes": 750,
       "downloads": 702,
       "pipeline_tag": "any-to-any",
       "url": "https://huggingface.co/openbmb/MiniCPM-o-5_5",
+      "source": "Hugging Face"
+    },
+    {
+      "id": "Qwen/Qwen4-35B-A3B",
+      "author": "Alibaba (Qwen)",
+      "likes": 12502,
+      "downloads": 620206,
+      "pipeline_tag": "image-text-to-text",
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
       "source": "Hugging Face"
     }
   ],
   "papers": [
     {
+      "title": "MoganOCR-TR and TurkishOCR-Bench: A Vision-Language OCR Model and a Page-Level Benchmark for Turkish Document Parsing",
+      "summary": "Open OCR models are trained mostly on English and Chinese documents, and the small ones make many errors on Turkish letters, handwriting and degraded scans. Met...",
+      "upvotes": 2,
+      "arxiv_id": "2612.41708",
+      "url": "https://huggingface.co/papers/2612.41708",
+      "githubRepo": "https://github.com/moganai/TurkishOCR-Bench"
+    },
+    {
+      "title": "MnemBound: Fragment-Faithful, Event-False Recall in Multi-Tenant Agent Memory",
+      "summary": "A controlled benchmark demonstrates that multi-tenant agent memory can compose individually authorized retrieved fragments into boundary-invalid event recalls, with neither cautious prompting nor per-tenant block rendering materially reducing the failure.",
+      "upvotes": 1,
+      "arxiv_id": "2612.46914",
+      "url": "https://huggingface.co/papers/2612.46914",
+      "githubRepo": "https://github.com/adi271213/mnembound"
+    },
+    {
+      "title": "DesignX: Coding and Generation for Recommendation-Based Visual Design",
+      "summary": "DesignX is a recommendation-based visual design agent that enables professional design creation and decomposes raster images into editable raster, vector, and text elements using a vision-language model, an RGBA diffusion transformer, and a text-attribute predictor.",
+      "upvotes": 23,
+      "arxiv_id": "2612.43775",
+      "url": "https://huggingface.co/papers/2612.43775",
+      "githubRepo": "https://github.com/Aixio-AI/DesignX"
+    },
+    {
       "title": "Astreon: Sensor-Agnostic Self-Supervised Learning for Multi-Band Astronomical Imaging",
       "summary": "Astronomical surveys observe the sky at different wavelengths, spatial resolutions, and depths. These differences complicate the transfer of learned representat...",
-      "upvotes": 3,
+      "upvotes": 4,
       "arxiv_id": "2612.45362",
       "url": "https://huggingface.co/papers/2612.45362",
       "githubRepo": null
@@ -108,30 +132,6 @@
       "arxiv_id": "2612.45578",
       "url": "https://huggingface.co/papers/2612.45578",
       "githubRepo": "https://github.com/muxin-zhou/MapNavBench"
-    },
-    {
-      "title": "Omni-Flow: A Decoupled Inference Framework for Compound Multimodal Models",
-      "summary": "Modern large multimodal models have evolved into rapidly iterating compound systems dynamically composing encoders, language backbones, diffusion/flow-matching ...",
-      "upvotes": 0,
-      "arxiv_id": "2606.31093",
-      "url": "https://huggingface.co/papers/2606.31093",
-      "githubRepo": "https://github.com/meituan-longcat/omni-flow"
-    },
-    {
-      "title": "Cast: Locality-Aware Co-location for Efficient Multi-Agent LLM Serving",
-      "summary": "Multi-agent systems repeatedly invoke identifiable agents over growing contexts, creating substantial opportunities for prefix KV reuse. Whether these opportuni...",
-      "upvotes": 9,
-      "arxiv_id": "2612.46239",
-      "url": "https://huggingface.co/papers/2612.46239",
-      "githubRepo": null
-    },
-    {
-      "title": "DaCapo: Unified Real-Time Character Replacement for Minute-Scale Videos",
-      "summary": "Video character replacement swaps people in a source video for reference identities while preserving motion, lighting, bystanders, and lip sync. Existing method...",
-      "upvotes": 10,
-      "arxiv_id": "2612.41409",
-      "url": "https://huggingface.co/papers/2612.41409",
-      "githubRepo": "https://github.com/Mahfaerac/DaCapo"
     }
   ],
   "sources": [

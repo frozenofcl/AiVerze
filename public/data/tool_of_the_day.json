@@ -1,27 +1,27 @@
 {
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "tool": {
-    "name": "Learn Claude Code",
-    "org": "shareAI-lab",
+    "name": "Hermes Agent",
+    "org": "Nous Research",
     "type": "AI",
-    "task": "Education",
+    "task": "Productivity",
     "license": "MIT",
     "year": 2025,
-    "size": "Educational Harness",
-    "summary": "Hands-on open-source agent harness tutorial building a minimal Claude Code-style terminal coding agent from scratch in progressive lessons.",
-    "architecture": "Minimalist bash-centric coding agent educational implementation.",
-    "usage": "git clone https://github.com/shareAI-lab/learn-claude-code",
-    "benchmarks": "GitHub Stars: 81,825",
-    "limitations": "Designed for learning agent harness internals rather than enterprise production deployment.",
-    "url": "https://github.com/shareAI-lab/learn-claude-code",
+    "size": "Autonomous Agent",
+    "summary": "Self-improving personal AI agent developed by Nous Research that learns user workflows, builds skills, and persists long-term memory across tasks.",
+    "architecture": "Persistent memory and skill-synthesis agent runtime supporting open-weights and API models.",
+    "usage": "git clone https://github.com/NousResearch/hermes-agent",
+    "benchmarks": "GitHub Stars: 274,470",
+    "limitations": "Requires LLM backend configuration and sandboxed tool permissions.",
+    "url": "https://github.com/NousResearch/hermes-agent",
     "popular": true,
     "citations": [
       {
-        "text": "Learn Claude Code Official Site",
-        "url": "https://github.com/shareAI-lab/learn-claude-code"
+        "text": "Hermes Agent Official Site",
+        "url": "https://github.com/NousResearch/hermes-agent"
       }
     ],
     "approved": true,
-    "description": "Hands-on open-source agent harness tutorial building a minimal Claude Code-style terminal coding agent from scratch in progressive lessons."
+    "description": "Self-improving personal AI agent developed by Nous Research that learns user workflows, builds skills, and persists long-term memory across tasks."
   }
 }
