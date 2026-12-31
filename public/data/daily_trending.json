@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-31T12:50:25.898Z",
+  "timestamp": "2026-12-31T20:45:49.026Z",
   "models": [
     {
       "id": "JT-35B-Flash",
@@ -58,7 +58,7 @@
     {
       "id": "TelegramMessenger/TinyASR",
       "author": "TelegramMessenger",
-      "likes": 3492,
+      "likes": 3688,
       "downloads": 0,
       "pipeline_tag": "automatic-speech-recognition",
       "url": "https://huggingface.co/TelegramMessenger/TinyASR",
@@ -67,8 +67,8 @@
     {
       "id": "openbmb/MiniCPM-o-5_5",
       "author": "OpenBMB",
-      "likes": 889,
-      "downloads": 702,
+      "likes": 937,
+      "downloads": 3182,
       "pipeline_tag": "any-to-any",
       "url": "https://huggingface.co/openbmb/MiniCPM-o-5_5",
       "source": "Hugging Face"
@@ -76,8 +76,8 @@
     {
       "id": "FermionResearch/Neutrino-2",
       "author": "FermionResearch",
-      "likes": 1211,
-      "downloads": 19361,
+      "likes": 1232,
+      "downloads": 21384,
       "pipeline_tag": "text-generation",
       "url": "https://huggingface.co/FermionResearch/Neutrino-2",
       "source": "Hugging Face"
@@ -85,8 +85,8 @@
     {
       "id": "Qwen/Qwen4-35B-A3B",
       "author": "Alibaba (Qwen)",
-      "likes": 12596,
-      "downloads": 620206,
+      "likes": 12649,
+      "downloads": 639930,
       "pipeline_tag": "image-text-to-text",
       "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
       "source": "Hugging Face"
@@ -94,43 +94,43 @@
   ],
   "papers": [
     {
-      "title": "Rethinking Scene Graphs in the Foundation Model Era: From Visual Relations to World-State Abstractions",
-      "summary": "Scene graphs were introduced to describe the objects in an image and the relations between them. Researchers have since extended them to environments observed f...",
-      "upvotes": 3,
-      "arxiv_id": "2612.41457",
-      "url": "https://huggingface.co/papers/2612.41457",
-      "githubRepo": "https://github.com/scene-graph/Awesome-Scene-Graph-Generation"
+      "title": "ByteHand: How Many Bytes Do We Need for 2D Hand Pose Estimation?",
+      "summary": "ByteHand estimates 2D hand joint locations from small RGB images while fitting code and weights within a shared byte budget, using rotation- and reflection-reused filters and local bone-coordinate refinement.",
+      "upvotes": 0,
+      "arxiv_id": "2612.47693",
+      "url": "https://huggingface.co/papers/2612.47693",
+      "githubRepo": "https://github.com/dqj5182/ByteHand_RELEASE"
     },
     {
-      "title": "Image Generation Is Not Pixel Reconstruction",
-      "summary": "Most latent image generators model representations learned for pixel reconstruction, preserving image-specific fine details. Yet image generation is not pixel r...",
-      "upvotes": 1,
-      "arxiv_id": "2612.49053",
-      "url": "https://huggingface.co/papers/2612.49053",
-      "githubRepo": null
+      "title": "Asking or Confirming? How People and Simulated Users Answer AI Agents' Clarifying Questions",
+      "summary": "Large language model agents that ask multiple-choice clarifying questions often get their first option, but simulated users rarely leave the menu, so evaluations should report first-option and fixed-rate baselines.",
+      "upvotes": 0,
+      "arxiv_id": "2612.49042",
+      "url": "https://huggingface.co/papers/2612.49042",
+      "githubRepo": "https://github.com/ZihanChen1995/asking-or-confirming"
     },
     {
-      "title": "RoboVIF: Do Robots Follow What They Are Shown?",
-      "summary": "RoboVIF is a benchmark for visual instruction following in robotic manipulation that evaluates whether policies follow visual demonstrations across diverse and unseen environments and tasks.",
-      "upvotes": 1,
-      "arxiv_id": "2612.35352",
-      "url": "https://huggingface.co/papers/2612.35352",
-      "githubRepo": "https://github.com/robovif/robovif"
+      "title": "DuplexKV: Understanding and Learning KV Cache Eviction in Full-Duplex Speech Models",
+      "summary": "Full-duplex spoken dialogue models listen and speak at once, and every audio frame of both speakers appends key-value states to the cache, so its memory grows w...",
+      "upvotes": 0,
+      "arxiv_id": "2612.29415",
+      "url": "https://huggingface.co/papers/2612.29415",
+      "githubRepo": "https://github.com/jungwon-choi/DuplexKV"
     },
     {
-      "title": "Harvesting SWE Benchmarks from Wild Vibe Coding Sessions",
-      "summary": "An automated framework harvests noisy developer-agent interaction logs into executable software engineering tasks with calibrated tests and rubrics, enabling reproducible evaluation of coding agents.",
+      "title": "Analysing foreign information manipulation and interference (FIMI) and disinformation with MISP",
+      "summary": "This paper shows how analysts can use MISP, an open-source threat intelligence platform, to investigate foreign information manipulation and interference (FIMI)...",
+      "upvotes": 0,
+      "arxiv_id": "2612.44631",
+      "url": "https://huggingface.co/papers/2612.44631",
+      "githubRepo": "https://github.com/adulau/fimi-misp-paper"
+    },
+    {
+      "title": "VividWorld: Agentic Generation of Explorable and Dynamic 3D Worlds",
+      "summary": "Generating freely explorable dynamic worlds from text requires long-term spatiotemporal consistency. Video world models directly synthesize visual observations,...",
       "upvotes": 2,
-      "arxiv_id": "2611.02440",
-      "url": "https://huggingface.co/papers/2611.02440",
-      "githubRepo": null
-    },
-    {
-      "title": "The Data Foundations of Multimodal Intelligence: Part 2 Constructing Speech, Audio-Visual, and Embodied Data for Pretraining and Mid-training",
-      "summary": "A survey compares speech, audio-visual, and embodied data for pretraining and mid-training by examining what each sample retains, what the model predicts, and how targets can be verified, thereby informing evaluation splits, redistribution terms, and training exposure comparisons.",
-      "upvotes": 2,
-      "arxiv_id": "2612.47699",
-      "url": "https://huggingface.co/papers/2612.47699",
+      "arxiv_id": "2612.46643",
+      "url": "https://huggingface.co/papers/2612.46643",
       "githubRepo": null
     }
   ],

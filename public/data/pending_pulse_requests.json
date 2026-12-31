@@ -1,5 +1,57 @@
 [
   {
+    "name": "CodeWorld-Bench",
+    "type": "Dataset",
+    "summary": "Project Paper 732 films 中文 Can the camera fly under four chairs in a single shot? In CAM-004, the camera drops below a row of blue seats, passes under all four and turns back to face the opening wall. Watch the guide and film together to see where the motion changes. CodeWorld-Bench follows a request through a 3D program, its rendered guide and the final video. Each setting pairs a request and opening frame with two reference guides. Use the fixed… See the full description on the dataset page:.",
+    "task": "Computer Vision",
+    "license": "Open Data",
+    "year": 2026,
+    "org": "YiMu-VidGen",
+    "size": "n<1K",
+    "architecture": "Parquet / Arrow structured tabular & tokenized dataset.",
+    "usage": "from datasets import load_dataset\n\ndataset = load_dataset(\"YiMu-VidGen/CodeWorld-Bench\")",
+    "benchmarks": "Hugging Face Likes: 43, Downloads: 546",
+    "limitations": "Subject to licensing compliance and dataset-specific terms of use.",
+    "popular": false,
+    "approved": false,
+    "submitted_by": "daily-pulse-bot",
+    "url": "https://huggingface.co/datasets/YiMu-VidGen/CodeWorld-Bench",
+    "citations": [
+      {
+        "text": "YiMu-VidGen/CodeWorld-Bench on Hugging Face Datasets",
+        "url": "https://huggingface.co/datasets/YiMu-VidGen/CodeWorld-Bench"
+      }
+    ],
+    "description": "Project Paper 732 films 中文 Can the camera fly under four chairs in a single shot? In CAM-004, the camera drops below a row of blue seats, passes under all four and turns back to face the opening wall. Watch the guide and film together to see where the motion changes. CodeWorld-Bench follows a request through a 3D program, its rendered guide and the final video. Each setting pairs a request and opening frame with two reference guides. Use the fixed… See the full description on the dataset page:.",
+    "created_at": "2026-12-31T20:45:48.316Z"
+  },
+  {
+    "name": "Qwen2.5 72B Instruct",
+    "type": "Model",
+    "summary": "Qwen2.5 72B is the latest series of Qwen large language models.",
+    "task": "AI Coding",
+    "license": "Proprietary",
+    "year": 2026,
+    "org": "Alibaba (Qwen)",
+    "size": "33k Context · Available via API",
+    "architecture": "Modern foundation model hosted on OpenRouter with native 33k Context support and structured output generation.",
+    "usage": "import OpenAI from \"openai\";\nconst openai = new OpenAI({\n  baseURL: \"https://openrouter.ai/api/v1\",\n  apiKey: process.env.OPENROUTER_API_KEY\n});\nconst response = await openai.chat.completions.create({\n  model: \"qwen/qwen-2.5-72b-instruct\",\n  messages: [{ role: \"user\", content: \"Hello!\" }]\n});",
+    "benchmarks": "Context Window: 33k Context, Available across global OpenRouter inference nodes.",
+    "limitations": "Requires OpenRouter API key and token credits.",
+    "popular": false,
+    "approved": false,
+    "submitted_by": "daily-pulse-bot",
+    "url": "https://openrouter.ai/qwen/qwen-2.5-72b-instruct",
+    "citations": [
+      {
+        "text": "Qwen2.5 72B Instruct on OpenRouter",
+        "url": "https://openrouter.ai/qwen/qwen-2.5-72b-instruct"
+      }
+    ],
+    "description": "Qwen2.5 72B is the latest series of Qwen large language models.",
+    "created_at": "2026-12-31T20:45:48.316Z"
+  },
+  {
     "name": "mobius-1-flash",
     "type": "Model",
     "summary": "Open-weights NLP model developed by vLLM-SR.",

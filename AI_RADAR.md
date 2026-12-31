@@ -2,7 +2,7 @@
 
 > Continuous multi-platform intelligence and ecosystem radar syncing top models, platforms, frameworks, research papers, catalog metrics, and repository health across Artificial Analysis, OpenRouter, Hugging Face, and GitHub.
 
-*Last Synchronized: `Thu, 31 Dec 2026 12:50:26 GMT`*
+*Last Synchronized: `Thu, 31 Dec 2026 20:45:49 GMT`*
 
 ---
 
@@ -10,19 +10,19 @@
 
 > Discovered automatically by Daily Pulse and queued in the Request List for manual administrator verification before public release.
 
-### **Llama 3.2 3B Instruct** (`Model` • *Meta AI*)
-> Llama 3.2 3B is a 3-billion-parameter multilingual large language model, optimized for advanced natural language processing tasks like dialogue generation, reasoning, and summarization.
+### **Qwen2.5 72B Instruct** (`Model` • *Alibaba (Qwen)*)
+> Qwen2.5 72B is the latest series of Qwen large language models.
 
-- 🏷️ **Domain & License**: `NLP` • `Proprietary` (2026)
-- ⚡ **Metrics**: `Context Window: 131k Context, Available across global OpenRouter inference nodes.`
-- 🔗 **Resource Link**: [https://openrouter.ai/meta-llama/llama-3.2-3b-instruct](https://openrouter.ai/meta-llama/llama-3.2-3b-instruct)
+- 🏷️ **Domain & License**: `AI Coding` • `Proprietary` (2026)
+- ⚡ **Metrics**: `Context Window: 33k Context, Available across global OpenRouter inference nodes.`
+- 🔗 **Resource Link**: [https://openrouter.ai/qwen/qwen-2.5-72b-instruct](https://openrouter.ai/qwen/qwen-2.5-72b-instruct)
 
-### **mobius-1-flash** (`Model` • *vLLM-SR*)
-> Open-weights NLP model developed by vLLM-SR.
+### **CodeWorld-Bench** (`Dataset` • *YiMu-VidGen*)
+> Project Paper 732 films 中文 Can the camera fly under four chairs in a single shot? In CAM-004, the camera drops below a row of blue seats, passes under all four and turns back to face the opening wall. Watch the guide and film together to see where the motion changes. CodeWorld-Bench follows a request through a 3D program, its rendered guide and the final video. Each setting pairs a request and opening frame with two reference guides. Use the fixed… See the full description on the dataset page:.
 
-- 🏷️ **Domain & License**: `NLP` • `Apache-2.0` (2026)
-- ⚡ **Metrics**: `Hugging Face Likes: 262, Downloads: 828`
-- 🔗 **Resource Link**: [https://huggingface.co/vllm-sr/mobius-1-flash](https://huggingface.co/vllm-sr/mobius-1-flash)
+- 🏷️ **Domain & License**: `Computer Vision` • `Open Data` (2026)
+- ⚡ **Metrics**: `Hugging Face Likes: 43, Downloads: 546`
+- 🔗 **Resource Link**: [https://huggingface.co/datasets/YiMu-VidGen/CodeWorld-Bench](https://huggingface.co/datasets/YiMu-VidGen/CodeWorld-Bench)
 
 ---
 
@@ -47,10 +47,10 @@
 | **Kimi K3.2 Flash** | `OpenRouter` | Moonshot AI (Cloud Model API) | ❤️ 120 · 📥 1,048,576 | [View](https://openrouter.ai/moonshotai/kimi-k3.2-flash) |
 | **Hy4.1 flash** | `OpenRouter` | Tencent (Cloud Model API) | ❤️ 120 · 📥 1,048,576 | [View](https://openrouter.ai/tencent/hy4.1-flash) |
 | **GPT-6.2 Cyber** | `OpenRouter` | OpenAI (Cloud Model API) | ❤️ 120 · 📥 1,050,000 | [View](https://openrouter.ai/openai/gpt-6.2-cyber) |
-| **TelegramMessenger/TinyASR** | `Hugging Face` | TelegramMessenger (automatic-speech-recognition) | ❤️ 3,492 · 📥 0 | [View](https://huggingface.co/TelegramMessenger/TinyASR) |
-| **openbmb/MiniCPM-o-5_5** | `Hugging Face` | OpenBMB (any-to-any) | ❤️ 889 · 📥 702 | [View](https://huggingface.co/openbmb/MiniCPM-o-5_5) |
-| **FermionResearch/Neutrino-2** | `Hugging Face` | FermionResearch (text-generation) | ❤️ 1,211 · 📥 19,361 | [View](https://huggingface.co/FermionResearch/Neutrino-2) |
-| **Qwen/Qwen4-35B-A3B** | `Hugging Face` | Alibaba (Qwen) (image-text-to-text) | ❤️ 12,596 · 📥 620,206 | [View](https://huggingface.co/Qwen/Qwen4-35B-A3B) |
+| **TelegramMessenger/TinyASR** | `Hugging Face` | TelegramMessenger (automatic-speech-recognition) | ❤️ 3,688 · 📥 0 | [View](https://huggingface.co/TelegramMessenger/TinyASR) |
+| **openbmb/MiniCPM-o-5_5** | `Hugging Face` | OpenBMB (any-to-any) | ❤️ 937 · 📥 3,182 | [View](https://huggingface.co/openbmb/MiniCPM-o-5_5) |
+| **FermionResearch/Neutrino-2** | `Hugging Face` | FermionResearch (text-generation) | ❤️ 1,232 · 📥 21,384 | [View](https://huggingface.co/FermionResearch/Neutrino-2) |
+| **Qwen/Qwen4-35B-A3B** | `Hugging Face` | Alibaba (Qwen) (image-text-to-text) | ❤️ 12,649 · 📥 639,930 | [View](https://huggingface.co/Qwen/Qwen4-35B-A3B) |
 
 
 ---
@@ -60,11 +60,11 @@
 
 | Paper | Upvotes | Summary | Link |
 | :--- | :--- | :--- | :--- |
-| **Rethinking Scene Graphs in the Foundation Model Era: From Visual Relations to World-State Abstractions** | 👍 3 | Scene graphs were introduced to describe the objects in an image and the relations between them. Researchers have since extended them to environments observed f... | [Read](https://huggingface.co/papers/2612.41457) |
-| **Image Generation Is Not Pixel Reconstruction** | 👍 1 | Most latent image generators model representations learned for pixel reconstruction, preserving image-specific fine details. Yet image generation is not pixel r... | [Read](https://huggingface.co/papers/2612.49053) |
-| **RoboVIF: Do Robots Follow What They Are Shown?** | 👍 1 | RoboVIF is a benchmark for visual instruction following in robotic manipulation that evaluates whether policies follow visual demonstrations across diverse and unseen environments and tasks. | [Read](https://huggingface.co/papers/2612.35352) |
-| **Harvesting SWE Benchmarks from Wild Vibe Coding Sessions** | 👍 2 | An automated framework harvests noisy developer-agent interaction logs into executable software engineering tasks with calibrated tests and rubrics, enabling reproducible evaluation of coding agents. | [Read](https://huggingface.co/papers/2611.02440) |
-| **The Data Foundations of Multimodal Intelligence: Part 2 Constructing Speech, Audio-Visual, and Embodied Data for Pretraining and Mid-training** | 👍 2 | A survey compares speech, audio-visual, and embodied data for pretraining and mid-training by examining what each sample retains, what the model predicts, and how targets can be verified, thereby informing evaluation splits, redistribution terms, and training exposure comparisons. | [Read](https://huggingface.co/papers/2612.47699) |
+| **ByteHand: How Many Bytes Do We Need for 2D Hand Pose Estimation?** | 👍 0 | ByteHand estimates 2D hand joint locations from small RGB images while fitting code and weights within a shared byte budget, using rotation- and reflection-reused filters and local bone-coordinate refinement. | [Read](https://huggingface.co/papers/2612.47693) |
+| **Asking or Confirming? How People and Simulated Users Answer AI Agents' Clarifying Questions** | 👍 0 | Large language model agents that ask multiple-choice clarifying questions often get their first option, but simulated users rarely leave the menu, so evaluations should report first-option and fixed-rate baselines. | [Read](https://huggingface.co/papers/2612.49042) |
+| **DuplexKV: Understanding and Learning KV Cache Eviction in Full-Duplex Speech Models** | 👍 0 | Full-duplex spoken dialogue models listen and speak at once, and every audio frame of both speakers appends key-value states to the cache, so its memory grows w... | [Read](https://huggingface.co/papers/2612.29415) |
+| **Analysing foreign information manipulation and interference (FIMI) and disinformation with MISP** | 👍 0 | This paper shows how analysts can use MISP, an open-source threat intelligence platform, to investigate foreign information manipulation and interference (FIMI)... | [Read](https://huggingface.co/papers/2612.44631) |
+| **VividWorld: Agentic Generation of Explorable and Dynamic 3D Worlds** | 👍 2 | Generating freely explorable dynamic worlds from text requires long-term spatiotemporal consistency. Video world models directly synthesize visual observations,... | [Read](https://huggingface.co/papers/2612.46643) |
 
 
 ---
@@ -77,7 +77,7 @@
 ---
 
 ## 🛡️ System & Ecosystem Health
-- **Sample Link Health Check**: `25/25` healthy verified (`0` flagged / timed out)
+- **Sample Link Health Check**: `23/25` healthy verified (`2` flagged / timed out)
 
 ---
 *Generated automatically by GitHub Actions AI Radar & Ecosystem Sync.*

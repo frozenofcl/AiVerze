@@ -1,7 +1,18 @@
 {
-  "timestamp": "2026-12-31T12:50:26.071Z",
+  "timestamp": "2026-12-31T20:45:49.325Z",
   "checked": 25,
-  "healthy": 25,
-  "broken": 0,
-  "issues": []
+  "healthy": 23,
+  "broken": 2,
+  "issues": [
+    {
+      "name": "Leonardo.ai",
+      "url": "https://leonardo.ai",
+      "status": 403
+    },
+    {
+      "name": "Phind",
+      "url": "https://www.phind.com",
+      "status": 403
+    }
+  ]
 }

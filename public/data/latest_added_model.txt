@@ -1,1 +1,1 @@
-Llama 3.2 3B Instruct
+Qwen2.5 72B Instruct
