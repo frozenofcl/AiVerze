@@ -1,14 +1,16 @@
 import { EntryLogo } from "./EcosystemLogo";
 import { ArrowRight, Command, Compass, Search, Columns2, Trophy, X, MessageCircle } from "lucide-react";
 import React, { useMemo, useRef, useState } from "react";
-import { searchCatalogQuickMatches } from "../lib/dashboard";
+import { getFeaturedResources, searchCatalogQuickMatches } from "../lib/dashboard";
+import { LEADERBOARD_MODELS } from "../data/leaderboardData";
 import { useTheme } from "../lib/theme";
-import type { Entry } from "../types";
+import type { Entry, EntryRatingSummary } from "../types";
 
 interface DashboardHeroProps {
   onSignup?: () => void;
   ecosystemsCount?: number;
   entries?: Entry[];
+  ratingSummaries?: Record<string, EntryRatingSummary>;
   onScrollToCatalog: () => void;
   onSelectEntry?: (entry: Entry) => void;
   onSelectEcosystem?: (orgName: string) => void;
@@ -37,6 +39,7 @@ export const DashboardHero: React.FC<DashboardHeroProps> = ({
   onSignup,
   ecosystemsCount = 200,
   entries = [],
+  ratingSummaries,
   onScrollToCatalog,
   onSelectEntry,
   onSelectEcosystem,
@@ -57,14 +60,10 @@ export const DashboardHero: React.FC<DashboardHeroProps> = ({
     return { models, tools, datasets, latest };
   }, [entries]);
 
-  const featured = [
-    { label: "Model", items: models, pick: "GPT-5.5 Pro" },
-    { label: "Tool", items: tools, pick: "Aider" },
-    { label: "Dataset", items: datasets, pick: "BigCodeBench" },
-  ].map(({ label, items, pick }) => ({
-    label,
-    entry: items.find(e => e.name === pick) ?? items.find(e => e.popular) ?? items[0],
-  }));
+  const featured = useMemo(
+    () => getFeaturedResources({ models, tools, datasets }, LEADERBOARD_MODELS, ratingSummaries),
+    [models, tools, datasets, ratingSummaries],
+  );
 
   const [heroQuery, setHeroQuery] = useState("");
   const [dropdownOpen, setDropdownOpen] = useState(false);
@@ -309,7 +308,7 @@ export const DashboardHero: React.FC<DashboardHeroProps> = ({
       <div className="mx-auto flex max-w-7xl flex-wrap justify-between gap-2 px-5 pb-5 text-xs text-neutral-500 sm:px-8 dark:text-neutral-400">
             <div>
               {latest > 0 && <>Last added {new Date(latest).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })} · </>}
-              <a href="https://artificialanalysis.ai/" target="_blank" rel="noreferrer" className="underline underline-offset-2">Leaderboard data from Artificial Analysis</a>
+              <a href="/leaderboard" target="_blank" rel="noreferrer" className="underline underline-offset-2">Leaderboard data from Artificial Analysis</a>
               <span className="block">Admins review community submissions before publication.</span>
             </div>
             {onSignup && <button type="button" onClick={onSignup} className="cursor-pointer py-2 font-semibold text-indigo-700 hover:underline dark:text-indigo-300">

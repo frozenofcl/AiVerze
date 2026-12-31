@@ -102,7 +102,8 @@ export const DashboardAnalyticsBento: React.FC<DashboardAnalyticsBentoProps> = (
       getTopFrontierModels(LEADERBOARD_MODELS, {
         weights: weightsFilter,
         reasoningOnly,
-        limit: 6,
+        limit: 3,
+        distinctLabs: true,
       }),
     [weightsFilter, reasoningOnly],
   );
@@ -423,7 +424,7 @@ export const DashboardAnalyticsBento: React.FC<DashboardAnalyticsBentoProps> = (
                 }`}
               >
                 <BarChart3 size={11} />
-                <span>Top 6</span>
+                <span>Top 3</span>
               </button>
               <button
                 type="button"

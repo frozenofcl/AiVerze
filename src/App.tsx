@@ -1493,6 +1493,7 @@ const Inner: React.FC = () => {
         <div className="home-directory w-full flex flex-col">
           {/* 1. Hero and featured catalog entries */}
           <DashboardHero
+            ratingSummaries={ratingSummaries}
             onSignup={user ? undefined : () => openAuthModal("signup")}
             ecosystemsCount={ecosystemsCount}
             entries={entries}

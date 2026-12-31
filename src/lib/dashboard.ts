@@ -1,5 +1,6 @@
 import type { LeaderboardModel } from "../data/leaderboardData";
-import type { Entry } from "../types";
+import { normalizeOrgName } from "./catalogCleanup";
+import type { Entry, EntryRatingSummary } from "../types";
 import { supabase } from "./supabase";
 
 export interface DashboardStats {
@@ -381,6 +382,7 @@ export function getTopFrontierModels(
   options?: {
     weights?: "All" | "Open" | "Proprietary";
     reasoningOnly?: boolean;
+    distinctLabs?: boolean;
     limit?: number;
   },
 ): LeaderboardModel[] {
@@ -402,9 +404,59 @@ export function getTopFrontierModels(
     }
   }
 
-  return Array.from(byRelease.values())
-    .sort((a, b) => (b.intelligenceIndex ?? 0) - (a.intelligenceIndex ?? 0))
-    .slice(0, limit);
+  const ranked = Array.from(byRelease.values())
+    .sort((a, b) => (b.intelligenceIndex ?? 0) - (a.intelligenceIndex ?? 0));
+  if (!options?.distinctLabs) return ranked.slice(0, limit);
+
+  const labs = new Set<string>();
+  return ranked.filter((model) => {
+    const lab = normalizeOrgName(model.creator).toLowerCase();
+    if (!model.creator.trim() || labs.has(lab)) return false;
+    labs.add(lab);
+    return true;
+  }).slice(0, limit);
+}
+
+export function getFeaturedResources(
+  { models, tools, datasets }: { models: Entry[]; tools: Entry[]; datasets: Entry[] },
+  leaderboard: LeaderboardModel[],
+  ratings: Record<string, EntryRatingSummary> = {},
+) {
+  const byRating = (items: Entry[]) => [...items].sort((a, b) => {
+    const left = ratings[a.name];
+    const right = ratings[b.name];
+    return (right?.average ?? 0) - (left?.average ?? 0)
+      || (right?.count ?? 0) - (left?.count ?? 0)
+      || Number(b.popular) - Number(a.popular)
+      || b.year - a.year
+      || a.name.localeCompare(b.name);
+  });
+
+  const key = (name: string) => name.toLowerCase().replace(/[\s-]+/g, "");
+  const catalog = new Map(models.map(model => [key(model.name), model]));
+  let topModel: Entry | undefined;
+  for (const model of getTopFrontierModels(leaderboard, { limit: leaderboard.length })) {
+    topModel = catalog.get(key(model.name)) ?? catalog.get(key(model.releaseName));
+    if (topModel) break;
+  }
+
+  topModel ??= byRating(models)[0];
+  const lab = (entry: Entry) => normalizeOrgName(entry.org).toLowerCase();
+  const modelLab = topModel && lab(topModel);
+  const otherLab = (entry: Entry) => lab(entry) !== modelLab;
+  const rankedTools = byRating(tools.filter(otherLab));
+  const rankedDatasets = byRating(datasets.filter(otherLab));
+  // Reserve the only eligible dataset lab when another tool can fill the row.
+  const datasetLabs = new Set(rankedDatasets.map(lab));
+  const tool = datasetLabs.size === 1
+    ? rankedTools.find(entry => !datasetLabs.has(lab(entry))) ?? rankedTools[0]
+    : rankedTools[0];
+  const dataset = rankedDatasets.find(entry => !tool || lab(entry) !== lab(tool));
+  return [
+    { label: "Model", entry: topModel },
+    { label: "Tool", entry: tool },
+    { label: "Dataset", entry: dataset },
+  ];
 }
 
 export function searchCatalogQuickMatches(

@@ -8,6 +8,7 @@ import {
   decodeHtmlEntities,
   formatRelativeTimestamp,
   getTopFrontierModels,
+  getFeaturedResources,
   searchCatalogQuickMatches,
 } from "../src/lib/dashboard";
 import type { Entry } from "../src/types";
@@ -142,6 +143,47 @@ describe("Dashboard Intelligence & Analytics Helpers", () => {
     expect(tasks[1].task).toBe("MLOps");
     expect(tasks[1].count).toBe(2);
     expect(tasks.length).toBe(3);
+  });
+
+  it("features the best available benchmark match, rated tool and popular dataset", () => {
+    const base = SAMPLE_ENTRIES[0];
+    const model = { ...base, name: "Model-X" };
+    const tool = { ...base, type: "AI" as const, name: "Editor", org: "Google" };
+    const dataset = { ...base, type: "Dataset" as const, name: "Corpus", org: "Meta", popular: true };
+    const featured = getFeaturedResources({
+      models: [base, model],
+      tools: [{ ...tool, name: "Assistant" }, tool],
+      datasets: [{ ...dataset, name: "Archive", popular: false }, dataset],
+    }, [{ ...LEADERBOARD_MODELS[0], releaseName: "Model X", deprecated: false, intelligenceIndex: 90 }],
+    { Editor: { average: 5, count: 4 } });
+    expect(featured.map(row => row.entry)).toEqual([model, tool, dataset]);
+  });
+
+  it("keeps featured labs distinct across aliases and reserves the only dataset lab", () => {
+    const model = { ...SAMPLE_ENTRIES[0], org: "Google" };
+    const tool = { ...model, type: "AI" as const, name: "Editor", org: "Anthropic" };
+    const dataset = { ...model, type: "Dataset" as const, name: "Corpus", org: "Meta AI" };
+    const tools = [
+      { ...tool, name: "First", org: "DeepMind" },
+      { ...tool, name: "Second", org: "Facebook" },
+      tool,
+    ];
+    const rows = getFeaturedResources({ models: [model], tools, datasets: [dataset] }, [], {
+      First: { average: 5, count: 5 }, Second: { average: 4, count: 3 },
+    });
+    expect(rows.map(row => row.entry)).toEqual([model, tool, dataset]);
+  });
+
+  it("selects the highest scoring model from each of the top three labs", () => {
+    const models = ["Alpha", "Beta", " alpha ", "Gamma", "Delta"].map((creator, i) => ({
+      ...LEADERBOARD_MODELS[0],
+      deprecated: false,
+      creator,
+      releaseSlug: String(i),
+      intelligenceIndex: [90, 85, 95, 80, 75][i],
+    }));
+    expect(getTopFrontierModels(models, { distinctLabs: true, limit: 3 }))
+      .toEqual([models[2], models[1], models[3]]);
   });
 
   it("deduplicates leaderboard releases and respects open-weights filter", () => {
