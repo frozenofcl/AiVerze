@@ -1,27 +1,27 @@
 {
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "tool": {
-    "name": "Hermes Agent",
-    "org": "Nous Research",
+    "name": "Adobe Firefly",
+    "org": "Adobe",
     "type": "AI",
-    "task": "Productivity",
-    "license": "MIT",
-    "year": 2025,
-    "size": "Autonomous Agent",
-    "summary": "Self-improving personal AI agent developed by Nous Research that learns user workflows, builds skills, and persists long-term memory across tasks.",
-    "architecture": "Persistent memory and skill-synthesis agent runtime supporting open-weights and API models.",
-    "usage": "git clone https://github.com/NousResearch/hermes-agent",
-    "benchmarks": "GitHub Stars: 274,470",
-    "limitations": "Requires LLM backend configuration and sandboxed tool permissions.",
-    "url": "https://github.com/NousResearch/hermes-agent",
-    "popular": true,
+    "task": "Image Generation",
+    "license": "Proprietary",
+    "year": 2023,
+    "size": "N/A",
+    "summary": "Adobe's generative AI tool for image creation and editing, integrated into Photoshop and other Creative Cloud apps, trained exclusively on licensed content.",
+    "architecture": "Web Application / Creative Suite Integration (Proprietary diffusion model)",
+    "usage": "Visit firefly.adobe.com or use Generative Fill directly inside Adobe Photoshop.",
+    "benchmarks": "N/A",
+    "limitations": "Requires an Adobe account; best features need a Creative Cloud subscription.",
+    "url": "https://firefly.adobe.com",
     "citations": [
       {
-        "text": "Hermes Agent Official Site",
-        "url": "https://github.com/NousResearch/hermes-agent"
+        "url": "https://firefly.adobe.com",
+        "text": "Adobe Firefly"
       }
     ],
+    "popular": true,
     "approved": true,
-    "description": "Self-improving personal AI agent developed by Nous Research that learns user workflows, builds skills, and persists long-term memory across tasks."
+    "description": "Adobe's generative AI tool for image creation and editing, integrated into Photoshop and other Creative Cloud apps, trained exclusively on licensed content."
   }
 }

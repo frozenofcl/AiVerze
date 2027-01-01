@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-31T20:45:49.026Z",
+  "timestamp": "2027-01-01T02:21:52.836Z",
   "models": [
     {
       "id": "JT-35B-Flash",
@@ -58,7 +58,7 @@
     {
       "id": "TelegramMessenger/TinyASR",
       "author": "TelegramMessenger",
-      "likes": 3688,
+      "likes": 3751,
       "downloads": 0,
       "pipeline_tag": "automatic-speech-recognition",
       "url": "https://huggingface.co/TelegramMessenger/TinyASR",
@@ -67,32 +67,64 @@
     {
       "id": "openbmb/MiniCPM-o-5_5",
       "author": "OpenBMB",
-      "likes": 937,
+      "likes": 958,
       "downloads": 3182,
       "pipeline_tag": "any-to-any",
       "url": "https://huggingface.co/openbmb/MiniCPM-o-5_5",
       "source": "Hugging Face"
     },
     {
-      "id": "FermionResearch/Neutrino-2",
-      "author": "FermionResearch",
-      "likes": 1232,
-      "downloads": 21384,
-      "pipeline_tag": "text-generation",
-      "url": "https://huggingface.co/FermionResearch/Neutrino-2",
-      "source": "Hugging Face"
-    },
-    {
       "id": "Qwen/Qwen4-35B-A3B",
       "author": "Alibaba (Qwen)",
-      "likes": 12649,
+      "likes": 12687,
       "downloads": 639930,
       "pipeline_tag": "image-text-to-text",
       "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
       "source": "Hugging Face"
+    },
+    {
+      "id": "FermionResearch/Neutrino-2",
+      "author": "FermionResearch",
+      "likes": 1243,
+      "downloads": 21384,
+      "pipeline_tag": "text-generation",
+      "url": "https://huggingface.co/FermionResearch/Neutrino-2",
+      "source": "Hugging Face"
     }
   ],
   "papers": [
+    {
+      "title": "Zero Wrong Actions Is Not Robustness: Multi-Objective Search for Stale-State Handoffs in LLM Agents",
+      "summary": "Robustness evaluations of tool-using agents usually score one objective, unauthorized side effects or task completion; for agents acting on handed-off state tha...",
+      "upvotes": 0,
+      "arxiv_id": "2612.45789",
+      "url": "https://huggingface.co/papers/2612.45789",
+      "githubRepo": null
+    },
+    {
+      "title": "Force-guided flow matching unlocks transition-state kinetics for heterogeneous catalyst discovery",
+      "summary": "Heterogeneous catalyst discovery depends on activation barriers across thermodynamically exposed facets and competing active sites, yet computational kinetics r...",
+      "upvotes": 1,
+      "arxiv_id": "2612.48191",
+      "url": "https://huggingface.co/papers/2612.48191",
+      "githubRepo": "https://github.com/littlepeachs/CatPass"
+    },
+    {
+      "title": "pyKMC: A modular framework for adaptive kinetic Monte Carlo",
+      "summary": "Atomistic simulations of thermally activated processes, such as the annealing of radiation damage, must reach time scales far beyond those accessible to molecul...",
+      "upvotes": 0,
+      "arxiv_id": "2612.36047",
+      "url": "https://huggingface.co/papers/2612.36047",
+      "githubRepo": null
+    },
+    {
+      "title": "A Scale-Normalized Riemannian Descriptor Metric for Potential Energy Surface Exploration",
+      "summary": "Relaxation, path optimization and saddle search on a potential energy surface take steps whose length a metric sets. Cartesian coordinates weight stiff stretche...",
+      "upvotes": 0,
+      "arxiv_id": "2612.33914",
+      "url": "https://huggingface.co/papers/2612.33914",
+      "githubRepo": null
+    },
     {
       "title": "ByteHand: How Many Bytes Do We Need for 2D Hand Pose Estimation?",
       "summary": "ByteHand estimates 2D hand joint locations from small RGB images while fitting code and weights within a shared byte budget, using rotation- and reflection-reused filters and local bone-coordinate refinement.",
@@ -100,38 +132,6 @@
       "arxiv_id": "2612.47693",
       "url": "https://huggingface.co/papers/2612.47693",
       "githubRepo": "https://github.com/dqj5182/ByteHand_RELEASE"
-    },
-    {
-      "title": "Asking or Confirming? How People and Simulated Users Answer AI Agents' Clarifying Questions",
-      "summary": "Large language model agents that ask multiple-choice clarifying questions often get their first option, but simulated users rarely leave the menu, so evaluations should report first-option and fixed-rate baselines.",
-      "upvotes": 0,
-      "arxiv_id": "2612.49042",
-      "url": "https://huggingface.co/papers/2612.49042",
-      "githubRepo": "https://github.com/ZihanChen1995/asking-or-confirming"
-    },
-    {
-      "title": "DuplexKV: Understanding and Learning KV Cache Eviction in Full-Duplex Speech Models",
-      "summary": "Full-duplex spoken dialogue models listen and speak at once, and every audio frame of both speakers appends key-value states to the cache, so its memory grows w...",
-      "upvotes": 0,
-      "arxiv_id": "2612.29415",
-      "url": "https://huggingface.co/papers/2612.29415",
-      "githubRepo": "https://github.com/jungwon-choi/DuplexKV"
-    },
-    {
-      "title": "Analysing foreign information manipulation and interference (FIMI) and disinformation with MISP",
-      "summary": "This paper shows how analysts can use MISP, an open-source threat intelligence platform, to investigate foreign information manipulation and interference (FIMI)...",
-      "upvotes": 0,
-      "arxiv_id": "2612.44631",
-      "url": "https://huggingface.co/papers/2612.44631",
-      "githubRepo": "https://github.com/adulau/fimi-misp-paper"
-    },
-    {
-      "title": "VividWorld: Agentic Generation of Explorable and Dynamic 3D Worlds",
-      "summary": "Generating freely explorable dynamic worlds from text requires long-term spatiotemporal consistency. Video world models directly synthesize visual observations,...",
-      "upvotes": 2,
-      "arxiv_id": "2612.46643",
-      "url": "https://huggingface.co/papers/2612.46643",
-      "githubRepo": null
     }
   ],
   "sources": [

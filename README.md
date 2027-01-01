@@ -51,16 +51,16 @@ The artificial intelligence landscape moves at breakneck speed. Generic link dir
 ## ⚡ AiVerse Daily AI Radar
 
 <!-- AI_RADAR:START -->
-### ⚡ AiVerse AI Radar (2026-12-31)
+### ⚡ AiVerse AI Radar (2027-01-01)
 | Metric | Status / Count |
 | :--- | :--- |
-| 📥 **Queued for Review** | **Qwen2.5 72B Instruct** (`Model`), **CodeWorld-Bench** (`Dataset`) |
-| 🌟 **Tool of the Day** | **Hermes Agent** (Nous Research) — [Explore](https://github.com/NousResearch/hermes-agent) |
+| 📥 **Queued for Review** | **Grok 5** (`Model`), **GPT-4o (2024-08-06)** (`Model`), **fleurs** (`Dataset`) |
+| 🌟 **Tool of the Day** | **Adobe Firefly** (Adobe) — [Explore](https://firefly.adobe.com) |
 | 🗄️ **Catalog Entries** | **1103** AI assets tracked (408 featured) |
 | 🔥 **Top Trending Model** | [JT-35B-Flash](https://artificialanalysis.ai/models/jt-35b-flash) |
-| 📜 **Top Daily Paper** | [ByteHand: How Many Bytes Do We Need for 2D Hand Po...](https://huggingface.co/papers/2612.47693) |
-| 🛡️ **Catalog Links Checked** | **23/25** operational |
-| 🕒 **Last Synchronized** | `Thu, 31 Dec 2026 20:45:49 GMT` |
+| 📜 **Top Daily Paper** | [Zero Wrong Actions Is Not Robustness: Multi-Object...](https://huggingface.co/papers/2612.45789) |
+| 🛡️ **Catalog Links Checked** | **24/25** operational |
+| 🕒 **Last Synchronized** | `Fri, 01 Jan 2027 02:21:55 GMT` |
 
 *Full intelligence metrics and paper summaries available in [AI_RADAR.md](AI_RADAR.md).*
 <!-- AI_RADAR:END -->

@@ -1,5 +1,87 @@
 [
   {
+    "name": "fleurs",
+    "type": "Dataset",
+    "summary": "FLEURS is the speech version of the FLoRes machine translation benchmark. We use 2009 n-way parallel sentences from the FLoRes dev and devtest publicly available sets, in 102 languages. Training sets have around 10 hours of supervision. Speakers of the train sets are different than speakers from the dev/test sets. Multilingual fine-tuning is used and ”unit error rate” (characters, signs) of all languages is averaged. Languages and results are also grouped into seven… See the full description on the dataset page:.",
+    "task": "Audio",
+    "license": "CC-BY-4.0",
+    "year": 2027,
+    "org": "Google DeepMind",
+    "size": "100K<n<1M",
+    "architecture": "Parquet / Arrow structured tabular & tokenized dataset.",
+    "usage": "from datasets import load_dataset\n\ndataset = load_dataset(\"google/fleurs\")",
+    "benchmarks": "Hugging Face Likes: 856, Downloads: 585,167",
+    "limitations": "Subject to licensing compliance and dataset-specific terms of use.",
+    "popular": false,
+    "approved": false,
+    "submitted_by": "daily-pulse-bot",
+    "url": "https://huggingface.co/datasets/google/fleurs",
+    "citations": [
+      {
+        "text": "google/fleurs on Hugging Face Datasets",
+        "url": "https://huggingface.co/datasets/google/fleurs"
+      }
+    ],
+    "description": "FLEURS is the speech version of the FLoRes machine translation benchmark. We use 2009 n-way parallel sentences from the FLoRes dev and devtest publicly available sets, in 102 languages. Training sets have around 10 hours of supervision. Speakers of the train sets are different than speakers from the dev/test sets. Multilingual fine-tuning is used and ”unit error rate” (characters, signs) of all languages is averaged. Languages and results are also grouped into seven… See the full description on the dataset page:.",
+    "created_at": "2027-01-01T02:21:52.126Z"
+  },
+  {
+    "name": "GPT-4o (2024-08-06)",
+    "type": "Model",
+    "summary": "The 2024-08-06 version of GPT-4o offers improved performance in structured outputs, with the ability to supply a JSON schema in the respone_format. Read more here.",
+    "task": "NLP",
+    "license": "Proprietary",
+    "year": 2027,
+    "org": "OpenAI",
+    "size": "128k Context · Available via API",
+    "architecture": "Modern foundation model hosted on OpenRouter with native 128k Context support and structured output generation.",
+    "usage": "import OpenAI from \"openai\";\nconst openai = new OpenAI({\n  baseURL: \"https://openrouter.ai/api/v1\",\n  apiKey: process.env.OPENROUTER_API_KEY\n});\nconst response = await openai.chat.completions.create({\n  model: \"openai/gpt-4o-2024-08-06\",\n  messages: [{ role: \"user\", content: \"Hello!\" }]\n});",
+    "benchmarks": "Context Window: 128k Context, Available across global OpenRouter inference nodes.",
+    "limitations": "Requires OpenRouter API key and token credits.",
+    "popular": false,
+    "approved": false,
+    "submitted_by": "daily-pulse-bot",
+    "url": "https://openrouter.ai/openai/gpt-4o-2024-08-06",
+    "citations": [
+      {
+        "text": "GPT-4o (2024-08-06) on OpenRouter",
+        "url": "https://openrouter.ai/openai/gpt-4o-2024-08-06"
+      }
+    ],
+    "description": "The 2024-08-06 version of GPT-4o offers improved performance in structured outputs, with the ability to supply a JSON schema in the respone_format. Read more here.",
+    "created_at": "2027-01-01T02:21:52.126Z"
+  },
+  {
+    "name": "Grok 5",
+    "type": "Model",
+    "summary": "Frontier Research model by SpaceX benchmarked on Artificial Analysis with an Intelligence Index of 59.8 and a verified 500k Context window.",
+    "task": "Research",
+    "license": "Proprietary",
+    "year": 2027,
+    "org": "SpaceX",
+    "size": "500k Context · Proprietary Model",
+    "architecture": "Proprietary frontier neural architecture developed by SpaceX, featuring native 500k Context token window support and optimized reasoning chains.",
+    "usage": "Explore benchmarks and inference providers directly on Artificial Analysis: https://artificialanalysis.ai/models/grok-5",
+    "benchmarks": "Context Window: 500k Context, Intelligence Index: 59.8, Benchmarked on Artificial Analysis Leaderboard",
+    "limitations": "Cloud API access subject to provider rate limits and compute quotas.",
+    "popular": false,
+    "approved": false,
+    "submitted_by": "daily-pulse-bot",
+    "url": "https://artificialanalysis.ai/models/grok-5",
+    "citations": [
+      {
+        "text": "Grok 5 on Artificial Analysis Benchmark",
+        "url": "https://artificialanalysis.ai/models/grok-5"
+      },
+      {
+        "text": "Grok 5 Inference Providers",
+        "url": "https://artificialanalysis.ai/models/grok-5/providers"
+      }
+    ],
+    "description": "Frontier Research model by SpaceX benchmarked on Artificial Analysis with an Intelligence Index of 59.8 and a verified 500k Context window.",
+    "created_at": "2027-01-01T02:21:52.126Z"
+  },
+  {
     "name": "CodeWorld-Bench",
     "type": "Dataset",
     "summary": "Project Paper 732 films 中文 Can the camera fly under four chairs in a single shot? In CAM-004, the camera drops below a row of blue seats, passes under all four and turns back to face the opening wall. Watch the guide and film together to see where the motion changes. CodeWorld-Bench follows a request through a 3D program, its rendered guide and the final video. Each setting pairs a request and opening frame with two reference guides. Use the fixed… See the full description on the dataset page:.",

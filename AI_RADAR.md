@@ -1,39 +1,46 @@
-# ⚡ AiVerse AI Radar (2026-12-31)
+# ⚡ AiVerse AI Radar (2027-01-01)
 
 > Continuous multi-platform intelligence and ecosystem radar syncing top models, platforms, frameworks, research papers, catalog metrics, and repository health across Artificial Analysis, OpenRouter, Hugging Face, and GitHub.
 
-*Last Synchronized: `Thu, 31 Dec 2026 20:45:49 GMT`*
+*Last Synchronized: `Fri, 01 Jan 2027 02:21:55 GMT`*
 
 ---
 
-## 📥 Newly Queued Assets for Review (2)
+## 📥 Newly Queued Assets for Review (3)
 
 > Discovered automatically by Daily Pulse and queued in the Request List for manual administrator verification before public release.
 
-### **Qwen2.5 72B Instruct** (`Model` • *Alibaba (Qwen)*)
-> Qwen2.5 72B is the latest series of Qwen large language models.
+### **Grok 5** (`Model` • *SpaceX*)
+> Frontier Research model by SpaceX benchmarked on Artificial Analysis with an Intelligence Index of 59.8 and a verified 500k Context window.
 
-- 🏷️ **Domain & License**: `AI Coding` • `Proprietary` (2026)
-- ⚡ **Metrics**: `Context Window: 33k Context, Available across global OpenRouter inference nodes.`
-- 🔗 **Resource Link**: [https://openrouter.ai/qwen/qwen-2.5-72b-instruct](https://openrouter.ai/qwen/qwen-2.5-72b-instruct)
+- 🏷️ **Domain & License**: `Research` • `Proprietary` (2027)
+- ⚡ **Metrics**: `Context Window: 500k Context, Intelligence Index: 59.8, Benchmarked on Artificial Analysis Leaderboard`
+- 🔗 **Resource Link**: [https://artificialanalysis.ai/models/grok-5](https://artificialanalysis.ai/models/grok-5)
 
-### **CodeWorld-Bench** (`Dataset` • *YiMu-VidGen*)
-> Project Paper 732 films 中文 Can the camera fly under four chairs in a single shot? In CAM-004, the camera drops below a row of blue seats, passes under all four and turns back to face the opening wall. Watch the guide and film together to see where the motion changes. CodeWorld-Bench follows a request through a 3D program, its rendered guide and the final video. Each setting pairs a request and opening frame with two reference guides. Use the fixed… See the full description on the dataset page:.
+### **GPT-4o (2024-08-06)** (`Model` • *OpenAI*)
+> The 2024-08-06 version of GPT-4o offers improved performance in structured outputs, with the ability to supply a JSON schema in the respone_format. Read more here.
 
-- 🏷️ **Domain & License**: `Computer Vision` • `Open Data` (2026)
-- ⚡ **Metrics**: `Hugging Face Likes: 43, Downloads: 546`
-- 🔗 **Resource Link**: [https://huggingface.co/datasets/YiMu-VidGen/CodeWorld-Bench](https://huggingface.co/datasets/YiMu-VidGen/CodeWorld-Bench)
+- 🏷️ **Domain & License**: `NLP` • `Proprietary` (2027)
+- ⚡ **Metrics**: `Context Window: 128k Context, Available across global OpenRouter inference nodes.`
+- 🔗 **Resource Link**: [https://openrouter.ai/openai/gpt-4o-2024-08-06](https://openrouter.ai/openai/gpt-4o-2024-08-06)
+
+### **fleurs** (`Dataset` • *Google DeepMind*)
+> FLEURS is the speech version of the FLoRes machine translation benchmark. We use 2009 n-way parallel sentences from the FLoRes dev and devtest publicly available sets, in 102 languages. Training sets have around 10 hours of supervision. Speakers of the train sets are different than speakers from the dev/test sets. Multilingual fine-tuning is used and ”unit error rate” (characters, signs) of all languages is averaged. Languages and results are also grouped into seven… See the full description on the dataset page:.
+
+- 🏷️ **Domain & License**: `Audio` • `CC-BY-4.0` (2027)
+- ⚡ **Metrics**: `Hugging Face Likes: 856, Downloads: 585,167`
+- 🔗 **Resource Link**: [https://huggingface.co/datasets/google/fleurs](https://huggingface.co/datasets/google/fleurs)
 
 ---
 
 ## 🌟 Featured AI Tool of the Day
-### **Hermes Agent** (`AI` • *Nous Research*)
-> Self-improving personal AI agent developed by Nous Research that learns user workflows, builds skills, and persists long-term memory across tasks.
+### **Adobe Firefly** (`AI` • *Adobe*)
+> Adobe's generative AI tool for image creation and editing, integrated into Photoshop and other Creative Cloud apps, trained exclusively on licensed content.
 
-- 🏛️ **Architecture**: Persistent memory and skill-synthesis agent runtime supporting open-weights and API models.
-- ⚡ **Benchmarks**: `GitHub Stars: 274,470`
-- 🏷️ **Domain & License**: `Productivity` • `MIT` (Released: 2025)
-- 🔗 **Resource Link**: [https://github.com/NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent)
+- 🏛️ **Architecture**: Web Application / Creative Suite Integration (Proprietary diffusion model)
+- ⚡ **Benchmarks**: `N/A`
+- 🏷️ **Domain & License**: `Image Generation` • `Proprietary` (Released: 2023)
+- 🔗 **Resource Link**: [https://firefly.adobe.com](https://firefly.adobe.com)
 
 ---
 ## 🔥 Multi-Platform AI Model Radar
@@ -47,10 +54,10 @@
 | **Kimi K3.2 Flash** | `OpenRouter` | Moonshot AI (Cloud Model API) | ❤️ 120 · 📥 1,048,576 | [View](https://openrouter.ai/moonshotai/kimi-k3.2-flash) |
 | **Hy4.1 flash** | `OpenRouter` | Tencent (Cloud Model API) | ❤️ 120 · 📥 1,048,576 | [View](https://openrouter.ai/tencent/hy4.1-flash) |
 | **GPT-6.2 Cyber** | `OpenRouter` | OpenAI (Cloud Model API) | ❤️ 120 · 📥 1,050,000 | [View](https://openrouter.ai/openai/gpt-6.2-cyber) |
-| **TelegramMessenger/TinyASR** | `Hugging Face` | TelegramMessenger (automatic-speech-recognition) | ❤️ 3,688 · 📥 0 | [View](https://huggingface.co/TelegramMessenger/TinyASR) |
-| **openbmb/MiniCPM-o-5_5** | `Hugging Face` | OpenBMB (any-to-any) | ❤️ 937 · 📥 3,182 | [View](https://huggingface.co/openbmb/MiniCPM-o-5_5) |
-| **FermionResearch/Neutrino-2** | `Hugging Face` | FermionResearch (text-generation) | ❤️ 1,232 · 📥 21,384 | [View](https://huggingface.co/FermionResearch/Neutrino-2) |
-| **Qwen/Qwen4-35B-A3B** | `Hugging Face` | Alibaba (Qwen) (image-text-to-text) | ❤️ 12,649 · 📥 639,930 | [View](https://huggingface.co/Qwen/Qwen4-35B-A3B) |
+| **TelegramMessenger/TinyASR** | `Hugging Face` | TelegramMessenger (automatic-speech-recognition) | ❤️ 3,751 · 📥 0 | [View](https://huggingface.co/TelegramMessenger/TinyASR) |
+| **openbmb/MiniCPM-o-5_5** | `Hugging Face` | OpenBMB (any-to-any) | ❤️ 958 · 📥 3,182 | [View](https://huggingface.co/openbmb/MiniCPM-o-5_5) |
+| **Qwen/Qwen4-35B-A3B** | `Hugging Face` | Alibaba (Qwen) (image-text-to-text) | ❤️ 12,687 · 📥 639,930 | [View](https://huggingface.co/Qwen/Qwen4-35B-A3B) |
+| **FermionResearch/Neutrino-2** | `Hugging Face` | FermionResearch (text-generation) | ❤️ 1,243 · 📥 21,384 | [View](https://huggingface.co/FermionResearch/Neutrino-2) |
 
 
 ---
@@ -60,11 +67,11 @@
 
 | Paper | Upvotes | Summary | Link |
 | :--- | :--- | :--- | :--- |
+| **Zero Wrong Actions Is Not Robustness: Multi-Objective Search for Stale-State Handoffs in LLM Agents** | 👍 0 | Robustness evaluations of tool-using agents usually score one objective, unauthorized side effects or task completion; for agents acting on handed-off state tha... | [Read](https://huggingface.co/papers/2612.45789) |
+| **Force-guided flow matching unlocks transition-state kinetics for heterogeneous catalyst discovery** | 👍 1 | Heterogeneous catalyst discovery depends on activation barriers across thermodynamically exposed facets and competing active sites, yet computational kinetics r... | [Read](https://huggingface.co/papers/2612.48191) |
+| **pyKMC: A modular framework for adaptive kinetic Monte Carlo** | 👍 0 | Atomistic simulations of thermally activated processes, such as the annealing of radiation damage, must reach time scales far beyond those accessible to molecul... | [Read](https://huggingface.co/papers/2612.36047) |
+| **A Scale-Normalized Riemannian Descriptor Metric for Potential Energy Surface Exploration** | 👍 0 | Relaxation, path optimization and saddle search on a potential energy surface take steps whose length a metric sets. Cartesian coordinates weight stiff stretche... | [Read](https://huggingface.co/papers/2612.33914) |
 | **ByteHand: How Many Bytes Do We Need for 2D Hand Pose Estimation?** | 👍 0 | ByteHand estimates 2D hand joint locations from small RGB images while fitting code and weights within a shared byte budget, using rotation- and reflection-reused filters and local bone-coordinate refinement. | [Read](https://huggingface.co/papers/2612.47693) |
-| **Asking or Confirming? How People and Simulated Users Answer AI Agents' Clarifying Questions** | 👍 0 | Large language model agents that ask multiple-choice clarifying questions often get their first option, but simulated users rarely leave the menu, so evaluations should report first-option and fixed-rate baselines. | [Read](https://huggingface.co/papers/2612.49042) |
-| **DuplexKV: Understanding and Learning KV Cache Eviction in Full-Duplex Speech Models** | 👍 0 | Full-duplex spoken dialogue models listen and speak at once, and every audio frame of both speakers appends key-value states to the cache, so its memory grows w... | [Read](https://huggingface.co/papers/2612.29415) |
-| **Analysing foreign information manipulation and interference (FIMI) and disinformation with MISP** | 👍 0 | This paper shows how analysts can use MISP, an open-source threat intelligence platform, to investigate foreign information manipulation and interference (FIMI)... | [Read](https://huggingface.co/papers/2612.44631) |
-| **VividWorld: Agentic Generation of Explorable and Dynamic 3D Worlds** | 👍 2 | Generating freely explorable dynamic worlds from text requires long-term spatiotemporal consistency. Video world models directly synthesize visual observations,... | [Read](https://huggingface.co/papers/2612.46643) |
 
 
 ---
@@ -77,7 +84,7 @@
 ---
 
 ## 🛡️ System & Ecosystem Health
-- **Sample Link Health Check**: `23/25` healthy verified (`2` flagged / timed out)
+- **Sample Link Health Check**: `24/25` healthy verified (`1` flagged / timed out)
 
 ---
 *Generated automatically by GitHub Actions AI Radar & Ecosystem Sync.*
