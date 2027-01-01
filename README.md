@@ -54,13 +54,13 @@ The artificial intelligence landscape moves at breakneck speed. Generic link dir
 ### ⚡ AiVerse AI Radar (2027-01-01)
 | Metric | Status / Count |
 | :--- | :--- |
-| 📥 **Queued for Review** | **Grok 5** (`Model`), **GPT-4o (2024-08-06)** (`Model`), **fleurs** (`Dataset`) |
+| 📥 **Queued for Review** | **GPT-4o-mini (2024-07-18)** (`Model`) |
 | 🌟 **Tool of the Day** | **Adobe Firefly** (Adobe) — [Explore](https://firefly.adobe.com) |
 | 🗄️ **Catalog Entries** | **1103** AI assets tracked (408 featured) |
 | 🔥 **Top Trending Model** | [JT-35B-Flash](https://artificialanalysis.ai/models/jt-35b-flash) |
-| 📜 **Top Daily Paper** | [Zero Wrong Actions Is Not Robustness: Multi-Object...](https://huggingface.co/papers/2612.45789) |
+| 📜 **Top Daily Paper** | [PAVE: Paired Asymmetric Views for Efficient and Un...](https://huggingface.co/papers/2612.49350) |
 | 🛡️ **Catalog Links Checked** | **24/25** operational |
-| 🕒 **Last Synchronized** | `Fri, 01 Jan 2027 02:21:55 GMT` |
+| 🕒 **Last Synchronized** | `Fri, 01 Jan 2027 13:21:36 GMT` |
 
 *Full intelligence metrics and paper summaries available in [AI_RADAR.md](AI_RADAR.md).*
 <!-- AI_RADAR:END -->

@@ -2,34 +2,20 @@
 
 > Continuous multi-platform intelligence and ecosystem radar syncing top models, platforms, frameworks, research papers, catalog metrics, and repository health across Artificial Analysis, OpenRouter, Hugging Face, and GitHub.
 
-*Last Synchronized: `Fri, 01 Jan 2027 02:21:55 GMT`*
+*Last Synchronized: `Fri, 01 Jan 2027 13:21:36 GMT`*
 
 ---
 
-## 📥 Newly Queued Assets for Review (3)
+## 📥 Newly Queued Assets for Review (1)
 
 > Discovered automatically by Daily Pulse and queued in the Request List for manual administrator verification before public release.
 
-### **Grok 5** (`Model` • *SpaceX*)
-> Frontier Research model by SpaceX benchmarked on Artificial Analysis with an Intelligence Index of 59.8 and a verified 500k Context window.
+### **GPT-4o-mini (2024-07-18)** (`Model` • *OpenAI*)
+> GPT-4o mini is OpenAI's newest model after [GPT-4 Omni](/models/openai/gpt-4o), supporting both text and image inputs with text outputs.
 
-- 🏷️ **Domain & License**: `Research` • `Proprietary` (2027)
-- ⚡ **Metrics**: `Context Window: 500k Context, Intelligence Index: 59.8, Benchmarked on Artificial Analysis Leaderboard`
-- 🔗 **Resource Link**: [https://artificialanalysis.ai/models/grok-5](https://artificialanalysis.ai/models/grok-5)
-
-### **GPT-4o (2024-08-06)** (`Model` • *OpenAI*)
-> The 2024-08-06 version of GPT-4o offers improved performance in structured outputs, with the ability to supply a JSON schema in the respone_format. Read more here.
-
-- 🏷️ **Domain & License**: `NLP` • `Proprietary` (2027)
+- 🏷️ **Domain & License**: `Multimodal` • `Proprietary` (2027)
 - ⚡ **Metrics**: `Context Window: 128k Context, Available across global OpenRouter inference nodes.`
-- 🔗 **Resource Link**: [https://openrouter.ai/openai/gpt-4o-2024-08-06](https://openrouter.ai/openai/gpt-4o-2024-08-06)
-
-### **fleurs** (`Dataset` • *Google DeepMind*)
-> FLEURS is the speech version of the FLoRes machine translation benchmark. We use 2009 n-way parallel sentences from the FLoRes dev and devtest publicly available sets, in 102 languages. Training sets have around 10 hours of supervision. Speakers of the train sets are different than speakers from the dev/test sets. Multilingual fine-tuning is used and ”unit error rate” (characters, signs) of all languages is averaged. Languages and results are also grouped into seven… See the full description on the dataset page:.
-
-- 🏷️ **Domain & License**: `Audio` • `CC-BY-4.0` (2027)
-- ⚡ **Metrics**: `Hugging Face Likes: 856, Downloads: 585,167`
-- 🔗 **Resource Link**: [https://huggingface.co/datasets/google/fleurs](https://huggingface.co/datasets/google/fleurs)
+- 🔗 **Resource Link**: [https://openrouter.ai/openai/gpt-4o-mini-2024-07-18](https://openrouter.ai/openai/gpt-4o-mini-2024-07-18)
 
 ---
 
@@ -54,10 +40,10 @@
 | **Kimi K3.2 Flash** | `OpenRouter` | Moonshot AI (Cloud Model API) | ❤️ 120 · 📥 1,048,576 | [View](https://openrouter.ai/moonshotai/kimi-k3.2-flash) |
 | **Hy4.1 flash** | `OpenRouter` | Tencent (Cloud Model API) | ❤️ 120 · 📥 1,048,576 | [View](https://openrouter.ai/tencent/hy4.1-flash) |
 | **GPT-6.2 Cyber** | `OpenRouter` | OpenAI (Cloud Model API) | ❤️ 120 · 📥 1,050,000 | [View](https://openrouter.ai/openai/gpt-6.2-cyber) |
-| **TelegramMessenger/TinyASR** | `Hugging Face` | TelegramMessenger (automatic-speech-recognition) | ❤️ 3,751 · 📥 0 | [View](https://huggingface.co/TelegramMessenger/TinyASR) |
-| **openbmb/MiniCPM-o-5_5** | `Hugging Face` | OpenBMB (any-to-any) | ❤️ 958 · 📥 3,182 | [View](https://huggingface.co/openbmb/MiniCPM-o-5_5) |
-| **Qwen/Qwen4-35B-A3B** | `Hugging Face` | Alibaba (Qwen) (image-text-to-text) | ❤️ 12,687 · 📥 639,930 | [View](https://huggingface.co/Qwen/Qwen4-35B-A3B) |
-| **FermionResearch/Neutrino-2** | `Hugging Face` | FermionResearch (text-generation) | ❤️ 1,243 · 📥 21,384 | [View](https://huggingface.co/FermionResearch/Neutrino-2) |
+| **TelegramMessenger/TinyASR** | `Hugging Face` | TelegramMessenger (automatic-speech-recognition) | ❤️ 3,950 · 📥 284,439 | [View](https://huggingface.co/TelegramMessenger/TinyASR) |
+| **openbmb/MiniCPM-o-5_5** | `Hugging Face` | OpenBMB (any-to-any) | ❤️ 1,001 · 📥 3,182 | [View](https://huggingface.co/openbmb/MiniCPM-o-5_5) |
+| **Qwen/Qwen4-35B-A3B** | `Hugging Face` | Alibaba (Qwen) (image-text-to-text) | ❤️ 12,750 · 📥 657,885 | [View](https://huggingface.co/Qwen/Qwen4-35B-A3B) |
+| **sand-ai/MAGI-2** | `Hugging Face` | Sand AI (text-to-video) | ❤️ 707 · 📥 1,919 | [View](https://huggingface.co/sand-ai/MAGI-2) |
 
 
 ---
@@ -67,11 +53,11 @@
 
 | Paper | Upvotes | Summary | Link |
 | :--- | :--- | :--- | :--- |
-| **Zero Wrong Actions Is Not Robustness: Multi-Objective Search for Stale-State Handoffs in LLM Agents** | 👍 0 | Robustness evaluations of tool-using agents usually score one objective, unauthorized side effects or task completion; for agents acting on handed-off state tha... | [Read](https://huggingface.co/papers/2612.45789) |
-| **Force-guided flow matching unlocks transition-state kinetics for heterogeneous catalyst discovery** | 👍 1 | Heterogeneous catalyst discovery depends on activation barriers across thermodynamically exposed facets and competing active sites, yet computational kinetics r... | [Read](https://huggingface.co/papers/2612.48191) |
-| **pyKMC: A modular framework for adaptive kinetic Monte Carlo** | 👍 0 | Atomistic simulations of thermally activated processes, such as the annealing of radiation damage, must reach time scales far beyond those accessible to molecul... | [Read](https://huggingface.co/papers/2612.36047) |
-| **A Scale-Normalized Riemannian Descriptor Metric for Potential Energy Surface Exploration** | 👍 0 | Relaxation, path optimization and saddle search on a potential energy surface take steps whose length a metric sets. Cartesian coordinates weight stiff stretche... | [Read](https://huggingface.co/papers/2612.33914) |
-| **ByteHand: How Many Bytes Do We Need for 2D Hand Pose Estimation?** | 👍 0 | ByteHand estimates 2D hand joint locations from small RGB images while fitting code and weights within a shared byte budget, using rotation- and reflection-reused filters and local bone-coordinate refinement. | [Read](https://huggingface.co/papers/2612.47693) |
+| **PAVE: Paired Asymmetric Views for Efficient and Unified Medical Image Representation Learning** | 👍 1 | DINOv3's multi-crop recipe makes its continued self-supervised learning (SSL) costly on high-resolution medical images. We introduce PAVE (Paired Asymmetric Vie... | [Read](https://huggingface.co/papers/2612.49350) |
+| **Serbian Parliament 2013-2022: 2,150.7 Hours of Speech with the Time of Every Word and Every Letter** | 👍 1 | We present a set of 2,150.7 hours of Serbian parliamentary speech in 457,865 pieces, made from 419 sitting days of the National Assembly of the Republic of Serb... | [Read](https://huggingface.co/papers/2612.49429) |
+| **It Takes Two: Learning from Replayed Robot Failures via Proactive and Reactive Takeovers** | 👍 18 | RoboITT improves vision-language-action policies by replaying failed trials with proactive and reactive takeovers, training on masked action and defect segments to increase success in simulated and physical tasks. | [Read](https://huggingface.co/papers/2612.51119) |
+| **HiBlock: Learning Hierarchical Block-Size Policy for Cross-Domain Generalisation in Diffusion Large Language Models** | 👍 2 | HiBlock learns to select block sizes through hierarchical policy optimization with Group Relative Policy Optimization, improving diffusion large language models’ cross-domain generalization. | [Read](https://huggingface.co/papers/2612.47860) |
+| **The Return of Classical Operators: Medical Image Segmentation in the LLM Era** | 👍 1 | An LLM-guided framework discovers classical-operator segmentation algorithms that match or outperform deep networks on medical images while being transparent and lightweight. | [Read](https://huggingface.co/papers/2612.50249) |
 
 
 ---

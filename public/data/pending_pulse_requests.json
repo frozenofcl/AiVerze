@@ -1,5 +1,31 @@
 [
   {
+    "name": "GPT-4o-mini (2024-07-18)",
+    "type": "Model",
+    "summary": "GPT-4o mini is OpenAI's newest model after [GPT-4 Omni](/models/openai/gpt-4o), supporting both text and image inputs with text outputs.",
+    "task": "Multimodal",
+    "license": "Proprietary",
+    "year": 2027,
+    "org": "OpenAI",
+    "size": "128k Context · Available via API",
+    "architecture": "Modern foundation model hosted on OpenRouter with native 128k Context support and structured output generation.",
+    "usage": "import OpenAI from \"openai\";\nconst openai = new OpenAI({\n  baseURL: \"https://openrouter.ai/api/v1\",\n  apiKey: process.env.OPENROUTER_API_KEY\n});\nconst response = await openai.chat.completions.create({\n  model: \"openai/gpt-4o-mini-2024-07-18\",\n  messages: [{ role: \"user\", content: \"Hello!\" }]\n});",
+    "benchmarks": "Context Window: 128k Context, Available across global OpenRouter inference nodes.",
+    "limitations": "Requires OpenRouter API key and token credits.",
+    "popular": false,
+    "approved": false,
+    "submitted_by": "daily-pulse-bot",
+    "url": "https://openrouter.ai/openai/gpt-4o-mini-2024-07-18",
+    "citations": [
+      {
+        "text": "GPT-4o-mini (2024-07-18) on OpenRouter",
+        "url": "https://openrouter.ai/openai/gpt-4o-mini-2024-07-18"
+      }
+    ],
+    "description": "GPT-4o mini is OpenAI's newest model after [GPT-4 Omni](/models/openai/gpt-4o), supporting both text and image inputs with text outputs.",
+    "created_at": "2027-01-01T13:21:32.105Z"
+  },
+  {
     "name": "fleurs",
     "type": "Dataset",
     "summary": "FLEURS is the speech version of the FLoRes machine translation benchmark. We use 2009 n-way parallel sentences from the FLoRes dev and devtest publicly available sets, in 102 languages. Training sets have around 10 hours of supervision. Speakers of the train sets are different than speakers from the dev/test sets. Multilingual fine-tuning is used and ”unit error rate” (characters, signs) of all languages is averaged. Languages and results are also grouped into seven… See the full description on the dataset page:.",

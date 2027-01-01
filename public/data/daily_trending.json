@@ -1,5 +1,5 @@
 {
-  "timestamp": "2027-01-01T02:21:52.836Z",
+  "timestamp": "2027-01-01T13:21:32.885Z",
   "models": [
     {
       "id": "JT-35B-Flash",
@@ -58,8 +58,8 @@
     {
       "id": "TelegramMessenger/TinyASR",
       "author": "TelegramMessenger",
-      "likes": 3751,
-      "downloads": 0,
+      "likes": 3950,
+      "downloads": 284439,
       "pipeline_tag": "automatic-speech-recognition",
       "url": "https://huggingface.co/TelegramMessenger/TinyASR",
       "source": "Hugging Face"
@@ -67,7 +67,7 @@
     {
       "id": "openbmb/MiniCPM-o-5_5",
       "author": "OpenBMB",
-      "likes": 958,
+      "likes": 1001,
       "downloads": 3182,
       "pipeline_tag": "any-to-any",
       "url": "https://huggingface.co/openbmb/MiniCPM-o-5_5",
@@ -76,62 +76,62 @@
     {
       "id": "Qwen/Qwen4-35B-A3B",
       "author": "Alibaba (Qwen)",
-      "likes": 12687,
-      "downloads": 639930,
+      "likes": 12750,
+      "downloads": 657885,
       "pipeline_tag": "image-text-to-text",
       "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
       "source": "Hugging Face"
     },
     {
-      "id": "FermionResearch/Neutrino-2",
-      "author": "FermionResearch",
-      "likes": 1243,
-      "downloads": 21384,
-      "pipeline_tag": "text-generation",
-      "url": "https://huggingface.co/FermionResearch/Neutrino-2",
+      "id": "sand-ai/MAGI-2",
+      "author": "Sand AI",
+      "likes": 707,
+      "downloads": 1919,
+      "pipeline_tag": "text-to-video",
+      "url": "https://huggingface.co/sand-ai/MAGI-2",
       "source": "Hugging Face"
     }
   ],
   "papers": [
     {
-      "title": "Zero Wrong Actions Is Not Robustness: Multi-Objective Search for Stale-State Handoffs in LLM Agents",
-      "summary": "Robustness evaluations of tool-using agents usually score one objective, unauthorized side effects or task completion; for agents acting on handed-off state tha...",
-      "upvotes": 0,
-      "arxiv_id": "2612.45789",
-      "url": "https://huggingface.co/papers/2612.45789",
-      "githubRepo": null
-    },
-    {
-      "title": "Force-guided flow matching unlocks transition-state kinetics for heterogeneous catalyst discovery",
-      "summary": "Heterogeneous catalyst discovery depends on activation barriers across thermodynamically exposed facets and competing active sites, yet computational kinetics r...",
+      "title": "PAVE: Paired Asymmetric Views for Efficient and Unified Medical Image Representation Learning",
+      "summary": "DINOv3's multi-crop recipe makes its continued self-supervised learning (SSL) costly on high-resolution medical images. We introduce PAVE (Paired Asymmetric Vie...",
       "upvotes": 1,
-      "arxiv_id": "2612.48191",
-      "url": "https://huggingface.co/papers/2612.48191",
-      "githubRepo": "https://github.com/littlepeachs/CatPass"
-    },
-    {
-      "title": "pyKMC: A modular framework for adaptive kinetic Monte Carlo",
-      "summary": "Atomistic simulations of thermally activated processes, such as the annealing of radiation damage, must reach time scales far beyond those accessible to molecul...",
-      "upvotes": 0,
-      "arxiv_id": "2612.36047",
-      "url": "https://huggingface.co/papers/2612.36047",
+      "arxiv_id": "2612.49350",
+      "url": "https://huggingface.co/papers/2612.49350",
       "githubRepo": null
     },
     {
-      "title": "A Scale-Normalized Riemannian Descriptor Metric for Potential Energy Surface Exploration",
-      "summary": "Relaxation, path optimization and saddle search on a potential energy surface take steps whose length a metric sets. Cartesian coordinates weight stiff stretche...",
-      "upvotes": 0,
-      "arxiv_id": "2612.33914",
-      "url": "https://huggingface.co/papers/2612.33914",
+      "title": "Serbian Parliament 2013-2022: 2,150.7 Hours of Speech with the Time of Every Word and Every Letter",
+      "summary": "We present a set of 2,150.7 hours of Serbian parliamentary speech in 457,865 pieces, made from 419 sitting days of the National Assembly of the Republic of Serb...",
+      "upvotes": 1,
+      "arxiv_id": "2612.49429",
+      "url": "https://huggingface.co/papers/2612.49429",
       "githubRepo": null
     },
     {
-      "title": "ByteHand: How Many Bytes Do We Need for 2D Hand Pose Estimation?",
-      "summary": "ByteHand estimates 2D hand joint locations from small RGB images while fitting code and weights within a shared byte budget, using rotation- and reflection-reused filters and local bone-coordinate refinement.",
-      "upvotes": 0,
-      "arxiv_id": "2612.47693",
-      "url": "https://huggingface.co/papers/2612.47693",
-      "githubRepo": "https://github.com/dqj5182/ByteHand_RELEASE"
+      "title": "It Takes Two: Learning from Replayed Robot Failures via Proactive and Reactive Takeovers",
+      "summary": "RoboITT improves vision-language-action policies by replaying failed trials with proactive and reactive takeovers, training on masked action and defect segments to increase success in simulated and physical tasks.",
+      "upvotes": 18,
+      "arxiv_id": "2612.51119",
+      "url": "https://huggingface.co/papers/2612.51119",
+      "githubRepo": null
+    },
+    {
+      "title": "HiBlock: Learning Hierarchical Block-Size Policy for Cross-Domain Generalisation in Diffusion Large Language Models",
+      "summary": "HiBlock learns to select block sizes through hierarchical policy optimization with Group Relative Policy Optimization, improving diffusion large language models’ cross-domain generalization.",
+      "upvotes": 2,
+      "arxiv_id": "2612.47860",
+      "url": "https://huggingface.co/papers/2612.47860",
+      "githubRepo": null
+    },
+    {
+      "title": "The Return of Classical Operators: Medical Image Segmentation in the LLM Era",
+      "summary": "An LLM-guided framework discovers classical-operator segmentation algorithms that match or outperform deep networks on medical images while being transparent and lightweight.",
+      "upvotes": 1,
+      "arxiv_id": "2612.50249",
+      "url": "https://huggingface.co/papers/2612.50249",
+      "githubRepo": null
     }
   ],
   "sources": [
