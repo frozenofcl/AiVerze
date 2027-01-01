@@ -1,5 +1,42 @@
 [
   {
+    "id": "action_1798837629425_fn8ff",
+    "created_at": "2027-01-01T21:07:09.425Z",
+    "timestamp": "2027-01-01T21:07:09.425Z",
+    "workflow": "AI Radar & Ecosystem Sync",
+    "action": "AI_RADAR_SYNC",
+    "status": "success",
+    "actor_email": "github-actions[bot]",
+    "summary": "AI Radar pulse executed: 1103 entries audited, 2 new asset(s) queued",
+    "details": "Ingested 2 asset(s): River: River-1 Base, stem-fission. Checked health for 25 links (3 broken). Trending: 10 models, 5 papers. Duration: 8664ms.",
+    "metadata": {
+      "totalCatalogEntries": 1103,
+      "newlyIngestedCount": 2,
+      "newlyIngested": [
+        {
+          "name": "River: River-1 Base",
+          "type": "Model",
+          "org": "river"
+        },
+        {
+          "name": "stem-fission",
+          "type": "Model",
+          "org": "Meta AI"
+        }
+      ],
+      "brokenLinks": 3,
+      "trendingModels": 10,
+      "trendingPapers": 5,
+      "trendingCount": 15,
+      "durationMs": 8664,
+      "runId": "53199727354",
+      "runNumber": "251",
+      "sha": "18fd939",
+      "ref": "refs/heads/main",
+      "workflow": "AI Radar & Ecosystem Sync"
+    }
+  },
+  {
     "id": "action_1798809696342_vaqdr",
     "created_at": "2027-01-01T13:21:36.342Z",
     "timestamp": "2027-01-01T13:21:36.342Z",
@@ -3707,54 +3744,6 @@
       "runId": "47758318792",
       "runNumber": "178",
       "sha": "0e7d63e",
-      "ref": "refs/heads/main",
-      "workflow": "AI Radar & Ecosystem Sync"
-    }
-  },
-  {
-    "id": "action_1796598162535_iykwe",
-    "created_at": "2026-12-06T23:02:42.535Z",
-    "timestamp": "2026-12-06T23:02:42.535Z",
-    "workflow": "AI Radar & Ecosystem Sync",
-    "action": "AI_RADAR_SYNC",
-    "status": "success",
-    "actor_email": "github-actions[bot]",
-    "summary": "AI Radar pulse executed: 569 entries audited, 4 new asset(s) queued",
-    "details": "Ingested 4 asset(s): Ring-flash-2.0, GPT-5.6 Cyber, Mistral-Multimodal-Embed-1B, TAE-Bench. Checked health for 25 links (5 broken). Trending: 10 models, 5 papers. Security score: 100%. Duration: 45787ms.",
-    "metadata": {
-      "totalCatalogEntries": 569,
-      "newlyIngestedCount": 4,
-      "newlyIngested": [
-        {
-          "name": "Ring-flash-2.0",
-          "type": "Model",
-          "org": "InclusionAI"
-        },
-        {
-          "name": "GPT-5.6 Cyber",
-          "type": "Model",
-          "org": "OpenAI"
-        },
-        {
-          "name": "Mistral-Multimodal-Embed-1B",
-          "type": "Model",
-          "org": "Mistral AI"
-        },
-        {
-          "name": "TAE-Bench",
-          "type": "Dataset",
-          "org": "SeerRay-Lab"
-        }
-      ],
-      "brokenLinks": 5,
-      "trendingModels": 10,
-      "trendingPapers": 5,
-      "trendingCount": 15,
-      "securityScore": 100,
-      "durationMs": 45787,
-      "runId": "47713656452",
-      "runNumber": "177",
-      "sha": "4f46684",
       "ref": "refs/heads/main",
       "workflow": "AI Radar & Ecosystem Sync"
     }

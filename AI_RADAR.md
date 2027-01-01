@@ -2,20 +2,27 @@
 
 > Continuous multi-platform intelligence and ecosystem radar syncing top models, platforms, frameworks, research papers, catalog metrics, and repository health across Artificial Analysis, OpenRouter, Hugging Face, and GitHub.
 
-*Last Synchronized: `Fri, 01 Jan 2027 13:21:36 GMT`*
+*Last Synchronized: `Fri, 01 Jan 2027 21:07:09 GMT`*
 
 ---
 
-## 📥 Newly Queued Assets for Review (1)
+## 📥 Newly Queued Assets for Review (2)
 
 > Discovered automatically by Daily Pulse and queued in the Request List for manual administrator verification before public release.
 
-### **GPT-4o-mini (2024-07-18)** (`Model` • *OpenAI*)
-> GPT-4o mini is OpenAI's newest model after [GPT-4 Omni](/models/openai/gpt-4o), supporting both text and image inputs with text outputs.
+### **River: River-1 Base** (`Model` • *river*)
+> River-1 Base is a pretrained base model, not a chat or instruction-tuned model.
 
-- 🏷️ **Domain & License**: `Multimodal` • `Proprietary` (2027)
-- ⚡ **Metrics**: `Context Window: 128k Context, Available across global OpenRouter inference nodes.`
-- 🔗 **Resource Link**: [https://openrouter.ai/openai/gpt-4o-mini-2024-07-18](https://openrouter.ai/openai/gpt-4o-mini-2024-07-18)
+- 🏷️ **Domain & License**: `NLP` • `Proprietary` (2027)
+- ⚡ **Metrics**: `Context Window: 1049k Context, Available across global OpenRouter inference nodes.`
+- 🔗 **Resource Link**: [https://openrouter.ai/river/river-1-base](https://openrouter.ai/river/river-1-base)
+
+### **stem-fission** (`Model` • *Meta AI*)
+> Open-weights Audio model developed by Meta AI.
+
+- 🏷️ **Domain & License**: `Audio` • `MIT` (2027)
+- ⚡ **Metrics**: `Hugging Face Likes: 430, Downloads: 54,478`
+- 🔗 **Resource Link**: [https://huggingface.co/facebook/stem-fission](https://huggingface.co/facebook/stem-fission)
 
 ---
 
@@ -37,13 +44,13 @@
 | **JT-35B-Flash** | `Artificial Analysis` | China Mobile (Frontier Leaderboard) | ❤️ 95 · 📥 256,000 | [View](https://artificialanalysis.ai/models/jt-35b-flash) |
 | **Muse Ember 1.1** | `Artificial Analysis` | Meta AI (Reasoning Frontier) | ❤️ 338 · 📥 1,048,576 | [View](https://artificialanalysis.ai/models/muse-ember-1-1) |
 | **MiniMax-M4** | `Artificial Analysis` | MiniMax (Reasoning Frontier) | ❤️ 434 · 📥 1,000,000 | [View](https://artificialanalysis.ai/models/minimax-m4) |
+| **River: River-1 Base** | `OpenRouter` | river (Cloud Model API) | ❤️ 120 · 📥 1,048,576 | [View](https://openrouter.ai/river/river-1-base) |
 | **Kimi K3.2 Flash** | `OpenRouter` | Moonshot AI (Cloud Model API) | ❤️ 120 · 📥 1,048,576 | [View](https://openrouter.ai/moonshotai/kimi-k3.2-flash) |
 | **Hy4.1 flash** | `OpenRouter` | Tencent (Cloud Model API) | ❤️ 120 · 📥 1,048,576 | [View](https://openrouter.ai/tencent/hy4.1-flash) |
-| **GPT-6.2 Cyber** | `OpenRouter` | OpenAI (Cloud Model API) | ❤️ 120 · 📥 1,050,000 | [View](https://openrouter.ai/openai/gpt-6.2-cyber) |
-| **TelegramMessenger/TinyASR** | `Hugging Face` | TelegramMessenger (automatic-speech-recognition) | ❤️ 3,950 · 📥 284,439 | [View](https://huggingface.co/TelegramMessenger/TinyASR) |
-| **openbmb/MiniCPM-o-5_5** | `Hugging Face` | OpenBMB (any-to-any) | ❤️ 1,001 · 📥 3,182 | [View](https://huggingface.co/openbmb/MiniCPM-o-5_5) |
-| **Qwen/Qwen4-35B-A3B** | `Hugging Face` | Alibaba (Qwen) (image-text-to-text) | ❤️ 12,750 · 📥 657,885 | [View](https://huggingface.co/Qwen/Qwen4-35B-A3B) |
-| **sand-ai/MAGI-2** | `Hugging Face` | Sand AI (text-to-video) | ❤️ 707 · 📥 1,919 | [View](https://huggingface.co/sand-ai/MAGI-2) |
+| **TelegramMessenger/TinyASR** | `Hugging Face` | TelegramMessenger (automatic-speech-recognition) | ❤️ 4,148 · 📥 284,439 | [View](https://huggingface.co/TelegramMessenger/TinyASR) |
+| **openbmb/MiniCPM-o-5_5** | `Hugging Face` | OpenBMB (any-to-any) | ❤️ 1,051 · 📥 6,204 | [View](https://huggingface.co/openbmb/MiniCPM-o-5_5) |
+| **Qwen/Qwen4-35B-A3B** | `Hugging Face` | Alibaba (Qwen) (image-text-to-text) | ❤️ 12,806 · 📥 657,885 | [View](https://huggingface.co/Qwen/Qwen4-35B-A3B) |
+| **sand-ai/MAGI-2** | `Hugging Face` | Sand AI (text-to-video) | ❤️ 733 · 📥 3,198 | [View](https://huggingface.co/sand-ai/MAGI-2) |
 
 
 ---
@@ -53,11 +60,11 @@
 
 | Paper | Upvotes | Summary | Link |
 | :--- | :--- | :--- | :--- |
-| **PAVE: Paired Asymmetric Views for Efficient and Unified Medical Image Representation Learning** | 👍 1 | DINOv3's multi-crop recipe makes its continued self-supervised learning (SSL) costly on high-resolution medical images. We introduce PAVE (Paired Asymmetric Vie... | [Read](https://huggingface.co/papers/2612.49350) |
-| **Serbian Parliament 2013-2022: 2,150.7 Hours of Speech with the Time of Every Word and Every Letter** | 👍 1 | We present a set of 2,150.7 hours of Serbian parliamentary speech in 457,865 pieces, made from 419 sitting days of the National Assembly of the Republic of Serb... | [Read](https://huggingface.co/papers/2612.49429) |
-| **It Takes Two: Learning from Replayed Robot Failures via Proactive and Reactive Takeovers** | 👍 18 | RoboITT improves vision-language-action policies by replaying failed trials with proactive and reactive takeovers, training on masked action and defect segments to increase success in simulated and physical tasks. | [Read](https://huggingface.co/papers/2612.51119) |
-| **HiBlock: Learning Hierarchical Block-Size Policy for Cross-Domain Generalisation in Diffusion Large Language Models** | 👍 2 | HiBlock learns to select block sizes through hierarchical policy optimization with Group Relative Policy Optimization, improving diffusion large language models’ cross-domain generalization. | [Read](https://huggingface.co/papers/2612.47860) |
-| **The Return of Classical Operators: Medical Image Segmentation in the LLM Era** | 👍 1 | An LLM-guided framework discovers classical-operator segmentation algorithms that match or outperform deep networks on medical images while being transparent and lightweight. | [Read](https://huggingface.co/papers/2612.50249) |
+| **Remembering Can Cause Forgetting, and Should: Retrieval-Induced Inhibition Against Proactive Interference in LLMs** | 👍 0 | When a fact changes within a text, a language model should give the latest value, but it often gives an old one. The more often the fact has changed, the worse ... | [Read](https://huggingface.co/papers/2612.48018) |
+| **ABForge: Advancing Experimental Reasoning in LLMs from Verification Targets to Controlled Ablation Design** | 👍 4 | Ablation studies test which components of a method are responsible for its results. Designing one requires two decisions: what to test, and how to test it with ... | [Read](https://huggingface.co/papers/2612.49973) |
+| **MetaEnv: Learning to Build an Agent-Native World** | 👍 9 | While much of AI agent research asks how agents can adapt to the real world, the world is not necessarily well-suited to AI agents. We advance an alternative pe... | [Read](https://huggingface.co/papers/2612.39189) |
+| **ReconViaGen-Agent: Enhancing Open-Weight VLMs for Editable Scene Reconstruction** | 👍 1 | A framework improves open-weight vision-language models' indoor scene reconstruction by using a dedicated 3D object model for posed meshes and a coding agent for the remaining scene elements, yielding better rendering and depth accuracy. | [Read](https://huggingface.co/papers/2612.48539) |
+| **ARM-FAT: Adaptive veRtex Mixup Federated Adversarial Training Against Adversarial Attacks** | 👍 2 | The growing concerns regarding data privacy have propelled Federated Learning (FL) as a leading distributed machine learning paradigm, eliminating the need for ... | [Read](https://huggingface.co/papers/2612.51060) |
 
 
 ---
@@ -70,7 +77,7 @@
 ---
 
 ## 🛡️ System & Ecosystem Health
-- **Sample Link Health Check**: `24/25` healthy verified (`1` flagged / timed out)
+- **Sample Link Health Check**: `22/25` healthy verified (`3` flagged / timed out)
 
 ---
 *Generated automatically by GitHub Actions AI Radar & Ecosystem Sync.*

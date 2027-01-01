@@ -4,6 +4,62 @@
     "status": "queued_in_review_list",
     "assets": [
       {
+        "name": "River: River-1 Base",
+        "type": "Model",
+        "summary": "River-1 Base is a pretrained base model, not a chat or instruction-tuned model.",
+        "task": "NLP",
+        "license": "Proprietary",
+        "year": 2027,
+        "org": "river",
+        "size": "1049k Context · Available via API",
+        "architecture": "Modern foundation model hosted on OpenRouter with native 1049k Context support and structured output generation.",
+        "usage": "import OpenAI from \"openai\";\nconst openai = new OpenAI({\n  baseURL: \"https://openrouter.ai/api/v1\",\n  apiKey: process.env.OPENROUTER_API_KEY\n});\nconst response = await openai.chat.completions.create({\n  model: \"river/river-1-base\",\n  messages: [{ role: \"user\", content: \"Hello!\" }]\n});",
+        "benchmarks": "Context Window: 1049k Context, Available across global OpenRouter inference nodes.",
+        "limitations": "Requires OpenRouter API key and token credits.",
+        "popular": false,
+        "approved": false,
+        "submitted_by": "daily-pulse-bot",
+        "url": "https://openrouter.ai/river/river-1-base",
+        "citations": [
+          {
+            "text": "River: River-1 Base on OpenRouter",
+            "url": "https://openrouter.ai/river/river-1-base"
+          }
+        ],
+        "description": "River-1 Base is a pretrained base model, not a chat or instruction-tuned model."
+      },
+      {
+        "name": "stem-fission",
+        "type": "Model",
+        "summary": "Open-weights Audio model developed by Meta AI.",
+        "task": "Audio",
+        "license": "MIT",
+        "year": 2027,
+        "org": "Meta AI",
+        "size": "Open Weights",
+        "architecture": "Meta AI audio to audio architecture with open weights.",
+        "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\n\nmodel = AutoModelForCausalLM.from_pretrained(\"facebook/stem-fission\", device_map=\"auto\")\ntokenizer = AutoTokenizer.from_pretrained(\"facebook/stem-fission\")",
+        "benchmarks": "Hugging Face Likes: 430, Downloads: 54,478",
+        "limitations": "Requires GPU VRAM or quantization for efficient local deployment.",
+        "popular": false,
+        "approved": false,
+        "submitted_by": "daily-pulse-bot",
+        "url": "https://huggingface.co/facebook/stem-fission",
+        "citations": [
+          {
+            "text": "facebook/stem-fission on Hugging Face",
+            "url": "https://huggingface.co/facebook/stem-fission"
+          }
+        ],
+        "description": "Open-weights Audio model developed by Meta AI."
+      }
+    ]
+  },
+  {
+    "date": "2027-01-01",
+    "status": "queued_in_review_list",
+    "assets": [
+      {
         "name": "GPT-4o-mini (2024-07-18)",
         "type": "Model",
         "summary": "GPT-4o mini is OpenAI's newest model after [GPT-4 Omni](/models/openai/gpt-4o), supporting both text and image inputs with text outputs.",
@@ -23734,91 +23790,6 @@
         "popular": false,
         "approved": true,
         "description": "LingSante MedGuardBench English | 中文 Technical Report · PDF · Data Files · Quick Start · Citation LingSante MedGuardBench evaluates medical AI responses for safety, c.",
-        "submitted_by": "daily-pulse-bot"
-      }
-    ]
-  },
-  {
-    "date": "2026-11-25",
-    "status": "approved",
-    "assets": [
-      {
-        "name": "Qwen3 Next 80B A3B Instruct",
-        "org": "Alibaba (Qwen)",
-        "type": "Model",
-        "task": "NLP",
-        "license": "Open Weights",
-        "year": 2026,
-        "size": "262k Context · Open Model",
-        "summary": "Frontier NLP model by Alibaba benchmarked on Artificial Analysis and a verified 262k Context window.",
-        "architecture": "Open-weights frontier neural architecture developed by Alibaba, featuring native 262k Context token window support and optimized reasoning chains.",
-        "usage": "Explore benchmarks and inference providers directly on Artificial Analysis: https://artificialanalysis.ai/models/qwen3-next-80b-a3b-instruct",
-        "benchmarks": "Context Window: 262k Context, Benchmarked on Artificial Analysis Leaderboard",
-        "limitations": "Requires multi-GPU tensor-parallel nodes or local quantization for high-throughput deployment.",
-        "url": "https://artificialanalysis.ai/models/qwen3-next-80b-a3b-instruct",
-        "citations": [
-          {
-            "url": "https://artificialanalysis.ai/models/qwen3-next-80b-a3b-instruct",
-            "text": "Qwen3 Next 80B A3B Instruct on Artificial Analysis Benchmark"
-          },
-          {
-            "url": "https://artificialanalysis.ai/models/qwen3-next-80b-a3b-instruct/providers",
-            "text": "Qwen3 Next 80B A3B Instruct Inference Providers"
-          }
-        ],
-        "popular": false,
-        "approved": true,
-        "description": "Frontier NLP model by Alibaba benchmarked on Artificial Analysis and a verified 262k Context window.",
-        "submitted_by": "daily-pulse-bot"
-      },
-      {
-        "name": "Solar Mini 4.5 (Preview)",
-        "org": "Upstage",
-        "type": "Model",
-        "task": "NLP",
-        "license": "Proprietary",
-        "year": 2026,
-        "size": "524k Context · Available via API",
-        "summary": "Compact Mixture-of-Experts model by Upstage featuring 35B total (3B active) parameters and a 524K context window.",
-        "architecture": "Modern foundation model hosted on OpenRouter with native 524k Context support and structured output generation.",
-        "usage": "import OpenAI from \"openai\";\nconst openai = new OpenAI({\n  baseURL: \"https://openrouter.ai/api/v1\",\n  apiKey: process.env.OPENROUTER_API_KEY\n});\nconst response = await openai.chat.completions.create({\n  model: \"upstage/solar-mini-4-5\",\n  messages: [{ role: \"user\", content: \"Hello!\" }]\n});",
-        "benchmarks": "Context Window: 524k Context, Available across global OpenRouter inference nodes.",
-        "limitations": "Requires OpenRouter API key and token credits.",
-        "url": "https://openrouter.ai/upstage/solar-mini-4-5",
-        "citations": [
-          {
-            "url": "https://openrouter.ai/upstage/solar-mini-4-5",
-            "text": "Upstage: Solar Mini 4.5 (Preview) on OpenRouter"
-          }
-        ],
-        "popular": false,
-        "approved": true,
-        "description": "Compact Mixture-of-Experts model by Upstage featuring 35B total (3B active) parameters and a 524K context window.",
-        "submitted_by": "daily-pulse-bot"
-      },
-      {
-        "name": "sam-3d-body-dataset",
-        "org": "Meta AI",
-        "type": "Dataset",
-        "task": "Computer Vision",
-        "license": "Open Data",
-        "year": 2026,
-        "size": "1M<n<10M",
-        "summary": "Large-scale 3D human pose and body mesh dataset published by Meta AI for training spatial vision models.",
-        "architecture": "Parquet / Arrow structured tabular & tokenized dataset.",
-        "usage": "from datasets import load_dataset\n\ndataset = load_dataset(\"facebook/sam-3d-body-dataset\")",
-        "benchmarks": "Trending Score: 7, Likes: 183, Downloads: 1,447",
-        "limitations": "Subject to licensing compliance and dataset-specific terms of use.",
-        "url": "https://huggingface.co/datasets/facebook/sam-3d-body-dataset",
-        "citations": [
-          {
-            "url": "https://huggingface.co/datasets/facebook/sam-3d-body-dataset",
-            "text": "facebook/sam-3d-body-dataset on Hugging Face Datasets"
-          }
-        ],
-        "popular": false,
-        "approved": true,
-        "description": "Large-scale 3D human pose and body mesh dataset published by Meta AI for training spatial vision models.",
         "submitted_by": "daily-pulse-bot"
       }
     ]

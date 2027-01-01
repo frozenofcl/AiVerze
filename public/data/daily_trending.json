@@ -1,5 +1,5 @@
 {
-  "timestamp": "2027-01-01T13:21:32.885Z",
+  "timestamp": "2027-01-01T21:07:06.709Z",
   "models": [
     {
       "id": "JT-35B-Flash",
@@ -29,6 +29,15 @@
       "source": "Artificial Analysis"
     },
     {
+      "id": "River: River-1 Base",
+      "author": "river",
+      "likes": 120,
+      "downloads": 1048576,
+      "pipeline_tag": "Cloud Model API",
+      "url": "https://openrouter.ai/river/river-1-base",
+      "source": "OpenRouter"
+    },
+    {
       "id": "Kimi K3.2 Flash",
       "author": "Moonshot AI",
       "likes": 120,
@@ -47,18 +56,9 @@
       "source": "OpenRouter"
     },
     {
-      "id": "GPT-6.2 Cyber",
-      "author": "OpenAI",
-      "likes": 120,
-      "downloads": 1050000,
-      "pipeline_tag": "Cloud Model API",
-      "url": "https://openrouter.ai/openai/gpt-6.2-cyber",
-      "source": "OpenRouter"
-    },
-    {
       "id": "TelegramMessenger/TinyASR",
       "author": "TelegramMessenger",
-      "likes": 3950,
+      "likes": 4148,
       "downloads": 284439,
       "pipeline_tag": "automatic-speech-recognition",
       "url": "https://huggingface.co/TelegramMessenger/TinyASR",
@@ -67,8 +67,8 @@
     {
       "id": "openbmb/MiniCPM-o-5_5",
       "author": "OpenBMB",
-      "likes": 1001,
-      "downloads": 3182,
+      "likes": 1051,
+      "downloads": 6204,
       "pipeline_tag": "any-to-any",
       "url": "https://huggingface.co/openbmb/MiniCPM-o-5_5",
       "source": "Hugging Face"
@@ -76,7 +76,7 @@
     {
       "id": "Qwen/Qwen4-35B-A3B",
       "author": "Alibaba (Qwen)",
-      "likes": 12750,
+      "likes": 12806,
       "downloads": 657885,
       "pipeline_tag": "image-text-to-text",
       "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
@@ -85,8 +85,8 @@
     {
       "id": "sand-ai/MAGI-2",
       "author": "Sand AI",
-      "likes": 707,
-      "downloads": 1919,
+      "likes": 733,
+      "downloads": 3198,
       "pipeline_tag": "text-to-video",
       "url": "https://huggingface.co/sand-ai/MAGI-2",
       "source": "Hugging Face"
@@ -94,44 +94,44 @@
   ],
   "papers": [
     {
-      "title": "PAVE: Paired Asymmetric Views for Efficient and Unified Medical Image Representation Learning",
-      "summary": "DINOv3's multi-crop recipe makes its continued self-supervised learning (SSL) costly on high-resolution medical images. We introduce PAVE (Paired Asymmetric Vie...",
+      "title": "Remembering Can Cause Forgetting, and Should: Retrieval-Induced Inhibition Against Proactive Interference in LLMs",
+      "summary": "When a fact changes within a text, a language model should give the latest value, but it often gives an old one. The more often the fact has changed, the worse ...",
+      "upvotes": 0,
+      "arxiv_id": "2612.48018",
+      "url": "https://huggingface.co/papers/2612.48018",
+      "githubRepo": null
+    },
+    {
+      "title": "ABForge: Advancing Experimental Reasoning in LLMs from Verification Targets to Controlled Ablation Design",
+      "summary": "Ablation studies test which components of a method are responsible for its results. Designing one requires two decisions: what to test, and how to test it with ...",
+      "upvotes": 4,
+      "arxiv_id": "2612.49973",
+      "url": "https://huggingface.co/papers/2612.49973",
+      "githubRepo": "https://github.com/SlowGuess/Abforge"
+    },
+    {
+      "title": "MetaEnv: Learning to Build an Agent-Native World",
+      "summary": "While much of AI agent research asks how agents can adapt to the real world, the world is not necessarily well-suited to AI agents. We advance an alternative pe...",
+      "upvotes": 9,
+      "arxiv_id": "2612.39189",
+      "url": "https://huggingface.co/papers/2612.39189",
+      "githubRepo": "https://github.com/Violet24K/MetaEnv"
+    },
+    {
+      "title": "ReconViaGen-Agent: Enhancing Open-Weight VLMs for Editable Scene Reconstruction",
+      "summary": "A framework improves open-weight vision-language models' indoor scene reconstruction by using a dedicated 3D object model for posed meshes and a coding agent for the remaining scene elements, yielding better rendering and depth accuracy.",
       "upvotes": 1,
-      "arxiv_id": "2612.49350",
-      "url": "https://huggingface.co/papers/2612.49350",
+      "arxiv_id": "2612.48539",
+      "url": "https://huggingface.co/papers/2612.48539",
       "githubRepo": null
     },
     {
-      "title": "Serbian Parliament 2013-2022: 2,150.7 Hours of Speech with the Time of Every Word and Every Letter",
-      "summary": "We present a set of 2,150.7 hours of Serbian parliamentary speech in 457,865 pieces, made from 419 sitting days of the National Assembly of the Republic of Serb...",
-      "upvotes": 1,
-      "arxiv_id": "2612.49429",
-      "url": "https://huggingface.co/papers/2612.49429",
-      "githubRepo": null
-    },
-    {
-      "title": "It Takes Two: Learning from Replayed Robot Failures via Proactive and Reactive Takeovers",
-      "summary": "RoboITT improves vision-language-action policies by replaying failed trials with proactive and reactive takeovers, training on masked action and defect segments to increase success in simulated and physical tasks.",
-      "upvotes": 18,
-      "arxiv_id": "2612.51119",
-      "url": "https://huggingface.co/papers/2612.51119",
-      "githubRepo": null
-    },
-    {
-      "title": "HiBlock: Learning Hierarchical Block-Size Policy for Cross-Domain Generalisation in Diffusion Large Language Models",
-      "summary": "HiBlock learns to select block sizes through hierarchical policy optimization with Group Relative Policy Optimization, improving diffusion large language models’ cross-domain generalization.",
+      "title": "ARM-FAT: Adaptive veRtex Mixup Federated Adversarial Training Against Adversarial Attacks",
+      "summary": "The growing concerns regarding data privacy have propelled Federated Learning (FL) as a leading distributed machine learning paradigm, eliminating the need for ...",
       "upvotes": 2,
-      "arxiv_id": "2612.47860",
-      "url": "https://huggingface.co/papers/2612.47860",
-      "githubRepo": null
-    },
-    {
-      "title": "The Return of Classical Operators: Medical Image Segmentation in the LLM Era",
-      "summary": "An LLM-guided framework discovers classical-operator segmentation algorithms that match or outperform deep networks on medical images while being transparent and lightweight.",
-      "upvotes": 1,
-      "arxiv_id": "2612.50249",
-      "url": "https://huggingface.co/papers/2612.50249",
-      "githubRepo": null
+      "arxiv_id": "2612.51060",
+      "url": "https://huggingface.co/papers/2612.51060",
+      "githubRepo": "https://github.com/Skyress1/ARM-FAT"
     }
   ],
   "sources": [
