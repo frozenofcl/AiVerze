@@ -279,7 +279,7 @@ export const DashboardCommandPalette: React.FC<DashboardCommandPaletteProps> = (
           id: `lb-${m.id}`,
           group: "leaderboard",
           title: m.releaseName,
-          subtitle: `${m.creator} · Intelligence ${m.intelligenceIndex} · ${
+          subtitle: `${m.creator} · Intelligence ${m.intelligenceIndex != null ? Math.round(m.intelligenceIndex) : "--"} · ${
             m.speedMedian ? `${Math.round(m.speedMedian)} tok/s` : m.contextWindow
           }`,
           badge: m.license,

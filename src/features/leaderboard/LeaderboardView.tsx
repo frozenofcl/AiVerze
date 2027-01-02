@@ -1,14 +1,20 @@
+import { ValueMatrix } from "./ValueMatrix";
+import { formatCost, formatTaskCost } from "./cost";
+import { formatInteger, formatPercent, formatScore } from "./format";
+import { BenchmarkCharts } from "./BenchmarkCharts";
+import { metric, metricNames, preferredOrder, rankReleases, type SortField, type SortOrder } from "./ranking";
 import React, { useState, useMemo } from "react";
 import {
   Trophy,
   ExternalLink,
   ChevronUp,
   ChevronDown,
-  BarChart3,
+  ChartScatter,
   Layers,
   RotateCcw,
   ArrowRight,
   ArrowLeft,
+  ArrowDown,
   Search,
   X,
 } from "lucide-react";
@@ -31,15 +37,6 @@ const getCreatorColor = (creator: string): string => {
   return "#6b7280";
 };
 
-const formatCost = (val: number | null | undefined): string => {
-  if (val === null || val === undefined) return "--";
-  if (val === 0) return "$0.00";
-  if (val < 0.1) {
-    return `$${val.toFixed(4).replace(/(?:\.0+|(\.\d+?)0+)$/, "$1")}`;
-  }
-  return `$${val.toFixed(2)}`;
-};
-
 const formatTime = (val: number | null | undefined): string => {
   if (val === null || val === undefined) return "--";
   return val.toFixed(1);
@@ -55,34 +52,26 @@ interface LeaderboardViewProps {
   onSelectEntryByName?: (name: string) => void;
 }
 
-type SortField =
-  | "name"
-  | "intelligenceIndex"
-  | "costPerTask"
-  | "timePerTaskMinutes"
-  | "timeToFirstAnswerToken"
-  | "contextTokens"
-  | "briefcaseElo"
-  | "accuracy"
-  | "nonHallucination"
-  | "frontierCode"
-  | "speedMedian"
-  | "inputPrice"
-  | "outputPrice";
+const presets: SortField[] = ["intelligenceIndex", "frontierCode", "costPerTask", "speedMedian", "timeToFirstAnswerToken", "contextTokens"];
 
-type SortOrder = "asc" | "desc";
-
-interface ReleaseGroup {
-  releaseSlug: string;
-  releaseName: string;
-  creator: string;
-  creatorColor: string;
-  contextWindow: string;
-  contextTokens: number;
-  modelUrl: string;
-  providersUrl?: string;
-  variants: LeaderboardModel[];
-  bestVariant: LeaderboardModel;
+function formatMetric(model: LeaderboardModel, field: SortField) {
+  const value = metric(model, field);
+  if (typeof value !== "number") return "—";
+  switch (field) {
+    case "contextTokens": return model.contextWindow;
+    case "timeToFirstAnswerToken": return formatLatency(value) + " s";
+    case "timePerTaskMinutes": return formatTime(value) + " min";
+    case "speedMedian": return `${formatInteger(value)} tok/s`;
+    case "costPerTask": return formatTaskCost(value);
+    case "inputPrice":
+    case "outputPrice": return formatCost(value) + " / 1M";
+    case "frontierCode":
+    case "accuracy":
+    case "nonHallucination": return formatPercent(value);
+    case "intelligenceIndex":
+    case "briefcaseElo": return formatInteger(value);
+    default: return formatScore(value);
+  }
 }
 
 export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
@@ -91,7 +80,7 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
 }) => {
   const [searchQuery, setSearchQuery] = useState("");
   const [weightsFilter, setWeightsFilter] = useState<string>("All");
-  const [sizeFilter, setSizeFilter] = useState<string>("All");
+  const [minContext, setMinContext] = useState<string>("All");
   const [priceFilter, setPriceFilter] = useState<string>("All");
   const [reasoningFilter, setReasoningFilter] = useState<string>("All");
   const [statusFilter, setStatusFilter] = useState<string>("Current");
@@ -123,17 +112,7 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
       setSortOrder(sortOrder === "asc" ? "desc" : "asc");
     } else {
       setSortField(field);
-      if (
-        field === "costPerTask" ||
-        field === "timePerTaskMinutes" ||
-        field === "timeToFirstAnswerToken" ||
-        field === "inputPrice" ||
-        field === "outputPrice"
-      ) {
-        setSortOrder("asc");
-      } else {
-        setSortOrder("desc");
-      }
+      setSortOrder(preferredOrder(field));
     }
   };
 
@@ -151,7 +130,7 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
   const filteredModels = useMemo(() => {
     return LEADERBOARD_MODELS.filter((m) => {
       if (searchQuery.trim()) {
-        const q = searchQuery.toLowerCase();
+        const q = searchQuery.trim().toLowerCase();
         const matchesName = m.name?.toLowerCase().includes(q);
         const matchesRelease = m.releaseName?.toLowerCase().includes(q);
         const matchesCreator = m.creator?.toLowerCase().includes(q);
@@ -162,29 +141,7 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
       if (weightsFilter === "Open" && m.license !== "Open") return false;
       if (weightsFilter === "Proprietary" && m.license !== "Proprietary") return false;
 
-      if (sizeFilter !== "All") {
-        const pClass = m.paramClass?.toLowerCase() || "";
-        const nameLower = m.name.toLowerCase();
-        if (sizeFilter === "Large") {
-          const isLarge =
-            pClass === "large" ||
-            (m.contextTokens && m.contextTokens >= 500000) ||
-            nameLower.includes("large") ||
-            nameLower.includes("max");
-          if (!isLarge) return false;
-        } else if (sizeFilter === "Medium") {
-          const isMedium = pClass === "medium" || nameLower.includes("medium");
-          if (!isMedium) return false;
-        } else if (sizeFilter === "Small") {
-          const isSmall =
-            pClass === "small" ||
-            nameLower.includes("small") ||
-            nameLower.includes("mini") ||
-            nameLower.includes("flash") ||
-            nameLower.includes("low");
-          if (!isSmall) return false;
-        }
-      }
+      if (minContext !== "All" && (m.contextTokens ?? 0) < Number(minContext)) return false;
 
       if (priceFilter !== "All") {
         if (m.costPerTask === null) return false;
@@ -201,84 +158,18 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
 
       return true;
     });
-  }, [searchQuery, weightsFilter, sizeFilter, priceFilter, reasoningFilter, statusFilter]);
+  }, [searchQuery, weightsFilter, minContext, priceFilter, reasoningFilter, statusFilter]);
 
-  const groupedReleases = useMemo<ReleaseGroup[]>(() => {
-    const groupMap = new Map<string, LeaderboardModel[]>();
-
-    for (const model of filteredModels) {
-      const slug = model.releaseSlug || model.id;
-      if (!groupMap.has(slug)) {
-        groupMap.set(slug, []);
-      }
-      groupMap.get(slug)!.push(model);
-    }
-
-    const groups: ReleaseGroup[] = [];
-
-    groupMap.forEach((variants, slug) => {
-      variants.sort((a, b) => {
-        const valA = a[sortField];
-        const valB = b[sortField];
-        if (valA === null || valA === undefined) return 1;
-        if (valB === null || valB === undefined) return -1;
-        if (typeof valA === "number" && typeof valB === "number") {
-          return sortOrder === "asc" ? valA - valB : valB - valA;
-        }
-        return (b.intelligenceIndex || 0) - (a.intelligenceIndex || 0);
-      });
-
-      const top = variants[0];
-      groups.push({
-        releaseSlug: slug,
-        releaseName: top.releaseName || top.name,
-        creator: top.creator,
-        creatorColor: top.creatorColor || getCreatorColor(top.creator),
-        contextWindow: top.contextWindow,
-        contextTokens: top.contextTokens || 128000,
-        modelUrl: top.modelUrl,
-        providersUrl: top.providersUrl,
-        variants,
-        bestVariant: top,
-      });
-    });
-
-    groups.sort((a, b) => {
-      if (sortField === "name") {
-        return sortOrder === "asc"
-          ? a.releaseName.localeCompare(b.releaseName)
-          : b.releaseName.localeCompare(a.releaseName);
-      }
-
-      const valA = a.bestVariant[sortField];
-      const valB = b.bestVariant[sortField];
-
-      if (valA === null || valA === undefined) return 1;
-      if (valB === null || valB === undefined) return -1;
-
-      if (typeof valA === "number" && typeof valB === "number") {
-        return sortOrder === "asc" ? valA - valB : valB - valA;
-      }
-
-      return sortOrder === "asc"
-        ? String(valA).localeCompare(String(valB))
-        : String(valB).localeCompare(String(valA));
-    });
-
-    return groups;
-  }, [filteredModels, sortField, sortOrder]);
-
-  const podiumModels = useMemo(() => {
-    return [...LEADERBOARD_MODELS]
-      .filter((m) => m.intelligenceIndex !== null)
-      .sort((a, b) => (b.intelligenceIndex || 0) - (a.intelligenceIndex || 0))
-      .slice(0, 3);
-  }, []);
-
+  const groupedReleases = useMemo(
+    () => rankReleases(filteredModels, sortField, sortOrder),
+    [filteredModels, sortField, sortOrder],
+  );
+  const scored = groupedReleases.filter(group => group.rank != null);
+  const podiumModels = scored.slice(0, 3);
   const hasActiveFilters =
     searchQuery !== "" ||
     weightsFilter !== "All" ||
-    sizeFilter !== "All" ||
+    minContext !== "All" ||
     priceFilter !== "All" ||
     reasoningFilter !== "All" ||
     statusFilter !== "Current";
@@ -286,7 +177,7 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
   const resetFilters = () => {
     setSearchQuery("");
     setWeightsFilter("All");
-    setSizeFilter("All");
+    setMinContext("All");
     setPriceFilter("All");
     setReasoningFilter("All");
     setStatusFilter("Current");
@@ -321,7 +212,7 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
               AI rankings
             </h1>
             <p className="text-sm text-neutral-600 dark:text-neutral-400 mt-1.5 max-w-2xl">
-              Independent benchmark evaluation of intelligence, cost per task, speed, latency, and context window. Data from{" "}
+              Compare language, image, video and speech models using benchmarks from{" "}
               <a
                 href="https://artificialanalysis.ai/"
                 target="_blank"
@@ -334,10 +225,27 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
             </p>
           </div>
 
+          <button
+            type="button"
+            onClick={() => {
+              const heading = document.getElementById("language-rankings");
+              heading?.focus({ preventScroll: true });
+              heading?.scrollIntoView({ block: "start" });
+            }}
+            className="inline-flex items-center gap-1.5 self-start md:self-end rounded-lg border border-neutral-200 dark:border-white/15 px-3 py-2 text-xs font-semibold hover:bg-neutral-100 dark:hover:bg-white/10 cursor-pointer"
+          >
+            <ArrowDown size={14} /> Jump to rankings
+          </button>
+        </header>
+
+        <BenchmarkCharts />
+
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-neutral-200 dark:border-white/10 pt-5">
+          <h2 id="language-rankings" tabIndex={-1} className="scroll-mt-24 text-xl font-semibold tracking-tight">Language model rankings</h2>
           <div className="flex items-center gap-2 shrink-0 flex-wrap">
             <button
               type="button"
-              onClick={() => setShowPodium(!showPodium)}
+              disabled={!scored.length} aria-pressed={showPodium} onClick={() => setShowPodium(!showPodium)}
               className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-md text-xs font-medium border transition-colors cursor-pointer ${
                 showPodium
                   ? "bg-neutral-950 text-white border-neutral-950 dark:bg-white dark:text-neutral-950 dark:border-white font-semibold"
@@ -350,6 +258,7 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
 
             <button
               type="button"
+              aria-expanded={showMatrix}
               onClick={() => setShowMatrix(!showMatrix)}
               className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-md text-xs font-medium border transition-colors cursor-pointer ${
                 showMatrix
@@ -357,132 +266,52 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
                   : "border-neutral-300 dark:border-white/15 bg-white dark:bg-[#121212] hover:bg-neutral-50 dark:hover:bg-white/[0.06] text-neutral-800 dark:text-neutral-200"
               }`}
             >
-              <BarChart3 size={13} />
+              <ChartScatter size={13} />
               <span>{showMatrix ? "Hide matrix" : "Value matrix"}</span>
             </button>
 
-            {onBackToHome && (
-              <button
-                type="button"
-                onClick={onBackToHome}
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md text-xs font-medium border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#121212] hover:bg-neutral-50 dark:hover:bg-white/[0.06] text-neutral-800 dark:text-neutral-200 transition-colors cursor-pointer"
-              >
-                <ArrowLeft size={13} />
-                <span>Home</span>
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2" aria-label="Rank by" role="group">
+          <span className="mr-1 text-xs font-medium text-neutral-500 dark:text-neutral-400">Rank by</span>
+          {presets.map(field => (
+            <button key={field} type="button" aria-pressed={sortField === field}
+              onClick={() => {
+                handleSort(field);
+                if (field === "frontierCode" || field === "speedMedian") setExpandColumns(true);
+              }}
+              className="rounded-full border border-neutral-200 dark:border-white/15 px-3 py-1.5 text-xs font-medium cursor-pointer hover:border-neutral-500 aria-pressed:bg-neutral-950 aria-pressed:text-white dark:aria-pressed:bg-white dark:aria-pressed:text-neutral-950">
+              {metricNames[field]} {sortField === field && (sortOrder === "desc" ? "↓" : "↑")}
+            </button>
+          ))}
+        </div>
+
+        {showPodium && podiumModels.length > 0 && (
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+            {podiumModels.map(model => (
+              <button key={model.id} type="button" onClick={() => setSelectedModel(model.bestVariant)}
+                className="min-w-0 rounded-xl border border-neutral-200 dark:border-white/10 bg-white dark:bg-[#121212] p-4 text-left cursor-pointer transition-colors hover:border-neutral-400 dark:hover:border-white/40">
+                <div className="flex items-center gap-2">
+                  <LabLogo creator={model.creator} size={20} />
+                  <span className="text-xs text-neutral-500 dark:text-neutral-400 truncate">{model.creator}</span>
+                  <span className="ml-auto text-xs font-semibold tabular-nums rounded-md bg-amber-400/15 text-amber-800 dark:text-amber-300 px-2 py-1">#{model.rank}</span>
+                </div>
+                <div className="mt-2 truncate font-semibold tracking-tight" title={model.name}>{model.name}</div>
+                <div className="mt-3 flex justify-between items-end gap-2 border-t border-neutral-100 dark:border-white/10 pt-3">
+                  {[sortField, sortField === "costPerTask" ? "intelligenceIndex" as const : "costPerTask" as const].map(field => (
+                    <div key={field} className="last:text-right">
+                      <div className="text-[11px] text-neutral-500 dark:text-neutral-400">{metricNames[field]}</div>
+                      <div className={field === sortField ? "font-semibold text-xl tabular-nums" : "font-medium text-sm tabular-nums"}>{formatMetric(model, field)}</div>
+                    </div>
+                  ))}
+                </div>
               </button>
-            )}
-          </div>
-        </header>
-
-        {/* Optional Podium */}
-        {showPodium && (
-          <div className="grid grid-cols-1 md:grid-cols-3 border border-neutral-200 dark:border-white/10 rounded-lg overflow-hidden bg-neutral-200 dark:bg-white/10 gap-px animate-[fadeIn_0.15s_ease-out]">
-            {podiumModels.map((model, idx) => {
-              const rankLabel = ["#1", "#2", "#3"][idx];
-              return (
-                <button
-                  key={model.id}
-                  type="button"
-                  onClick={() => setSelectedModel(model)}
-                  className="p-5 bg-white dark:bg-[#121212] hover:bg-neutral-50 dark:hover:bg-[#191919] transition-colors text-left cursor-pointer"
-                >
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <span
-                      className={`text-xs font-mono font-semibold px-2 py-0.5 rounded-md border ${
-                        idx === 0
-                          ? "border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-300"
-                          : "border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-[#191919] text-neutral-600 dark:text-neutral-300"
-                      }`}
-                    >
-                      {rankLabel}
-                    </span>
-                    <div className="flex items-center gap-1.5 min-w-0">
-                      <LabLogo creator={model.creator} size={14} />
-                      <span className="text-xs text-neutral-500 dark:text-neutral-400 truncate">
-                        {model.creator}
-                      </span>
-                    </div>
-                  </div>
-                  <h3 className="text-base font-semibold tracking-[-0.02em] text-neutral-950 dark:text-white truncate">
-                    {model.name}
-                  </h3>
-                  <div className="flex items-baseline justify-between mt-4 pt-3 border-t border-neutral-100 dark:border-white/[0.08]">
-                    <div>
-                      <span className="text-[11px] text-neutral-500 dark:text-neutral-400">Intelligence</span>
-                      <p className="text-xl font-semibold text-neutral-950 dark:text-white tabular-nums mt-0.5">
-                        {model.intelligenceIndex}
-                        <span className="text-xs font-normal text-neutral-400 ml-1">pts</span>
-                      </p>
-                    </div>
-                    <div className="text-right">
-                      <span className="text-[11px] text-neutral-500 dark:text-neutral-400">Cost / task</span>
-                      <p className="text-sm font-mono font-medium text-neutral-900 dark:text-neutral-100 tabular-nums mt-1">
-                        ${model.costPerTask?.toFixed(2) ?? "--"}
-                      </p>
-                    </div>
-                  </div>
-                </button>
-              );
-            })}
+            ))}
           </div>
         )}
 
-        {/* Optional Value Matrix */}
-        {showMatrix && (
-          <div className="p-5 rounded-lg border border-neutral-200 dark:border-white/10 bg-white dark:bg-[#121212] animate-[fadeIn_0.15s_ease-out]">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-4">
-              <div>
-                <h2 className="text-sm font-semibold text-neutral-950 dark:text-white">
-                  Value frontier (intelligence vs. cost per task)
-                </h2>
-                <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
-                  Top-left represents higher intelligence at lower cost per task.
-                </p>
-              </div>
-              <div className="flex flex-wrap items-center gap-3 text-[11px] text-neutral-500 dark:text-neutral-400">
-                <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-[#111827] dark:bg-white" /> OpenAI</span>
-                <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-[#cc785c]" /> Anthropic</span>
-                <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-[#34a853]" /> Google</span>
-                <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-[#0066ff]" /> DeepSeek</span>
-              </div>
-            </div>
-
-            <div className="relative h-64 w-full border border-neutral-200 dark:border-white/10 rounded-md p-3 bg-neutral-50/70 dark:bg-[#0a0a0a] overflow-hidden">
-              <span className="absolute top-2.5 left-3 text-[10px] font-medium text-emerald-700 dark:text-emerald-400">
-                Optimal value
-              </span>
-              <span className="absolute top-2.5 right-3 text-[10px] font-medium text-neutral-500 dark:text-neutral-400">
-                Frontier peak
-              </span>
-              <span className="absolute bottom-2.5 left-3 text-[10px] font-medium text-neutral-500 dark:text-neutral-400">
-                Budget / lightweight
-              </span>
-
-              <div className="relative w-full h-full">
-                {LEADERBOARD_MODELS.filter((m) => m.intelligenceIndex !== null && m.costPerTask !== null).map((m) => {
-                  const xPercent = Math.min(94, Math.max(6, ((m.costPerTask || 0) / 28) * 88 + 6));
-                  const yPercent = Math.min(90, Math.max(10, 100 - ((m.intelligenceIndex || 0) / 68) * 80));
-                  const dotColor = getCreatorColor(m.creator);
-
-                  return (
-                    <button
-                      key={m.id}
-                      type="button"
-                      onClick={() => setSelectedModel(m)}
-                      style={{ left: `${xPercent}%`, top: `${yPercent}%`, backgroundColor: dotColor }}
-                      className="absolute -translate-x-1/2 -translate-y-1/2 w-3 h-3 rounded-full hover:scale-150 transition-transform cursor-pointer border border-white dark:border-neutral-950 group"
-                      title={`${m.name}: ${m.intelligenceIndex} pts, $${m.costPerTask?.toFixed(2)}`}
-                    >
-                      <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 hidden group-hover:block px-2 py-1 rounded-md text-[10px] font-medium bg-neutral-950 text-white dark:bg-white dark:text-neutral-950 whitespace-nowrap z-30 pointer-events-none shadow-lg">
-                        {m.name}: {m.intelligenceIndex} pts · ${m.costPerTask?.toFixed(2)}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-        )}
+        {showMatrix && <ValueMatrix models={filteredModels} onDetails={setSelectedModel} />}
 
         {/* Filters & Search Toolbar */}
         <div className="flex flex-col gap-3">
@@ -493,7 +322,7 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Filter models, labs..."
+                aria-label="Search models and labs" placeholder="Search models and labs"
                 className="w-full pl-9 pr-8 py-2 rounded-md text-xs border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#121212] text-neutral-950 dark:text-white placeholder:text-neutral-400 focus:outline-none focus:border-neutral-500 focus:ring-2 focus:ring-neutral-500/15 transition-colors"
               />
               {searchQuery && (
@@ -520,7 +349,7 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
 
           <div className="flex items-center gap-2 overflow-x-auto no-scrollbar flex-wrap">
             <div className="relative">
-              <select value={weightsFilter} onChange={(e) => setWeightsFilter(e.target.value)} className={selectClass}>
+              <select aria-label="Model weights" value={weightsFilter} onChange={(e) => setWeightsFilter(e.target.value)} className={selectClass}>
                 <option value="All">Weights: All</option>
                 <option value="Open">Weights: Open</option>
                 <option value="Proprietary">Weights: Proprietary</option>
@@ -529,17 +358,17 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
             </div>
 
             <div className="relative">
-              <select value={sizeFilter} onChange={(e) => setSizeFilter(e.target.value)} className={selectClass}>
-                <option value="All">Size: All</option>
-                <option value="Large">Size: Large</option>
-                <option value="Medium">Size: Medium</option>
-                <option value="Small">Size: Small</option>
+              <select aria-label="Minimum context" value={minContext} onChange={(e) => setMinContext(e.target.value)} className={selectClass}>
+                <option value="All">Any context</option>
+                <option value="128000">128K+ context</option>
+                <option value="256000">256K+ context</option>
+                <option value="1000000">1M+ context</option>
               </select>
               <ChevronDown size={12} className="absolute right-2 top-1/2 -translate-y-1/2 text-neutral-500 pointer-events-none" />
             </div>
 
             <div className="relative">
-              <select value={priceFilter} onChange={(e) => setPriceFilter(e.target.value)} className={selectClass}>
+              <select aria-label="Cost per task" value={priceFilter} onChange={(e) => setPriceFilter(e.target.value)} className={selectClass}>
                 <option value="All">Price: All</option>
                 <option value="< $2">Price: &lt; $2</option>
                 <option value="$2 - $10">Price: $2 - $10</option>
@@ -549,7 +378,7 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
             </div>
 
             <div className="relative">
-              <select value={reasoningFilter} onChange={(e) => setReasoningFilter(e.target.value)} className={selectClass}>
+              <select aria-label="Reasoning mode" value={reasoningFilter} onChange={(e) => setReasoningFilter(e.target.value)} className={selectClass}>
                 <option value="All">Reasoning: All</option>
                 <option value="Reasoning">Reasoning: Reasoning</option>
                 <option value="Non-reasoning">Reasoning: Non-reasoning</option>
@@ -558,7 +387,7 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
             </div>
 
             <div className="relative">
-              <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className={selectClass}>
+              <select aria-label="Release status" value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className={selectClass}>
                 <option value="Current">Status: Current</option>
                 <option value="Deprecated">Status: Deprecated</option>
                 <option value="All">Status: All</option>
@@ -577,7 +406,7 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
               </button>
             )}
 
-            <div className="ml-auto text-xs text-neutral-500 dark:text-neutral-400 font-mono hidden md:flex items-center gap-3 tabular-nums">
+            <div className="ml-auto text-xs text-neutral-500 dark:text-neutral-400 font-mono flex flex-wrap items-center gap-3 tabular-nums">
               <button
                 type="button"
                 onClick={() => {
@@ -599,11 +428,22 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
           </div>
         </div>
 
-        {/* 2-Tier Leaderboard Table */}
+        <p role="status" className="text-xs text-neutral-500 dark:text-neutral-400">
+          {sortField === "name" ? "Sorted by release name." : (
+            <>{scored.length} of {groupedReleases.length} releases ranked by {metricNames[sortField].toLowerCase()} ({sortOrder === "desc" ? "highest first" : "lowest first"}). Ties share a rank. Missing values appear last.</>
+          )}
+        </p>
+        {!groupedReleases.length ? (
+          <div className="rounded-xl border border-dashed border-neutral-300 dark:border-white/20 p-10 text-center">
+            <p className="font-medium">No models match these filters</p>
+            <button type="button" className="mt-3 text-sm underline cursor-pointer" onClick={resetFilters}>Clear filters</button>
+          </div>
+        ) : (
+
         <div className="rounded-lg border border-neutral-200 dark:border-white/10 overflow-hidden bg-white dark:bg-[#121212]">
-          <div className="overflow-x-auto no-scrollbar">
+          <div className="overflow-auto max-h-[72dvh]">
             <table className="w-full text-left border-collapse text-xs">
-              <thead>
+              <thead className="sticky top-0 z-10 bg-white dark:bg-neutral-950">
                 <tr className="border-b border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-[#191919] text-neutral-700 dark:text-neutral-300">
                   <th
                     rowSpan={2}
@@ -611,7 +451,7 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
                     className="py-2.5 px-4 font-semibold text-xs border-r border-neutral-200 dark:border-white/[0.08] cursor-pointer hover:text-neutral-950 dark:hover:text-white select-none whitespace-nowrap min-w-[270px]"
                   >
                     <div className="flex items-center justify-between">
-                      <span>Model</span>
+                      <span>Rank · Model</span>
                       {renderSortIndicator("name")}
                     </div>
                   </th>
@@ -759,8 +599,9 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
                         >
                           <td className="py-2.5 px-3 border-r border-neutral-100 dark:border-white/[0.06]">
                             <div className="flex items-center gap-2">
+                              <span className="w-7 shrink-0 text-right tabular-nums text-neutral-500 dark:text-neutral-400">{group.rank ?? "—"}</span>
                               <span
-                                style={{ backgroundColor: group.creatorColor }}
+                                style={{ backgroundColor: group.creatorColor || getCreatorColor(group.creator) }}
                                 className="w-1 h-4 rounded-full shrink-0"
                               />
                               <LabLogo creator={group.creator} size={15} />
@@ -825,28 +666,28 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
                             </td>
 
                             <td className="py-2 px-3 text-center tabular-nums font-semibold text-neutral-900 dark:text-neutral-100 border-r border-neutral-100 dark:border-white/[0.06]">
-                              {v.intelligenceIndex ?? "--"}
+                              {v.intelligenceIndex != null ? formatInteger(v.intelligenceIndex) : "--"}
                             </td>
 
                             {expandColumns && (
                               <>
                                 <td className="py-2 px-3 text-center tabular-nums font-mono text-neutral-600 dark:text-neutral-400 border-r border-neutral-100 dark:border-white/[0.06]">
-                                  {v.briefcaseElo ?? "--"}
+                                  {v.briefcaseElo != null ? formatInteger(v.briefcaseElo) : "--"}
                                 </td>
                                 <td className="py-2 px-3 text-center tabular-nums font-mono text-neutral-600 dark:text-neutral-400 border-r border-neutral-100 dark:border-white/[0.06]">
-                                  {v.accuracy != null ? `${v.accuracy}%` : "--"}
+                                  {v.accuracy != null ? formatPercent(v.accuracy) : "--"}
                                 </td>
                                 <td className="py-2 px-3 text-center tabular-nums font-mono text-neutral-600 dark:text-neutral-400 border-r border-neutral-100 dark:border-white/[0.06]">
-                                  {v.nonHallucination != null ? `${v.nonHallucination}%` : "--"}
+                                  {v.nonHallucination != null ? formatPercent(v.nonHallucination) : "--"}
                                 </td>
                                 <td className="py-2 px-3 text-center tabular-nums font-mono text-neutral-600 dark:text-neutral-400 border-r border-neutral-100 dark:border-white/[0.06]">
-                                  {v.frontierCode != null ? `${v.frontierCode}%` : "--"}
+                                  {v.frontierCode != null ? formatPercent(v.frontierCode) : "--"}
                                 </td>
                               </>
                             )}
 
                             <td className="py-2 px-3 text-center tabular-nums font-mono text-neutral-800 dark:text-neutral-200 border-r border-neutral-100 dark:border-white/[0.06]">
-                              {formatCost(v.costPerTask)}
+                              {formatTaskCost(v.costPerTask)}
                             </td>
 
                             {expandColumns && (
@@ -866,7 +707,7 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
 
                             {expandColumns && (
                               <td className="py-2 px-3 text-center tabular-nums font-mono text-neutral-600 dark:text-neutral-400 border-r border-neutral-100 dark:border-white/[0.06]">
-                                {v.speedMedian != null ? `${v.speedMedian}` : "--"}
+                                {v.speedMedian != null ? formatInteger(v.speedMedian) : "--"}
                               </td>
                             )}
 
@@ -899,8 +740,9 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
                     >
                       <td className="py-2.5 px-3 border-r border-neutral-100 dark:border-white/[0.06]">
                         <div className="flex items-center gap-2">
+                          <span className="w-7 shrink-0 text-right tabular-nums text-neutral-500 dark:text-neutral-400">{group.rank ?? "—"}</span>
                           <span
-                            style={{ backgroundColor: group.creatorColor }}
+                            style={{ backgroundColor: group.creatorColor || getCreatorColor(group.creator) }}
                             className="w-1 h-4 rounded-full shrink-0"
                           />
                           <LabLogo creator={group.creator} size={15} />
@@ -930,28 +772,28 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
                       </td>
 
                       <td className="py-2 px-3 text-center tabular-nums font-semibold text-neutral-900 dark:text-neutral-100 border-r border-neutral-100 dark:border-white/[0.06]">
-                        {top.intelligenceIndex ?? "--"}
+                        {top.intelligenceIndex != null ? formatInteger(top.intelligenceIndex) : "--"}
                       </td>
 
                       {expandColumns && (
                         <>
                           <td className="py-2 px-3 text-center tabular-nums font-mono text-neutral-600 dark:text-neutral-400 border-r border-neutral-100 dark:border-white/[0.06]">
-                            {top.briefcaseElo ?? "--"}
+                            {top.briefcaseElo != null ? formatInteger(top.briefcaseElo) : "--"}
                           </td>
                           <td className="py-2 px-3 text-center tabular-nums font-mono text-neutral-600 dark:text-neutral-400 border-r border-neutral-100 dark:border-white/[0.06]">
-                            {top.accuracy != null ? `${top.accuracy}%` : "--"}
+                            {top.accuracy != null ? formatPercent(top.accuracy) : "--"}
                           </td>
                           <td className="py-2 px-3 text-center tabular-nums font-mono text-neutral-600 dark:text-neutral-400 border-r border-neutral-100 dark:border-white/[0.06]">
-                            {top.nonHallucination != null ? `${top.nonHallucination}%` : "--"}
+                            {top.nonHallucination != null ? formatPercent(top.nonHallucination) : "--"}
                           </td>
                           <td className="py-2 px-3 text-center tabular-nums font-mono text-neutral-600 dark:text-neutral-400 border-r border-neutral-100 dark:border-white/[0.06]">
-                            {top.frontierCode != null ? `${top.frontierCode}%` : "--"}
+                            {top.frontierCode != null ? formatPercent(top.frontierCode) : "--"}
                           </td>
                         </>
                       )}
 
                       <td className="py-2 px-3 text-center tabular-nums font-mono text-neutral-800 dark:text-neutral-200 border-r border-neutral-100 dark:border-white/[0.06]">
-                        {formatCost(top.costPerTask)}
+                        {formatTaskCost(top.costPerTask)}
                       </td>
 
                       {expandColumns && (
@@ -971,7 +813,7 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
 
                       {expandColumns && (
                         <td className="py-2 px-3 text-center tabular-nums font-mono text-neutral-600 dark:text-neutral-400 border-r border-neutral-100 dark:border-white/[0.06]">
-                          {top.speedMedian != null ? `${top.speedMedian}` : "--"}
+                          {top.speedMedian != null ? formatInteger(top.speedMedian) : "--"}
                         </td>
                       )}
 
@@ -1015,6 +857,8 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
           </div>
         </div>
 
+        )}
+
         {/* Model Deep-Dive Modal */}
         {selectedModel && (
           <div
@@ -1054,9 +898,9 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
 
               <div className="grid grid-cols-2 sm:grid-cols-4 border border-neutral-200 dark:border-white/10 rounded-lg overflow-hidden bg-neutral-200 dark:bg-white/10 gap-px mb-5">
                 {[
-                  { label: "Intelligence", value: selectedModel.intelligenceIndex ?? "--" },
-                  { label: "Briefcase Elo", value: selectedModel.briefcaseElo ?? "--" },
-                  { label: "Cost / task", value: formatCost(selectedModel.costPerTask) },
+                  { label: "Intelligence", value: selectedModel.intelligenceIndex != null ? formatScore(selectedModel.intelligenceIndex) : "--" },
+                  { label: "Briefcase Elo", value: selectedModel.briefcaseElo != null ? formatInteger(selectedModel.briefcaseElo) : "--" },
+                  { label: "Cost / task", value: formatTaskCost(selectedModel.costPerTask) },
                   {
                     label: "Time / task",
                     value: selectedModel.timePerTaskMinutes != null ? `${formatTime(selectedModel.timePerTaskMinutes)}m` : "--",
@@ -1077,13 +921,13 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
                 </span>
                 <div className="grid grid-cols-2 border border-neutral-200 dark:border-white/10 rounded-lg overflow-hidden bg-neutral-200 dark:bg-white/10 gap-px text-xs">
                   {[
-                    { label: "Accuracy", value: selectedModel.accuracy ? `${selectedModel.accuracy}%` : "--" },
-                    { label: "Non-hallucination", value: selectedModel.nonHallucination ? `${selectedModel.nonHallucination}%` : "--" },
-                    { label: "FrontierCode 2.0", value: selectedModel.frontierCode ? `${selectedModel.frontierCode}%` : "--" },
-                    { label: "Terminal-Bench 4.0", value: selectedModel.terminalBench4 ? `${selectedModel.terminalBench4}%` : "--" },
+                    { label: "Accuracy", value: selectedModel.accuracy != null ? `${formatScore(selectedModel.accuracy)}%` : "--" },
+                    { label: "Non-hallucination", value: selectedModel.nonHallucination != null ? `${formatScore(selectedModel.nonHallucination)}%` : "--" },
+                    { label: "FrontierCode 2.0", value: selectedModel.frontierCode != null ? `${formatScore(selectedModel.frontierCode)}%` : "--" },
+                    { label: "Terminal-Bench 4.0", value: selectedModel.terminalBench4 != null ? `${formatScore(selectedModel.terminalBench4)}%` : "--" },
                     {
                       label: "First token",
-                      value: selectedModel.timeToFirstAnswerToken != null ? `${formatLatency(selectedModel.timeToFirstAnswerToken)}s` : "--",
+                      value: formatMetric(selectedModel, "timeToFirstAnswerToken"),
                     },
                     { label: "Context window", value: selectedModel.contextWindow },
                   ].map((item) => (

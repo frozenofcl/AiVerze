@@ -80,16 +80,15 @@ const AdminDashboard = lazy(() =>
   import("./features/admin/AdminDashboard").then((m) => ({ default: m.AdminDashboard })),
 );
 import type { Entry, EntryRatingSummary, Theme, TypeFilter, TaskFilter } from "./types";
+import { sortByPopularity } from "./features/catalog/sortByPopularity";
 import { fetchRatingSummaries } from "./features/catalog/feedbackService";
 import { fetchEntries, isAdminUser } from "./shared/lib/supabase";
 import { typeFilters as staticTypeFilters, taskFilters as staticTaskFilters, entries as staticEntries } from "./data";
 import {
   loadGuestOnboarding,
-  partitionByInterests,
   persistOnboardingProfile,
   preferencesUserKey,
   saveGuestOnboarding,
-  sortByInterestMatch,
   type OnboardingInterest,
   type OnboardingProfile,
 } from "./features/account/onboarding";
@@ -907,37 +906,15 @@ const Inner: React.FC = () => {
     }),
   [entries, typeFilter, taskFilter, popularOnly, debouncedSearch, savedOnly, bookmarks]);
 
-  const personalized = useMemo(() => {
-    const interests = onboardingProfile?.interests ?? [];
-    if (!interests.length) {
-      return { forYou: [] as Entry[], explore: filtered, displayList: filtered };
-    }
-    const ranked = sortByInterestMatch(filtered, interests);
-    const { forYou, explore } = partitionByInterests(ranked, interests);
-    const displayList = [...forYou, ...explore];
-    return { forYou, explore, displayList };
-  }, [filtered, onboardingProfile]);
-
-  const listForPagination = personalized.displayList;
+  const listForPagination = useMemo(
+    () => sortByPopularity(filtered, ratingSummaries),
+    [filtered, ratingSummaries],
+  );
   const totalPages = Math.max(1, Math.ceil(listForPagination.length / itemsPerPage));
   const paginatedEntries = listForPagination.slice(
     (currentPage - 1) * itemsPerPage,
     currentPage * itemsPerPage,
   );
-  const forYouNames = new Set(personalized.forYou.map((e) => e.name));
-  const showPersonalizedSections =
-    (onboardingProfile?.interests.length ?? 0) > 0 &&
-    !debouncedSearch &&
-    typeFilter === "All" &&
-    taskFilter === "All Tasks" &&
-    !popularOnly &&
-    !savedOnly;
-  const pageForYou = showPersonalizedSections
-    ? paginatedEntries.filter((e) => forYouNames.has(e.name))
-    : [];
-  const pageExplore = showPersonalizedSections
-    ? paginatedEntries.filter((e) => !forYouNames.has(e.name))
-    : paginatedEntries;
 
   const handleAdd = () => {
     // We no longer append to the local UI state immediately.
@@ -1913,59 +1890,20 @@ const Inner: React.FC = () => {
                     </div>
                   ) : (
                     <div className="flex flex-col gap-8">
-                      {/* Picked For You Section (if applicable) */}
-                      {pageForYou.length > 0 && (
-                        <section>
-                          <div className="flex items-center justify-between gap-3 mb-4 pb-2.5 border-b border-neutral-200 dark:border-white/10">
-                            <h2 className="text-sm font-semibold tracking-tight text-neutral-950 dark:text-white">
-                              Picked for you
-                            </h2>
-                            <span className="text-[11px] font-mono text-neutral-500 dark:text-neutral-400 tabular-nums">
-                              {personalized.forYou.length} matched
-                            </span>
-                          </div>
-                          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-4">
-                            {pageForYou.map((entry, i) => (
-                              <EntryCard
-                                key={entry.name}
-                                entry={entry}
-                                entryName={entry.name}
-                                onSelect={selectEntryByName}
-                                index={i}
-                                ratingSummary={ratingSummaries[entry.name]}
-                                isBookmarked={bookmarks.includes(entry.name)}
-                                onToggleBookmark={handleToggleBookmark}
-                                onViewEcosystem={handleViewEcosystem}
-                              />
-                            ))}
-                          </div>
-                        </section>
-                      )}
-
-                      {/* Main Explore Section */}
-                      <section>
-                        {pageForYou.length > 0 && (
-                          <div className="flex items-center justify-between gap-3 mb-4 pb-2.5 border-b border-neutral-200 dark:border-white/10">
-                            <h2 className="text-sm font-semibold tracking-tight text-neutral-950 dark:text-white">
-                              All resources
-                            </h2>
-                          </div>
-                        )}
-                        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-4">
-                          {pageExplore.map((entry, i) => (
-                            <EntryCard
-                              key={entry.name}
-                              entry={entry}
-                              entryName={entry.name}
-                              onSelect={selectEntryByName}
-                              index={i + pageForYou.length}
-                              ratingSummary={ratingSummaries[entry.name]}
-                              isBookmarked={bookmarks.includes(entry.name)}
-                              onToggleBookmark={handleToggleBookmark}
-                              onViewEcosystem={handleViewEcosystem}
-                            />
-                          ))}
-                        </div>
+                      <section aria-label="Resources by popularity" className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-4">
+                        {paginatedEntries.map((entry, i) => (
+                          <EntryCard
+                            key={entry.name}
+                            entry={entry}
+                            entryName={entry.name}
+                            onSelect={selectEntryByName}
+                            index={i}
+                            ratingSummary={ratingSummaries[entry.name]}
+                            isBookmarked={bookmarks.includes(entry.name)}
+                            onToggleBookmark={handleToggleBookmark}
+                            onViewEcosystem={handleViewEcosystem}
+                          />
+                        ))}
                       </section>
 
                       {/* Pagination Footer */}

@@ -453,7 +453,7 @@ export const DashboardAnalyticsBento: React.FC<DashboardAnalyticsBentoProps> = (
               </div>
               {rankedModels.length === 0 && <p className="py-5 text-sm text-neutral-500">No models match these filters.</p>}
             {rankedModels.map((model, idx) => {
-              const score = model.intelligenceIndex ?? 0;
+              const score = Math.round(model.intelligenceIndex ?? 0);
 
               return (
                 <button
@@ -589,7 +589,7 @@ export const DashboardAnalyticsBento: React.FC<DashboardAnalyticsBentoProps> = (
                       </span>
                     </div>
                     <div className="flex items-center gap-3 font-mono text-neutral-600 dark:text-neutral-300">
-                      <span>IQ {hoveredScatterModel.intelligenceIndex}</span>
+                      <span>IQ {hoveredScatterModel.intelligenceIndex != null ? Math.round(hoveredScatterModel.intelligenceIndex) : "--"}</span>
                       <span>{Math.round(hoveredScatterModel.speedMedian ?? 0)} tok/s</span>
                       <span>
                         {hoveredScatterModel.costPerTask !== null

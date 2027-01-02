@@ -1,0 +1,99 @@
+.benchmark-card { container-type: inline-size; }
+.benchmark-plot {
+  position: relative;
+  display: flex;
+  height: 264px;
+  margin: 0 2px 0 22px;
+}
+.benchmark-grid {
+  position: absolute;
+  inset: 16px 0 auto;
+  height: 136px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.benchmark-column {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-width: 0;
+  cursor: pointer;
+  transition: opacity 140ms;
+}
+.benchmark-track {
+  display: flex;
+  justify-content: center;
+  align-items: end;
+  height: 152px;
+  width: 100%;
+}
+.benchmark-bar {
+  width: 72%;
+  max-width: 48px;
+  height: max(2px, calc(var(--ratio) * 136px));
+  background-color: color-mix(in srgb, var(--lab) 83%, currentColor);
+  box-shadow: inset 0 0 0 1px rgb(128 128 128 / 16%);
+  border-radius: 5px 5px 0 0;
+}
+.benchmark-pattern {
+  background-image: repeating-linear-gradient(135deg, transparent 0 3px, #ffffff55 3px 5px);
+}
+.benchmark-value {
+  position: absolute;
+  bottom: calc(116px + var(--ratio) * 136px);
+  font-size: clamp(10px, 2.7cqw, 11px);
+  letter-spacing: -0.05em;
+  font-weight: 600;
+}
+.benchmark-logo { display: flex; margin-top: 8px; }
+.benchmark-name {
+  position: absolute;
+  top: 182px;
+  right: 50%;
+  width: 99px;
+  text-align: right;
+  transform-origin: right center;
+  transform: translateY(-50%) rotate(-63deg);
+  font-size: clamp(10px, 2.8cqw, 11px);
+  line-height: 1.08;
+  text-wrap: balance;
+}
+@container (max-width: 330px) {
+  .benchmark-plot { height: auto; flex-direction: column; margin: 0; }
+  .benchmark-grid { display: none; }
+  .benchmark-column {
+    display: grid;
+    grid-template-columns: 14px minmax(0, 1.65fr) minmax(0, 1fr) 44px;
+    gap: 7px;
+    min-height: 38px;
+    padding-block: 4px;
+  }
+  .benchmark-logo { grid-area: 1 / 1; margin: 0; }
+  .benchmark-name {
+    grid-area: 1 / 2;
+    position: static;
+    transform: none;
+    text-align: left;
+    font-size: 11px;
+    line-height: 1.3;
+    width: auto;
+    overflow-wrap: anywhere;
+  }
+  .benchmark-track {
+    grid-area: 1 / 3;
+    height: 8px;
+    border-radius: 4px;
+    background-color: rgb(128 128 128 / 12%);
+    justify-content: start;
+  }
+  .benchmark-bar {
+    width: max(2px, calc(var(--ratio) * 100%));
+    max-width: none;
+    height: 100%;
+    border-radius: 4px;
+  }
+  .benchmark-value { grid-area: 1 / 4; position: static; text-align: right; font-size: 11px; }
+}

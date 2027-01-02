@@ -11,7 +11,7 @@ case "$1" in
     fi
     ;;
   leaderboard)
-    git add -- src/data/leaderboardData.ts public/data/github_action_logs.json
+    git add -- src/data/leaderboardData.ts src/data/leaderboardHighlights.ts public/data/github_action_logs.json
     message="daily sync frontier benchmark metrics"
     ;;
   *) exit 2 ;;

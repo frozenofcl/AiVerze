@@ -48,6 +48,7 @@ jobs:
           if-no-files-found: error
           path: |
             src/data/leaderboardData.ts
+            src/data/leaderboardHighlights.ts
             public/data/github_action_logs.json
 
   publish:
@@ -66,6 +67,6 @@ jobs:
       - name: Copy expected output files
         run: |
           cd "$RUNNER_TEMP/generated"
-          cp --parents src/data/leaderboardData.ts public/data/github_action_logs.json "$GITHUB_WORKSPACE/"
+          cp --parents src/data/leaderboardData.ts src/data/leaderboardHighlights.ts public/data/github_action_logs.json "$GITHUB_WORKSPACE/"
       - name: Commit and push leaderboard benchmark updates
         run: bash scripts/publish-sync.sh leaderboard

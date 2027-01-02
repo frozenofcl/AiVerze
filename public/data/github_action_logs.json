@@ -1,5 +1,82 @@
 [
   {
+    "id": "action_1798888174474_etolh",
+    "created_at": "2027-01-02T11:09:34.474Z",
+    "timestamp": "2027-01-02T11:09:34.474Z",
+    "workflow": "Leaderboard Sync",
+    "action": "LEADERBOARD_SYNC",
+    "status": "success",
+    "actor_email": "github-actions[bot]",
+    "summary": "Leaderboard Sync completed: 322 models, 44 score keys, 15/15 highlight charts updated",
+    "details": "Ingested Artificial Analysis language models, highlights (Language, Image, Video, Speech), and OpenRouter exact-slug pricing in 1790ms.",
+    "metadata": {
+      "totalModels": 322,
+      "scoreKeyCount": 44,
+      "highlightsUpdated": 15,
+      "highlightsReused": 0,
+      "warnings": [],
+      "durationMs": 1790,
+      "targetFiles": [
+        "src/data/leaderboardData.ts",
+        "src/data/leaderboardHighlights.ts"
+      ],
+      "runId": "local-manual-run",
+      "runNumber": "1",
+      "sha": "local",
+      "ref": "local",
+      "workflow": "Leaderboard Sync"
+    }
+  },
+  {
+    "id": "action_1798888106448_zg7gr",
+    "created_at": "2027-01-02T11:08:26.448Z",
+    "timestamp": "2027-01-02T11:08:26.448Z",
+    "workflow": "Leaderboard Sync",
+    "action": "LEADERBOARD_SYNC",
+    "status": "success",
+    "actor_email": "github-actions[bot]",
+    "summary": "Leaderboard Sync completed: 322 models, 44 score keys, 15/15 highlight charts updated",
+    "details": "Ingested Artificial Analysis language models, highlights (Language, Image, Video, Speech), and OpenRouter exact-slug pricing in 1729ms.",
+    "metadata": {
+      "totalModels": 322,
+      "scoreKeyCount": 44,
+      "highlightsUpdated": 15,
+      "highlightsReused": 0,
+      "warnings": [],
+      "durationMs": 1729,
+      "targetFiles": [
+        "src/data/leaderboardData.ts",
+        "src/data/leaderboardHighlights.ts"
+      ],
+      "runId": "local-manual-run",
+      "runNumber": "1",
+      "sha": "local",
+      "ref": "local",
+      "workflow": "Leaderboard Sync"
+    }
+  },
+  {
+    "id": "action_1798887585563_bm45r",
+    "created_at": "2027-01-02T10:59:45.561Z",
+    "timestamp": "2027-01-02T10:59:45.561Z",
+    "workflow": "Leaderboard Sync",
+    "action": "LEADERBOARD_SYNC",
+    "status": "success",
+    "actor_email": "github-actions[bot]",
+    "summary": "Leaderboard Sync completed: 322 benchmarked frontier models active",
+    "details": "Ingested live flight data from Artificial Analysis and OpenRouter. Compiled into src/data/leaderboardData.ts in 1722ms.",
+    "metadata": {
+      "totalModels": 322,
+      "durationMs": 1722,
+      "targetFile": "src/data/leaderboardData.ts",
+      "runId": "local-manual-run",
+      "runNumber": "1",
+      "sha": "local",
+      "ref": "local",
+      "workflow": "Leaderboard Sync"
+    }
+  },
+  {
     "id": "action_1798856556876_nuipy",
     "created_at": "2027-01-02T02:22:36.876Z",
     "timestamp": "2027-01-02T02:22:36.876Z",
@@ -3621,113 +3698,6 @@
       "runId": "48087909821",
       "runNumber": "24",
       "sha": "9bab7fe",
-      "ref": "refs/heads/main",
-      "workflow": "Leaderboard Sync"
-    }
-  },
-  {
-    "id": "action_1796714603362_9ual6",
-    "created_at": "2026-12-08T07:23:23.362Z",
-    "timestamp": "2026-12-08T07:23:23.362Z",
-    "workflow": "AI Radar & Ecosystem Sync",
-    "action": "AI_RADAR_SYNC",
-    "status": "success",
-    "actor_email": "github-actions[bot]",
-    "summary": "AI Radar pulse executed: 569 entries audited, 3 new asset(s) queued",
-    "details": "Ingested 3 asset(s): Apertus 70B Instruct, Inkling 2 Mini (TEE), gta-6-driving-84K. Checked health for 25 links (3 broken). Trending: 10 models, 5 papers. Security score: 100%. Duration: 39539ms.",
-    "metadata": {
-      "totalCatalogEntries": 569,
-      "newlyIngestedCount": 3,
-      "newlyIngested": [
-        {
-          "name": "Apertus 70B Instruct",
-          "type": "Model",
-          "org": "Swiss AI Initiative"
-        },
-        {
-          "name": "Inkling 2 Mini (TEE)",
-          "type": "Model",
-          "org": "Thinking Machines"
-        },
-        {
-          "name": "gta-6-driving-84K",
-          "type": "Dataset",
-          "org": "avbiswas"
-        }
-      ],
-      "brokenLinks": 3,
-      "trendingModels": 10,
-      "trendingPapers": 5,
-      "trendingCount": 15,
-      "securityScore": 100,
-      "durationMs": 39539,
-      "runId": "48010074739",
-      "runNumber": "180",
-      "sha": "4fc95f4",
-      "ref": "refs/heads/main",
-      "workflow": "AI Radar & Ecosystem Sync"
-    }
-  },
-  {
-    "id": "action_1796675231032_z873a",
-    "created_at": "2026-12-07T20:27:11.032Z",
-    "timestamp": "2026-12-07T20:27:11.032Z",
-    "workflow": "AI Radar & Ecosystem Sync",
-    "action": "AI_RADAR_SYNC",
-    "status": "success",
-    "actor_email": "github-actions[bot]",
-    "summary": "AI Radar pulse executed: 569 entries audited, 3 new asset(s) queued",
-    "details": "Ingested 3 asset(s): GLM-5.4, Qwen4 35B A3B (TEE), PaddleOCR-VL-1.8. Checked health for 25 links (1 broken). Trending: 10 models, 5 papers. Security score: 100%. Duration: 53224ms.",
-    "metadata": {
-      "totalCatalogEntries": 569,
-      "newlyIngestedCount": 3,
-      "newlyIngested": [
-        {
-          "name": "GLM-5.4",
-          "type": "Model",
-          "org": "Zhipu AI (THUDM)"
-        },
-        {
-          "name": "Qwen4 35B A3B (TEE)",
-          "type": "Model",
-          "org": "Alibaba (Qwen)"
-        },
-        {
-          "name": "PaddleOCR-VL-1.8",
-          "type": "Model",
-          "org": "PaddlePaddle"
-        }
-      ],
-      "brokenLinks": 1,
-      "trendingModels": 10,
-      "trendingPapers": 5,
-      "trendingCount": 15,
-      "securityScore": 100,
-      "durationMs": 53224,
-      "runId": "47911350481",
-      "runNumber": "179",
-      "sha": "ab737d8",
-      "ref": "refs/heads/main",
-      "workflow": "AI Radar & Ecosystem Sync"
-    }
-  },
-  {
-    "id": "action_1796653445970_gy3du",
-    "created_at": "2026-12-07T14:24:05.969Z",
-    "timestamp": "2026-12-07T14:24:05.969Z",
-    "workflow": "Leaderboard Sync",
-    "action": "LEADERBOARD_SYNC",
-    "status": "success",
-    "actor_email": "github-actions[bot]",
-    "summary": "Leaderboard Sync completed: 294 benchmarked frontier models active",
-    "details": "Ingested live flight data from Artificial Analysis and OpenRouter. Compiled into src/data/leaderboardData.ts in 360ms.",
-    "metadata": {
-      "totalModels": 294,
-      "durationMs": 360,
-      "targetFile": "src/data/leaderboardData.ts",
-      "runId": "47841198344",
-      "runNumber": "23",
-      "sha": "b48f1a2",
       "ref": "refs/heads/main",
       "workflow": "Leaderboard Sync"
     }
