@@ -33,7 +33,7 @@ export const entries: Entry[] = [
     "license": "CC-BY-NC-SA-4.0",
     "year": 2026,
     "size": "1M<n<10M",
-    "summary": "3DCodeVerse — Towards Building the Universe via Code 3DCodeVerse aims to gather any code that creates, renders, or governs 3D — every dialect, one corpus. Text / Imag.",
+    "summary": "A collection of code for creating, rendering and controlling 3D scenes across programming languages and graphics tools.",
     "architecture": "Parquet / Arrow structured tabular & tokenized dataset.",
     "usage": "from datasets import load_dataset\n\ndataset = load_dataset(\"ilabai/3dcodeverse\")",
     "benchmarks": "Trending Score: 15, Likes: 20, Downloads: 41,705",
@@ -47,7 +47,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "3DCodeVerse — Towards Building the Universe via Code 3DCodeVerse aims to gather any code that creates, renders, or governs 3D — every dialect, one corpus. Text / Imag."
+    "description": "A collection of code for creating, rendering and controlling 3D scenes across programming languages and graphics tools."
   },
   {
     "name": "Adobe Firefly",
@@ -57,7 +57,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2023,
     "size": "N/A",
-    "summary": "Adobe's generative AI tool for image creation and editing, integrated into Photoshop and other Creative Cloud apps, trained exclusively on licensed content.",
+    "summary": "Adobe's family of generative models for creating and editing images, video and other media in Firefly and Creative Cloud apps.",
     "architecture": "Web Application / Creative Suite Integration (Proprietary diffusion model)",
     "usage": "Visit firefly.adobe.com or use Generative Fill directly inside Adobe Photoshop.",
     "benchmarks": "N/A",
@@ -71,7 +71,7 @@ export const entries: Entry[] = [
     ],
     "popular": true,
     "approved": true,
-    "description": "Adobe's generative AI tool for image creation and editing, integrated into Photoshop and other Creative Cloud apps, trained exclusively on licensed content."
+    "description": "Adobe's family of generative models for creating and editing images, video and other media in Firefly and Creative Cloud apps."
   },
   {
     "name": "Adobe Podcast",
@@ -81,7 +81,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2022,
     "size": "N/A",
-    "summary": "Adobe's AI audio enhancement tool that automatically removes background noise and enhances microphone quality to make any recording sound studio-recorded.",
+    "summary": "Adobe's browser-based audio tools reduce background noise and echo, check microphone setup and help edit recorded speech.",
     "architecture": "Web Application (Proprietary AI speech enhancement model — Project Shasta)",
     "usage": "Visit podcast.adobe.com, upload an audio file, and use Enhance Speech to clean up the recording.",
     "benchmarks": "N/A",
@@ -95,7 +95,7 @@ export const entries: Entry[] = [
     ],
     "popular": true,
     "approved": true,
-    "description": "Adobe's AI audio enhancement tool that automatically removes background noise and enhances microphone quality to make any recording sound studio-recorded."
+    "description": "Adobe's browser-based audio tools reduce background noise and echo, check microphone setup and help edit recorded speech."
   },
   {
     "name": "agency",
@@ -105,7 +105,7 @@ export const entries: Entry[] = [
     "license": "MIT",
     "year": 2026,
     "size": "3MB Repo",
-    "summary": "A fast and minimal framework for building agentic systems.",
+    "summary": "Operand's Python library uses the actor model to connect AI agents with each other and with existing software.",
     "architecture": "Modular AI codebase with native Python/C++ bindings and distributed workflow support.",
     "usage": "git clone https://github.com/operand/agency\r\ncd agency\r\npip install -e .",
     "benchmarks": "GitHub Stars: 490, Forks: 29",
@@ -119,7 +119,7 @@ export const entries: Entry[] = [
     ],
     "popular": true,
     "approved": true,
-    "description": "A fast and minimal framework for building agentic systems."
+    "description": "Operand's Python library uses the actor model to connect AI agents with each other and with existing software."
   },
   {
     "name": "AI Manga Translator (MangaTranslate)",
@@ -185,7 +185,7 @@ export const entries: Entry[] = [
     "license": "Apache-2.0",
     "year": 2026,
     "size": "Open Weights",
-    "summary": "Open-weights NLP model developed by Sentence Transformers.",
+    "summary": "Encodes sentences and short paragraphs as 384-dimensional vectors for semantic search, clustering and similarity comparisons.",
     "architecture": "sentence-transformers sentence similarity architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\r\n\r\nmodel = AutoModelForCausalLM.from_pretrained(\"sentence-transformers/all-MiniLM-L6-v2\", device_map=\"auto\")\r\ntokenizer = AutoTokenizer.from_pretrained(\"sentence-transformers/all-MiniLM-L6-v2\")",
     "benchmarks": "Trending Score: 305, Likes: 5,722, Downloads: 253,331,994",
@@ -199,7 +199,7 @@ export const entries: Entry[] = [
     ],
     "popular": true,
     "approved": true,
-    "description": "Open-weights NLP model developed by Sentence Transformers."
+    "description": "Encodes sentences and short paragraphs as 384-dimensional vectors for semantic search, clustering and similarity comparisons."
   },
   {
     "name": "Alpaca",
@@ -314,7 +314,7 @@ export const entries: Entry[] = [
     "usage": "python -m arena_hard.eval --model-answers answers.jsonl",
     "benchmarks": "98% rank correlation with human Chatbot Arena ELO at a fraction of human testing cost.",
     "limitations": "Susceptible to LLM judge biases such as length and formatting preference.",
-    "url": "https://github.com/sunshanghai/arena-hard-auto",
+    "url": "https://github.com/lmarena/arena-hard-auto",
     "citations": [
       {
         "url": "https://lmsys.org/blog/2024-04-19-arena-hard/",
@@ -333,7 +333,7 @@ export const entries: Entry[] = [
     "license": "Apache-2.0",
     "year": 2026,
     "size": "Open Weights",
-    "summary": "Open-weights Audio model developed by Edge0.",
+    "summary": "Transcribes continuous speech as audio arrives, allowing applications to display text during a live recording.",
     "architecture": "Edge0 automatic speech recognition architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\r\n\r\nmodel = AutoModelForCausalLM.from_pretrained(\"Edge0/Audio8-ASR-Infinite\", device_map=\"auto\")\r\ntokenizer = AutoTokenizer.from_pretrained(\"Edge0/Audio8-ASR-Infinite\")",
     "benchmarks": "Trending Score: 541, Likes: 605, Downloads: 2,853",
@@ -347,7 +347,7 @@ export const entries: Entry[] = [
     ],
     "popular": true,
     "approved": true,
-    "description": "Open-weights Audio model developed by Edge0."
+    "description": "Transcribes continuous speech as audio arrives, allowing applications to display text during a live recording."
   },
   {
     "name": "AutoGen v0.4",
@@ -457,7 +457,7 @@ export const entries: Entry[] = [
     "license": "Apache-2.0",
     "year": 2026,
     "size": "501B params",
-    "summary": "Open-weights NLP model developed by Reflection AI.",
+    "summary": "Reflection's instruction-tuned text generation model uses a sparse mixture of experts and comes in BF16, FP8 and NVFP4 formats.",
     "architecture": "reflection text generation architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\n\nmodel = AutoModelForCausalLM.from_pretrained(\"reflection/Beam-1.0-501B-A23B\", device_map=\"auto\")\ntokenizer = AutoTokenizer.from_pretrained(\"reflection/Beam-1.0-501B-A23B\")",
     "benchmarks": "Trending Score: 168, Likes: 170, Downloads: 2,097",
@@ -471,7 +471,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Open-weights NLP model developed by Reflection AI."
+    "description": "Reflection's instruction-tuned text generation model uses a sparse mixture of experts and comes in BF16, FP8 and NVFP4 formats."
   },
   {
     "name": "BERT",
@@ -537,7 +537,7 @@ export const entries: Entry[] = [
     "license": "MIT",
     "year": 2026,
     "size": "n<1K",
-    "summary": "BlenderWorld is the first comprehensive benchmark dedicated to evaluating frontier models on realistic 3D creation tasks. BlenderWorld comprises 223 task.",
+    "summary": "Tests how well models complete 223 realistic 3D creation tasks in Blender.",
     "architecture": "Parquet / Arrow structured tabular & tokenized dataset.",
     "usage": "from datasets import load_dataset\n\ndataset = load_dataset(\"Qwen/BlenderWorld\")",
     "benchmarks": "Trending Score: 19, Likes: 19, Downloads: 614",
@@ -551,7 +551,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "BlenderWorld is the first comprehensive benchmark dedicated to evaluating frontier models on realistic 3D creation tasks. BlenderWorld comprises 223 task."
+    "description": "Tests how well models complete 223 realistic 3D creation tasks in Blender."
   },
   {
     "name": "Bolt.new",
@@ -585,7 +585,7 @@ export const entries: Entry[] = [
     "license": "Open Source",
     "year": 2026,
     "size": "153MB Repo",
-    "summary": "Cybersecurity AI (CAI), the framework for AI Security.",
+    "summary": "A framework for building AI agents that help security teams organize assessments and analyze findings.",
     "architecture": "Modular AI codebase with native Python/C++ bindings and distributed workflow support.",
     "usage": "git clone https://github.com/aliasrobotics/cai\r\ncd cai\r\npip install -e .",
     "benchmarks": "GitHub Stars: 9,822, Forks: 1,451",
@@ -599,7 +599,7 @@ export const entries: Entry[] = [
     ],
     "popular": true,
     "approved": true,
-    "description": "Cybersecurity AI (CAI), the framework for AI Security."
+    "description": "A framework for building AI agents that help security teams organize assessments and analyze findings."
   },
   {
     "name": "Canva AI",
@@ -609,21 +609,21 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2023,
     "size": "N/A",
-    "summary": "A suite of AI-powered design tools inside Canva, including Magic Write for text generation, Magic Media for image creation, and one-click background removal.",
+    "summary": "Canva's generative design tools create images from prompts and help users edit backgrounds, resize layouts and draft presentation content.",
     "architecture": "Web Application (Integrates Stable Diffusion, proprietary models, and third-party LLMs)",
-    "usage": "Access at canva.com; AI tools are available within the design editor for all account types.",
+    "usage": "Open Canva on the web or in the app and choose an AI tool in the design editor.",
     "benchmarks": "N/A",
     "limitations": "Advanced AI features require a Canva Pro subscription; image generation credits are limited.",
-    "url": "https://www.canva.com/ai-image-generator",
+    "url": "https://apps.apple.com/us/app/canva-ai-photo-video-editor/id897446215",
     "citations": [
       {
-        "url": "https://www.canva.com/magic-studio/",
-        "text": "Canva Magic Studio"
+        "url": "https://apps.apple.com/us/iphone/story/id1748181048",
+        "text": "Using Canva AI in the design editor"
       }
     ],
     "popular": true,
     "approved": true,
-    "description": "A suite of AI-powered design tools inside Canva, including Magic Write for text generation, Magic Media for image creation, and one-click background removal."
+    "description": "Canva's generative design tools create images from prompts and help users edit backgrounds, resize layouts and draft presentation content."
   },
   {
     "name": "Carbon-X",
@@ -633,7 +633,7 @@ export const entries: Entry[] = [
     "license": "Apache-2.0",
     "year": 2026,
     "size": "Open Weights",
-    "summary": "Open-weights Research model developed by Hugging Face.",
+    "summary": "A 14-billion-parameter language model adapted to interpret and generate DNA sequences.",
     "architecture": "HuggingFaceBio text generation architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\n\nmodel = AutoModelForCausalLM.from_pretrained(\"HuggingFaceBio/Carbon-X\", device_map=\"auto\")\ntokenizer = AutoTokenizer.from_pretrained(\"HuggingFaceBio/Carbon-X\")",
     "benchmarks": "Trending Score: 159, Likes: 164, Downloads: 807",
@@ -647,7 +647,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Open-weights Research model developed by Hugging Face."
+    "description": "A 14-billion-parameter language model adapted to interpret and generate DNA sequences."
   },
   {
     "name": "Cerebras Cloud",
@@ -681,21 +681,21 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2022,
     "size": "N/A",
-    "summary": "A neural language model chatbot web application that can generate human-like text responses and participate in contextual conversation, often used for roleplay.",
+    "summary": "A chat platform where users create fictional characters, define their personalities and converse with them in role-playing scenarios.",
     "architecture": "Web Application / Chatbot (Custom LLMs)",
     "usage": "Visit character.ai to chat with community-created characters.",
     "benchmarks": "N/A",
     "limitations": "Highly filtered, mainly focused on entertainment rather than factual accuracy.",
-    "url": "https://character.ai",
+    "url": "https://book.character.ai/",
     "citations": [
       {
-        "url": "https://character.ai",
-        "text": "Character.ai"
+        "url": "https://book.character.ai/",
+        "text": "Character.ai — book.character.ai"
       }
     ],
     "popular": true,
     "approved": true,
-    "description": "A neural language model chatbot web application that can generate human-like text responses and participate in contextual conversation, often used for roleplay."
+    "description": "A chat platform where users create fictional characters, define their personalities and converse with them in role-playing scenarios."
   },
   {
     "name": "ChatGPT",
@@ -753,7 +753,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2024,
     "size": "N/A",
-    "summary": "Anthropic's fastest and most compact model for near-instant responsiveness, ideal for quick queries and high-volume tasks.",
+    "summary": "A compact member of Anthropic's Claude 3 family for quick replies, document extraction and classification.",
     "architecture": "Transformer-based LLM optimized for speed.",
     "usage": "import anthropic\r\nclient = anthropic.Anthropic()\r\nmessage = client.messages.create(\r\n  model=\"claude-3-haiku-20240307\",\r\n  max_tokens=1000,\r\n  messages=[{\"role\": \"user\", \"content\": \"Summarize this quickly.\"}]\r\n)",
     "benchmarks": "MMLU: 75.2%, HumanEval: 75.9%",
@@ -767,7 +767,7 @@ export const entries: Entry[] = [
     ],
     "popular": true,
     "approved": true,
-    "description": "Anthropic's fastest and most compact model for near-instant responsiveness, ideal for quick queries and high-volume tasks."
+    "description": "A compact member of Anthropic's Claude 3 family for quick replies, document extraction and classification."
   },
   {
     "name": "Claude 3 Opus",
@@ -777,7 +777,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2024,
     "size": "N/A",
-    "summary": "Anthropic's most powerful model for complex analysis, long documents, and nuanced reasoning tasks requiring deep comprehension.",
+    "summary": "Anthropic's Claude 3 Opus analyzes documents and images, writes code and answers questions that require several reasoning steps.",
     "architecture": "Transformer-based LLM with Constitutional AI and RLHF training.",
     "usage": "import anthropic\r\nclient = anthropic.Anthropic()\r\nmessage = client.messages.create(\r\n  model=\"claude-3-opus-20240229\",\r\n  max_tokens=2048,\r\n  messages=[{\"role\": \"user\", \"content\": \"Analyze this research paper.\"}]\r\n)",
     "benchmarks": "MMLU: 86.8%, GPQA: 50.4%",
@@ -791,7 +791,7 @@ export const entries: Entry[] = [
     ],
     "popular": true,
     "approved": true,
-    "description": "Anthropic's most powerful model for complex analysis, long documents, and nuanced reasoning tasks requiring deep comprehension."
+    "description": "Anthropic's Claude 3 Opus analyzes documents and images, writes code and answers questions that require several reasoning steps."
   },
   {
     "name": "Claude 3.5 Haiku",
@@ -801,21 +801,21 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2024,
     "size": "N/A",
-    "summary": "Anthropic's fastest language model, matching original Claude 3 Opus capabilities at blazing speed and lower operational cost.",
+    "summary": "Anthropic's low-latency Claude 3.5 model for tasks such as code completion, classification and customer support.",
     "architecture": "Compact distilled Transformer with Constitutional AI alignment.",
     "usage": "import anthropic\r\nclient = anthropic.Anthropic()\r\nresponse = client.messages.create(\r\n  model=\"claude-3-5-haiku-20241022\",\r\n  max_tokens=1024,\r\n  messages=[{\"role\": \"user\", \"content\": \"Extract entities from this invoice.\"}]\r\n)",
     "benchmarks": "MMLU: 80.9%, HumanEval: 75.9%, GPQA: 41.6%",
     "limitations": "Less suited for open-ended multi-page deep thesis analysis.",
-    "url": "https://www.anthropic.com/claude",
+    "url": "https://www.anthropic.com/news/3-5-models-and-computer-use",
     "citations": [
       {
-        "url": "https://www.anthropic.com/news/claude-3-5-haiku",
-        "text": "Claude 3.5 Haiku Release"
+        "url": "https://www.anthropic.com/news/3-5-models-and-computer-use",
+        "text": "Claude 3.5 Haiku — www.anthropic.com"
       }
     ],
     "popular": true,
     "approved": true,
-    "description": "Anthropic's fastest language model, matching original Claude 3 Opus capabilities at blazing speed and lower operational cost."
+    "description": "Anthropic's low-latency Claude 3.5 model for tasks such as code completion, classification and customer support."
   },
   {
     "name": "Claude 3.5 Sonnet",
@@ -916,7 +916,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2026,
     "size": "1M Context · Proprietary Model",
-    "summary": "Anthropic's frontier nlp model featured on the Artificial Analysis leaderboard with an Intelligence Index of 47, Briefcase Elo of 1577, and a massive 1M context window.",
+    "summary": "Anthropic's Claude Fable 5.1 processes up to one million tokens for technical tasks that span large documents and codebases.",
     "architecture": "Proprietary frontier neural architecture developed by Anthropic, featuring native 1M token window support, optimized reasoning chains, and low-latency inference throughput (57 tok/s).",
     "usage": "import anthropic\r\nclient = anthropic.Anthropic()\r\nmessage = client.messages.create(\r\n  model=\"claude-fable-5-1-high-with-fallback\",\r\n  max_tokens=8192,\r\n  messages=[{\"role\": \"user\", \"content\": \"Solve multi-step frontier challenge with fallback.\"}]\r\n)",
     "benchmarks": "Intelligence Index: 47, Briefcase Elo: 1577, Accuracy: 65%, Non-Hallucination: 30%, FrontierCode: 30%, AutomationBench: 55%, TerminalBench 4: 52%, HLE Diamond: 50%, Speed: 57 tok/s, Context Window: 1M",
@@ -934,7 +934,7 @@ export const entries: Entry[] = [
     ],
     "popular": true,
     "approved": true,
-    "description": "Anthropic's frontier nlp model featured on the Artificial Analysis leaderboard with an Intelligence Index of 47, Briefcase Elo of 1577, and a massive 1M context window."
+    "description": "Anthropic's Claude Fable 5.1 processes up to one million tokens for technical tasks that span large documents and codebases."
   },
   {
     "name": "Claude Haiku 5.5",
@@ -944,7 +944,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2026,
     "size": "1M Context · Proprietary Model",
-    "summary": "Anthropic's frontier nlp model featured on the Artificial Analysis leaderboard with an Intelligence Index of 30, Briefcase Elo of 1441, and a massive 1M context window.",
+    "summary": "Anthropic's Haiku variant supports quick responses to tasks such as classifying text, extracting details and summarizing long documents.",
     "architecture": "Proprietary frontier neural architecture developed by Anthropic, featuring native 1M token window support, optimized reasoning chains, and low-latency inference throughput (173 tok/s).",
     "usage": "import anthropic\r\nclient = anthropic.Anthropic()\r\nmessage = client.messages.create(\r\n  model=\"claude-haiku-5-5-high\",\r\n  max_tokens=8192,\r\n  messages=[{\"role\": \"user\", \"content\": \"Solve multi-step frontier challenge with fallback.\"}]\r\n)",
     "benchmarks": "Intelligence Index: 30, Briefcase Elo: 1441, Accuracy: 32%, Non-Hallucination: 61%, FrontierCode: 23%, AutomationBench: 34%, TerminalBench 4: 22%, HLE Diamond: 24%, Speed: 173 tok/s, Context Window: 1M",
@@ -962,7 +962,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Anthropic's frontier nlp model featured on the Artificial Analysis leaderboard with an Intelligence Index of 30, Briefcase Elo of 1441, and a massive 1M context window."
+    "description": "Anthropic's Haiku variant supports quick responses to tasks such as classifying text, extracting details and summarizing long documents."
   },
   {
     "name": "Claude Opus 5.5",
@@ -972,7 +972,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2026,
     "size": "1M Context · Proprietary Model",
-    "summary": "Anthropic's frontier nlp model featured on the Artificial Analysis leaderboard with an Intelligence Index of 52, Briefcase Elo of 1682, and a massive 1M context window.",
+    "summary": "A Claude model for multi-step analysis and software development that can keep up to one million tokens of project context in a session.",
     "architecture": "Proprietary frontier neural architecture developed by Anthropic, featuring native 1M token window support, optimized reasoning chains, and low-latency inference throughput (80 tok/s).",
     "usage": "import anthropic\r\nclient = anthropic.Anthropic()\r\nmessage = client.messages.create(\r\n  model=\"claude-opus-5-5-high-with-fallback\",\r\n  max_tokens=8192,\r\n  messages=[{\"role\": \"user\", \"content\": \"Solve multi-step frontier challenge with fallback.\"}]\r\n)",
     "benchmarks": "Intelligence Index: 52, Briefcase Elo: 1682, Accuracy: 65%, Non-Hallucination: 36%, FrontierCode: 36%, AutomationBench: 63%, TerminalBench 4: 57%, HLE Diamond: 56%, Speed: 80 tok/s, Context Window: 1M",
@@ -990,7 +990,7 @@ export const entries: Entry[] = [
     ],
     "popular": true,
     "approved": true,
-    "description": "Anthropic's frontier nlp model featured on the Artificial Analysis leaderboard with an Intelligence Index of 52, Briefcase Elo of 1682, and a massive 1M context window."
+    "description": "A Claude model for multi-step analysis and software development that can keep up to one million tokens of project context in a session."
   },
   {
     "name": "Claude Sonnet 5.5",
@@ -1000,7 +1000,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2026,
     "size": "1M Context · Proprietary Model",
-    "summary": "Anthropic's frontier nlp model featured on the Artificial Analysis leaderboard with an Intelligence Index of 41, Briefcase Elo of 1635, and a massive 1M context window.",
+    "summary": "Anthropic's Sonnet model for drafting, coding and analyzing documents across a one-million-token context window.",
     "architecture": "Proprietary frontier neural architecture developed by Anthropic, featuring native 1M token window support, optimized reasoning chains, and low-latency inference throughput (103 tok/s).",
     "usage": "import anthropic\r\nclient = anthropic.Anthropic()\r\nmessage = client.messages.create(\r\n  model=\"claude-sonnet-5-5-high-with-fallback\",\r\n  max_tokens=8192,\r\n  messages=[{\"role\": \"user\", \"content\": \"Solve multi-step frontier challenge with fallback.\"}]\r\n)",
     "benchmarks": "Intelligence Index: 41, Briefcase Elo: 1635, Accuracy: 50%, Non-Hallucination: 36%, FrontierCode: 26%, AutomationBench: 59%, TerminalBench 4: 44%, HLE Diamond: 34%, Speed: 103 tok/s, Context Window: 1M",
@@ -1018,7 +1018,7 @@ export const entries: Entry[] = [
     ],
     "popular": true,
     "approved": true,
-    "description": "Anthropic's frontier nlp model featured on the Artificial Analysis leaderboard with an Intelligence Index of 41, Briefcase Elo of 1635, and a massive 1M context window."
+    "description": "Anthropic's Sonnet model for drafting, coding and analyzing documents across a one-million-token context window."
   },
   {
     "name": "clef",
@@ -1028,7 +1028,7 @@ export const entries: Entry[] = [
     "license": "Apache-2.0",
     "year": 2026,
     "size": "Open Weights",
-    "summary": "Open-weights Multimodal model developed by Cloudflare.",
+    "summary": "Converts a situation and a set of allowed decisions into structured predictions using a 27-billion-parameter multimodal model.",
     "architecture": "Cloudflare image text to text architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\r\n\r\nmodel = AutoModelForCausalLM.from_pretrained(\"Cloudflare/clef\", device_map=\"auto\")\r\ntokenizer = AutoTokenizer.from_pretrained(\"Cloudflare/clef\")",
     "benchmarks": "Trending Score: 365, Likes: 368, Downloads: 18",
@@ -1042,7 +1042,7 @@ export const entries: Entry[] = [
     ],
     "popular": true,
     "approved": true,
-    "description": "Open-weights Multimodal model developed by Cloudflare."
+    "description": "Converts a situation and a set of allowed decisions into structured predictions using a 27-billion-parameter multimodal model."
   },
   {
     "name": "clef-flash",
@@ -1052,7 +1052,7 @@ export const entries: Entry[] = [
     "license": "Apache-2.0",
     "year": 2026,
     "size": "Open Weights",
-    "summary": "Open-weights Multimodal model developed by Cloudflare.",
+    "summary": "A smaller, 9-billion-parameter version of Clef that predicts structured decisions from multimodal inputs and a supplied schema.",
     "architecture": "Cloudflare image text to text architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\r\n\r\nmodel = AutoModelForCausalLM.from_pretrained(\"Cloudflare/clef-flash\", device_map=\"auto\")\r\ntokenizer = AutoTokenizer.from_pretrained(\"Cloudflare/clef-flash\")",
     "benchmarks": "Trending Score: 354, Likes: 365, Downloads: 4,310",
@@ -1066,7 +1066,7 @@ export const entries: Entry[] = [
     ],
     "popular": true,
     "approved": true,
-    "description": "Open-weights Multimodal model developed by Cloudflare."
+    "description": "A smaller, 9-billion-parameter version of Clef that predicts structured decisions from multimodal inputs and a supplied schema."
   },
   {
     "name": "Cline",
@@ -1132,7 +1132,7 @@ export const entries: Entry[] = [
     "license": "Apache-2.0",
     "year": 2026,
     "size": "8B params",
-    "summary": "Open-weights NLP model developed by Contrastive-LM.",
+    "summary": "Scores how well candidate actions match a given state using two projection heads trained on a frozen Qwen3-8B encoder.",
     "architecture": "Contrastive-LM text ranking architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\r\n\r\nmodel = AutoModelForCausalLM.from_pretrained(\"Contrastive-LM/CLM-v0.1-8B\", device_map=\"auto\")\r\ntokenizer = AutoTokenizer.from_pretrained(\"Contrastive-LM/CLM-v0.1-8B\")",
     "benchmarks": "Trending Score: 522, Likes: 531, Downloads: 1,910",
@@ -1146,7 +1146,7 @@ export const entries: Entry[] = [
     ],
     "popular": true,
     "approved": true,
-    "description": "Open-weights NLP model developed by Contrastive-LM."
+    "description": "Scores how well candidate actions match a given state using two projection heads trained on a frozen Qwen3-8B encoder."
   },
   {
     "name": "Code Llama",
@@ -1156,12 +1156,12 @@ export const entries: Entry[] = [
     "license": "Llama 2 Community License",
     "year": 2023,
     "size": "7B to 70B params",
-    "summary": "Meta's family of open-source code-specialized models (7B–70B) built on Llama 2, supporting code generation, infilling, and instruction-following for 100+ programming languages.",
+    "summary": "Meta's Llama 2 derivatives for generating code, completing missing sections and following programming instructions.",
     "architecture": "Llama 2 fine-tuned on 500B code tokens, with infilling and long-context capability.",
     "usage": "from transformers import AutoTokenizer, AutoModelForCausalLM\r\ntokenizer = AutoTokenizer.from_pretrained(\"meta-llama/CodeLlama-34b-Instruct-hf\")\r\nmodel = AutoModelForCausalLM.from_pretrained(\"meta-llama/CodeLlama-34b-Instruct-hf\")",
     "benchmarks": "HumanEval: 53.7% (34B), pass@1",
     "limitations": "Commercial use constraints from Llama 2 license.",
-    "url": "https://ai.meta.com/blog/code-llama-large-language-model-coding/",
+    "url": "https://github.com/meta-llama/codellama",
     "citations": [
       {
         "url": "https://arxiv.org/abs/2308.12950",
@@ -1170,7 +1170,7 @@ export const entries: Entry[] = [
     ],
     "popular": true,
     "approved": true,
-    "description": "Meta's family of open-source code-specialized models (7B–70B) built on Llama 2, supporting code generation, infilling, and instruction-following for 100+ programming languages."
+    "description": "Meta's Llama 2 derivatives for generating code, completing missing sections and following programming instructions."
   },
   {
     "name": "Code-Reasoning",
@@ -1180,7 +1180,7 @@ export const entries: Entry[] = [
     "license": "Apache-2.0",
     "year": 2026,
     "size": "100M<n<1B",
-    "summary": "Code-Reasoning Dataset Description Code problem-solving data with reasoning, direct-answer, and task-synthesis subsets. This repository is part of the K2.",
+    "summary": "A collection of programming problems with separate subsets for step-by-step solutions, direct answers and generating new tasks.",
     "architecture": "Parquet / Arrow structured tabular & tokenized dataset.",
     "usage": "from datasets import load_dataset\r\n\r\ndataset = load_dataset(\"IFM/Code-Reasoning\")",
     "benchmarks": "Trending Score: 33, Likes: 46, Downloads: 24,363",
@@ -1194,7 +1194,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Code-Reasoning Dataset Description Code problem-solving data with reasoning, direct-answer, and task-synthesis subsets. This repository is part of the K2."
+    "description": "A collection of programming problems with separate subsets for step-by-step solutions, direct answers and generating new tasks."
   },
   {
     "name": "Codestral 22B",
@@ -1228,7 +1228,7 @@ export const entries: Entry[] = [
     "license": "Open Data",
     "year": 2026,
     "size": "n<1K",
-    "summary": "CodeVideoBench provides 22 video cases across eight applications for code-guided video generation. Each case includes a Three.js code video, a referenc.",
+    "summary": "Tests code-guided video generation with 22 cases drawn from eight applications.",
     "architecture": "Parquet / Arrow structured tabular & tokenized dataset.",
     "usage": "from datasets import load_dataset\n\ndataset = load_dataset(\"code-video-model/CodeVideoBench\")",
     "benchmarks": "Trending Score: 19, Likes: 21, Downloads: 2,176",
@@ -1242,7 +1242,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "CodeVideoBench provides 22 video cases across eight applications for code-guided video generation. Each case includes a Three.js code video, a referenc."
+    "description": "Tests code-guided video generation with 22 cases drawn from eight applications."
   },
   {
     "name": "Codex",
@@ -1300,7 +1300,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2023,
     "size": "N/A",
-    "summary": "An enterprise-focused conversational AI assistant by Cohere, designed for business use cases like search, summarization, and knowledge retrieval.",
+    "summary": "Cohere's Coral assistant used enterprise search to answer questions using an organization's documents and cite the passages it retrieved.",
     "architecture": "Web Application / Conversational Agent (Powered by Command R+ models)",
     "usage": "Visit coral.cohere.com to interact via the web interface.",
     "benchmarks": "N/A",
@@ -1314,7 +1314,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "An enterprise-focused conversational AI assistant by Cohere, designed for business use cases like search, summarization, and knowledge retrieval."
+    "description": "Cohere's Coral assistant used enterprise search to answer questions using an organization's documents and cite the passages it retrieved."
   },
   {
     "name": "Command R+",
@@ -1472,7 +1472,7 @@ export const entries: Entry[] = [
     "license": "Apache-2.0",
     "year": 2024,
     "size": "25 Billion tokens",
-    "summary": "Largest synthetic dataset to date, containing over 30 million files and 25 billion tokens of synthetic textbooks, blog posts, and courseware generated by Mixtral.",
+    "summary": "A synthetic text corpus with textbooks, stories, tutorials and other material generated by Mixtral for language model training.",
     "architecture": "Synthetic curriculum generated with prompt engineering over Web of Science and Wikipedia topics.",
     "usage": "from datasets import load_dataset\r\nds = load_dataset(\"HuggingFaceTB/cosmopedia\", split=\"train\", streaming=True)",
     "benchmarks": "Used to train SmolLM and high-density knowledge small models.",
@@ -1486,7 +1486,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Largest synthetic dataset to date, containing over 30 million files and 25 billion tokens of synthetic textbooks, blog posts, and courseware generated by Mixtral."
+    "description": "A synthetic text corpus with textbooks, stories, tutorials and other material generated by Mixtral for language model training."
   },
   {
     "name": "CrewAI",
@@ -1568,7 +1568,7 @@ export const entries: Entry[] = [
     "license": "Apache-2.0",
     "year": 2026,
     "size": "Open Weights",
-    "summary": "Open-weights NLP model developed by vLLM-SR.",
+    "summary": "A 27-billion-parameter multimodal model that estimates probabilities for possible decisions from the supplied evidence.",
     "architecture": "vllm-sr zero shot classification architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\n\nmodel = AutoModelForCausalLM.from_pretrained(\"vllm-sr/d3\", device_map=\"auto\")\ntokenizer = AutoTokenizer.from_pretrained(\"vllm-sr/d3\")",
     "benchmarks": "Trending Score: 212, Likes: 229, Downloads: 4,263",
@@ -1582,7 +1582,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Open-weights NLP model developed by vLLM-SR."
+    "description": "A 27-billion-parameter multimodal model that estimates probabilities for possible decisions from the supplied evidence."
   },
   {
     "name": "Daimon-Infinity",
@@ -1640,21 +1640,21 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2023,
     "size": "N/A",
-    "summary": "OpenAI's third-generation text-to-image model with dramatically improved prompt adherence, integrated directly into ChatGPT.",
+    "summary": "OpenAI's third-generation DALL·E model creates images from detailed natural-language descriptions.",
     "architecture": "Diffusion model with improved text conditioning via a recaptioning technique.",
     "usage": "from openai import OpenAI\r\nclient = OpenAI()\r\nresponse = client.images.generate(\r\n  model=\"dall-e-3\",\r\n  prompt=\"A cozy cabin in a snowy forest at night, cinematic lighting\",\r\n  size=\"1024x1024\",\r\n  quality=\"hd\"\r\n)",
     "benchmarks": "Human preference significantly higher than DALL-E 2, SD, and Midjourney v5",
     "limitations": "Proprietary, no local inference, usage policy restrictions.",
-    "url": "https://openai.com/dall-e-3",
+    "url": "https://openai.com/index/dall-e-3/",
     "citations": [
       {
-        "url": "https://openai.com/research/dall-e-3",
-        "text": "DALL-E 3 Technical Report"
+        "url": "https://openai.com/index/dall-e-3/",
+        "text": "DALL-E 3 — openai.com"
       }
     ],
     "popular": true,
     "approved": true,
-    "description": "OpenAI's third-generation text-to-image model with dramatically improved prompt adherence, integrated directly into ChatGPT."
+    "description": "OpenAI's third-generation DALL·E model creates images from detailed natural-language descriptions."
   },
   {
     "name": "DCLM-Baseline",
@@ -1664,9 +1664,9 @@ export const entries: Entry[] = [
     "license": "ODC-By 1.0",
     "year": 2024,
     "size": "3.8 Trillion Tokens · 240B Web Documents",
-    "summary": "3.8-trillion token open pretraining dataset produced by the DataComp for Language Models (DCLM) benchmark, demonstrating that systematic model-based data curation outperforms legacy web datasets like RefinedWeb.",
+    "summary": "A 3.8-trillion-token web corpus from DataComp for Language Models for studying how filtering and data selection affect pretraining.",
     "architecture": "Common Crawl raw web extraction filtered through resampled fastText quality classifiers and page-level deduplication pipelines.",
-    "usage": "from datasets import load_dataset\r\nds = load_dataset(\"apple/DCLM-baseline\", streaming=True)\r\nsample = next(iter(ds[\"train\"]))\r\nprint(sample[\"text\"][:200])",
+    "usage": "Use the DataComp-LM repository for dataset preparation and training instructions.",
     "benchmarks": "Models trained on DCLM-Baseline achieve 64.2% 5-shot MMLU at the 7B scale, setting state-of-the-art open pretraining data efficiency standards.",
     "limitations": "Very large download volume (multi-terabyte compressed); streaming mode or high-bandwidth cluster storage required for consumption.",
     "url": "https://datacomp.ai/dclm",
@@ -1676,13 +1676,13 @@ export const entries: Entry[] = [
         "text": "DataComp for Language Models Official Website"
       },
       {
-        "url": "https://huggingface.co/datasets/apple/DCLM-baseline",
-        "text": "DCLM-Baseline on Hugging Face Datasets"
+        "url": "https://github.com/mlfoundations/dclm",
+        "text": "DCLM-Baseline — github.com"
       }
     ],
     "popular": true,
     "approved": true,
-    "description": "3.8-trillion token open pretraining dataset produced by the DataComp for Language Models (DCLM) benchmark, demonstrating that systematic model-based data curation outperforms legacy web datasets like RefinedWeb."
+    "description": "A 3.8-trillion-token web corpus from DataComp for Language Models for studying how filtering and data selection affect pretraining."
   },
   {
     "name": "DeepInfra",
@@ -1721,11 +1721,11 @@ export const entries: Entry[] = [
     "usage": "Visit chat.deepseek.com to interact.",
     "benchmarks": "N/A",
     "limitations": "May struggle with some niche topics compared to ChatGPT or Claude.",
-    "url": "https://chat.deepseek.com",
+    "url": "https://www.deepseek.com/",
     "citations": [
       {
-        "url": "https://chat.deepseek.com",
-        "text": "DeepSeek Chat"
+        "url": "https://www.deepseek.com/",
+        "text": "DeepSeek chat and API access"
       }
     ],
     "popular": true,
@@ -1740,7 +1740,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2026,
     "size": "1M Context · Proprietary Model",
-    "summary": "DeepSeek AI's frontier multimodal model featured on the Artificial Analysis leaderboard with an Intelligence Index of N/A, Briefcase Elo of 1420, and a massive 1M context window.",
+    "summary": "A vision-enabled DeepSeek V4 Flash variant that answers questions about images alongside long text inputs.",
     "architecture": "Proprietary frontier neural architecture developed by DeepSeek AI, featuring native 1M token window support, optimized reasoning chains, and low-latency inference throughput (40 tok/s).",
     "usage": "import requests\r\n\r\nresponse = requests.post(\r\n  \"https://api.deepseekai.com/v1/chat/completions\",\r\n  json={\"model\": \"deepseek-v4-flash-vision-max\", \"messages\": [{\"role\": \"user\", \"content\": \"Benchmark query\"}]}\r\n)",
     "benchmarks": "Briefcase Elo: 1420, AutomationBench: 47%, TerminalBench 4: 12%, HLE Diamond: 21%, Speed: 40 tok/s, Context Window: 1M",
@@ -1758,7 +1758,7 @@ export const entries: Entry[] = [
     ],
     "popular": true,
     "approved": true,
-    "description": "DeepSeek AI's frontier multimodal model featured on the Artificial Analysis leaderboard with an Intelligence Index of N/A, Briefcase Elo of 1420, and a massive 1M context window."
+    "description": "A vision-enabled DeepSeek V4 Flash variant that answers questions about images alongside long text inputs."
   },
   {
     "name": "DeepSeek-V4.1-Flash-1017",
@@ -1768,7 +1768,7 @@ export const entries: Entry[] = [
     "license": "MIT",
     "year": 2026,
     "size": "Open Weights",
-    "summary": "DeepSeek AI's frontier nlp model featured on the Artificial Analysis leaderboard with an Intelligence Index of 32, Briefcase Elo of 1570, and a massive 1M context window.",
+    "summary": "An October checkpoint of DeepSeek V4.1 Flash for text generation and reasoning over long prompts.",
     "architecture": "DeepSeek image text to text architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\n\nmodel = AutoModelForCausalLM.from_pretrained(\"deepseek-ai/DeepSeek-V4.1-Flash-1017\", device_map=\"auto\")\ntokenizer = AutoTokenizer.from_pretrained(\"deepseek-ai/DeepSeek-V4.1-Flash-1017\")",
     "benchmarks": "Intelligence Index: 32, Briefcase Elo: 1570, Accuracy: 40%, Non-Hallucination: 36%, FrontierCode: 28%, AutomationBench: 67%, TerminalBench 4: 34%, HLE Diamond: 25%, Speed: 175 tok/s, Context Window: 1M",
@@ -1782,7 +1782,7 @@ export const entries: Entry[] = [
     ],
     "popular": true,
     "approved": true,
-    "description": "DeepSeek AI's frontier nlp model featured on the Artificial Analysis leaderboard with an Intelligence Index of 32, Briefcase Elo of 1570, and a massive 1M context window."
+    "description": "An October checkpoint of DeepSeek V4.1 Flash for text generation and reasoning over long prompts."
   },
   {
     "name": "DeepSeek-Coder",
@@ -1912,7 +1912,7 @@ export const entries: Entry[] = [
     "license": "MIT",
     "year": 2024,
     "size": "671B (37B active)",
-    "summary": "DeepSeek's flagship 671B Mixture-of-Experts (MoE) model with Multi-head Latent Attention (MLA), activating 37B params per token with industry-leading efficiency.",
+    "summary": "A sparse language model that activates 37 billion of 671 billion parameters per token and uses latent attention to reduce inference memory.",
     "architecture": "Multi-head Latent Attention (MLA) + DeepSeekMoE + FP8 Mixed Precision Training.",
     "usage": "from openai import OpenAI\r\nclient = OpenAI(api_key=\"YOUR_KEY\", base_url=\"https://api.deepseek.com\")\r\nresponse = client.chat.completions.create(\r\n  model=\"deepseek-chat\",\r\n  messages=[{\"role\": \"user\", \"content\": \"Explain MLA architecture.\"}]\r\n)",
     "benchmarks": "MMLU-Redux: 89.1%, HumanEval: 90.2%, MATH-500: 75.7%",
@@ -1926,7 +1926,7 @@ export const entries: Entry[] = [
     ],
     "popular": true,
     "approved": true,
-    "description": "DeepSeek's flagship 671B Mixture-of-Experts (MoE) model with Multi-head Latent Attention (MLA), activating 37B params per token with industry-leading efficiency."
+    "description": "A sparse language model that activates 37 billion of 671 billion parameters per token and uses latent attention to reduce inference memory."
   },
   {
     "name": "DeepSeek-V4-Flash-Vision-Exp",
@@ -1936,7 +1936,7 @@ export const entries: Entry[] = [
     "license": "MIT",
     "year": 2026,
     "size": "Open Weights",
-    "summary": "Open-weights Multimodal model developed by DeepSeek AI.",
+    "summary": "An experimental DeepSeek V4 Flash variant that adds visual input so the model can answer questions about images.",
     "architecture": "DeepSeek image text to text architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\r\n\r\nmodel = AutoModelForCausalLM.from_pretrained(\"deepseek-ai/DeepSeek-V4-Flash-Vision-Exp\", device_map=\"auto\")\r\ntokenizer = AutoTokenizer.from_pretrained(\"deepseek-ai/DeepSeek-V4-Flash-Vision-Exp\")",
     "benchmarks": "Trending Score: 582, Likes: 631, Downloads: 184,542",
@@ -1950,7 +1950,7 @@ export const entries: Entry[] = [
     ],
     "popular": true,
     "approved": true,
-    "description": "Open-weights Multimodal model developed by DeepSeek AI."
+    "description": "An experimental DeepSeek V4 Flash variant that adds visual input so the model can answer questions about images."
   },
   {
     "name": "DeepSeek-V4.1-Flash",
@@ -1960,7 +1960,7 @@ export const entries: Entry[] = [
     "license": "MIT",
     "year": 2026,
     "size": "Open Weights",
-    "summary": "Open-weights Multimodal model developed by DeepSeek AI.",
+    "summary": "A language model that compresses cached attention keys and values to reduce memory use when processing long inputs.",
     "architecture": "DeepSeek image text to text architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\r\n\r\nmodel = AutoModelForCausalLM.from_pretrained(\"deepseek-ai/DeepSeek-V4.1-Flash\", device_map=\"auto\")\r\ntokenizer = AutoTokenizer.from_pretrained(\"deepseek-ai/DeepSeek-V4.1-Flash\")",
     "benchmarks": "Trending Score: 1336, Likes: 1,394, Downloads: 6",
@@ -1974,7 +1974,7 @@ export const entries: Entry[] = [
     ],
     "popular": true,
     "approved": true,
-    "description": "Open-weights Multimodal model developed by DeepSeek AI."
+    "description": "A language model that compresses cached attention keys and values to reduce memory use when processing long inputs."
   },
   {
     "name": "DeepSpeed",
@@ -2036,7 +2036,7 @@ export const entries: Entry[] = [
     "license": "MIT",
     "year": 2026,
     "size": "1M<n<10M",
-    "summary": "DeskForge-1M is a corpus of 1.21M annotated desktop screenshots with 159.7M element instances and 917K recorded click transitions, generated with DeskFor.",
+    "summary": "Pairs 1.21 million desktop screenshots with annotations for 159.7 million interface elements for training and evaluating GUI agents.",
     "architecture": "Parquet / Arrow structured tabular & tokenized dataset.",
     "usage": "from datasets import load_dataset\r\n\r\ndataset = load_dataset(\"docling-project/DeskForge-1M\")",
     "benchmarks": "Trending Score: 34, Likes: 34, Downloads: 4,899",
@@ -2050,7 +2050,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "DeskForge-1M is a corpus of 1.21M annotated desktop screenshots with 159.7M element instances and 917K recorded click transitions, generated with DeskFor."
+    "description": "Pairs 1.21 million desktop screenshots with annotations for 159.7 million interface elements for training and evaluating GUI agents."
   },
   {
     "name": "Devin",
@@ -2132,7 +2132,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "Open Weights",
-    "summary": "Open-weights Audio model developed by Fish Audio.",
+    "summary": "Generates speech for multi-character scenes, allowing different voices to perform dialogue from a script.",
     "architecture": "fishaudio text to speech architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\r\n\r\nmodel = AutoModelForCausalLM.from_pretrained(\"fishaudio/drama-3\", device_map=\"auto\")\r\ntokenizer = AutoTokenizer.from_pretrained(\"fishaudio/drama-3\")",
     "benchmarks": "Trending Score: 466, Likes: 480, Downloads: 4,048",
@@ -2146,7 +2146,7 @@ export const entries: Entry[] = [
     ],
     "popular": true,
     "approved": true,
-    "description": "Open-weights Audio model developed by Fish Audio."
+    "description": "Generates speech for multi-character scenes, allowing different voices to perform dialogue from a script."
   },
   {
     "name": "DSPy",
@@ -2204,7 +2204,7 @@ export const entries: Entry[] = [
     "license": "MIT",
     "year": 2024,
     "size": "7B params",
-    "summary": "Microsoft's state-of-the-art text embedding model based on Mistral 7B, achieving top MTEB scores for retrieval and semantic search tasks.",
+    "summary": "An instruction-tuned embedding model built on Mistral 7B that maps queries and documents to vectors for semantic retrieval.",
     "architecture": "Mistral 7B decoder fine-tuned with contrastive learning for embedding tasks.",
     "usage": "from sentence_transformers import SentenceTransformer\r\nmodel = SentenceTransformer(\"intfloat/e5-mistral-7b-instruct\")\r\nembeddings = model.encode([\"Hello world\", \"Bonjour le monde\"])",
     "benchmarks": "MTEB: 66.6% average (top open model at release)",
@@ -2218,7 +2218,7 @@ export const entries: Entry[] = [
     ],
     "popular": true,
     "approved": true,
-    "description": "Microsoft's state-of-the-art text embedding model based on Mistral 7B, achieving top MTEB scores for retrieval and semantic search tasks."
+    "description": "An instruction-tuned embedding model built on Mistral 7B that maps queries and documents to vectors for semantic retrieval."
   },
   {
     "name": "Edge0-35B-A3B-preview",
@@ -2228,7 +2228,7 @@ export const entries: Entry[] = [
     "license": "Apache-2.0",
     "year": 2026,
     "size": "35B params",
-    "summary": "Open-weights NLP model developed by Edge0.",
+    "summary": "A sparse language model designed to run on phones by keeping only a fraction of its 35 billion parameters active at once.",
     "architecture": "Edge0 text generation architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\r\n\r\nmodel = AutoModelForCausalLM.from_pretrained(\"Edge0/Edge0-35B-A3B-preview\", device_map=\"auto\")\r\ntokenizer = AutoTokenizer.from_pretrained(\"Edge0/Edge0-35B-A3B-preview\")",
     "benchmarks": "Trending Score: 520, Likes: 538, Downloads: 1,596",
@@ -2242,7 +2242,7 @@ export const entries: Entry[] = [
     ],
     "popular": true,
     "approved": true,
-    "description": "Open-weights NLP model developed by Edge0."
+    "description": "A sparse language model designed to run on phones by keeping only a fraction of its 35 billion parameters active at once."
   },
   {
     "name": "EgoPro",
@@ -2252,7 +2252,7 @@ export const entries: Entry[] = [
     "license": "Open Data",
     "year": 2026,
     "size": "10K<n<100K",
-    "summary": "EgoPro The 10,000-hour head-and-wrist line of EgoSuite-Open100K. Data Bucket · Collection · EgoDemo · EgoStandard · Project page Explore EgoSuite-Open100K ↗ Data locatio.",
+    "summary": "Provides 10,000 hours of first-person recordings from head and wrist cameras in the EgoSuite-Open100K collection.",
     "architecture": "Parquet / Arrow structured tabular & tokenized dataset.",
     "usage": "from datasets import load_dataset\r\n\r\ndataset = load_dataset(\"LightwheelAI/EgoPro\")",
     "benchmarks": "Trending Score: 40, Likes: 111, Downloads: 35,382",
@@ -2266,7 +2266,7 @@ export const entries: Entry[] = [
     ],
     "popular": true,
     "approved": true,
-    "description": "EgoPro The 10,000-hour head-and-wrist line of EgoSuite-Open100K. Data Bucket · Collection · EgoDemo · EgoStandard · Project page Explore EgoSuite-Open100K ↗ Data locatio."
+    "description": "Provides 10,000 hours of first-person recordings from head and wrist cameras in the EgoSuite-Open100K collection."
   },
   {
     "name": "EgoStandard",
@@ -2276,7 +2276,7 @@ export const entries: Entry[] = [
     "license": "Open Data",
     "year": 2026,
     "size": "10K<n<100K",
-    "summary": "EgoStandard The 90,000-hour head-view line of EgoSuite-Open100K. Data Bucket · Collection · EgoDemo · EgoPro · Project page Explore EgoSuite-Open100K ↗ Data location: Eg.",
+    "summary": "Provides 90,000 hours of head-mounted camera footage from EgoSuite-Open100K for studying activities from the wearer's perspective.",
     "architecture": "Parquet / Arrow structured tabular & tokenized dataset.",
     "usage": "from datasets import load_dataset\r\n\r\ndataset = load_dataset(\"LightwheelAI/EgoStandard\")",
     "benchmarks": "Trending Score: 47, Likes: 186, Downloads: 388",
@@ -2290,7 +2290,7 @@ export const entries: Entry[] = [
     ],
     "popular": true,
     "approved": true,
-    "description": "EgoStandard The 90,000-hour head-view line of EgoSuite-Open100K. Data Bucket · Collection · EgoDemo · EgoPro · Project page Explore EgoSuite-Open100K ↗ Data location: Eg."
+    "description": "Provides 90,000 hours of head-mounted camera footage from EgoSuite-Open100K for studying activities from the wearer's perspective."
   },
   {
     "name": "ElevenLabs",
@@ -2300,7 +2300,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2022,
     "size": "N/A",
-    "summary": "A leading AI voice synthesis platform capable of cloning voices and generating ultra-realistic speech in multiple languages from text.",
+    "summary": "ElevenLabs provides text-to-speech synthesis, voice cloning and dubbing tools for producing spoken audio in multiple languages.",
     "architecture": "Web Application / API (Proprietary TTS and voice cloning models)",
     "usage": "Visit elevenlabs.io to generate speech or use the ElevenLabs API for programmatic access.",
     "benchmarks": "N/A",
@@ -2314,7 +2314,7 @@ export const entries: Entry[] = [
     ],
     "popular": true,
     "approved": true,
-    "description": "A leading AI voice synthesis platform capable of cloning voices and generating ultra-realistic speech in multiple languages from text."
+    "description": "ElevenLabs provides text-to-speech synthesis, voice cloning and dubbing tools for producing spoken audio in multiple languages."
   },
   {
     "name": "Elicit",
@@ -2348,7 +2348,7 @@ export const entries: Entry[] = [
     "license": "Apache-2.0",
     "year": 2026,
     "size": "Open Weights",
-    "summary": "Open-weights NLP model developed by Google DeepMind.",
+    "summary": "Encodes text, images and audio in a shared 768-dimensional space so applications can search across media on local devices.",
     "architecture": "Google feature extraction architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\r\n\r\nmodel = AutoModelForCausalLM.from_pretrained(\"google/embeddinggemma-2\", device_map=\"auto\")\r\ntokenizer = AutoTokenizer.from_pretrained(\"google/embeddinggemma-2\")",
     "benchmarks": "Trending Score: 965, Likes: 990, Downloads: 7,562",
@@ -2362,7 +2362,7 @@ export const entries: Entry[] = [
     ],
     "popular": true,
     "approved": true,
-    "description": "Open-weights NLP model developed by Google DeepMind."
+    "description": "Encodes text, images and audio in a shared 768-dimensional space so applications can search across media on local devices."
   },
   {
     "name": "ERNIE Bot",
@@ -2372,21 +2372,21 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2023,
     "size": "N/A",
-    "summary": "Baidu's conversational AI assistant powered by the ERNIE large language model, strong in Chinese language tasks and integrated with Baidu Search.",
+    "summary": "Baidu's conversational assistant uses the ERNIE family of language models to answer questions and draft text in Chinese.",
     "architecture": "Web Application / Conversational Agent (Powered by ERNIE 4.0)",
-    "usage": "Visit yiyan.baidu.com to interact; primarily available in China.",
+    "usage": "Open the Wenxin website and enter a question in the chat interface.",
     "benchmarks": "N/A",
     "limitations": "Primarily optimized for Chinese language; access outside China may be restricted.",
-    "url": "https://yiyan.baidu.com",
+    "url": "https://www.wenxiaoyan.com/",
     "citations": [
       {
-        "url": "https://yiyan.baidu.com",
-        "text": "ERNIE Bot"
+        "url": "https://www.wenxiaoyan.com/",
+        "text": "ERNIE Bot — www.wenxiaoyan.com"
       }
     ],
     "popular": false,
     "approved": true,
-    "description": "Baidu's conversational AI assistant powered by the ERNIE large language model, strong in Chinese language tasks and integrated with Baidu Search."
+    "description": "Baidu's conversational assistant uses the ERNIE family of language models to answer questions and draft text in Chinese."
   },
   {
     "name": "EvalPlus",
@@ -2424,7 +2424,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2023,
     "size": "Serverless GPU Inference Cloud",
-    "summary": "Real-time generative media cloud platform engineered for ultra-low latency inference across state-of-the-art image, audio, and video models with serverless GPU infrastructure.",
+    "summary": "A cloud platform for running image, audio and video generation models through APIs and deploying custom inference workloads.",
     "architecture": "Serverless GPU orchestration engine with optimized custom inference engines for diffusion models, video generators, and speech synthesis pipelines.",
     "usage": "import fal_client\r\n\r\nresult = fal_client.subscribe(\r\n    \"fal-ai/flux/dev\",\r\n    arguments={\"prompt\": \"A futuristic cityscape at sunset, cinematic lighting, 8k\"}\r\n)\r\nprint(result[\"images\"][0][\"url\"])",
     "benchmarks": "Generates FLUX images in under 1 second; powers real-time WebSockets and streaming video/audio pipelines with global edge distribution.",
@@ -2442,7 +2442,7 @@ export const entries: Entry[] = [
     ],
     "popular": true,
     "approved": true,
-    "description": "Real-time generative media cloud platform engineered for ultra-low latency inference across state-of-the-art image, audio, and video models with serverless GPU infrastructure."
+    "description": "A cloud platform for running image, audio and video generation models through APIs and deploying custom inference workloads."
   },
   {
     "name": "Falcon 180B",
@@ -2488,8 +2488,8 @@ export const entries: Entry[] = [
         "text": "LMSYS FastChat GitHub Repository"
       },
       {
-        "url": "https://chat.lmsys.org/",
-        "text": "LMSYS Chatbot Arena Platform"
+        "url": "https://arxiv.org/abs/2403.04132",
+        "text": "Chatbot Arena research paper"
       }
     ],
     "popular": true,
@@ -2504,7 +2504,7 @@ export const entries: Entry[] = [
     "license": "Open Data",
     "year": 2026,
     "size": "n<1K",
-    "summary": "FDE-Gym: The Last Mile of AI Delivery FDE-Gym tests whether an agent can do the work of a forward-deployed engineer: enter a customer's running environment, find out.",
+    "summary": "Tests whether an AI agent can work in a customer's environment and deliver a working solution to a software engineering problem.",
     "architecture": "Parquet / Arrow structured tabular & tokenized dataset.",
     "usage": "from datasets import load_dataset\n\ndataset = load_dataset(\"DeepLethe/FDE-Gym\")",
     "benchmarks": "Trending Score: 43, Likes: 80, Downloads: 64",
@@ -2518,7 +2518,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "FDE-Gym: The Last Mile of AI Delivery FDE-Gym tests whether an agent can do the work of a forward-deployed engineer: enter a customer's running environment, find out."
+    "description": "Tests whether an AI agent can work in a customer's environment and deliver a working solution to a software engineering problem."
   },
   {
     "name": "Fibo-2.0",
@@ -2552,7 +2552,7 @@ export const entries: Entry[] = [
     "license": "ODC-By 1.0",
     "year": 2024,
     "size": "15 Trillion tokens (44 TB)",
-    "summary": "15-trillion token open web pretraining dataset from Hugging Face, including FineWeb-Edu filtered with automated AI educational quality scoring.",
+    "summary": "Hugging Face's FineWeb corpus contains filtered web pages for language model training. FineWeb-Edu selects pages for their educational content.",
     "architecture": "Curated dataset derived from 96 Common Crawl dumps with MinHash deduplication.",
     "usage": "from datasets import load_dataset\r\nds = load_dataset(\"HuggingFaceFW/fineweb-edu\", name=\"sample-100BT\", split=\"train\", streaming=True)",
     "benchmarks": "Pretraining on FineWeb-Edu yields higher MMLU per token than Meta Llama 3 web filtering.",
@@ -2560,13 +2560,13 @@ export const entries: Entry[] = [
     "url": "https://huggingface.co/datasets/HuggingFaceFW/fineweb",
     "citations": [
       {
-        "url": "https://huggingface.co/spaces/HuggingFaceFW/blogpost-fineweb-details",
-        "text": "FineWeb Announcement"
+        "url": "https://arxiv.org/abs/2406.17557",
+        "text": "FineWeb & FineWeb-Edu — arxiv.org"
       }
     ],
     "popular": true,
     "approved": true,
-    "description": "15-trillion token open web pretraining dataset from Hugging Face, including FineWeb-Edu filtered with automated AI educational quality scoring."
+    "description": "Hugging Face's FineWeb corpus contains filtered web pages for language model training. FineWeb-Edu selects pages for their educational content."
   },
   {
     "name": "Fireworks AI",
@@ -2600,7 +2600,7 @@ export const entries: Entry[] = [
     "license": "Apache-2.0",
     "year": 2026,
     "size": "Open Weights",
-    "summary": "Open-weights NLP model developed by RecursiveSI.",
+    "summary": "Recursive's coding model helps agents navigate repositories, fix bugs, implement features and write tests.",
     "architecture": "RecursiveSI text generation architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\n\nmodel = AutoModelForCausalLM.from_pretrained(\"RecursiveSI/flint\", device_map=\"auto\")\ntokenizer = AutoTokenizer.from_pretrained(\"RecursiveSI/flint\")",
     "benchmarks": "Trending Score: 199, Likes: 200, Downloads: 0",
@@ -2614,7 +2614,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Open-weights NLP model developed by RecursiveSI."
+    "description": "Recursive's coding model helps agents navigate repositories, fix bugs, implement features and write tests."
   },
   {
     "name": "flower",
@@ -2624,7 +2624,7 @@ export const entries: Entry[] = [
     "license": "Apache-2.0",
     "year": 2026,
     "size": "347MB Repo",
-    "summary": "Flower: A Friendly Federated AI Framework.",
+    "summary": "A federated learning framework that coordinates model training across clients while keeping training data on each client.",
     "architecture": "Modular AI codebase with native Python/C++ bindings and distributed workflow support.",
     "usage": "git clone https://github.com/flwrlabs/flower\r\ncd flower\r\npip install -e .",
     "benchmarks": "GitHub Stars: 7,112, Forks: 1,226",
@@ -2638,7 +2638,7 @@ export const entries: Entry[] = [
     ],
     "popular": true,
     "approved": true,
-    "description": "Flower: A Friendly Federated AI Framework."
+    "description": "A federated learning framework that coordinates model training across clients while keeping training data on each client."
   },
   {
     "name": "flux-3-image-klein",
@@ -2672,7 +2672,7 @@ export const entries: Entry[] = [
     "license": "Various (Pro: Proprietary, Dev: Non-commercial, Schnell: Apache 2.0)",
     "year": 2024,
     "size": "12B params",
-    "summary": "Black Forest Labs' state-of-the-art suite of text-to-image models (Pro, Dev, Schnell) pushing the boundaries of prompt adherence, visual quality, and image detail.",
+    "summary": "Black Forest Labs' family of text-to-image models includes Pro, Dev and Schnell variants for different generation speeds and deployment settings.",
     "architecture": "Hybrid architecture of multimodal and parallel diffusion transformer blocks.",
     "usage": "# Via API or locally for open variants\r\nfrom diffusers import FluxPipeline\r\nimport torch\r\npipe = FluxPipeline.from_pretrained(\"black-forest-labs/FLUX.1-schnell\", torch_dtype=torch.bfloat16)\r\nimage = pipe(\"A cat holding a sign that says 'Hello World'\").images[0]",
     "benchmarks": "State-of-the-art ELO scores surpassing Midjourney v6 and DALL-E 3 on prompt adherence.",
@@ -2686,7 +2686,7 @@ export const entries: Entry[] = [
     ],
     "popular": true,
     "approved": true,
-    "description": "Black Forest Labs' state-of-the-art suite of text-to-image models (Pro, Dev, Schnell) pushing the boundaries of prompt adherence, visual quality, and image detail."
+    "description": "Black Forest Labs' family of text-to-image models includes Pro, Dev and Schnell variants for different generation speeds and deployment settings."
   },
   {
     "name": "FLUX.1 Schnell",
@@ -2744,21 +2744,21 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2020,
     "size": "N/A",
-    "summary": "An AI presentation and document builder that generates beautiful, shareable decks, webpages, and documents from text prompts or outlines in seconds.",
+    "summary": "Turns prompts, outlines and imported text into editable presentations, documents and web pages that can be shared by link.",
     "architecture": "Web Application (Powered by GPT-4 with proprietary layout and design generation engine)",
     "usage": "Visit gamma.app, describe your content, and generate a fully designed presentation instantly.",
     "benchmarks": "N/A",
     "limitations": "Free tier adds a Gamma watermark; advanced themes and AI credits require a paid plan.",
-    "url": "https://gamma.app",
+    "url": "https://developers.gamma.app/",
     "citations": [
       {
-        "url": "https://gamma.app",
-        "text": "Gamma"
+        "url": "https://developers.gamma.app/",
+        "text": "Gamma — developers.gamma.app"
       }
     ],
     "popular": true,
     "approved": true,
-    "description": "An AI presentation and document builder that generates beautiful, shareable decks, webpages, and documents from text prompts or outlines in seconds."
+    "description": "Turns prompts, outlines and imported text into editable presentations, documents and web pages that can be shared by link."
   },
   {
     "name": "gdx-ai",
@@ -2912,7 +2912,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2026,
     "size": "1M Context · Proprietary Model",
-    "summary": "Google DeepMind's frontier nlp model featured on the Artificial Analysis leaderboard with an Intelligence Index of 12, Briefcase Elo of 651, and a massive 1M context window.",
+    "summary": "A lightweight Gemini model for high-volume tasks such as categorization, information extraction and summarization.",
     "architecture": "Proprietary frontier neural architecture developed by Google DeepMind, featuring native 1M token window support, optimized reasoning chains, and low-latency inference throughput (406 tok/s).",
     "usage": "from google import genai\r\nclient = genai.Client()\r\nresponse = client.models.generate_content(\r\n  model=\"gemini-3-5-flash-lite\",\r\n  contents=\"Synthesize multimodal analysis over 1M context.\"\r\n)",
     "benchmarks": "Intelligence Index: 12, Briefcase Elo: 651, Accuracy: 27%, Non-Hallucination: 73%, FrontierCode: 6%, AutomationBench: 25%, TerminalBench 4: 1%, HLE Diamond: 10%, Speed: 406 tok/s, Context Window: 1M",
@@ -2930,7 +2930,7 @@ export const entries: Entry[] = [
     ],
     "popular": true,
     "approved": true,
-    "description": "Google DeepMind's frontier nlp model featured on the Artificial Analysis leaderboard with an Intelligence Index of 12, Briefcase Elo of 651, and a massive 1M context window."
+    "description": "A lightweight Gemini model for high-volume tasks such as categorization, information extraction and summarization."
   },
   {
     "name": "Gemini 3.8 Flash",
@@ -2940,7 +2940,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2026,
     "size": "1M Context · Proprietary Model",
-    "summary": "Google DeepMind's frontier nlp model featured on the Artificial Analysis leaderboard with an Intelligence Index of 31, Briefcase Elo of 1203, and a massive 1M context window.",
+    "summary": "Google's Gemini Flash variant for responsive question answering and analysis across long inputs.",
     "architecture": "Proprietary frontier neural architecture developed by Google DeepMind, featuring native 1M token window support, optimized reasoning chains, and low-latency inference throughput (120 tok/s).",
     "usage": "from google import genai\r\nclient = genai.Client()\r\nresponse = client.models.generate_content(\r\n  model=\"gemini-3-8-flash-high\",\r\n  contents=\"Synthesize multimodal analysis over 1M context.\"\r\n)",
     "benchmarks": "Intelligence Index: 31, Briefcase Elo: 1203, Accuracy: 51%, Non-Hallucination: 45%, FrontierCode: 19%, AutomationBench: 60%, TerminalBench 4: 20%, HLE Diamond: 33%, Speed: 120 tok/s, Context Window: 1M",
@@ -2958,7 +2958,7 @@ export const entries: Entry[] = [
     ],
     "popular": true,
     "approved": true,
-    "description": "Google DeepMind's frontier nlp model featured on the Artificial Analysis leaderboard with an Intelligence Index of 31, Briefcase Elo of 1203, and a massive 1M context window."
+    "description": "Google's Gemini Flash variant for responsive question answering and analysis across long inputs."
   },
   {
     "name": "Gemini 4 Argon",
@@ -2992,7 +2992,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2026,
     "size": "1049k Context · Available via API",
-    "summary": "Google DeepMind's frontier research model featured on the Artificial Analysis leaderboard with an Intelligence Index of 59, Briefcase Elo of 1610, and a massive 1M context window.",
+    "summary": "A Gemini model for programming tasks that can process up to one million tokens of source code and project documentation.",
     "architecture": "Modern foundation model hosted on OpenRouter with native 1049k Context support and structured output generation.",
     "usage": "import OpenAI from \"openai\";\nconst openai = new OpenAI({\n  baseURL: \"https://openrouter.ai/api/v1\",\n  apiKey: process.env.OPENROUTER_API_KEY\n});\nconst response = await openai.chat.completions.create({\n  model: \"google/gemini-4-carbon\",\n  messages: [{ role: \"user\", content: \"Hello!\" }]\n});",
     "benchmarks": "Intelligence Index: 59, Briefcase Elo: 1610, Accuracy: 58%, Non-Hallucination: 89%, FrontierCode: 41%, AutomationBench: 78%, TerminalBench 4: 65%, HLE Diamond: 69%, Speed: 85 tok/s, Context Window: 1M",
@@ -3006,7 +3006,7 @@ export const entries: Entry[] = [
     ],
     "popular": true,
     "approved": true,
-    "description": "Google DeepMind's frontier research model featured on the Artificial Analysis leaderboard with an Intelligence Index of 59, Briefcase Elo of 1610, and a massive 1M context window."
+    "description": "A Gemini model for programming tasks that can process up to one million tokens of source code and project documentation."
   },
   {
     "name": "Gemini 4 Hydrogen",
@@ -3044,7 +3044,7 @@ export const entries: Entry[] = [
     "license": "Gemma License",
     "year": 2024,
     "size": "27B params",
-    "summary": "Google's open-weights model built from the same research and technology as the Gemini models, offering class-leading performance for its size.",
+    "summary": "Google's 27-billion-parameter Gemma 2 model generates text and is available in pretrained and instruction-tuned versions.",
     "architecture": "Transformer decoder with sliding window attention and soft-capping.",
     "usage": "from transformers import AutoTokenizer, AutoModelForCausalLM\r\ntokenizer = AutoTokenizer.from_pretrained(\"google/gemma-2-27b-it\")\r\nmodel = AutoModelForCausalLM.from_pretrained(\"google/gemma-2-27b-it\")",
     "benchmarks": "MMLU: 81.5%, HumanEval: 71.5%",
@@ -3058,7 +3058,7 @@ export const entries: Entry[] = [
     ],
     "popular": true,
     "approved": true,
-    "description": "Google's open-weights model built from the same research and technology as the Gemini models, offering class-leading performance for its size."
+    "description": "Google's 27-billion-parameter Gemma 2 model generates text and is available in pretrained and instruction-tuned versions."
   },
   {
     "name": "GitHub Copilot",
@@ -3116,7 +3116,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "1M Context · Open Model",
-    "summary": "Zhipu AI (THUDM)'s frontier nlp model featured on the Artificial Analysis leaderboard with an Intelligence Index of 32, Briefcase Elo of 1505, and a massive 1M context window.",
+    "summary": "Z.ai's language model supports reasoning, code generation and agent workflows over inputs of up to one million tokens.",
     "architecture": "Open-weights frontier neural architecture developed by Zhipu AI (THUDM), featuring native 1M token window support, optimized reasoning chains, and low-latency inference throughput (76 tok/s).",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\r\n\r\nmodel = AutoModelForCausalLM.from_pretrained(\"Zhipu/glm-5-3-max\", device_map=\"auto\")\r\ntokenizer = AutoTokenizer.from_pretrained(\"Zhipu/glm-5-3-max\")",
     "benchmarks": "Intelligence Index: 32, Briefcase Elo: 1505, Accuracy: 32%, Non-Hallucination: 61%, FrontierCode: 22%, AutomationBench: 62%, TerminalBench 4: 42%, HLE Diamond: 18%, Speed: 76 tok/s, Context Window: 1M",
@@ -3134,7 +3134,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Zhipu AI (THUDM)'s frontier nlp model featured on the Artificial Analysis leaderboard with an Intelligence Index of 32, Briefcase Elo of 1505, and a massive 1M context window."
+    "description": "Z.ai's language model supports reasoning, code generation and agent workflows over inputs of up to one million tokens."
   },
   {
     "name": "GLM-5.3-Flash",
@@ -3144,7 +3144,7 @@ export const entries: Entry[] = [
     "license": "MIT",
     "year": 2026,
     "size": "Open Weights",
-    "summary": "Open-weights Multimodal model developed by Zhipu AI (THUDM).",
+    "summary": "A sparse GLM model for coding and multi-step agent tasks that activates 18 billion of its 320 billion parameters per token.",
     "architecture": "Zhipu AI image text to text architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\r\n\r\nmodel = AutoModelForCausalLM.from_pretrained(\"zai-org/GLM-5.3-Flash\", device_map=\"auto\")\r\ntokenizer = AutoTokenizer.from_pretrained(\"zai-org/GLM-5.3-Flash\")",
     "benchmarks": "Trending Score: 316, Likes: 2,099, Downloads: 761,364",
@@ -3158,7 +3158,7 @@ export const entries: Entry[] = [
     ],
     "popular": true,
     "approved": true,
-    "description": "Open-weights Multimodal model developed by Zhipu AI (THUDM)."
+    "description": "A sparse GLM model for coding and multi-step agent tasks that activates 18 billion of its 320 billion parameters per token."
   },
   {
     "name": "glue",
@@ -3216,21 +3216,21 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2026,
     "size": "Agentic IDE & Multi-Agent Swarm Platform",
-    "summary": "Google DeepMind's agentic AI assistant and development environment designed for autonomous coding, multi-agent swarms, workspace orchestration, terminal execution, and verified artifact generation.",
+    "summary": "Google's agent development platform lets users delegate coding tasks and review changes across the editor, terminal and browser.",
     "architecture": "Agentic orchestration framework integrating DeepMind reasoning models, background subagent delegation, sandboxed terminal execution, and reactive state machine messaging.",
     "usage": "Launch Antigravity in your workspace. Use commands like /goal, /boost, or /plan to direct agentic swarms across multi-file refactoring and testing workflows.",
     "benchmarks": "End-to-end task automation with zero-drift file modifications, native multi-agent swarm collaboration, and full TypeScript/Vite/Python development support.",
     "limitations": "Proprietary Google platform; requires workspace filesystem permissions and authenticated API access for frontier reasoning models.",
-    "url": "https://deepmind.google/technologies/antigravity",
+    "url": "https://antigravity.google/",
     "citations": [
       {
-        "url": "https://deepmind.google",
-        "text": "Google DeepMind Research & Technologies"
+        "url": "https://antigravity.google/",
+        "text": "Google Antigravity — antigravity.google"
       }
     ],
     "popular": true,
     "approved": true,
-    "description": "Google DeepMind's agentic AI assistant and development environment designed for autonomous coding, multi-agent swarms, workspace orchestration, terminal execution, and verified artifact generation."
+    "description": "Google's agent development platform lets users delegate coding tasks and review changes across the editor, terminal and browser."
   },
   {
     "name": "Google Gemini",
@@ -3264,12 +3264,12 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2020,
     "size": "175B params",
-    "summary": "The landmark 175B parameter autoregressive language model that demonstrated few-shot learning and ignited the modern LLM era.",
+    "summary": "A 175-billion-parameter language model that demonstrated how examples in a prompt can guide a new task without updating model weights.",
     "architecture": "Transformer decoder with 96 attention layers.",
     "usage": "# GPT-3 is accessed via OpenAI's legacy completions API\r\nfrom openai import OpenAI\r\nclient = OpenAI()\r\nresponse = client.completions.create(\r\n  model=\"text-davinci-003\",\r\n  prompt=\"Translate to French: Hello, world!\",\r\n  max_tokens=60\r\n)",
     "benchmarks": "SuperGLUE: 71.8% (few-shot)",
     "limitations": "Largely superseded, expensive, no chat interface natively.",
-    "url": "https://openai.com/research/language-models-are-few-shot-learners",
+    "url": "https://arxiv.org/abs/2005.14165",
     "citations": [
       {
         "url": "https://arxiv.org/abs/2005.14165",
@@ -3278,7 +3278,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "The landmark 175B parameter autoregressive language model that demonstrated few-shot learning and ignited the modern LLM era."
+    "description": "A 175-billion-parameter language model that demonstrated how examples in a prompt can guide a new task without updating model weights."
   },
   {
     "name": "GPT-3.5 Turbo",
@@ -3293,7 +3293,7 @@ export const entries: Entry[] = [
     "usage": "from openai import OpenAI\r\nclient = OpenAI()\r\nresponse = client.chat.completions.create(\r\n  model=\"gpt-3.5-turbo\",\r\n  messages=[{\"role\": \"user\", \"content\": \"Hello!\"}]\r\n)",
     "benchmarks": "MMLU: 70.0%, HumanEval: 48.1%",
     "limitations": "Knowledge cutoff, prone to hallucination on niche topics.",
-    "url": "https://platform.openai.com/docs/models/gpt-3-5-turbo",
+    "url": "https://developers.openai.com/api/docs/models/gpt-3.5-turbo",
     "citations": [
       {
         "url": "https://openai.com/blog/chatgpt",
@@ -3364,7 +3364,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2024,
     "size": "N/A",
-    "summary": "OpenAI's fastest and most advanced flagship model, featuring native multimodal capabilities across text, vision, and audio in real-time.",
+    "summary": "OpenAI's GPT-4o processes text, images and audio for tasks such as visual question answering and spoken conversation.",
     "architecture": "Transformer-based, natively multimodal omni-model.",
     "usage": "from openai import OpenAI\r\nclient = OpenAI()\r\nresponse = client.chat.completions.create(\r\n  model=\"gpt-4o\",\r\n  messages=[{\"role\": \"user\", \"content\": \"Hello!\"}]\r\n)",
     "benchmarks": "MMLU: 88.7%, HumanEval: 90.2%",
@@ -3378,7 +3378,7 @@ export const entries: Entry[] = [
     ],
     "popular": true,
     "approved": true,
-    "description": "OpenAI's fastest and most advanced flagship model, featuring native multimodal capabilities across text, vision, and audio in real-time."
+    "description": "OpenAI's GPT-4o processes text, images and audio for tasks such as visual question answering and spoken conversation."
   },
   {
     "name": "GPT-4o mini",
@@ -3436,7 +3436,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2026,
     "size": "1M Context · Proprietary Model",
-    "summary": "OpenAI's frontier nlp model featured on the Artificial Analysis leaderboard with an Intelligence Index of 28, Briefcase Elo of 1337, and a massive 1M context window.",
+    "summary": "The Luna variant of GPT-6 handles routine requests such as summarizing material and drafting replies with a one-million-token context window.",
     "architecture": "Proprietary frontier neural architecture developed by OpenAI, featuring native 1M token window support, optimized reasoning chains, and low-latency inference throughput (118 tok/s).",
     "usage": "from openai import OpenAI\r\nclient = OpenAI()\r\nresponse = client.chat.completions.create(\r\n  model=\"gpt-6-luna-max\",\r\n  messages=[{\"role\": \"user\", \"content\": \"Execute frontier reasoning workflow.\"}]\r\n)",
     "benchmarks": "Intelligence Index: 28, Briefcase Elo: 1337, Accuracy: 40%, Non-Hallucination: 21%, FrontierCode: 25%, AutomationBench: 53%, TerminalBench 4: 13%, HLE Diamond: 22%, Speed: 118 tok/s, Context Window: 1M",
@@ -3454,7 +3454,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "OpenAI's frontier nlp model featured on the Artificial Analysis leaderboard with an Intelligence Index of 28, Briefcase Elo of 1337, and a massive 1M context window."
+    "description": "The Luna variant of GPT-6 handles routine requests such as summarizing material and drafting replies with a one-million-token context window."
   },
   {
     "name": "GPT-6.1 Sol",
@@ -3464,7 +3464,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2026,
     "size": "1M Context · Proprietary Model",
-    "summary": "OpenAI's frontier nlp model featured on the Artificial Analysis leaderboard with an Intelligence Index of 50, Briefcase Elo of 1467, and a massive 1M context window.",
+    "summary": "OpenAI's GPT-6.1 Sol supports everyday writing, code assistance and analysis of long documents.",
     "architecture": "Proprietary frontier neural architecture developed by OpenAI, featuring native 1M token window support, optimized reasoning chains, and low-latency inference throughput (60 tok/s).",
     "usage": "from openai import OpenAI\r\nclient = OpenAI()\r\nresponse = client.chat.completions.create(\r\n  model=\"gpt-6-1-sol-high\",\r\n  messages=[{\"role\": \"user\", \"content\": \"Execute frontier reasoning workflow.\"}]\r\n)",
     "benchmarks": "Intelligence Index: 50, Briefcase Elo: 1467, Accuracy: 60%, Non-Hallucination: 51%, FrontierCode: 37%, AutomationBench: 64%, TerminalBench 4: 52%, HLE Diamond: 52%, Speed: 60 tok/s, Context Window: 1M",
@@ -3482,7 +3482,7 @@ export const entries: Entry[] = [
     ],
     "popular": true,
     "approved": true,
-    "description": "OpenAI's frontier nlp model featured on the Artificial Analysis leaderboard with an Intelligence Index of 50, Briefcase Elo of 1467, and a massive 1M context window."
+    "description": "OpenAI's GPT-6.1 Sol supports everyday writing, code assistance and analysis of long documents."
   },
   {
     "name": "GPT-6.1 Terra",
@@ -3492,7 +3492,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2026,
     "size": "1M Context · Proprietary Model",
-    "summary": "OpenAI's frontier nlp model featured on the Artificial Analysis leaderboard with an Intelligence Index of 42, Briefcase Elo of 1264, and a massive 1M context window.",
+    "summary": "The Terra variant of GPT-6.1 processes up to one million tokens for extended conversations and document analysis.",
     "architecture": "Proprietary frontier neural architecture developed by OpenAI, featuring native 1M token window support, optimized reasoning chains, and low-latency inference throughput (91 tok/s).",
     "usage": "from openai import OpenAI\r\nclient = OpenAI()\r\nresponse = client.chat.completions.create(\r\n  model=\"gpt-6-1-terra-high\",\r\n  messages=[{\"role\": \"user\", \"content\": \"Execute frontier reasoning workflow.\"}]\r\n)",
     "benchmarks": "Intelligence Index: 42, Briefcase Elo: 1264, Accuracy: 47%, Non-Hallucination: 63%, FrontierCode: 37%, AutomationBench: 58%, TerminalBench 4: 42%, HLE Diamond: 35%, Speed: 91 tok/s, Context Window: 1M",
@@ -3510,7 +3510,7 @@ export const entries: Entry[] = [
     ],
     "popular": true,
     "approved": true,
-    "description": "OpenAI's frontier nlp model featured on the Artificial Analysis leaderboard with an Intelligence Index of 42, Briefcase Elo of 1264, and a massive 1M context window."
+    "description": "The Terra variant of GPT-6.1 processes up to one million tokens for extended conversations and document analysis."
   },
   {
     "name": "Grammarly",
@@ -3601,11 +3601,11 @@ export const entries: Entry[] = [
     "usage": "Access via X Premium subscription.",
     "benchmarks": "N/A",
     "limitations": "Requires an active X Premium subscription.",
-    "url": "https://x.ai",
+    "url": "https://x.ai/news/grok",
     "citations": [
       {
-        "url": "https://x.ai/blog/grok",
-        "text": "Grok Announcement"
+        "url": "https://x.ai/news/grok",
+        "text": "Grok — x.ai"
       }
     ],
     "popular": true,
@@ -3625,11 +3625,11 @@ export const entries: Entry[] = [
     "usage": "from openai import OpenAI\r\nclient = OpenAI(api_key=\"YOUR_XAI_KEY\", base_url=\"https://api.x.ai/v1\")\r\nresponse = client.chat.completions.create(\r\n  model=\"grok-3\",\r\n  messages=[{\"role\": \"user\", \"content\": \"Prove this lemma on non-abelian gauge theories.\"}]\r\n)",
     "benchmarks": "AIME 2025: 84.5%, MATH-500: 94.8%, HumanEval: 91.4%, GPQA: 68.2%",
     "limitations": "Proprietary cloud service; extended reasoning modes consume high token counts and increase latency.",
-    "url": "https://x.ai",
+    "url": "https://x.ai/news/grok-3",
     "citations": [
       {
-        "url": "https://x.ai",
-        "text": "xAI Grok 3 Announcement"
+        "url": "https://x.ai/news/grok-3",
+        "text": "Grok 3 — x.ai"
       }
     ],
     "popular": true,
@@ -3644,7 +3644,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2026,
     "size": "500k Context · Proprietary Model",
-    "summary": "xAI's frontier nlp model featured on the Artificial Analysis leaderboard with an Intelligence Index of 35, Briefcase Elo of 1629, and a massive 500k context window.",
+    "summary": "A Grok language model that can work across up to 500K tokens of instructions, source material and conversation history.",
     "architecture": "Proprietary frontier neural architecture developed by xAI, featuring native 500k token window support, optimized reasoning chains, and low-latency inference throughput (78 tok/s).",
     "usage": "from openai import OpenAI\r\nclient = OpenAI(base_url=\"https://api.x.ai/v1\", api_key=\"XAI_API_KEY\")\r\nresponse = client.chat.completions.create(\r\n  model=\"grok-4-7-high\",\r\n  messages=[{\"role\": \"user\", \"content\": \"Analyze real-time data streaming telemetry.\"}]\r\n)",
     "benchmarks": "Intelligence Index: 35, Briefcase Elo: 1629, Accuracy: 42%, Non-Hallucination: 80%, FrontierCode: 28%, AutomationBench: 64%, TerminalBench 4: 25%, HLE Diamond: 24%, Speed: 78 tok/s, Context Window: 500k",
@@ -3662,7 +3662,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "xAI's frontier nlp model featured on the Artificial Analysis leaderboard with an Intelligence Index of 35, Briefcase Elo of 1629, and a massive 500k context window."
+    "description": "A Grok language model that can work across up to 500K tokens of instructions, source material and conversation history."
   },
   {
     "name": "Grok-1",
@@ -3672,21 +3672,21 @@ export const entries: Entry[] = [
     "license": "Apache-2.0",
     "year": 2024,
     "size": "314B total (86B active per token)",
-    "summary": "xAI's open-weights MoE language model, the first large model from Elon Musk's AI company, trained with a focus on real-time information and humor.",
+    "summary": "xAI's first Grok release is a mixture-of-experts base language model with 314 billion parameters and publicly released weights.",
     "architecture": "Sparse MoE transformer with 8 experts.",
     "usage": "# Grok-1 weights available on HuggingFace\r\n# Run locally with sufficient GPU cluster\r\nfrom transformers import AutoTokenizer\r\ntokenizer = AutoTokenizer.from_pretrained(\"xai-org/grok-1\")",
     "benchmarks": "MMLU: 73%, HumanEval: 63.2%",
     "limitations": "Extremely large model requiring significant compute, not production-API accessible.",
-    "url": "https://x.ai/",
+    "url": "https://github.com/xai-org/grok-1",
     "citations": [
       {
-        "url": "https://x.ai/blog/grok-os",
-        "text": "Grok-1 Release"
+        "url": "https://github.com/xai-org/grok-1",
+        "text": "Grok-1 — github.com"
       }
     ],
     "popular": true,
     "approved": true,
-    "description": "xAI's open-weights MoE language model, the first large model from Elon Musk's AI company, trained with a focus on real-time information and humor."
+    "description": "xAI's first Grok release is a mixture-of-experts base language model with 314 billion parameters and publicly released weights."
   },
   {
     "name": "Grok-2",
@@ -3696,21 +3696,21 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2024,
     "size": "N/A",
-    "summary": "xAI's frontier model demonstrating significant improvements in reasoning, coding, and mathematical capabilities, integrated with real-time X (Twitter) data and image generation.",
+    "summary": "A conversational model from xAI for answering questions, reasoning through problems and writing code.",
     "architecture": "Transformer-based multimodal LLM.",
     "usage": "# Accessed via X Premium subscription or xAI API\r\nimport os\r\nfrom openai import OpenAI\r\nclient = OpenAI(api_key=os.environ.get(\"XAI_API_KEY\"), base_url=\"https://api.x.ai/v1\")\r\nresponse = client.chat.completions.create(model=\"grok-2-latest\", messages=[{\"role\": \"user\", \"content\": \"Hi\"}])",
     "benchmarks": "Competitive with GPT-4o and Claude 3.5 Sonnet on LMSYS Chatbot Arena.",
     "limitations": "Requires subscription to X or API access, proprietary.",
-    "url": "https://x.ai/",
+    "url": "https://x.ai/news/grok-2",
     "citations": [
       {
-        "url": "https://x.ai/blog/grok-2",
-        "text": "Grok-2 Announcement"
+        "url": "https://x.ai/news/grok-2",
+        "text": "Grok-2 — x.ai"
       }
     ],
     "popular": true,
     "approved": true,
-    "description": "xAI's frontier model demonstrating significant improvements in reasoning, coding, and mathematical capabilities, integrated with real-time X (Twitter) data and image generation."
+    "description": "A conversational model from xAI for answering questions, reasoning through problems and writing code."
   },
   {
     "name": "GroqCloud",
@@ -3792,7 +3792,7 @@ export const entries: Entry[] = [
     "license": "CC-BY-NC-4.0",
     "year": 2026,
     "size": "Open Weights",
-    "summary": "Open-weights NLP model developed by Altworld.",
+    "summary": "A 27-billion-parameter model tuned for prose writing and released for noncommercial use.",
     "architecture": "Altworld text generation architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\r\n\r\nmodel = AutoModelForCausalLM.from_pretrained(\"Altworld/Hemmingway-1\", device_map=\"auto\")\r\ntokenizer = AutoTokenizer.from_pretrained(\"Altworld/Hemmingway-1\")",
     "benchmarks": "Trending Score: 565, Likes: 579, Downloads: 3,787",
@@ -3806,7 +3806,7 @@ export const entries: Entry[] = [
     ],
     "popular": true,
     "approved": true,
-    "description": "Open-weights NLP model developed by Altworld."
+    "description": "A 27-billion-parameter model tuned for prose writing and released for noncommercial use."
   },
   {
     "name": "Hexabot",
@@ -3912,7 +3912,7 @@ export const entries: Entry[] = [
     "license": "Apache-2.0",
     "year": 2026,
     "size": "146MB Repo",
-    "summary": "Fastest Robotics Runtime System. If phones have Android, robots deserve HORUS.",
+    "summary": "A robotics runtime that coordinates software components and passes sensor data between them for real-time robot control.",
     "architecture": "Modular AI codebase with native Python/C++ bindings and distributed workflow support.",
     "usage": "git clone https://github.com/softmata/horus\r\ncd horus\r\npip install -e .",
     "benchmarks": "GitHub Stars: 435, Forks: 31",
@@ -3926,7 +3926,7 @@ export const entries: Entry[] = [
     ],
     "popular": true,
     "approved": true,
-    "description": "Fastest Robotics Runtime System. If phones have Android, robots deserve HORUS."
+    "description": "A robotics runtime that coordinates software components and passes sensor data between them for real-time robot control."
   },
   {
     "name": "Hugging Face",
@@ -4036,7 +4036,7 @@ export const entries: Entry[] = [
     "license": "Apache-2.0",
     "year": 2026,
     "size": "30B params",
-    "summary": "Open-weights NLP model developed by Tencent.",
+    "summary": "Extracts information from interactions and writes long-term memories that an agent can use in later conversations.",
     "architecture": "tencent text generation architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\n\nmodel = AutoModelForCausalLM.from_pretrained(\"tencent/Hy-Memory-30B-A3B\", device_map=\"auto\")\ntokenizer = AutoTokenizer.from_pretrained(\"tencent/Hy-Memory-30B-A3B\")",
     "benchmarks": "Trending Score: 185, Likes: 186, Downloads: 1,187",
@@ -4050,7 +4050,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Open-weights NLP model developed by Tencent."
+    "description": "Extracts information from interactions and writes long-term memories that an agent can use in later conversations."
   },
   {
     "name": "HyperCLOVA X",
@@ -4113,15 +4113,15 @@ export const entries: Entry[] = [
     "usage": "from torchvision.datasets import ImageNet\r\ndataset = ImageNet(root='./data', split='train')",
     "benchmarks": "Standard benchmark for computer vision (ImageNet-1K)",
     "limitations": "Some labeling issues, Western-centric bias.",
-    "url": "https://image-net.org",
+    "url": "https://arxiv.org/abs/1409.0575",
     "citations": [
       {
-        "url": "https://ieeexplore.ieee.org/document/5206848",
+        "url": "https://cs.stanford.edu/groups/vision/pdf/ImageNet_CVPR2009.pdf",
         "text": "Deng et al. (2009) - ImageNet Paper"
       },
       {
-        "url": "https://image-net.org",
-        "text": "Official ImageNet Website"
+        "url": "https://arxiv.org/abs/1409.0575",
+        "text": "ImageNet Large Scale Visual Recognition Challenge"
       }
     ],
     "popular": true,
@@ -4160,11 +4160,11 @@ export const entries: Entry[] = [
     "license": "OpenRAIL",
     "year": 2026,
     "size": "Open Weights",
-    "summary": "Open-weights optical character recognition and document layout parsing model developed by DataLab.",
+    "summary": "Converts scanned images and PDFs into Markdown, plain text or JSON with bounding boxes, running on a CPU through ONNX Runtime.",
     "architecture": "datalab-to image to text architecture with community-tuned weights.",
-    "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\n\nmodel = AutoModelForCausalLM.from_pretrained(\"datalab-to/indra-ocr\", device_map=\"auto\")\ntokenizer = AutoTokenizer.from_pretrained(\"datalab-to/indra-ocr\")",
+    "usage": "Follow the Indra OCR model card to run document extraction with ONNX Runtime.",
     "benchmarks": "Trending Score: 190, Likes: 192, Downloads: 1,811",
-    "limitations": "Requires GPU VRAM or quantization for efficient local deployment.",
+    "limitations": "Recognition quality depends on scan resolution, text clarity and document layout.",
     "url": "https://huggingface.co/datalab-to/indra-ocr",
     "citations": [
       {
@@ -4174,7 +4174,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Open-weights optical character recognition and document layout parsing model developed by DataLab."
+    "description": "Converts scanned images and PDFs into Markdown, plain text or JSON with bounding boxes, running on a CPU through ONNX Runtime."
   },
   {
     "name": "Inkling-2-Small",
@@ -4280,7 +4280,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2026,
     "size": "256k Context · Proprietary Model",
-    "summary": "Frontier NLP model by China Mobile benchmarked on Artificial Analysis and a verified 256k Context window.",
+    "summary": "China Mobile's 35-billion-parameter Flash model processes up to 256K tokens for tasks such as summarizing long conversations.",
     "architecture": "Proprietary frontier neural architecture developed by China Mobile, featuring native 256k Context token window support and optimized reasoning chains.",
     "usage": "Explore benchmarks and inference providers directly on Artificial Analysis: https://artificialanalysis.ai/models/jt-35b-flash",
     "benchmarks": "Context Window: 256k Context, Benchmarked on Artificial Analysis Leaderboard",
@@ -4298,7 +4298,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Frontier NLP model by China Mobile benchmarked on Artificial Analysis and a verified 256k Context window."
+    "description": "China Mobile's 35-billion-parameter Flash model processes up to 256K tokens for tasks such as summarizing long conversations."
   },
   {
     "name": "Julia-1",
@@ -4308,7 +4308,7 @@ export const entries: Entry[] = [
     "license": "Apache-2.0",
     "year": 2026,
     "size": "Open Weights",
-    "summary": "Open-weights NLP model developed by Supersonic Labs.",
+    "summary": "A decision model that interprets context to predict which of the available actions to take.",
     "architecture": "SupersonicLabs text classification architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\r\n\r\nmodel = AutoModelForCausalLM.from_pretrained(\"SupersonicLabs/Julia-1\", device_map=\"auto\")\r\ntokenizer = AutoTokenizer.from_pretrained(\"SupersonicLabs/Julia-1\")",
     "benchmarks": "Trending Score: 354, Likes: 370, Downloads: 2,909",
@@ -4322,7 +4322,7 @@ export const entries: Entry[] = [
     ],
     "popular": true,
     "approved": true,
-    "description": "Open-weights NLP model developed by Supersonic Labs."
+    "description": "A decision model that interprets context to predict which of the available actions to take."
   },
   {
     "name": "Keras",
@@ -4404,7 +4404,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "1M Context · Proprietary Model",
-    "summary": "Moonshot AI's frontier nlp model featured on the Artificial Analysis leaderboard with an Intelligence Index of 46, Briefcase Elo of 1676, and a massive 1M context window.",
+    "summary": "Moonshot AI's Kimi Pro model supports extended research and coding sessions with up to one million tokens of context.",
     "architecture": "Proprietary frontier neural architecture developed by Moonshot AI, featuring native 1M token window support, optimized reasoning chains, and low-latency inference throughput (31 tok/s).",
     "usage": "import requests\r\n\r\nresponse = requests.post(\r\n  \"https://api.moonshotai.com/v1/chat/completions\",\r\n  json={\"model\": \"kimi-k3-1-pro\", \"messages\": [{\"role\": \"user\", \"content\": \"Benchmark query\"}]}\r\n)",
     "benchmarks": "Intelligence Index: 46, Briefcase Elo: 1676, Accuracy: 49%, Non-Hallucination: 63%, FrontierCode: 25%, AutomationBench: 73%, TerminalBench 4: 67%, HLE Diamond: 37%, Speed: 31 tok/s, Context Window: 1M",
@@ -4422,7 +4422,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Moonshot AI's frontier nlp model featured on the Artificial Analysis leaderboard with an Intelligence Index of 46, Briefcase Elo of 1676, and a massive 1M context window."
+    "description": "Moonshot AI's Kimi Pro model supports extended research and coding sessions with up to one million tokens of context."
   },
   {
     "name": "Kling AI",
@@ -4480,7 +4480,7 @@ export const entries: Entry[] = [
     "license": "Apache-2.0",
     "year": 2026,
     "size": "Open Weights",
-    "summary": "Open-weights NLP model developed by Aleph Alpha.",
+    "summary": "Aleph Alpha's 78-billion-parameter language model for generating text and solving reasoning problems.",
     "architecture": "Aleph-Alpha text generation architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\r\n\r\nmodel = AutoModelForCausalLM.from_pretrained(\"Aleph-Alpha/Kolibri-1\", device_map=\"auto\")\r\ntokenizer = AutoTokenizer.from_pretrained(\"Aleph-Alpha/Kolibri-1\")",
     "benchmarks": "Trending Score: 398, Likes: 407, Downloads: 1,135",
@@ -4494,7 +4494,7 @@ export const entries: Entry[] = [
     ],
     "popular": true,
     "approved": true,
-    "description": "Open-weights NLP model developed by Aleph Alpha."
+    "description": "Aleph Alpha's 78-billion-parameter language model for generating text and solving reasoning problems."
   },
   {
     "name": "Krea AI",
@@ -4528,7 +4528,7 @@ export const entries: Entry[] = [
     "license": "Apache-2.0",
     "year": 2026,
     "size": "Open Weights",
-    "summary": "Open-weights Image Generation model developed by lodestones.",
+    "summary": "An image generation fine-tune trained at 1024-pixel resolution using captions and object location information.",
     "architecture": "lodestones text to image architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\n\nmodel = AutoModelForCausalLM.from_pretrained(\"lodestones/Kromoss\", device_map=\"auto\")\ntokenizer = AutoTokenizer.from_pretrained(\"lodestones/Kromoss\")",
     "benchmarks": "Trending Score: 170, Likes: 171, Downloads: 5,365",
@@ -4542,7 +4542,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Open-weights Image Generation model developed by lodestones."
+    "description": "An image generation fine-tune trained at 1024-pixel resolution using captions and object location information."
   },
   {
     "name": "LAION-5B",
@@ -4576,7 +4576,7 @@ export const entries: Entry[] = [
     "license": "Open Data",
     "year": 2026,
     "size": "100M<n<1B",
-    "summary": "LAION-Audio-XL is the corpus of 366,007,518 audio clips of at most 30 s with captions that the LAION CLAP2 models were trained on. This repository hold.",
+    "summary": "A collection of over 366 million captioned audio clips, each up to 30 seconds long, for studying relationships between sound and text.",
     "architecture": "Parquet / Arrow structured tabular & tokenized dataset.",
     "usage": "from datasets import load_dataset\n\ndataset = load_dataset(\"laion/laion-audio-xl\")",
     "benchmarks": "Trending Score: 19, Likes: 20, Downloads: 8,394",
@@ -4590,7 +4590,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "LAION-Audio-XL is the corpus of 366,007,518 audio clips of at most 30 s with captions that the LAION CLAP2 models were trained on. This repository hold."
+    "description": "A collection of over 366 million captioned audio clips, each up to 30 seconds long, for studying relationships between sound and text."
   },
   {
     "name": "LangChain",
@@ -4672,7 +4672,7 @@ export const entries: Entry[] = [
     "license": "Apache-2.0",
     "year": 2026,
     "size": "Open Weights",
-    "summary": "Open-weights NLP model developed by Convai.",
+    "summary": "Predicts probabilities for possible decisions directly, without generating a text explanation one token at a time.",
     "architecture": "convaiinnovations text classification architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\r\n\r\nmodel = AutoModelForCausalLM.from_pretrained(\"convaiinnovations/laya\", device_map=\"auto\")\r\ntokenizer = AutoTokenizer.from_pretrained(\"convaiinnovations/laya\")",
     "benchmarks": "Trending Score: 1125, Likes: 1,146, Downloads: 0",
@@ -4686,7 +4686,7 @@ export const entries: Entry[] = [
     ],
     "popular": true,
     "approved": true,
-    "description": "Open-weights NLP model developed by Convai."
+    "description": "Predicts probabilities for possible decisions directly, without generating a text explanation one token at a time."
   },
   {
     "name": "Leonardo.ai",
@@ -4696,21 +4696,21 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2022,
     "size": "N/A",
-    "summary": "A versatile AI image generation platform popular with game developers and artists, offering fine-tuned models, canvas editing, and consistent character generation.",
+    "summary": "An image generation and editing platform with tools for training custom models, revising selected regions and maintaining character consistency.",
     "architecture": "Web Application (Powered by Stable Diffusion fine-tunes and proprietary models)",
     "usage": "Visit leonardo.ai, create an account, and generate images using built-in or custom models.",
     "benchmarks": "N/A",
     "limitations": "Daily token limit on the free plan; advanced features like real-time canvas require paid credits.",
-    "url": "https://leonardo.ai",
+    "url": "https://docs.leonardo.ai/",
     "citations": [
       {
-        "url": "https://leonardo.ai",
-        "text": "Leonardo.ai"
+        "url": "https://docs.leonardo.ai/",
+        "text": "Leonardo.ai — docs.leonardo.ai"
       }
     ],
     "popular": true,
     "approved": true,
-    "description": "A versatile AI image generation platform popular with game developers and artists, offering fine-tuned models, canvas editing, and consistent character generation."
+    "description": "An image generation and editing platform with tools for training custom models, revising selected regions and maintaining character consistency."
   },
   {
     "name": "LFM2.5-24B-A2B",
@@ -4720,7 +4720,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "24B params",
-    "summary": "Open-weights NLP model developed by Liquid AI.",
+    "summary": "A reasoning model that activates about 2 billion of its 24 billion parameters per token to reduce inference costs.",
     "architecture": "LiquidAI text generation architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\n\nmodel = AutoModelForCausalLM.from_pretrained(\"LiquidAI/LFM2.5-24B-A2B\", device_map=\"auto\")\ntokenizer = AutoTokenizer.from_pretrained(\"LiquidAI/LFM2.5-24B-A2B\")",
     "benchmarks": "Trending Score: 398, Likes: 406, Downloads: 9,356",
@@ -4734,7 +4734,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Open-weights NLP model developed by Liquid AI."
+    "description": "A reasoning model that activates about 2 billion of its 24 billion parameters per token to reduce inference costs."
   },
   {
     "name": "LightOnOCR-3-Demo",
@@ -4792,7 +4792,7 @@ export const entries: Entry[] = [
     "license": "MIT",
     "year": 2024,
     "size": "1,000+ problems",
-    "summary": "Holistic, continuously updated, contamination-free code benchmark collected from LeetCode, AtCoder, and Codeforces to test modern LLM coding capabilities.",
+    "summary": "Evaluates code generation and related programming skills using regularly updated problems from competitive programming sites.",
     "architecture": "Time-stamped competitive coding problems with automated evaluation harnesses.",
     "usage": "from datasets import load_dataset\r\nds = load_dataset(\"livecodebench/code_generation_lite\", split=\"test\")",
     "benchmarks": "Prevents benchmark memorization through temporal problem filtering.",
@@ -4806,7 +4806,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Holistic, continuously updated, contamination-free code benchmark collected from LeetCode, AtCoder, and Codeforces to test modern LLM coding capabilities."
+    "description": "Evaluates code generation and related programming skills using regularly updated problems from competitive programming sites."
   },
   {
     "name": "LLaMA",
@@ -4816,25 +4816,25 @@ export const entries: Entry[] = [
     "license": "LLaMA License (non-commercial)",
     "year": 2023,
     "size": "7B to 65B params",
-    "summary": "Open foundation language models from 7B to 65B parameters that sparked the open-source LLM revolution.",
+    "summary": "Meta's original family of pretrained language models ranges from 7 billion to 65 billion parameters.",
     "architecture": "Transformer decoder with optimizations for efficiency.",
     "usage": "from transformers import LlamaForCausalLM, LlamaTokenizer\r\nmodel = LlamaForCausalLM.from_pretrained(\"meta-llama/Llama-2-7b\")\r\ntokenizer = LlamaTokenizer.from_pretrained(\"meta-llama/Llama-2-7b\")",
     "benchmarks": "70B model competitive with GPT-3.5 on many tasks",
     "limitations": "Restricted commercial use, requires significant compute.",
-    "url": "https://ai.meta.com/llama/",
+    "url": "https://github.com/meta-llama/llama",
     "citations": [
       {
         "url": "https://arxiv.org/abs/2302.13971",
         "text": "Touvron et al. (2023) - LLaMA Paper"
       },
       {
-        "url": "https://ai.meta.com/llama/",
-        "text": "Meta AI Official LLaMA Page"
+        "url": "https://github.com/meta-llama/llama",
+        "text": "Meta Llama inference code"
       }
     ],
     "popular": true,
     "approved": true,
-    "description": "Open foundation language models from 7B to 65B parameters that sparked the open-source LLM revolution."
+    "description": "Meta's original family of pretrained language models ranges from 7 billion to 65 billion parameters."
   },
   {
     "name": "LLaMA 2",
@@ -4844,12 +4844,12 @@ export const entries: Entry[] = [
     "license": "Llama 2 Community License",
     "year": 2023,
     "size": "7B to 70B params",
-    "summary": "Meta's second-generation open foundation model family (7B–70B) with a permissive commercial license, trained on 2T tokens.",
+    "summary": "Meta's second-generation language models include pretrained and dialogue-tuned variants ranging from 7 billion to 70 billion parameters.",
     "architecture": "Transformer decoder with grouped query attention and RoPE embeddings.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\r\nmodel = AutoModelForCausalLM.from_pretrained(\"meta-llama/Llama-2-70b-chat-hf\")\r\ntokenizer = AutoTokenizer.from_pretrained(\"meta-llama/Llama-2-70b-chat-hf\")",
     "benchmarks": "MMLU: 68.9% (70B), HumanEval: 29.9% (70B)",
     "limitations": "Weaker than Llama 3 on most tasks, 4096 max context window.",
-    "url": "https://ai.meta.com/llama/",
+    "url": "https://arxiv.org/abs/2307.09288",
     "citations": [
       {
         "url": "https://arxiv.org/abs/2307.09288",
@@ -4858,7 +4858,7 @@ export const entries: Entry[] = [
     ],
     "popular": true,
     "approved": true,
-    "description": "Meta's second-generation open foundation model family (7B–70B) with a permissive commercial license, trained on 2T tokens."
+    "description": "Meta's second-generation language models include pretrained and dialogue-tuned variants ranging from 7 billion to 70 billion parameters."
   },
   {
     "name": "Llama 3 (70B)",
@@ -4868,21 +4868,21 @@ export const entries: Entry[] = [
     "license": "Meta Llama 3 License",
     "year": 2024,
     "size": "70B params",
-    "summary": "Meta's powerful open-weights language model, offering near-proprietary performance while remaining free to download and run locally.",
+    "summary": "Meta's 70-billion-parameter Llama 3 base model for text generation and fine-tuning on downstream tasks.",
     "architecture": "Optimized Transformer decoder architecture trained on 15T tokens.",
     "usage": "from transformers import AutoTokenizer, AutoModelForCausalLM\r\ntokenizer = AutoTokenizer.from_pretrained(\"meta-llama/Meta-Llama-3-70B-Instruct\")\r\nmodel = AutoModelForCausalLM.from_pretrained(\"meta-llama/Meta-Llama-3-70B-Instruct\")",
     "benchmarks": "MMLU: 82.0%, HumanEval: 81.7%",
     "limitations": "Requires substantial GPU VRAM to run locally, lacks native vision/audio.",
-    "url": "https://llama.meta.com/",
+    "url": "https://huggingface.co/meta-llama/Meta-Llama-3-70B",
     "citations": [
       {
-        "url": "https://ai.meta.com/blog/meta-llama-3/",
-        "text": "Introducing Meta Llama 3"
+        "url": "https://huggingface.co/meta-llama/Meta-Llama-3-70B",
+        "text": "Llama 3 (70B) — huggingface.co"
       }
     ],
     "popular": true,
     "approved": true,
-    "description": "Meta's powerful open-weights language model, offering near-proprietary performance while remaining free to download and run locally."
+    "description": "Meta's 70-billion-parameter Llama 3 base model for text generation and fine-tuning on downstream tasks."
   },
   {
     "name": "Llama 3 (8B)",
@@ -4892,21 +4892,21 @@ export const entries: Entry[] = [
     "license": "Meta Llama 3 License",
     "year": 2024,
     "size": "8B params",
-    "summary": "Meta's compact open-weights model designed to run efficiently on consumer hardware while retaining strong instruction-following capabilities.",
+    "summary": "The smaller Llama 3 base model uses 8 billion parameters for text generation and task-specific fine-tuning.",
     "architecture": "Transformer decoder with grouped query attention trained on 15T tokens.",
     "usage": "from transformers import AutoTokenizer, AutoModelForCausalLM\r\ntokenizer = AutoTokenizer.from_pretrained(\"meta-llama/Meta-Llama-3-8B-Instruct\")\r\nmodel = AutoModelForCausalLM.from_pretrained(\"meta-llama/Meta-Llama-3-8B-Instruct\")",
     "benchmarks": "MMLU: 66.6%, HumanEval: 62.2%",
     "limitations": "Less capable than larger models, struggles with complex multi-step reasoning.",
-    "url": "https://llama.meta.com/",
+    "url": "https://huggingface.co/meta-llama/Meta-Llama-3-8B",
     "citations": [
       {
-        "url": "https://ai.meta.com/blog/meta-llama-3/",
-        "text": "Introducing Meta Llama 3"
+        "url": "https://huggingface.co/meta-llama/Meta-Llama-3-8B",
+        "text": "Llama 3 (8B) — huggingface.co"
       }
     ],
     "popular": true,
     "approved": true,
-    "description": "Meta's compact open-weights model designed to run efficiently on consumer hardware while retaining strong instruction-following capabilities."
+    "description": "The smaller Llama 3 base model uses 8 billion parameters for text generation and task-specific fine-tuning."
   },
   {
     "name": "Llama 3.1 (405B)",
@@ -4916,21 +4916,21 @@ export const entries: Entry[] = [
     "license": "Llama 3.1 Community License",
     "year": 2024,
     "size": "405B params",
-    "summary": "Meta's flagship open-weights model and the first open model to rival top proprietary models like GPT-4o and Claude 3.5 Sonnet across general knowledge, steerability, math, tool use, and multilingual translation.",
+    "summary": "Meta's 405-billion-parameter Llama 3.1 model supports multilingual text generation and long-context reasoning.",
     "architecture": "Optimized transformer decoder architecture trained on 15T tokens with 128K context window.",
     "usage": "from transformers import pipeline\r\npipe = pipeline(\"text-generation\", model=\"meta-llama/Meta-Llama-3.1-405B-Instruct\")\r\npipe(\"Hello world!\")",
     "benchmarks": "MMLU: 88.6%, HumanEval: 89.0%, MATH: 73.8%",
     "limitations": "Massive hardware requirements for local inference due to 405B size.",
-    "url": "https://llama.meta.com/",
+    "url": "https://huggingface.co/meta-llama/Llama-3.1-405B",
     "citations": [
       {
-        "url": "https://ai.meta.com/blog/meta-llama-3-1/",
-        "text": "Llama 3.1 Announcement"
+        "url": "https://huggingface.co/meta-llama/Llama-3.1-405B",
+        "text": "Llama 3.1 (405B) — huggingface.co"
       }
     ],
     "popular": true,
     "approved": true,
-    "description": "Meta's flagship open-weights model and the first open model to rival top proprietary models like GPT-4o and Claude 3.5 Sonnet across general knowledge, steerability, math, tool use, and multilingual translation."
+    "description": "Meta's 405-billion-parameter Llama 3.1 model supports multilingual text generation and long-context reasoning."
   },
   {
     "name": "Llama 3.2 (3B)",
@@ -4945,11 +4945,11 @@ export const entries: Entry[] = [
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\r\nmodel = AutoModelForCausalLM.from_pretrained(\"meta-llama/Llama-3.2-3B-Instruct\", device_map=\"auto\")",
     "benchmarks": "MMLU: 63.4%, GSM8K: 77.7%",
     "limitations": "Less capable on deep multi-step scientific and reasoning problems.",
-    "url": "https://ai.meta.com/llama/",
+    "url": "https://huggingface.co/meta-llama/Llama-3.2-3B",
     "citations": [
       {
-        "url": "https://ai.meta.com/blog/llama-3-2-connect-2024/",
-        "text": "Llama 3.2 Announcement"
+        "url": "https://huggingface.co/meta-llama/Llama-3.2-3B",
+        "text": "Llama 3.2 (3B) — huggingface.co"
       }
     ],
     "popular": false,
@@ -4969,11 +4969,11 @@ export const entries: Entry[] = [
     "usage": "from transformers import MllamaForConditionalGeneration, AutoProcessor\r\nmodel = MllamaForConditionalGeneration.from_pretrained(\"meta-llama/Llama-3.2-90B-Vision-Instruct\")\r\nprocessor = AutoProcessor.from_pretrained(\"meta-llama/Llama-3.2-90B-Vision-Instruct\")",
     "benchmarks": "Highly competitive with closed models on MMMU and MathVista.",
     "limitations": "Significant hardware required for local inference.",
-    "url": "https://llama.meta.com/",
+    "url": "https://huggingface.co/meta-llama/Llama-3.2-90B-Vision",
     "citations": [
       {
-        "url": "https://ai.meta.com/blog/llama-3-2-connect-2024-vision-edge-mobile-devices/",
-        "text": "Llama 3.2 Announcement"
+        "url": "https://huggingface.co/meta-llama/Llama-3.2-90B-Vision",
+        "text": "Llama 3.2 (90B Vision) — huggingface.co"
       }
     ],
     "popular": true,
@@ -4993,11 +4993,11 @@ export const entries: Entry[] = [
     "usage": "from transformers import MllamaForConditionalGeneration, AutoProcessor\r\nmodel = MllamaForConditionalGeneration.from_pretrained(\"meta-llama/Llama-3.2-11B-Vision-Instruct\", device_map=\"auto\")",
     "benchmarks": "DocVQA: 88.4%, ChartQA: 83.4%, MathVista: 57.2%",
     "limitations": "Vision encoder increases VRAM requirements during high-resolution multi-image processing.",
-    "url": "https://ai.meta.com/llama/",
+    "url": "https://huggingface.co/meta-llama/Llama-3.2-11B-Vision",
     "citations": [
       {
-        "url": "https://ai.meta.com/blog/llama-3-2-connect-2024/",
-        "text": "Llama 3.2 Vision Model Card"
+        "url": "https://huggingface.co/meta-llama/Llama-3.2-11B-Vision",
+        "text": "Llama 3.2 Vision (11B) — huggingface.co"
       }
     ],
     "popular": true,
@@ -5012,21 +5012,21 @@ export const entries: Entry[] = [
     "license": "Llama 3.3 Community License",
     "year": 2024,
     "size": "70B params",
-    "summary": "Meta's flagship open-weights instruction model delivering capabilities comparable to previous 405B models with 70B parameter efficiency.",
+    "summary": "Meta's instruction-tuned 70-billion-parameter model for multilingual dialogue, reasoning and code generation.",
     "architecture": "Autoregressive Transformer with Grouped-Query Attention (GQA) and 128k context length.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\r\nmodel = AutoModelForCausalLM.from_pretrained(\"meta-llama/Llama-3.3-70B-Instruct\", device_map=\"auto\")",
     "benchmarks": "MMLU: 88.6%, HumanEval: 88.4%, GPQA: 50.5%",
     "limitations": "Commercial restriction for products exceeding 700M monthly active users.",
-    "url": "https://ai.meta.com/llama/",
+    "url": "https://huggingface.co/meta-llama/Llama-3.3-70B-Instruct",
     "citations": [
       {
-        "url": "https://ai.meta.com/blog/llama-3-3/",
-        "text": "Llama 3.3 Release"
+        "url": "https://huggingface.co/meta-llama/Llama-3.3-70B-Instruct",
+        "text": "Llama 3.3 (70B) — huggingface.co"
       }
     ],
     "popular": true,
     "approved": true,
-    "description": "Meta's flagship open-weights instruction model delivering capabilities comparable to previous 405B models with 70B parameter efficiency."
+    "description": "Meta's instruction-tuned 70-billion-parameter model for multilingual dialogue, reasoning and code generation."
   },
   {
     "name": "Llama 4 Maverick",
@@ -5036,7 +5036,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "1M Context · Open Model",
-    "summary": "Meta AI's frontier nlp model featured on the Artificial Analysis leaderboard with an Intelligence Index of N/A, and a massive 1M context window.",
+    "summary": "Meta's multimodal mixture-of-experts model combines image and text inputs for visual reasoning and multilingual conversation.",
     "architecture": "Open-weights frontier neural architecture developed by Meta AI, featuring native 1M token window support, optimized reasoning chains, and low-latency inference throughput (12 tok/s).",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\r\n\r\nmodel = AutoModelForCausalLM.from_pretrained(\"Meta/llama-4-maverick\", device_map=\"auto\")\r\ntokenizer = AutoTokenizer.from_pretrained(\"Meta/llama-4-maverick\")",
     "benchmarks": "Briefcase Elo: 0, AutomationBench: 0%, TerminalBench 4: 0%, Speed: 12 tok/s, Context Window: 1M",
@@ -5054,7 +5054,7 @@ export const entries: Entry[] = [
     ],
     "popular": true,
     "approved": true,
-    "description": "Meta AI's frontier nlp model featured on the Artificial Analysis leaderboard with an Intelligence Index of N/A, and a massive 1M context window."
+    "description": "Meta's multimodal mixture-of-experts model combines image and text inputs for visual reasoning and multilingual conversation."
   },
   {
     "name": "Llama 4 Scout",
@@ -5064,7 +5064,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "10M Context · Open Model",
-    "summary": "Meta AI's frontier nlp model featured on the Artificial Analysis leaderboard with an Intelligence Index of N/A, and a massive 10M context window.",
+    "summary": "Meta's Llama 4 Scout processes images and text and supports up to ten million tokens of context for large collections of documents.",
     "architecture": "Open-weights frontier neural architecture developed by Meta AI, featuring native 10M token window support, optimized reasoning chains, and low-latency inference throughput (15 tok/s).",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\r\n\r\nmodel = AutoModelForCausalLM.from_pretrained(\"Meta/llama-4-scout\", device_map=\"auto\")\r\ntokenizer = AutoTokenizer.from_pretrained(\"Meta/llama-4-scout\")",
     "benchmarks": "Briefcase Elo: 0, AutomationBench: 0%, TerminalBench 4: 0%, Speed: 15 tok/s, Context Window: 10M",
@@ -5082,7 +5082,7 @@ export const entries: Entry[] = [
     ],
     "popular": true,
     "approved": true,
-    "description": "Meta AI's frontier nlp model featured on the Artificial Analysis leaderboard with an Intelligence Index of N/A, and a massive 10M context window."
+    "description": "Meta's Llama 4 Scout processes images and text and supports up to ten million tokens of context for large collections of documents."
   },
   {
     "name": "llama.cpp",
@@ -5164,12 +5164,12 @@ export const entries: Entry[] = [
     "license": "LMSYS Terms / Research",
     "year": 2024,
     "size": "1,000,000+ battles",
-    "summary": "Open dataset of over 1 million real-world pairwise prompt conversations and human preference votes collected from the LMSYS Chatbot Arena.",
+    "summary": "A collection of paired chatbot conversations with anonymous user votes for comparing model responses to the same prompts.",
     "architecture": "Crowdsourced human side-by-side preference votes with model identities revealed post-vote.",
     "usage": "from datasets import load_dataset\r\nds = load_dataset(\"lmsys/chatbot_arena_conversations\", split=\"train\")",
     "benchmarks": "Industry standard for calculating ELO ratings of frontier LLMs.",
     "limitations": "Subject to prompt distribution biases of Arena visitors.",
-    "url": "https://chat.lmsys.org",
+    "url": "https://huggingface.co/datasets/lmsys/chatbot_arena_conversations",
     "citations": [
       {
         "url": "https://arxiv.org/abs/2403.04132",
@@ -5178,7 +5178,7 @@ export const entries: Entry[] = [
     ],
     "popular": true,
     "approved": true,
-    "description": "Open dataset of over 1 million real-world pairwise prompt conversations and human preference votes collected from the LMSYS Chatbot Arena."
+    "description": "A collection of paired chatbot conversations with anonymous user votes for comparing model responses to the same prompts."
   },
   {
     "name": "Lovable.dev",
@@ -5188,21 +5188,21 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2024,
     "size": "N/A",
-    "summary": "Full-stack autonomous AI web application builder that generates complete web apps, database schemas via Supabase, user auth, and deploys live in minutes.",
+    "summary": "Generates web applications from natural-language instructions and connects them to services such as Supabase for storage and authentication.",
     "architecture": "Full-stack AI code synthesizer with live Supabase database & GitHub synchronization.",
     "usage": "Go to lovable.dev, type your app idea (e.g. \"Airbnb for pet boarding\"), customize components interactively, and deploy live.",
     "benchmarks": "Generates functional full-stack web applications with database persistence in under 3 minutes.",
     "limitations": "Complex enterprise microservice architectures require manual code export and expansion.",
-    "url": "https://lovable.dev",
+    "url": "https://docs.lovable.dev/",
     "citations": [
       {
-        "url": "https://lovable.dev",
-        "text": "Lovable.dev"
+        "url": "https://docs.lovable.dev/",
+        "text": "Lovable.dev — docs.lovable.dev"
       }
     ],
     "popular": true,
     "approved": true,
-    "description": "Full-stack autonomous AI web application builder that generates complete web apps, database schemas via Supabase, user auth, and deploys live in minutes."
+    "description": "Generates web applications from natural-language instructions and connects them to services such as Supabase for storage and authentication."
   },
   {
     "name": "LTX-2.5",
@@ -5212,7 +5212,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "Open Weights",
-    "summary": "Open-weights Video Generation model developed by Lightricks.",
+    "summary": "Lightricks' generative video model creates moving scenes from prompts and reference images.",
     "architecture": "Lightricks image to video architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\r\n\r\nmodel = AutoModelForCausalLM.from_pretrained(\"Lightricks/LTX-2.5\", device_map=\"auto\")\r\ntokenizer = AutoTokenizer.from_pretrained(\"Lightricks/LTX-2.5\")",
     "benchmarks": "Trending Score: 342, Likes: 2,964, Downloads: 1,526,928",
@@ -5226,7 +5226,7 @@ export const entries: Entry[] = [
     ],
     "popular": true,
     "approved": true,
-    "description": "Open-weights Video Generation model developed by Lightricks."
+    "description": "Lightricks' generative video model creates moving scenes from prompts and reference images."
   },
   {
     "name": "LTX-Video",
@@ -5244,8 +5244,8 @@ export const entries: Entry[] = [
     "url": "https://github.com/Lightricks/LTX-Video",
     "citations": [
       {
-        "url": "https://www.lightricks.com/ltx-video",
-        "text": "LTX-Video Announcement"
+        "url": "https://github.com/Lightricks/LTX-Video",
+        "text": "LTX-Video — github.com"
       }
     ],
     "popular": false,
@@ -5365,11 +5365,11 @@ export const entries: Entry[] = [
     "usage": "Use it directly inside Meta's messaging apps or at meta.ai.",
     "benchmarks": "N/A",
     "limitations": "Feature availability varies by country and platform.",
-    "url": "https://www.meta.ai",
+    "url": "https://about.fb.com/news/2025/04/introducing-meta-ai-app-new-way-access-ai-assistant/",
     "citations": [
       {
-        "url": "https://about.fb.com/news/2023/09/introducing-ai-experiences-across-our-family-of-apps-and-devices/",
-        "text": "Meta AI Announcement"
+        "url": "https://about.fb.com/news/2025/04/introducing-meta-ai-app-new-way-access-ai-assistant/",
+        "text": "Meta AI assistant announcement"
       }
     ],
     "popular": true,
@@ -5384,7 +5384,7 @@ export const entries: Entry[] = [
     "license": "Community Hosted",
     "year": 2026,
     "size": "DOCKER Platform",
-    "summary": "Interactive multimodal showcase hosted by Pollen Robotics on Hugging Face Spaces.",
+    "summary": "Pollen Robotics' interactive arena lets viewers watch live Microduck robot races and check results.",
     "architecture": "DOCKER cloud runtime container with interactive browser interface.",
     "usage": "Launch and explore the platform directly in your browser: https://huggingface.co/spaces/pollen-robotics/microduck-arena",
     "benchmarks": "Trending Score: 31, Community Likes: 32",
@@ -5398,7 +5398,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Interactive multimodal showcase hosted by Pollen Robotics on Hugging Face Spaces."
+    "description": "Pollen Robotics' interactive arena lets viewers watch live Microduck robot races and check results."
   },
   {
     "name": "microduck-simulator",
@@ -5408,7 +5408,7 @@ export const entries: Entry[] = [
     "license": "Community Hosted",
     "year": 2026,
     "size": "DOCKER Platform",
-    "summary": "Interactive multimodal showcase hosted by Pollen Robotics on Hugging Face Spaces.",
+    "summary": "A browser-based simulation of Pollen Robotics' Microduck robot for exploring its movement in a virtual environment.",
     "architecture": "DOCKER cloud runtime container with interactive browser interface.",
     "usage": "Launch and explore the platform directly in your browser: https://huggingface.co/spaces/pollen-robotics/microduck-simulator",
     "benchmarks": "Trending Score: 225, Community Likes: 435",
@@ -5422,7 +5422,7 @@ export const entries: Entry[] = [
     ],
     "popular": true,
     "approved": true,
-    "description": "Interactive multimodal showcase hosted by Pollen Robotics on Hugging Face Spaces."
+    "description": "A browser-based simulation of Pollen Robotics' Microduck robot for exploring its movement in a virtual environment."
   },
   {
     "name": "Microsoft Copilot",
@@ -5461,11 +5461,11 @@ export const entries: Entry[] = [
     "usage": "Join the Midjourney Discord server at discord.gg/midjourney and use /imagine commands.",
     "benchmarks": "N/A",
     "limitations": "Requires a paid subscription; primarily Discord-based; limited control over prompt precision.",
-    "url": "https://www.midjourney.com",
+    "url": "https://discord.com/invite/midjourney",
     "citations": [
       {
-        "url": "https://www.midjourney.com",
-        "text": "Midjourney"
+        "url": "https://discord.com/servers/662267976984297473",
+        "text": "Midjourney official community and guide"
       }
     ],
     "popular": true,
@@ -5480,21 +5480,21 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2023,
     "size": "N/A",
-    "summary": "A highly advanced text-to-image AI capable of generating photorealistic imagery, complex compositions, and readable text within images.",
+    "summary": "Version 6 of Midjourney generates images from detailed prompts and can render short pieces of text within a scene.",
     "architecture": "Latent diffusion model.",
     "usage": "# Midjourney does not offer an official public API.\r\n# Usage is primarily through their Discord bot or web interface.\r\n/imagine prompt: A futuristic cyberpunk city in the rain, highly detailed --v 6.0",
     "benchmarks": "N/A (Subjective visual quality leader)",
     "limitations": "No official API, requires Discord/web interface, paid subscription only.",
-    "url": "https://www.midjourney.com/",
+    "url": "https://www.tomsguide.com/news/midjourney-v6-released-this-new-ai-model-brings-photorealism-to-image-generation",
     "citations": [
       {
-        "url": "https://www.midjourney.com/",
-        "text": "Midjourney Alpha"
+        "url": "https://www.tomsguide.com/news/midjourney-v6-released-this-new-ai-model-brings-photorealism-to-image-generation",
+        "text": "Midjourney v6 release coverage in Tom’s Guide"
       }
     ],
     "popular": true,
     "approved": true,
-    "description": "A highly advanced text-to-image AI capable of generating photorealistic imagery, complex compositions, and readable text within images."
+    "description": "Version 6 of Midjourney generates images from detailed prompts and can render short pieces of text within a scene."
   },
   {
     "name": "MiMo-V2.6-Distill-Qwen-9B",
@@ -5504,7 +5504,7 @@ export const entries: Entry[] = [
     "license": "MIT",
     "year": 2026,
     "size": "9B params",
-    "summary": "Open-weights Multimodal model developed by Xiaomi (MiMo).",
+    "summary": "Xiaomi's 9-billion-parameter model distills agent capabilities from the MiMo family into a smaller Qwen model.",
     "architecture": "XiaomiMiMo image text to text architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\r\n\r\nmodel = AutoModelForCausalLM.from_pretrained(\"XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B\", device_map=\"auto\")\r\ntokenizer = AutoTokenizer.from_pretrained(\"XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B\")",
     "benchmarks": "Trending Score: 513, Likes: 524, Downloads: 8,839",
@@ -5518,7 +5518,7 @@ export const entries: Entry[] = [
     ],
     "popular": true,
     "approved": true,
-    "description": "Open-weights Multimodal model developed by Xiaomi (MiMo)."
+    "description": "Xiaomi's 9-billion-parameter model distills agent capabilities from the MiMo family into a smaller Qwen model."
   },
   {
     "name": "MiMo-V2.6-Pro",
@@ -5528,7 +5528,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "1M Context · Open Model",
-    "summary": "Xiaomi (MiMo)'s frontier nlp model featured on the Artificial Analysis leaderboard with an Intelligence Index of 30, Briefcase Elo of 1512, and a massive 1M context window.",
+    "summary": "Xiaomi's MiMo Pro model can work across up to one million tokens of instructions and supporting documents in a single session.",
     "architecture": "Open-weights frontier neural architecture developed by Xiaomi (MiMo), featuring native 1M token window support, optimized reasoning chains, and low-latency inference throughput (49 tok/s).",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\r\n\r\nmodel = AutoModelForCausalLM.from_pretrained(\"Xiaomi/mimo-v2-6-pro\", device_map=\"auto\")\r\ntokenizer = AutoTokenizer.from_pretrained(\"Xiaomi/mimo-v2-6-pro\")",
     "benchmarks": "Intelligence Index: 30, Briefcase Elo: 1512, Accuracy: 35%, Non-Hallucination: 40%, FrontierCode: 24%, AutomationBench: 59%, TerminalBench 4: 35%, HLE Diamond: 15%, Speed: 49 tok/s, Context Window: 1M",
@@ -5546,7 +5546,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Xiaomi (MiMo)'s frontier nlp model featured on the Artificial Analysis leaderboard with an Intelligence Index of 30, Briefcase Elo of 1512, and a massive 1M context window."
+    "description": "Xiaomi's MiMo Pro model can work across up to one million tokens of instructions and supporting documents in a single session."
   },
   {
     "name": "MiMo-V2.6-Pro-RL",
@@ -5556,7 +5556,7 @@ export const entries: Entry[] = [
     "license": "MIT",
     "year": 2026,
     "size": "Open Weights",
-    "summary": "Open-weights NLP model developed by Xiaomi (MiMo).",
+    "summary": "A reinforcement learning checkpoint from Xiaomi's MiMo series for studying how agents learn to complete multi-step tasks.",
     "architecture": "XiaomiMiMo text generation architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\r\n\r\nmodel = AutoModelForCausalLM.from_pretrained(\"XiaomiMiMo/MiMo-V2.6-Pro-RL\", device_map=\"auto\")\r\ntokenizer = AutoTokenizer.from_pretrained(\"XiaomiMiMo/MiMo-V2.6-Pro-RL\")",
     "benchmarks": "Trending Score: 519, Likes: 530, Downloads: 74,497",
@@ -5570,7 +5570,7 @@ export const entries: Entry[] = [
     ],
     "popular": true,
     "approved": true,
-    "description": "Open-weights NLP model developed by Xiaomi (MiMo)."
+    "description": "A reinforcement learning checkpoint from Xiaomi's MiMo series for studying how agents learn to complete multi-step tasks."
   },
   {
     "name": "MiMo-V2.6-RL-oss",
@@ -5580,7 +5580,7 @@ export const entries: Entry[] = [
     "license": "Apache-2.0",
     "year": 2026,
     "size": "1K<n<10K",
-    "summary": "Agentic RL Environments RL training environments for LLM agents. Domain Task Family Verifier Code Software engineering Executable tests Cyber Vulnerability re.",
+    "summary": "A collection of reinforcement learning environments with task-specific checks for evaluating the work of language model agents.",
     "architecture": "Parquet / Arrow structured tabular & tokenized dataset.",
     "usage": "from datasets import load_dataset\r\n\r\ndataset = load_dataset(\"XiaomiMiMo/MiMo-V2.6-RL-oss\")",
     "benchmarks": "Trending Score: 320, Likes: 324, Downloads: 973",
@@ -5594,7 +5594,7 @@ export const entries: Entry[] = [
     ],
     "popular": true,
     "approved": true,
-    "description": "Agentic RL Environments RL training environments for LLM agents. Domain Task Family Verifier Code Software engineering Executable tests Cyber Vulnerability re."
+    "description": "A collection of reinforcement learning environments with task-specific checks for evaluating the work of language model agents."
   },
   {
     "name": "MiniCPM-V-4.7-1B",
@@ -5604,7 +5604,7 @@ export const entries: Entry[] = [
     "license": "Apache-2.0",
     "year": 2026,
     "size": "1B params",
-    "summary": "Open-weights Multimodal model developed by OpenBMB.",
+    "summary": "A compact vision-language model for interpreting images and answering visual questions on devices with limited memory.",
     "architecture": "openbmb image text to text architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\n\nmodel = AutoModelForCausalLM.from_pretrained(\"openbmb/MiniCPM-V-4.7-1B\", device_map=\"auto\")\ntokenizer = AutoTokenizer.from_pretrained(\"openbmb/MiniCPM-V-4.7-1B\")",
     "benchmarks": "Trending Score: 275, Likes: 369, Downloads: 8,822",
@@ -5618,7 +5618,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Open-weights Multimodal model developed by OpenBMB."
+    "description": "A compact vision-language model for interpreting images and answering visual questions on devices with limited memory."
   },
   {
     "name": "MiniCPM-V-4.7-35B-A3B",
@@ -5628,7 +5628,7 @@ export const entries: Entry[] = [
     "license": "Apache-2.0",
     "year": 2026,
     "size": "35B params",
-    "summary": "Open-weights Multimodal model developed by OpenBMB.",
+    "summary": "A larger MiniCPM vision-language model that activates about 3 billion parameters per token to answer questions about visual inputs.",
     "architecture": "openbmb image text to text architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\r\n\r\nmodel = AutoModelForCausalLM.from_pretrained(\"openbmb/MiniCPM-V-4.7-35B-A3B\", device_map=\"auto\")\r\ntokenizer = AutoTokenizer.from_pretrained(\"openbmb/MiniCPM-V-4.7-35B-A3B\")",
     "benchmarks": "Trending Score: 428, Likes: 473, Downloads: 630",
@@ -5642,7 +5642,7 @@ export const entries: Entry[] = [
     ],
     "popular": true,
     "approved": true,
-    "description": "Open-weights Multimodal model developed by OpenBMB."
+    "description": "A larger MiniCPM vision-language model that activates about 3 billion parameters per token to answer questions about visual inputs."
   },
   {
     "name": "MiniCPM5-2B",
@@ -5652,7 +5652,7 @@ export const entries: Entry[] = [
     "license": "Apache-2.0",
     "year": 2026,
     "size": "2B params",
-    "summary": "Open-weights NLP model developed by OpenBMB.",
+    "summary": "A compact, 2-billion-parameter language model from OpenBMB for generating text and following instructions.",
     "architecture": "openbmb text generation architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\r\n\r\nmodel = AutoModelForCausalLM.from_pretrained(\"openbmb/MiniCPM5-2B\", device_map=\"auto\")\r\ntokenizer = AutoTokenizer.from_pretrained(\"openbmb/MiniCPM5-2B\")",
     "benchmarks": "Trending Score: 568, Likes: 690, Downloads: 2,879",
@@ -5666,7 +5666,7 @@ export const entries: Entry[] = [
     ],
     "popular": true,
     "approved": true,
-    "description": "Open-weights NLP model developed by OpenBMB."
+    "description": "A compact, 2-billion-parameter language model from OpenBMB for generating text and following instructions."
   },
   {
     "name": "MiniMax-M3.1-Flash",
@@ -5676,7 +5676,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "1M Context · Open Model",
-    "summary": "MiniMax's frontier nlp model featured on the Artificial Analysis leaderboard with an Intelligence Index of 29, Briefcase Elo of 1475, and a massive 1M context window.",
+    "summary": "A Flash variant of MiniMax M3.1 for responding to long prompts and carrying conversation history across multiple turns.",
     "architecture": "Open-weights frontier neural architecture developed by MiniMax, featuring native 1M token window support, optimized reasoning chains, and low-latency inference throughput (119 tok/s).",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\r\n\r\nmodel = AutoModelForCausalLM.from_pretrained(\"MiniMax/minimax-m3-1-flash\", device_map=\"auto\")\r\ntokenizer = AutoTokenizer.from_pretrained(\"MiniMax/minimax-m3-1-flash\")",
     "benchmarks": "Intelligence Index: 29, Briefcase Elo: 1475, Accuracy: 45%, Non-Hallucination: 6%, FrontierCode: 21%, AutomationBench: 73%, TerminalBench 4: 26%, HLE Diamond: 28%, Speed: 119 tok/s, Context Window: 1M",
@@ -5694,7 +5694,7 @@ export const entries: Entry[] = [
     ],
     "popular": true,
     "approved": true,
-    "description": "MiniMax's frontier nlp model featured on the Artificial Analysis leaderboard with an Intelligence Index of 29, Briefcase Elo of 1475, and a massive 1M context window."
+    "description": "A Flash variant of MiniMax M3.1 for responding to long prompts and carrying conversation history across multiple turns."
   },
   {
     "name": "Mistral 7B",
@@ -5776,7 +5776,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "1M Context · Open Model",
-    "summary": "Mistral AI's frontier nlp model featured on the Artificial Analysis leaderboard with an Intelligence Index of 26, Briefcase Elo of 1350, and a massive 1M context window.",
+    "summary": "A sparse multimodal model from Mistral that analyzes text and images and can use up to one million tokens of context.",
     "architecture": "Open-weights frontier neural architecture developed by Mistral AI, featuring native 1M token window support, optimized reasoning chains, and low-latency inference throughput (161 tok/s).",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\r\n\r\nmodel = AutoModelForCausalLM.from_pretrained(\"Mistral/mistral-large-4-high\", device_map=\"auto\")\r\ntokenizer = AutoTokenizer.from_pretrained(\"Mistral/mistral-large-4-high\")",
     "benchmarks": "Intelligence Index: 26, Briefcase Elo: 1350, Accuracy: 26%, Non-Hallucination: 72%, FrontierCode: 15%, AutomationBench: 58%, TerminalBench 4: 25%, HLE Diamond: 17%, Speed: 161 tok/s, Context Window: 1M",
@@ -5794,7 +5794,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Mistral AI's frontier nlp model featured on the Artificial Analysis leaderboard with an Intelligence Index of 26, Briefcase Elo of 1350, and a massive 1M context window."
+    "description": "A sparse multimodal model from Mistral that analyzes text and images and can use up to one million tokens of context."
   },
   {
     "name": "Mistral Le Chat",
@@ -5804,21 +5804,21 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2024,
     "size": "N/A",
-    "summary": "A fast and capable conversational AI assistant by Mistral AI, built on their own open-weight models with a focus on efficiency.",
+    "summary": "Mistral's conversational assistant, originally called Le Chat, helps users write, analyze documents and work with code.",
     "architecture": "Web Application / Conversational Agent (Powered by Mistral Large / Mistral Small)",
-    "usage": "Visit chat.mistral.ai to interact via the web interface.",
+    "usage": "Open Mistral Vibe, formerly Le Chat, to start a conversation.",
     "benchmarks": "N/A",
     "limitations": "Smaller ecosystem compared to OpenAI or Google; some advanced features require a paid plan.",
-    "url": "https://chat.mistral.ai",
+    "url": "https://mistral.ai/products/le-chat",
     "citations": [
       {
-        "url": "https://chat.mistral.ai",
-        "text": "Mistral Le Chat"
+        "url": "https://mistral.ai/products/le-chat",
+        "text": "Mistral product overview"
       }
     ],
     "popular": true,
     "approved": true,
-    "description": "A fast and capable conversational AI assistant by Mistral AI, built on their own open-weight models with a focus on efficiency."
+    "description": "Mistral's conversational assistant, originally called Le Chat, helps users write, analyze documents and work with code."
   },
   {
     "name": "Mixtral 8x7B",
@@ -5904,7 +5904,7 @@ export const entries: Entry[] = [
     "license": "MIT",
     "year": 2026,
     "size": "10K<n<100K",
-    "summary": "MMLU-Pro Dataset MMLU-Pro dataset is a more robust and challenging massive multi-task understanding dataset tailored to more rigorously benchmark large language model.",
+    "summary": "A multiple-choice benchmark that extends MMLU with more reasoning-intensive questions and up to ten answer choices per question.",
     "architecture": "Parquet / Arrow structured tabular & tokenized dataset.",
     "usage": "from datasets import load_dataset\r\n\r\ndataset = load_dataset(\"TIGER-Lab/MMLU-Pro\")",
     "benchmarks": "Trending Score: 30, Likes: 570, Downloads: 226,194",
@@ -5918,7 +5918,7 @@ export const entries: Entry[] = [
     ],
     "popular": true,
     "approved": true,
-    "description": "MMLU-Pro Dataset MMLU-Pro dataset is a more robust and challenging massive multi-task understanding dataset tailored to more rigorously benchmark large language model."
+    "description": "A multiple-choice benchmark that extends MMLU with more reasoning-intensive questions and up to ten answer choices per question."
   },
   {
     "name": "Mochi 1",
@@ -5928,21 +5928,21 @@ export const entries: Entry[] = [
     "license": "Apache-2.0",
     "year": 2024,
     "size": "10B params",
-    "summary": "Genmo's open-weights 10B diffusion model for fluid, high-fidelity 480p video generation at 30fps with state-of-the-art prompt motion fidelity.",
+    "summary": "Genmo's video model uses a 10-billion-parameter diffusion Transformer to generate motion from written scene descriptions.",
     "architecture": "Asymmetric Diffusion Transformer (AsymmDiT) with continuous-time flow matching.",
     "usage": "from diffusers import MochiPipeline\r\npipe = MochiPipeline.from_pretrained(\"genmo/mochi-1-preview\", torch_dtype=torch.bfloat16)",
     "benchmarks": "High human preference score for prompt adherence in open text-to-video.",
     "limitations": "Requires 4x H100 or aggressive quantization for multi-second rendering.",
-    "url": "https://github.com/genmoai/models",
+    "url": "https://github.com/huggingface/diffusers/blob/main/docs/source/en/api/pipelines/mochi.md",
     "citations": [
       {
-        "url": "https://www.genmo.ai/blog/mochi-1",
-        "text": "Mochi 1 Preview"
+        "url": "https://github.com/huggingface/diffusers/blob/main/docs/source/en/api/pipelines/mochi.md",
+        "text": "Mochi pipeline documentation"
       }
     ],
     "popular": false,
     "approved": true,
-    "description": "Genmo's open-weights 10B diffusion model for fluid, high-fidelity 480p video generation at 30fps with state-of-the-art prompt motion fidelity."
+    "description": "Genmo's video model uses a 10-billion-parameter diffusion Transformer to generate motion from written scene descriptions."
   },
   {
     "name": "Modal",
@@ -6000,7 +6000,7 @@ export const entries: Entry[] = [
     "license": "Apache-2.0",
     "year": 2026,
     "size": "Open Weights",
-    "summary": "Open-weights Image Generation model developed by OpenMOSS.",
+    "summary": "A base image generation model that renders scenes from text descriptions and serves as the starting point for MOSS-Image-SFT.",
     "architecture": "OpenMOSS-Team text to image architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\n\nmodel = AutoModelForCausalLM.from_pretrained(\"OpenMOSS-Team/MOSS-Image-Base\", device_map=\"auto\")\ntokenizer = AutoTokenizer.from_pretrained(\"OpenMOSS-Team/MOSS-Image-Base\")",
     "benchmarks": "Trending Score: 218, Likes: 226, Downloads: 958",
@@ -6014,7 +6014,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Open-weights Image Generation model developed by OpenMOSS."
+    "description": "A base image generation model that renders scenes from text descriptions and serves as the starting point for MOSS-Image-SFT."
   },
   {
     "name": "MOSS-Image-SFT",
@@ -6024,7 +6024,7 @@ export const entries: Entry[] = [
     "license": "Apache-2.0",
     "year": 2026,
     "size": "Open Weights",
-    "summary": "Open-weights Image Generation model developed by OpenMOSS.",
+    "summary": "A supervised fine-tune of MOSS-Image for arranging objects and rendering groups of text more clearly in generated images.",
     "architecture": "OpenMOSS-Team text to image architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\n\nmodel = AutoModelForCausalLM.from_pretrained(\"OpenMOSS-Team/MOSS-Image-SFT\", device_map=\"auto\")\ntokenizer = AutoTokenizer.from_pretrained(\"OpenMOSS-Team/MOSS-Image-SFT\")",
     "benchmarks": "Trending Score: 215, Likes: 223, Downloads: 1,036",
@@ -6038,7 +6038,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Open-weights Image Generation model developed by OpenMOSS."
+    "description": "A supervised fine-tune of MOSS-Image for arranging objects and rendering groups of text more clearly in generated images."
   },
   {
     "name": "MS COCO",
@@ -6072,7 +6072,7 @@ export const entries: Entry[] = [
     "license": "Apache-2.0",
     "year": 2026,
     "size": "n<1K",
-    "summary": "Multimodal Knowledge Agent (MKA) — 10 Showcase Examples Multimodal Knowledge Agent (MKA) is a benchmark from Google DeepMind for evaluating autonomous AI agents on co.",
+    "summary": "Ten examples from Google DeepMind's Multimodal Knowledge Agent benchmark illustrating how agents gather and combine evidence across media.",
     "architecture": "Parquet / Arrow structured tabular & tokenized dataset.",
     "usage": "from datasets import load_dataset\n\ndataset = load_dataset(\"google/multimodal-knowledge-agent\")",
     "benchmarks": "Trending Score: 23, Likes: 27, Downloads: 2,835",
@@ -6086,7 +6086,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Multimodal Knowledge Agent (MKA) — 10 Showcase Examples Multimodal Knowledge Agent (MKA) is a benchmark from Google DeepMind for evaluating autonomous AI agents on co."
+    "description": "Ten examples from Google DeepMind's Multimodal Knowledge Agent benchmark illustrating how agents gather and combine evidence across media."
   },
   {
     "name": "Murf AI",
@@ -6120,7 +6120,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2026,
     "size": "1.05M Context · Proprietary Model",
-    "summary": "Meta AI's frontier multimodal model featured on the Artificial Analysis leaderboard with an Intelligence Index of 43, Briefcase Elo of 1659, and a massive 1.05M context window.",
+    "summary": "Meta's multimodal model answers questions that combine visual material and written instructions within roughly a million tokens of context.",
     "architecture": "Proprietary frontier neural architecture developed by Meta AI, featuring native 1.05M token window support, optimized reasoning chains, and low-latency inference throughput (143 tok/s).",
     "usage": "import requests\r\n\r\nresponse = requests.post(\r\n  \"https://api.metaai.com/v1/chat/completions\",\r\n  json={\"model\": \"muse-wonder-max\", \"messages\": [{\"role\": \"user\", \"content\": \"Benchmark query\"}]}\r\n)",
     "benchmarks": "Intelligence Index: 43, Briefcase Elo: 1659, Accuracy: 38%, Non-Hallucination: 79%, FrontierCode: 28%, AutomationBench: 68%, TerminalBench 4: 52%, HLE Diamond: 39%, Speed: 143 tok/s, Context Window: 1.05M",
@@ -6138,7 +6138,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Meta AI's frontier multimodal model featured on the Artificial Analysis leaderboard with an Intelligence Index of 43, Briefcase Elo of 1659, and a massive 1.05M context window."
+    "description": "Meta's multimodal model answers questions that combine visual material and written instructions within roughly a million tokens of context."
   },
   {
     "name": "Muse Wonder Full",
@@ -6148,7 +6148,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2026,
     "size": "1M Context · Proprietary Model",
-    "summary": "Meta AI's frontier multimodal model featured on the Artificial Analysis leaderboard with an Intelligence Index of 50, Briefcase Elo of 1729, and a massive 1M context window.",
+    "summary": "The Full variant of Muse Wonder processes image and text inputs together for visual analysis across long conversations.",
     "architecture": "Proprietary frontier neural architecture developed by Meta AI, featuring native 1M token window support, optimized reasoning chains, and low-latency inference throughput (high-speed streaming).",
     "usage": "import requests\r\n\r\nresponse = requests.post(\r\n  \"https://api.metaai.com/v1/chat/completions\",\r\n  json={\"model\": \"muse-wonder-full-max\", \"messages\": [{\"role\": \"user\", \"content\": \"Benchmark query\"}]}\r\n)",
     "benchmarks": "Intelligence Index: 50, Briefcase Elo: 1729, Accuracy: 41%, Non-Hallucination: 82%, FrontierCode: 38%, AutomationBench: 71%, TerminalBench 4: 57%, HLE Diamond: 49%, Context Window: 1M",
@@ -6166,7 +6166,7 @@ export const entries: Entry[] = [
     ],
     "popular": true,
     "approved": true,
-    "description": "Meta AI's frontier multimodal model featured on the Artificial Analysis leaderboard with an Intelligence Index of 50, Briefcase Elo of 1729, and a massive 1M context window."
+    "description": "The Full variant of Muse Wonder processes image and text inputs together for visual analysis across long conversations."
   },
   {
     "name": "Muse-Spark-Open-816B-A42B",
@@ -6176,7 +6176,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "816B params",
-    "summary": "Open-weights Multimodal model developed by Meta AI.",
+    "summary": "A sparse Muse Spark model with 816 billion total parameters and about 42 billion active per token.",
     "architecture": "meta-models image text to text architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\n\nmodel = AutoModelForCausalLM.from_pretrained(\"meta-models/Muse-Spark-Open-816B-A42B\", device_map=\"auto\")\ntokenizer = AutoTokenizer.from_pretrained(\"meta-models/Muse-Spark-Open-816B-A42B\")",
     "benchmarks": "Trending Score: 355, Likes: 374, Downloads: 815",
@@ -6190,7 +6190,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Open-weights Multimodal model developed by Meta AI."
+    "description": "A sparse Muse Spark model with 816 billion total parameters and about 42 billion active per token."
   },
   {
     "name": "MusicGen",
@@ -6224,7 +6224,7 @@ export const entries: Entry[] = [
     "license": "Apache-2.0",
     "year": 2026,
     "size": "33B params",
-    "summary": "Open-weights NLP model developed by Nanbeige.",
+    "summary": "A 33-billion-parameter language model designed for agents that reason through tasks and interact with tools.",
     "architecture": "Nanbeige text generation architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\n\nmodel = AutoModelForCausalLM.from_pretrained(\"Nanbeige/Nanbeige4.3-33B\", device_map=\"auto\")\ntokenizer = AutoTokenizer.from_pretrained(\"Nanbeige/Nanbeige4.3-33B\")",
     "benchmarks": "Trending Score: 283, Likes: 283, Downloads: 0",
@@ -6238,7 +6238,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Open-weights NLP model developed by Nanbeige."
+    "description": "A 33-billion-parameter language model designed for agents that reason through tasks and interact with tools."
   },
   {
     "name": "Nemotron 3 Ultra",
@@ -6248,7 +6248,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "262k Context · Open Model",
-    "summary": "NVIDIA's frontier nlp model featured on the Artificial Analysis leaderboard with an Intelligence Index of 12, Briefcase Elo of 877, and a massive 262k context window.",
+    "summary": "NVIDIA's Nemotron 3 Ultra handles multi-step reasoning and tool-based workflows with up to 262K tokens of context.",
     "architecture": "Open-weights frontier neural architecture developed by NVIDIA, featuring native 262k token window support, optimized reasoning chains, and low-latency inference throughput (153 tok/s).",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\r\n\r\nmodel = AutoModelForCausalLM.from_pretrained(\"NVIDIA/nemotron-3-ultra\", device_map=\"auto\")\r\ntokenizer = AutoTokenizer.from_pretrained(\"NVIDIA/nemotron-3-ultra\")",
     "benchmarks": "Intelligence Index: 12, Briefcase Elo: 877, Accuracy: 21%, Non-Hallucination: 77%, FrontierCode: 1%, AutomationBench: 3%, TerminalBench 4: 1%, HLE Diamond: 9%, Speed: 153 tok/s, Context Window: 262k",
@@ -6266,7 +6266,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "NVIDIA's frontier nlp model featured on the Artificial Analysis leaderboard with an Intelligence Index of 12, Briefcase Elo of 877, and a massive 262k context window."
+    "description": "NVIDIA's Nemotron 3 Ultra handles multi-step reasoning and tool-based workflows with up to 262K tokens of context."
   },
   {
     "name": "Nemotron 3.5 Super VL",
@@ -6276,7 +6276,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "1M Context · Open Model",
-    "summary": "NVIDIA's frontier multimodal model featured on the Artificial Analysis leaderboard with an Intelligence Index of 14, Briefcase Elo of 999, and a massive 1M context window.",
+    "summary": "NVIDIA's vision-language model interprets documents, images and diagrams alongside written questions in a million-token context window.",
     "architecture": "Open-weights frontier neural architecture developed by NVIDIA, featuring native 1M token window support, optimized reasoning chains, and low-latency inference throughput (474 tok/s).",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\r\n\r\nmodel = AutoModelForCausalLM.from_pretrained(\"NVIDIA/nemotron-3-5-super-vl\", device_map=\"auto\")\r\ntokenizer = AutoTokenizer.from_pretrained(\"NVIDIA/nemotron-3-5-super-vl\")",
     "benchmarks": "Intelligence Index: 14, Briefcase Elo: 999, Accuracy: 21%, Non-Hallucination: 70%, FrontierCode: 6%, AutomationBench: 15%, TerminalBench 4: 0%, HLE Diamond: 9%, Speed: 474 tok/s, Context Window: 1M",
@@ -6294,7 +6294,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "NVIDIA's frontier multimodal model featured on the Artificial Analysis leaderboard with an Intelligence Index of 14, Briefcase Elo of 999, and a massive 1M context window."
+    "description": "NVIDIA's vision-language model interprets documents, images and diagrams alongside written questions in a million-token context window."
   },
   {
     "name": "Nemotron-3-Diarization",
@@ -6304,7 +6304,7 @@ export const entries: Entry[] = [
     "license": "OpenMDW-1.1",
     "year": 2026,
     "size": "Open Weights",
-    "summary": "Open-weights Audio model developed by NVIDIA.",
+    "summary": "Identifies when each speaker is talking in a recording, producing time segments labeled by speaker.",
     "architecture": "nvidia voice activity detection architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\r\n\r\nmodel = AutoModelForCausalLM.from_pretrained(\"nvidia/Nemotron-3-Diarization\", device_map=\"auto\")\r\ntokenizer = AutoTokenizer.from_pretrained(\"nvidia/Nemotron-3-Diarization\")",
     "benchmarks": "Trending Score: 398, Likes: 565, Downloads: 36,386",
@@ -6318,7 +6318,7 @@ export const entries: Entry[] = [
     ],
     "popular": true,
     "approved": true,
-    "description": "Open-weights Audio model developed by NVIDIA."
+    "description": "Identifies when each speaker is talking in a recording, producing time segments labeled by speaker."
   },
   {
     "name": "Nemotron-Personas-Germany",
@@ -6352,7 +6352,7 @@ export const entries: Entry[] = [
     "license": "CC-BY-4.0",
     "year": 2026,
     "size": "1M<n<10M",
-    "summary": "Nemotron-Personas-UK A compound AI approach to personas grounded in real-world distributions Dataset Overview Nemotron-Personas-UK is an ope.",
+    "summary": "Synthetic profiles based on UK population statistics for testing how applications serve people with different backgrounds.",
     "architecture": "Parquet / Arrow structured tabular & tokenized dataset.",
     "usage": "from datasets import load_dataset\n\ndataset = load_dataset(\"nvidia/Nemotron-Personas-UK\")",
     "benchmarks": "Trending Score: 21, Likes: 25, Downloads: 496",
@@ -6366,7 +6366,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Nemotron-Personas-UK A compound AI approach to personas grounded in real-world distributions Dataset Overview Nemotron-Personas-UK is an ope."
+    "description": "Synthetic profiles based on UK population statistics for testing how applications serve people with different backgrounds."
   },
   {
     "name": "Nemotron-Personas-Vietnam",
@@ -6376,7 +6376,7 @@ export const entries: Entry[] = [
     "license": "CC-BY-4.0",
     "year": 2026,
     "size": "1M<n<10M",
-    "summary": "Nemotron-Personas-Vietnam Hệ thống AI kết hợp để tạo personas tổng hợp dựa trên phân bố thực tế của Việt Nam A compound AI approach to personas grounded.",
+    "summary": "Synthetic profiles reflecting demographic patterns in Vietnam for developing and evaluating locally relevant AI applications.",
     "architecture": "Parquet / Arrow structured tabular & tokenized dataset.",
     "usage": "from datasets import load_dataset\n\ndataset = load_dataset(\"nvidia/Nemotron-Personas-Vietnam\")",
     "benchmarks": "Trending Score: 34, Likes: 103, Downloads: 1,788",
@@ -6390,7 +6390,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Nemotron-Personas-Vietnam Hệ thống AI kết hợp để tạo personas tổng hợp dựa trên phân bố thực tế của Việt Nam A compound AI approach to personas grounded."
+    "description": "Synthetic profiles reflecting demographic patterns in Vietnam for developing and evaluating locally relevant AI applications."
   },
   {
     "name": "Nemotron-SFT-Agentic-Finance-v1",
@@ -6400,7 +6400,7 @@ export const entries: Entry[] = [
     "license": "Open Data",
     "year": 2026,
     "size": "1K<n<10K",
-    "summary": "This dataset contains 7,878 multi-turn tool-calling examples for training financial reasoning agents. It covers Numerical Reasoning, Financial Mo.",
+    "summary": "Provides 7,878 multi-turn examples of agents calling tools to solve financial reasoning and modeling problems.",
     "architecture": "Parquet / Arrow structured tabular & tokenized dataset.",
     "usage": "from datasets import load_dataset\n\ndataset = load_dataset(\"nvidia/Nemotron-SFT-Agentic-Finance-v1\")",
     "benchmarks": "Trending Score: 17, Likes: 20, Downloads: 1,215",
@@ -6414,7 +6414,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "This dataset contains 7,878 multi-turn tool-calling examples for training financial reasoning agents. It covers Numerical Reasoning, Financial Mo."
+    "description": "Provides 7,878 multi-turn examples of agents calling tools to solve financial reasoning and modeling problems."
   },
   {
     "name": "NeoHorse-1-4B",
@@ -6424,7 +6424,7 @@ export const entries: Entry[] = [
     "license": "Apache-2.0",
     "year": 2026,
     "size": "4B params",
-    "summary": "Open-weights NLP model developed by TokenRhythm.",
+    "summary": "A 4-billion-parameter research model for studying how agents improve through post-training and task routing.",
     "architecture": "TokenRhythm text generation architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\r\n\r\nmodel = AutoModelForCausalLM.from_pretrained(\"TokenRhythm/NeoHorse-1-4B\", device_map=\"auto\")\r\ntokenizer = AutoTokenizer.from_pretrained(\"TokenRhythm/NeoHorse-1-4B\")",
     "benchmarks": "Trending Score: 392, Likes: 2,056, Downloads: 11,904",
@@ -6438,7 +6438,7 @@ export const entries: Entry[] = [
     ],
     "popular": true,
     "approved": true,
-    "description": "Open-weights NLP model developed by TokenRhythm."
+    "description": "A 4-billion-parameter research model for studying how agents improve through post-training and task routing."
   },
   {
     "name": "Nex-N2.5-mini",
@@ -6448,7 +6448,7 @@ export const entries: Entry[] = [
     "license": "Apache-2.0",
     "year": 2026,
     "size": "Open Weights",
-    "summary": "Open-weights NLP model developed by Nex AGI.",
+    "summary": "The smaller Nex-N2.5 variant for agents that need to maintain context and take multiple actions over extended tasks.",
     "architecture": "nex-agi text generation architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\r\n\r\nmodel = AutoModelForCausalLM.from_pretrained(\"nex-agi/Nex-N2.5-mini\", device_map=\"auto\")\r\ntokenizer = AutoTokenizer.from_pretrained(\"nex-agi/Nex-N2.5-mini\")",
     "benchmarks": "Trending Score: 539, Likes: 692, Downloads: 3,121",
@@ -6462,7 +6462,7 @@ export const entries: Entry[] = [
     ],
     "popular": true,
     "approved": true,
-    "description": "Open-weights NLP model developed by Nex AGI."
+    "description": "The smaller Nex-N2.5 variant for agents that need to maintain context and take multiple actions over extended tasks."
   },
   {
     "name": "Nex-N2.5-Pro",
@@ -6472,7 +6472,7 @@ export const entries: Entry[] = [
     "license": "Apache-2.0",
     "year": 2026,
     "size": "Open Weights",
-    "summary": "Open-weights NLP model developed by Nex AGI.",
+    "summary": "The Pro variant of Nex-N2.5 is designed to plan and execute extended workflows in real-world environments.",
     "architecture": "nex-agi text generation architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\r\n\r\nmodel = AutoModelForCausalLM.from_pretrained(\"nex-agi/Nex-N2.5-Pro\", device_map=\"auto\")\r\ntokenizer = AutoTokenizer.from_pretrained(\"nex-agi/Nex-N2.5-Pro\")",
     "benchmarks": "Trending Score: 479, Likes: 624, Downloads: 30,289",
@@ -6486,7 +6486,7 @@ export const entries: Entry[] = [
     ],
     "popular": true,
     "approved": true,
-    "description": "Open-weights NLP model developed by Nex AGI."
+    "description": "The Pro variant of Nex-N2.5 is designed to plan and execute extended workflows in real-world environments."
   },
   {
     "name": "NightCafe",
@@ -6592,7 +6592,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "4B params",
-    "summary": "Open-weights NLP model developed by NVIDIA.",
+    "summary": "A 4-billion-parameter experimental model that repeatedly applies layers to refine internal representations before generating text.",
     "architecture": "nvidia text generation architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\n\nmodel = AutoModelForCausalLM.from_pretrained(\"nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16\", device_map=\"auto\")\ntokenizer = AutoTokenizer.from_pretrained(\"nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16\")",
     "benchmarks": "Trending Score: 145, Likes: 146, Downloads: 2,480",
@@ -6606,7 +6606,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Open-weights NLP model developed by NVIDIA."
+    "description": "A 4-billion-parameter experimental model that repeatedly applies layers to refine internal representations before generating text."
   },
   {
     "name": "o1 (OpenAI)",
@@ -6788,7 +6788,7 @@ export const entries: Entry[] = [
     "license": "MIT",
     "year": 2023,
     "size": "1,001,551 examples",
-    "summary": "Curated dataset of 1 million diverse conversation turns, code snippets, reasoning chains, and roleplay examples used to fine-tune state-of-the-art open models.",
+    "summary": "A collection of synthetic conversations, coding problems and reasoning examples for instruction-tuning language models.",
     "architecture": "Curated collection of synthetic and human-annotated instruction datasets (ShareGPT, Airoboros, GPTeacher).",
     "usage": "from datasets import load_dataset\r\nds = load_dataset(\"teknium/OpenHermes-2.5\", split=\"train\")",
     "benchmarks": "Trained OpenHermes-2.5-Mistral-7B to outperform standard 70B models in 2023.",
@@ -6802,7 +6802,7 @@ export const entries: Entry[] = [
     ],
     "popular": true,
     "approved": true,
-    "description": "Curated dataset of 1 million diverse conversation turns, code snippets, reasoning chains, and roleplay examples used to fine-tune state-of-the-art open models."
+    "description": "A collection of synthetic conversations, coding problems and reasoning examples for instruction-tuning language models."
   },
   {
     "name": "OpenRouter",
@@ -6862,14 +6862,14 @@ export const entries: Entry[] = [
     "size": "38GB (~8M documents)",
     "summary": "An open-source recreation of OpenAI's WebText dataset (used to train GPT-2), scraped from Reddit-upvoted URLs.",
     "architecture": "Web text from all outbound Reddit links with 3+ upvotes, scraped and deduplicated.",
-    "usage": "from datasets import load_dataset\r\ndataset = load_dataset(\"openwebtext\", split=\"train\")",
+    "usage": "See the OpenWebText project page for corpus download and preparation instructions.",
     "benchmarks": "Used as training data for GPT-2 replications",
     "limitations": "English-only, Reddit bias toward certain demographics and topics.",
-    "url": "https://huggingface.co/datasets/openwebtext",
+    "url": "https://skylion007.github.io/OpenWebTextCorpus/",
     "citations": [
       {
-        "url": "https://huggingface.co/datasets/openwebtext",
-        "text": "OpenWebText on HuggingFace"
+        "url": "https://skylion007.github.io/OpenWebTextCorpus/",
+        "text": "OpenWebText — skylion007.github.io"
       }
     ],
     "popular": false,
@@ -6884,7 +6884,7 @@ export const entries: Entry[] = [
     "license": "MIT",
     "year": 2026,
     "size": "122B params",
-    "summary": "Open-weights NLP model developed by Ornith AI.",
+    "summary": "A 122-billion-parameter research model exploring how language models can improve through repeated training on their own work.",
     "architecture": "ornith-ai text generation architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\n\nmodel = AutoModelForCausalLM.from_pretrained(\"ornith-ai/Ornith-1.5-122B\", device_map=\"auto\")\ntokenizer = AutoTokenizer.from_pretrained(\"ornith-ai/Ornith-1.5-122B\")",
     "benchmarks": "Trending Score: 146, Likes: 151, Downloads: 14,049",
@@ -6898,7 +6898,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Open-weights NLP model developed by Ornith AI."
+    "description": "A 122-billion-parameter research model exploring how language models can improve through repeated training on their own work."
   },
   {
     "name": "Otter.ai",
@@ -6968,8 +6968,8 @@ export const entries: Entry[] = [
         "text": "Google Big Vision PaliGemma 2 Release"
       },
       {
-        "url": "https://huggingface.co/collections/google/paligemma-2-release-675030252119420068352605",
-        "text": "PaliGemma 2 Collection on Hugging Face"
+        "url": "https://arxiv.org/abs/2412.03555",
+        "text": "PaliGemma 2 — arxiv.org"
       }
     ],
     "popular": true,
@@ -7064,8 +7064,8 @@ export const entries: Entry[] = [
     "url": "https://huggingface.co/microsoft/Phi-3.5-MoE-instruct",
     "citations": [
       {
-        "url": "https://azure.microsoft.com/en-us/blog/introducing-phi-3-5-small-language-models/",
-        "text": "Phi-3.5 Announcement"
+        "url": "https://huggingface.co/microsoft/Phi-3.5-MoE-instruct",
+        "text": "Phi-3.5 MoE — huggingface.co"
       }
     ],
     "popular": false,
@@ -7080,7 +7080,7 @@ export const entries: Entry[] = [
     "license": "MIT",
     "year": 2024,
     "size": "14.7B params",
-    "summary": "Microsoft's 14B parameter state-of-the-art small reasoning model trained with highly synthetic, curated datasets for outsized math and science reasoning.",
+    "summary": "Microsoft's 14-billion-parameter language model focuses on reasoning through mathematics, code and other text-based problems.",
     "architecture": "Dense Transformer trained with synthetic textbook data and multi-agent debate.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\r\nmodel = AutoModelForCausalLM.from_pretrained(\"microsoft/phi-4\", device_map=\"auto\")",
     "benchmarks": "MMLU: 84.8%, MATH-500: 80.4%, GPQA: 56.1%",
@@ -7094,7 +7094,7 @@ export const entries: Entry[] = [
     ],
     "popular": true,
     "approved": true,
-    "description": "Microsoft's 14B parameter state-of-the-art small reasoning model trained with highly synthetic, curated datasets for outsized math and science reasoning."
+    "description": "Microsoft's 14-billion-parameter language model focuses on reasoning through mathematics, code and other text-based problems."
   },
   {
     "name": "Phind",
@@ -7104,21 +7104,21 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2023,
     "size": "N/A",
-    "summary": "AI search engine and pair programmer tailored specifically for developers, providing cited code snippets, documentation references, and terminal debugging.",
+    "summary": "A developer search tool that combines answers to programming questions with code examples and references to documentation.",
     "architecture": "Custom 70B MoE search model paired with live web and documentation scraping index.",
-    "usage": "Visit phind.com and query \"How to configure SSL in NGINX reverse proxy with Certbot in Docker\".",
+    "usage": "See the Visual Studio Marketplace listing for the original Phind extension. The hosted search service could not be verified.",
     "benchmarks": "High developer satisfaction for complex programming queries and library documentation search.",
     "limitations": "Focused on technical and developer search queries.",
-    "url": "https://www.phind.com",
+    "url": "https://marketplace.visualstudio.com/items?itemName=phind.phind",
     "citations": [
       {
-        "url": "https://www.phind.com",
-        "text": "Phind"
+        "url": "https://marketplace.visualstudio.com/items?itemName=phind.phind",
+        "text": "Phind extension for Visual Studio Code"
       }
     ],
     "popular": true,
     "approved": true,
-    "description": "AI search engine and pair programmer tailored specifically for developers, providing cited code snippets, documentation references, and terminal debugging."
+    "description": "A developer search tool that combines answers to programming questions with code examples and references to documentation."
   },
   {
     "name": "Pi",
@@ -7128,21 +7128,21 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2023,
     "size": "N/A",
-    "summary": "A supportive and empathetic conversational AI assistant designed to be a companion rather than just a tool.",
+    "summary": "Inflection's conversational assistant supports open-ended dialogue, brainstorming and reflection through text and voice.",
     "architecture": "Web Application / Conversational Agent (Powered by Inflection models)",
     "usage": "Visit pi.ai to interact.",
     "benchmarks": "N/A",
     "limitations": "Prioritizes conversational style over complex reasoning or coding tasks.",
-    "url": "https://pi.ai",
+    "url": "https://apps.apple.com/us/app/pi-your-personal-ai/id6445815935",
     "citations": [
       {
-        "url": "https://inflection.ai/press/meet-pi",
-        "text": "Meet Pi"
+        "url": "https://apps.apple.com/us/app/pi-your-personal-ai/id6445815935",
+        "text": "Pi by Inflection AI on the App Store"
       }
     ],
     "popular": true,
     "approved": true,
-    "description": "A supportive and empathetic conversational AI assistant designed to be a companion rather than just a tool."
+    "description": "Inflection's conversational assistant supports open-ended dialogue, brainstorming and reflection through text and voice."
   },
   {
     "name": "Pika Labs",
@@ -7228,21 +7228,21 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2016,
     "size": "N/A",
-    "summary": "An AI voice generator and text-to-speech platform with 900+ ultra-realistic voices, offering voice cloning and an API for developers to embed audio in apps.",
+    "summary": "Play.ht offered text-to-speech synthesis, voice cloning and developer tools for embedding generated speech into applications.",
     "architecture": "Web Application / API (Powered by proprietary PlayHT 2.0 and PlayDialog models)",
-    "usage": "Visit play.ht to generate speech from text or access the API for programmatic voice generation.",
+    "usage": "The linked Python SDK documents the original PlayHT API. Service availability is unverified.",
     "benchmarks": "N/A",
     "limitations": "Voice cloning and API access require paid plans; free tier has limited word generation.",
-    "url": "https://play.ht",
+    "url": "https://github.com/playht/pyht",
     "citations": [
       {
-        "url": "https://play.ht",
-        "text": "Play.ht"
+        "url": "https://github.com/playht/pyht",
+        "text": "PlayHT Python SDK"
       }
     ],
     "popular": false,
     "approved": true,
-    "description": "An AI voice generator and text-to-speech platform with 900+ ultra-realistic voices, offering voice cloning and an API for developers to embed audio in apps."
+    "description": "Play.ht offered text-to-speech synthesis, voice cloning and developer tools for embedding generated speech into applications."
   },
   {
     "name": "Playground AI",
@@ -7252,21 +7252,21 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2022,
     "size": "N/A",
-    "summary": "A free-to-use online AI image generation platform offering a generous free tier and a canvas editor for creating and mixing images with various model styles.",
+    "summary": "An online design tool for generating images and revising existing graphics with text instructions.",
     "architecture": "Web Application (Powered by Stable Diffusion variants and proprietary Playground v2 model)",
-    "usage": "Visit playground.com to generate images for free with up to 500 images/day on the free tier.",
+    "usage": "Choose a design template or upload an image, then describe the changes you want.",
     "benchmarks": "N/A",
     "limitations": "Heavy users need a paid plan; commercial use of generated images requires a paid subscription.",
-    "url": "https://playground.com",
+    "url": "https://apps.apple.com/us/app/playground-ai-design-editor/id6478421458",
     "citations": [
       {
-        "url": "https://playground.com",
-        "text": "Playground AI"
+        "url": "https://apps.apple.com/us/app/playground-ai-design-editor/id6478421458",
+        "text": "Playground AI design editor on the App Store"
       }
     ],
     "popular": false,
     "approved": true,
-    "description": "A free-to-use online AI image generation platform offering a generous free tier and a canvas editor for creating and mixing images with various model styles."
+    "description": "An online design tool for generating images and revising existing graphics with text instructions."
   },
   {
     "name": "Poe",
@@ -7276,21 +7276,21 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2023,
     "size": "N/A",
-    "summary": "A platform by Quora that provides access to multiple AI chatbots including GPT-4, Claude, Gemini, and community-created bots in one unified interface.",
+    "summary": "Quora's chat platform lets users try models from multiple providers and create custom bots with their own instructions.",
     "architecture": "Web Application / Multi-Model Platform (Aggregates GPT-4, Claude, Gemini, Llama, etc.)",
     "usage": "Visit poe.com or download the Poe app to access multiple AI models.",
     "benchmarks": "N/A",
     "limitations": "Daily message limits on free tier; quality depends on the chosen underlying model.",
-    "url": "https://poe.com",
+    "url": "https://creator.poe.com/docs",
     "citations": [
       {
-        "url": "https://poe.com",
-        "text": "Poe by Quora"
+        "url": "https://creator.poe.com/docs",
+        "text": "Poe — creator.poe.com"
       }
     ],
     "popular": true,
     "approved": true,
-    "description": "A platform by Quora that provides access to multiple AI chatbots including GPT-4, Claude, Gemini, and community-created bots in one unified interface."
+    "description": "Quora's chat platform lets users try models from multiple providers and create custom bots with their own instructions."
   },
   {
     "name": "Portkey AI Gateway",
@@ -7348,7 +7348,7 @@ export const entries: Entry[] = [
     "license": "Open Source",
     "year": 2026,
     "size": "38MB Repo",
-    "summary": "Platform for Situated Intelligence.",
+    "summary": "Microsoft's Platform for Situated Intelligence provides a framework for building applications that synchronize and process multiple streams of sensor data.",
     "architecture": "Modular AI codebase with native Python/C++ bindings and distributed workflow support.",
     "usage": "git clone https://github.com/microsoft/psi\r\ncd psi\r\npip install -e .",
     "benchmarks": "GitHub Stars: 572, Forks: 104",
@@ -7362,7 +7362,7 @@ export const entries: Entry[] = [
     ],
     "popular": true,
     "approved": true,
-    "description": "Platform for Situated Intelligence."
+    "description": "Microsoft's Platform for Situated Intelligence provides a framework for building applications that synchronize and process multiple streams of sensor data."
   },
   {
     "name": "pybroker",
@@ -7372,7 +7372,7 @@ export const entries: Entry[] = [
     "license": "Open Source",
     "year": 2026,
     "size": "8MB Repo",
-    "summary": "Algorithmic Trading in Python with Machine Learning.",
+    "summary": "A Python library for building and backtesting trading strategies that use machine learning predictions.",
     "architecture": "Modular AI codebase with native Python/C++ bindings and distributed workflow support.",
     "usage": "git clone https://github.com/edtechre/pybroker\r\ncd pybroker\r\npip install -e .",
     "benchmarks": "GitHub Stars: 3,533, Forks: 454",
@@ -7386,7 +7386,7 @@ export const entries: Entry[] = [
     ],
     "popular": true,
     "approved": true,
-    "description": "Algorithmic Trading in Python with Machine Learning."
+    "description": "A Python library for building and backtesting trading strategies that use machine learning predictions."
   },
   {
     "name": "PyTorch",
@@ -7452,21 +7452,21 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2023,
     "size": "N/A",
-    "summary": "Quizlet's AI-powered study assistant that generates practice questions, explains concepts, and personalizes study sets based on what a student is struggling with.",
+    "summary": "Quizlet uses study materials to generate practice questions and help learners review concepts through flashcards and tests.",
     "architecture": "Web / Mobile Application (Powered by OpenAI GPT models with Quizlet's study data)",
-    "usage": "Visit quizlet.com or open the app; Q-Chat and AI features are available on Quizlet Plus.",
+    "usage": "Open a study set in Quizlet to review flashcards or generate practice questions.",
     "benchmarks": "N/A",
     "limitations": "AI features require a Quizlet Plus subscription; AI-generated flashcards may contain errors.",
-    "url": "https://quizlet.com/features/quizlet-ai",
+    "url": "https://apps.apple.com/us/app/quizlet-ai-powered-flashcards/id546473125",
     "citations": [
       {
-        "url": "https://quizlet.com/features/quizlet-ai",
-        "text": "Quizlet AI"
+        "url": "https://apps.apple.com/us/app/quizlet-ai-powered-flashcards/id546473125",
+        "text": "Quizlet study app on the App Store"
       }
     ],
     "popular": true,
     "approved": true,
-    "description": "Quizlet's AI-powered study assistant that generates practice questions, explains concepts, and personalizes study sets based on what a student is struggling with."
+    "description": "Quizlet uses study materials to generate practice questions and help learners review concepts through flashcards and tests."
   },
   {
     "name": "Qwen 2.5 (72B)",
@@ -7476,7 +7476,7 @@ export const entries: Entry[] = [
     "license": "Apache-2.0",
     "year": 2024,
     "size": "72.7B params",
-    "summary": "Alibaba Cloud's flagship open LLM featuring world-class multilingual capabilities across 29+ languages, 128k context support, and leading coding benchmarks.",
+    "summary": "Alibaba's 72-billion-parameter Qwen2.5 language model supports multilingual text generation, coding and structured output.",
     "architecture": "Dense Transformer with RoPE, SwiGLU, RMSNorm, and GQA.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\r\nmodel = AutoModelForCausalLM.from_pretrained(\"Qwen/Qwen2.5-72B-Instruct\", device_map=\"auto\")",
     "benchmarks": "MMLU: 86.8%, MATH: 83.1%, HumanEval: 86.6%",
@@ -7490,7 +7490,7 @@ export const entries: Entry[] = [
     ],
     "popular": true,
     "approved": true,
-    "description": "Alibaba Cloud's flagship open LLM featuring world-class multilingual capabilities across 29+ languages, 128k context support, and leading coding benchmarks."
+    "description": "Alibaba's 72-billion-parameter Qwen2.5 language model supports multilingual text generation, coding and structured output."
   },
   {
     "name": "Qwen 2.5-Coder (32B)",
@@ -7500,7 +7500,7 @@ export const entries: Entry[] = [
     "license": "Apache-2.0",
     "year": 2024,
     "size": "32.5B params",
-    "summary": "State-of-the-art open-source code generation model, matching GPT-4o on coding benchmarks while supporting 128k context tokens and code artifact editing.",
+    "summary": "A 32-billion-parameter Qwen2.5 model specialized in generating, explaining and repairing source code.",
     "architecture": "Transformer decoder specialized on 5.5 trillion code tokens.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\r\nmodel = AutoModelForCausalLM.from_pretrained(\"Qwen/Qwen2.5-Coder-32B-Instruct\", device_map=\"auto\")",
     "benchmarks": "HumanEval: 92.7%, EvalPlus: 87.2%, MultiPL-E: 84.1%",
@@ -7514,7 +7514,7 @@ export const entries: Entry[] = [
     ],
     "popular": true,
     "approved": true,
-    "description": "State-of-the-art open-source code generation model, matching GPT-4o on coding benchmarks while supporting 128k context tokens and code artifact editing."
+    "description": "A 32-billion-parameter Qwen2.5 model specialized in generating, explaining and repairing source code."
   },
   {
     "name": "Qwen 2.5-Math (72B)",
@@ -7596,7 +7596,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "Open Weights",
-    "summary": "Open-weights Image Generation model developed by Alibaba (Qwen).",
+    "summary": "Generates and edits images from written instructions, including compositions that contain rendered text.",
     "architecture": "Alibaba (Qwen) text to image architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\r\n\r\nmodel = AutoModelForCausalLM.from_pretrained(\"Qwen/Qwen-Image-2.1\", device_map=\"auto\")\r\ntokenizer = AutoTokenizer.from_pretrained(\"Qwen/Qwen-Image-2.1\")",
     "benchmarks": "Trending Score: 1421, Likes: 1,472, Downloads: 6,523",
@@ -7610,7 +7610,7 @@ export const entries: Entry[] = [
     ],
     "popular": true,
     "approved": true,
-    "description": "Open-weights Image Generation model developed by Alibaba (Qwen)."
+    "description": "Generates and edits images from written instructions, including compositions that contain rendered text."
   },
   {
     "name": "Qwen-Image-2.1-Turbo",
@@ -7620,7 +7620,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "Open Weights",
-    "summary": "Open-weights Image Generation model developed by Alibaba (Qwen).",
+    "summary": "A speed-focused Qwen Image variant for generating and editing images with fewer inference steps.",
     "architecture": "Alibaba (Qwen) text to image architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\r\n\r\nmodel = AutoModelForCausalLM.from_pretrained(\"Qwen/Qwen-Image-2.1-Turbo\", device_map=\"auto\")\r\ntokenizer = AutoTokenizer.from_pretrained(\"Qwen/Qwen-Image-2.1-Turbo\")",
     "benchmarks": "Trending Score: 456, Likes: 463, Downloads: 2,138",
@@ -7634,7 +7634,7 @@ export const entries: Entry[] = [
     ],
     "popular": true,
     "approved": true,
-    "description": "Open-weights Image Generation model developed by Alibaba (Qwen)."
+    "description": "A speed-focused Qwen Image variant for generating and editing images with fewer inference steps."
   },
   {
     "name": "Qwen2 (72B)",
@@ -7644,7 +7644,7 @@ export const entries: Entry[] = [
     "license": "Qwen License",
     "year": 2024,
     "size": "72B params",
-    "summary": "Alibaba's powerful open-weights model series competitive with leading frontier models, with strong multilingual and coding capabilities.",
+    "summary": "Alibaba's 72-billion-parameter Qwen2 language model supports multilingual text generation, programming and mathematical reasoning.",
     "architecture": "Transformer with GQA, long-context support up to 128K tokens.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\r\nmodel = AutoModelForCausalLM.from_pretrained(\"Qwen/Qwen2-72B-Instruct\")\r\ntokenizer = AutoTokenizer.from_pretrained(\"Qwen/Qwen2-72B-Instruct\")",
     "benchmarks": "MMLU: 84.2%, HumanEval: 86.0%",
@@ -7658,7 +7658,7 @@ export const entries: Entry[] = [
     ],
     "popular": true,
     "approved": true,
-    "description": "Alibaba's powerful open-weights model series competitive with leading frontier models, with strong multilingual and coding capabilities."
+    "description": "Alibaba's 72-billion-parameter Qwen2 language model supports multilingual text generation, programming and mathematical reasoning."
   },
   {
     "name": "Qwen3-TTS",
@@ -7692,7 +7692,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2026,
     "size": "256k Context · Proprietary Model",
-    "summary": "Frontier Multimodal model by Alibaba benchmarked on Artificial Analysis and a verified 256k Context window.",
+    "summary": "A Qwen Omni variant for answering questions that combine text, speech and visual media in a 256K-token context window.",
     "architecture": "Proprietary frontier neural architecture developed by Alibaba, featuring native 256k Context token window support and optimized reasoning chains.",
     "usage": "Explore benchmarks and inference providers directly on Artificial Analysis: https://artificialanalysis.ai/models/qwen3-5-omni-plus",
     "benchmarks": "Context Window: 256k Context, Benchmarked on Artificial Analysis Leaderboard",
@@ -7710,7 +7710,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Frontier Multimodal model by Alibaba benchmarked on Artificial Analysis and a verified 256k Context window."
+    "description": "A Qwen Omni variant for answering questions that combine text, speech and visual media in a 256K-token context window."
   },
   {
     "name": "Qwen3.8 2.4T A95B",
@@ -7720,7 +7720,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "262k Context · Open Model",
-    "summary": "Alibaba (Qwen)'s frontier nlp model featured on the Artificial Analysis leaderboard with an Intelligence Index of N/A, Briefcase Elo of 1431, and a massive 262k context window.",
+    "summary": "A sparse Qwen language model that activates 95 billion of its 2.4 trillion parameters per token for long-context text generation.",
     "architecture": "Open-weights frontier neural architecture developed by Alibaba (Qwen), featuring native 262k token window support, optimized reasoning chains, and low-latency inference throughput (36 tok/s).",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\r\n\r\nmodel = AutoModelForCausalLM.from_pretrained(\"Alibaba/qwen3-8-2-4t-a95b\", device_map=\"auto\")\r\ntokenizer = AutoTokenizer.from_pretrained(\"Alibaba/qwen3-8-2-4t-a95b\")",
     "benchmarks": "Briefcase Elo: 1431, Accuracy: 31%, Non-Hallucination: 66%, AutomationBench: 57%, TerminalBench 4: 11%, HLE Diamond: 20%, Speed: 36 tok/s, Context Window: 262k",
@@ -7738,7 +7738,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Alibaba (Qwen)'s frontier nlp model featured on the Artificial Analysis leaderboard with an Intelligence Index of N/A, Briefcase Elo of 1431, and a massive 262k context window."
+    "description": "A sparse Qwen language model that activates 95 billion of its 2.4 trillion parameters per token for long-context text generation."
   },
   {
     "name": "Qwen3.8-27B",
@@ -7748,7 +7748,7 @@ export const entries: Entry[] = [
     "license": "Apache-2.0",
     "year": 2026,
     "size": "27B params",
-    "summary": "Alibaba (Qwen)'s frontier nlp model featured on the Artificial Analysis leaderboard with an Intelligence Index of 20, Briefcase Elo of 1393, and a massive 256k context window.",
+    "summary": "A 27-billion-parameter Qwen model for generating responses from long prompts and conversations of up to 256K tokens.",
     "architecture": "Alibaba (Qwen) image text to text architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\r\n\r\nmodel = AutoModelForCausalLM.from_pretrained(\"Qwen/Qwen3.8-27B\", device_map=\"auto\")\r\ntokenizer = AutoTokenizer.from_pretrained(\"Qwen/Qwen3.8-27B\")",
     "benchmarks": "Intelligence Index: 20, Briefcase Elo: 1393, Accuracy: 17%, Non-Hallucination: 71%, FrontierCode: 15%, AutomationBench: 48%, TerminalBench 4: 6%, HLE Diamond: 15%, Speed: 38 tok/s, Context Window: 256k",
@@ -7762,7 +7762,7 @@ export const entries: Entry[] = [
     ],
     "popular": true,
     "approved": true,
-    "description": "Alibaba (Qwen)'s frontier nlp model featured on the Artificial Analysis leaderboard with an Intelligence Index of 20, Briefcase Elo of 1393, and a massive 256k context window."
+    "description": "A 27-billion-parameter Qwen model for generating responses from long prompts and conversations of up to 256K tokens."
   },
   {
     "name": "Qwen3.8 Max (0902)",
@@ -7772,7 +7772,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2026,
     "size": "984k Context · Proprietary Model",
-    "summary": "Alibaba (Qwen)'s frontier nlp model featured on the Artificial Analysis leaderboard with an Intelligence Index of 34, Briefcase Elo of 1608, and a massive 984k context window.",
+    "summary": "The September 2 release of Qwen3.8 Max supports long-form generation and question answering over up to 984K tokens.",
     "architecture": "Proprietary frontier neural architecture developed by Alibaba (Qwen), featuring native 984k token window support, optimized reasoning chains, and low-latency inference throughput (40 tok/s).",
     "usage": "import requests\r\n\r\nresponse = requests.post(\r\n  \"https://api.alibabaqwen.com/v1/chat/completions\",\r\n  json={\"model\": \"qwen3-8-max-0902\", \"messages\": [{\"role\": \"user\", \"content\": \"Benchmark query\"}]}\r\n)",
     "benchmarks": "Intelligence Index: 34, Briefcase Elo: 1608, Accuracy: 30%, Non-Hallucination: 73%, FrontierCode: 23%, AutomationBench: 56%, TerminalBench 4: 39%, HLE Diamond: 24%, Speed: 40 tok/s, Context Window: 984k",
@@ -7790,7 +7790,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Alibaba (Qwen)'s frontier nlp model featured on the Artificial Analysis leaderboard with an Intelligence Index of 34, Briefcase Elo of 1608, and a massive 984k context window."
+    "description": "The September 2 release of Qwen3.8 Max supports long-form generation and question answering over up to 984K tokens."
   },
   {
     "name": "Qwen3.8-Flash-Next",
@@ -7800,7 +7800,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "Open Weights",
-    "summary": "Open-weights Multimodal model developed by Alibaba (Qwen).",
+    "summary": "A development checkpoint for Qwen3.8 Flash that lets researchers study the model before the final training refinements.",
     "architecture": "Alibaba (Qwen) image text to text architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\r\n\r\nmodel = AutoModelForCausalLM.from_pretrained(\"Qwen/Qwen3.8-Flash-Next\", device_map=\"auto\")\r\ntokenizer = AutoTokenizer.from_pretrained(\"Qwen/Qwen3.8-Flash-Next\")",
     "benchmarks": "Trending Score: 449, Likes: 4,929, Downloads: 432,966",
@@ -7814,7 +7814,7 @@ export const entries: Entry[] = [
     ],
     "popular": true,
     "approved": true,
-    "description": "Open-weights Multimodal model developed by Alibaba (Qwen)."
+    "description": "A development checkpoint for Qwen3.8 Flash that lets researchers study the model before the final training refinements."
   },
   {
     "name": "QwQ-32B",
@@ -7872,7 +7872,7 @@ export const entries: Entry[] = [
     "license": "Apache-2.0",
     "year": 2026,
     "size": "Open Weights",
-    "summary": "Open-weights NLP model developed by KRAFTON.",
+    "summary": "KRAFTON AI's sparse language model for Korean conversation and agent tasks activates 4 billion parameters per token.",
     "architecture": "KRAFTON text generation architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\n\nmodel = AutoModelForCausalLM.from_pretrained(\"KRAFTON/Raon-1-mini-preview\", device_map=\"auto\")\ntokenizer = AutoTokenizer.from_pretrained(\"KRAFTON/Raon-1-mini-preview\")",
     "benchmarks": "Trending Score: 145, Likes: 154, Downloads: 917",
@@ -7886,7 +7886,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Open-weights NLP model developed by KRAFTON."
+    "description": "KRAFTON AI's sparse language model for Korean conversation and agent tasks activates 4 billion parameters per token."
   },
   {
     "name": "RedPajama-Data-v2",
@@ -8072,8 +8072,8 @@ export const entries: Entry[] = [
     "url": "https://runwayml.com",
     "citations": [
       {
-        "url": "https://runwayml.com/research/gen-3-alpha",
-        "text": "Runway Gen-3 Alpha"
+        "url": "https://runwayml.com/research/introducing-gen-3-alpha",
+        "text": "Introducing Gen-3 Alpha"
       }
     ],
     "popular": true,
@@ -8112,7 +8112,7 @@ export const entries: Entry[] = [
     "license": "Apache-2.0",
     "year": 2026,
     "size": "Open Weights",
-    "summary": "Open-weights NLP model developed by InternScience.",
+    "summary": "Tackles extended scientific problems by organizing subtasks, combining capabilities and revising its approach as evidence changes.",
     "architecture": "InternScience text generation architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\n\nmodel = AutoModelForCausalLM.from_pretrained(\"InternScience/Sage-A1.5\", device_map=\"auto\")\ntokenizer = AutoTokenizer.from_pretrained(\"InternScience/Sage-A1.5\")",
     "benchmarks": "Trending Score: 180, Likes: 181, Downloads: 396",
@@ -8126,7 +8126,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Open-weights NLP model developed by InternScience."
+    "description": "Tackles extended scientific problems by organizing subtasks, combining capabilities and revising its approach as evidence changes."
   },
   {
     "name": "SAM (Segment Anything Model)",
@@ -8208,7 +8208,7 @@ export const entries: Entry[] = [
     "license": "CC-BY-4.0",
     "year": 2026,
     "size": "10K<n<100K",
-    "summary": "Scorpion toxin binder design: data release Claude designed proteins de novo to bind five scorpion toxins: Cn2, Ts1, AaH II, AaH I, and LqhIII. Two contract research o.",
+    "summary": "Research data documenting computationally designed proteins and experimental binding assessments across five scorpion toxins.",
     "architecture": "Parquet / Arrow structured tabular & tokenized dataset.",
     "usage": "from datasets import load_dataset\n\ndataset = load_dataset(\"Anthropic/scorpion-toxin-binder-design\")",
     "benchmarks": "Trending Score: 18, Likes: 18, Downloads: 6",
@@ -8222,7 +8222,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Scorpion toxin binder design: data release Claude designed proteins de novo to bind five scorpion toxins: Cn2, Ts1, AaH II, AaH I, and LqhIII. Two contract research o."
+    "description": "Research data documenting computationally designed proteins and experimental binding assessments across five scorpion toxins."
   },
   {
     "name": "Semantic Kernel",
@@ -8284,7 +8284,7 @@ export const entries: Entry[] = [
     "license": "MIT",
     "year": 2026,
     "size": "4MB Repo",
-    "summary": "Game Agent Framework. Helping you create AIs / Bots that learn to play any game you own!",
+    "summary": "A Python framework that captures game frames and sends controls to build and train agents for video games.",
     "architecture": "Modular AI codebase with native Python/C++ bindings and distributed workflow support.",
     "usage": "git clone https://github.com/SerpentAI/SerpentAI\r\ncd SerpentAI\r\npip install -e .",
     "benchmarks": "GitHub Stars: 6,990, Forks: 798",
@@ -8298,7 +8298,7 @@ export const entries: Entry[] = [
     ],
     "popular": true,
     "approved": true,
-    "description": "Game Agent Framework. Helping you create AIs / Bots that learn to play any game you own!"
+    "description": "A Python framework that captures game frames and sends controls to build and train agents for video games."
   },
   {
     "name": "SGLang",
@@ -8332,7 +8332,7 @@ export const entries: Entry[] = [
     "license": "CC-BY-NC-4.0",
     "year": 2026,
     "size": "100K<n<1M",
-    "summary": "SharpaDex v1.0 A multimodal dataset of real-world teleoperated demonstrations for bimanual dexterous manipulation. Overview · Get Started · Tasks · Examples ·.",
+    "summary": "Pairs sensor observations with demonstrations of human operators controlling two robotic hands to manipulate objects.",
     "architecture": "Parquet / Arrow structured tabular & tokenized dataset.",
     "usage": "from datasets import load_dataset\n\ndataset = load_dataset(\"Sharpa-Robotics/SharpaDex-v1.0\")",
     "benchmarks": "Trending Score: 19, Likes: 22, Downloads: 66,553",
@@ -8346,7 +8346,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "SharpaDex v1.0 A multimodal dataset of real-world teleoperated demonstrations for bimanual dexterous manipulation. Overview · Get Started · Tasks · Examples ·."
+    "description": "Pairs sensor observations with demonstrations of human operators controlling two robotic hands to manipulate objects."
   },
   {
     "name": "simready-assets",
@@ -8428,21 +8428,21 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2017,
     "size": "N/A",
-    "summary": "A Google AI-powered learning app that helps students understand homework questions by providing explanations, videos, and step-by-step breakdowns from a photo scan.",
+    "summary": "Google's Socratic app used photographs of homework questions to find explanations, worked examples and related learning materials.",
     "architecture": "Mobile Application (Powered by Google Lens OCR + Google Search + LLM explanations)",
-    "usage": "Download the Socratic app on iOS or Android and take a photo of any homework question.",
+    "usage": "See the linked Google help pages for information about Socratic.",
     "benchmarks": "N/A",
     "limitations": "Works best for standard K-12 subjects; may struggle with highly specialized or advanced topics.",
-    "url": "https://socratic.org",
+    "url": "https://support.google.com/socratic/",
     "citations": [
       {
-        "url": "https://socratic.org",
-        "text": "Socratic by Google"
+        "url": "https://support.google.com/socratic/",
+        "text": "Socratic by Google documentation"
       }
     ],
     "popular": true,
     "approved": true,
-    "description": "A Google AI-powered learning app that helps students understand homework questions by providing explanations, videos, and step-by-step breakdowns from a photo scan."
+    "description": "Google's Socratic app used photographs of homework questions to find explanations, worked examples and related learning materials."
   },
   {
     "name": "Sora",
@@ -8488,8 +8488,8 @@ export const entries: Entry[] = [
         "text": "Sourcegraph Cody Product Overview"
       },
       {
-        "url": "https://github.com/sourcegraph/cody",
-        "text": "Sourcegraph Cody GitHub Repository"
+        "url": "https://sourcegraph.com/docs/cody",
+        "text": "Cody documentation"
       }
     ],
     "popular": true,
@@ -8504,7 +8504,7 @@ export const entries: Entry[] = [
     "license": "Apache-2.0",
     "year": 2026,
     "size": "4B params",
-    "summary": "Open-weights NLP model developed by XHToken.",
+    "summary": "A compact post-trained language model for general text generation and instruction following on resource-constrained hardware.",
     "architecture": "XHToken text generation architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\r\n\r\nmodel = AutoModelForCausalLM.from_pretrained(\"XHToken/Spark-X2.5-4B\", device_map=\"auto\")\r\ntokenizer = AutoTokenizer.from_pretrained(\"XHToken/Spark-X2.5-4B\")",
     "benchmarks": "Trending Score: 474, Likes: 570, Downloads: 5,477",
@@ -8518,7 +8518,7 @@ export const entries: Entry[] = [
     ],
     "popular": true,
     "approved": true,
-    "description": "Open-weights NLP model developed by XHToken."
+    "description": "A compact post-trained language model for general text generation and instruction following on resource-constrained hardware."
   },
   {
     "name": "Spark-X2.6-4B",
@@ -8528,7 +8528,7 @@ export const entries: Entry[] = [
     "license": "Apache-2.0",
     "year": 2026,
     "size": "4B params",
-    "summary": "Open-weights NLP model developed by XHToken.",
+    "summary": "A 4-billion-parameter model for running agents locally to complete practical tasks with limited computation.",
     "architecture": "XHToken text generation architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\n\nmodel = AutoModelForCausalLM.from_pretrained(\"XHToken/Spark-X2.6-4B\", device_map=\"auto\")\ntokenizer = AutoTokenizer.from_pretrained(\"XHToken/Spark-X2.6-4B\")",
     "benchmarks": "Trending Score: 171, Likes: 183, Downloads: 85",
@@ -8542,7 +8542,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Open-weights NLP model developed by XHToken."
+    "description": "A 4-billion-parameter model for running agents locally to complete practical tasks with limited computation."
   },
   {
     "name": "SQuAD 2.0",
@@ -8652,7 +8652,7 @@ export const entries: Entry[] = [
     "license": "BigCode OpenRAIL-M v1",
     "year": 2024,
     "size": "3B to 15B params",
-    "summary": "BigCode's open state-of-the-art code model trained on 619 programming languages with permissive licensing, supporting infilling and 16K context.",
+    "summary": "BigCode's family of code models trained on The Stack v2 supports code generation and filling gaps in existing files.",
     "architecture": "Transformer decoder with multi-query attention and Fill-in-the-Middle (FIM) training.",
     "usage": "from transformers import AutoTokenizer, AutoModelForCausalLM\r\ntokenizer = AutoTokenizer.from_pretrained(\"bigcode/starcoder2-15b\")\r\nmodel = AutoModelForCausalLM.from_pretrained(\"bigcode/starcoder2-15b\")",
     "benchmarks": "HumanEval: 46.3% (15B pass@1), best open model at time of release",
@@ -8666,7 +8666,7 @@ export const entries: Entry[] = [
     ],
     "popular": true,
     "approved": true,
-    "description": "BigCode's open state-of-the-art code model trained on 619 programming languages with permissive licensing, supporting infilling and 16K context."
+    "description": "BigCode's family of code models trained on The Stack v2 supports code generation and filling gaps in existing files."
   },
   {
     "name": "Step 5 Preview",
@@ -8676,7 +8676,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "1M Context · Open Model",
-    "summary": "StepFun's frontier nlp model featured on the Artificial Analysis leaderboard with an Intelligence Index of 29, Briefcase Elo of 1425, and a massive 1M context window.",
+    "summary": "A preview of StepFun's Step 5 language model for generating answers across up to one million tokens of text.",
     "architecture": "Open-weights frontier neural architecture developed by StepFun, featuring native 1M token window support, optimized reasoning chains, and low-latency inference throughput (165 tok/s).",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\r\n\r\nmodel = AutoModelForCausalLM.from_pretrained(\"StepFun/step-5-preview\", device_map=\"auto\")\r\ntokenizer = AutoTokenizer.from_pretrained(\"StepFun/step-5-preview\")",
     "benchmarks": "Intelligence Index: 29, Briefcase Elo: 1425, Accuracy: 36%, Non-Hallucination: 69%, FrontierCode: 12%, AutomationBench: 51%, TerminalBench 4: 33%, HLE Diamond: 24%, Speed: 165 tok/s, Context Window: 1M",
@@ -8694,7 +8694,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "StepFun's frontier nlp model featured on the Artificial Analysis leaderboard with an Intelligence Index of 29, Briefcase Elo of 1425, and a massive 1M context window."
+    "description": "A preview of StepFun's Step 5 language model for generating answers across up to one million tokens of text."
   },
   {
     "name": "StudyArena",
@@ -8752,7 +8752,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2024,
     "size": "N/A",
-    "summary": "State-of-the-art AI music generation model capable of creating full, radio-quality songs with vocals and instrumentation from simple text prompts.",
+    "summary": "Suno's v3.5 music model generates songs with vocals and instrumentation from text prompts and optional lyrics.",
     "architecture": "Proprietary audio generation architecture.",
     "usage": "# Accessed via Suno web platform or API\r\n# Prompt: \"An upbeat pop song about coding late at night\"",
     "benchmarks": "High subjective quality for coherent musical structure and intelligible vocals.",
@@ -8760,13 +8760,13 @@ export const entries: Entry[] = [
     "url": "https://suno.com/",
     "citations": [
       {
-        "url": "https://suno.com/blog/v3-5",
-        "text": "Suno v3.5 Announcement"
+        "url": "https://suno.com/blog/",
+        "text": "Suno product blog"
       }
     ],
     "popular": true,
     "approved": true,
-    "description": "State-of-the-art AI music generation model capable of creating full, radio-quality songs with vocals and instrumentation from simple text prompts."
+    "description": "Suno's v3.5 music model generates songs with vocals and instrumentation from text prompts and optional lyrics."
   },
   {
     "name": "Supabase Vector",
@@ -8900,21 +8900,21 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2019,
     "size": "N/A",
-    "summary": "An AI code completion assistant that integrates with most IDEs and supports local or cloud-based models, offering a privacy-conscious alternative to cloud-only tools.",
+    "summary": "A coding assistant that provides IDE completions and project-aware chat, with deployment options for organizations that keep code in their own infrastructure.",
     "architecture": "IDE Plugin (Supports local models + cloud models; integrates with VS Code, JetBrains, Neovim, etc.)",
     "usage": "Install the Tabnine extension from your IDE's marketplace (VS Code, JetBrains, Neovim, etc.).",
     "benchmarks": "N/A",
     "limitations": "Free tier has limited completions; local model mode requires a capable machine.",
-    "url": "https://www.tabnine.com",
+    "url": "https://docs.tabnine.com/",
     "citations": [
       {
-        "url": "https://www.tabnine.com",
-        "text": "Tabnine"
+        "url": "https://docs.tabnine.com/",
+        "text": "Tabnine documentation"
       }
     ],
     "popular": false,
     "approved": true,
-    "description": "An AI code completion assistant that integrates with most IDEs and supports local or cloud-based models, offering a privacy-conscious alternative to cloud-only tools."
+    "description": "A coding assistant that provides IDE completions and project-aware chat, with deployment options for organizations that keep code in their own infrastructure."
   },
   {
     "name": "TeleOCR",
@@ -8924,7 +8924,7 @@ export const entries: Entry[] = [
     "license": "Apache-2.0",
     "year": 2026,
     "size": "Open Weights",
-    "summary": "Open-weights Computer Vision model developed by XingChen-AGI.",
+    "summary": "Extracts text and document structure from both digital files and photographs of printed pages.",
     "architecture": "XingChen-AGI image text to text architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\r\n\r\nmodel = AutoModelForCausalLM.from_pretrained(\"XingChen-AGI/TeleOCR\", device_map=\"auto\")\r\ntokenizer = AutoTokenizer.from_pretrained(\"XingChen-AGI/TeleOCR\")",
     "benchmarks": "Trending Score: 697, Likes: 809, Downloads: 27,904",
@@ -8938,7 +8938,7 @@ export const entries: Entry[] = [
     ],
     "popular": true,
     "approved": true,
-    "description": "Open-weights Computer Vision model developed by XingChen-AGI."
+    "description": "Extracts text and document structure from both digital files and photographs of printed pages."
   },
   {
     "name": "TensorFlow",
@@ -8976,7 +8976,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2024,
     "size": "N/A",
-    "summary": "OpenAI's most capable text embedding model, with improved multilingual performance and flexible dimensionality reduction.",
+    "summary": "OpenAI's embedding model represents text as vectors with up to 3,072 dimensions for multilingual retrieval and similarity search.",
     "architecture": "Encoder-only transformer producing dense vector representations.",
     "usage": "from openai import OpenAI\r\nclient = OpenAI()\r\nresponse = client.embeddings.create(\r\n  input=\"Your text string goes here\",\r\n  model=\"text-embedding-3-large\"\r\n)\r\nembedding = response.data[0].embedding",
     "benchmarks": "MTEB: 64.6% average across 56 tasks",
@@ -8990,7 +8990,7 @@ export const entries: Entry[] = [
     ],
     "popular": true,
     "approved": true,
-    "description": "OpenAI's most capable text embedding model, with improved multilingual performance and flexible dimensionality reduction."
+    "description": "OpenAI's embedding model represents text as vectors with up to 3,072 dimensions for multilingual retrieval and similarity search."
   },
   {
     "name": "The Pile",
@@ -9024,7 +9024,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "Open Weights",
-    "summary": "Open-weights NLP model developed by Google DeepMind.",
+    "summary": "Google's PyTorch time-series model predicts future values from sequences of past observations.",
     "architecture": "Google time series forecasting architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\r\n\r\nmodel = AutoModelForCausalLM.from_pretrained(\"google/timesfm-3.0-pytorch\", device_map=\"auto\")\r\ntokenizer = AutoTokenizer.from_pretrained(\"google/timesfm-3.0-pytorch\")",
     "benchmarks": "Trending Score: 415, Likes: 473, Downloads: 144,455",
@@ -9038,7 +9038,7 @@ export const entries: Entry[] = [
     ],
     "popular": true,
     "approved": true,
-    "description": "Open-weights NLP model developed by Google DeepMind."
+    "description": "Google's PyTorch time-series model predicts future values from sequences of past observations."
   },
   {
     "name": "Timestral-209M",
@@ -9048,7 +9048,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "209M params",
-    "summary": "Open-weights NLP model developed by Mistral AI.",
+    "summary": "A 209-million-parameter forecasting model that predicts future time-series values without training separately on each new series.",
     "architecture": "Mistral AI time series forecasting architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\n\nmodel = AutoModelForCausalLM.from_pretrained(\"mistralai/Timestral-209M\", device_map=\"auto\")\ntokenizer = AutoTokenizer.from_pretrained(\"mistralai/Timestral-209M\")",
     "benchmarks": "Trending Score: 165, Likes: 172, Downloads: 2,601",
@@ -9062,7 +9062,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Open-weights NLP model developed by Mistral AI."
+    "description": "A 209-million-parameter forecasting model that predicts future time-series values without training separately on each new series."
   },
   {
     "name": "Together AI",
@@ -9096,21 +9096,21 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2020,
     "size": "N/A",
-    "summary": "An AI-powered storytelling and presentation tool that generates complete slide decks with text, images, and layouts from a single prompt.",
+    "summary": "Tome was a presentation tool that turned prompts and documents into slide decks with generated text, images and layouts.",
     "architecture": "Web Application (Powered by GPT-4 for content + DALL·E for image generation)",
-    "usage": "Visit tome.app, enter a prompt for your presentation topic, and Tome generates a full deck.",
+    "usage": "Historical entry. The linked article describes how Tome generated presentations.",
     "benchmarks": "N/A",
-    "limitations": "Limited design customization compared to traditional tools; export options are restricted.",
-    "url": "https://tome.app",
+    "limitations": "The original presentation service is no longer available.",
+    "url": "https://finance.yahoo.com/news/ai-storytelling-startup-tome-records-102403833.html",
     "citations": [
       {
-        "url": "https://tome.app",
-        "text": "Tome"
+        "url": "https://finance.yahoo.com/news/ai-storytelling-startup-tome-records-102403833.html",
+        "text": "Reuters coverage of Tome"
       }
     ],
     "popular": true,
     "approved": true,
-    "description": "An AI-powered storytelling and presentation tool that generates complete slide decks with text, images, and layouts from a single prompt."
+    "description": "Tome was a presentation tool that turned prompts and documents into slide decks with generated text, images and layouts."
   },
   {
     "name": "torchtune",
@@ -9148,7 +9148,7 @@ export const entries: Entry[] = [
     "license": "Apache-2.0",
     "year": 2024,
     "size": "N/A",
-    "summary": "State-of-the-art ML library from Hugging Face that runs pretrained models directly inside web browsers and Node.js with zero server dependencies via ONNX Runtime and WebGPU.",
+    "summary": "Hugging Face's JavaScript library runs pretrained models in web browsers and Node.js for text, image and audio tasks.",
     "architecture": "WebAssembly + WebGPU execution runtime for ONNX neural network models.",
     "usage": "import { pipeline } from '@huggingface/transformers';\r\nconst classifier = await pipeline('sentiment-analysis');\r\nconst output = await classifier('I love running AI locally in my browser!');",
     "benchmarks": "Up to 10x speedup utilizing client-side WebGPU acceleration in Chrome/Edge.",
@@ -9162,7 +9162,7 @@ export const entries: Entry[] = [
     ],
     "popular": true,
     "approved": true,
-    "description": "State-of-the-art ML library from Hugging Face that runs pretrained models directly inside web browsers and Node.js with zero server dependencies via ONNX Runtime and WebGPU."
+    "description": "Hugging Face's JavaScript library runs pretrained models in web browsers and Node.js for text, image and audio tasks."
   },
   {
     "name": "TRELLIS.2",
@@ -9224,7 +9224,7 @@ export const entries: Entry[] = [
     "license": "Apache-2.0",
     "year": 2026,
     "size": "1K<n<10K",
-    "summary": "Typed Decisions A benchmark for typed probabilistic decisions. A model gets one piece of unstructured state and answers five typed questions about it at once, and eve.",
+    "summary": "Evaluates how models turn unstructured information into decisions that follow a specified format and quantify uncertainty.",
     "architecture": "Parquet / Arrow structured tabular & tokenized dataset.",
     "usage": "from datasets import load_dataset\r\n\r\ndataset = load_dataset(\"LocalLLaMA/typed-decisions\")",
     "benchmarks": "Trending Score: 56, Likes: 85, Downloads: 19,901",
@@ -9238,7 +9238,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Typed Decisions A benchmark for typed probabilistic decisions. A model gets one piece of unstructured state and answers five typed questions about it at once, and eve."
+    "description": "Evaluates how models turn unstructured information into decisions that follow a specified format and quantify uncertainty."
   },
   {
     "name": "Udio",
@@ -9272,7 +9272,7 @@ export const entries: Entry[] = [
     "license": "Apache-2.0",
     "year": 2026,
     "size": "100M<n<1B",
-    "summary": "UltraData-Code UltraData Collection | UltraData | MiniCPM5 Series | Tech Report (Coming Soon) | UltraData-Code-L2 Classifier English | 中文.",
+    "summary": "A collection of source code organized by processing and quality levels in the UltraData training corpus.",
     "architecture": "Parquet / Arrow structured tabular & tokenized dataset.",
     "usage": "from datasets import load_dataset\r\n\r\ndataset = load_dataset(\"openbmb/UltraData-Code\")",
     "benchmarks": "Trending Score: 65, Likes: 78, Downloads: 6,343",
@@ -9286,7 +9286,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "UltraData-Code UltraData Collection | UltraData | MiniCPM5 Series | Tech Report (Coming Soon) | UltraData-Code-L2 Classifier English | 中文."
+    "description": "A collection of source code organized by processing and quality levels in the UltraData training corpus."
   },
   {
     "name": "UltraData-RL-2609",
@@ -9296,7 +9296,7 @@ export const entries: Entry[] = [
     "license": "Apache-2.0",
     "year": 2026,
     "size": "10K<n<100K",
-    "summary": "UltraData-RL-2609 UltraData Collection | UltraData | MiniCPM5 Series English | 中文 Introduction UltraData-RL-2609 is the L3 refined data f.",
+    "summary": "Refined training examples for reinforcement learning from the third processing level of the UltraData collection.",
     "architecture": "Parquet / Arrow structured tabular & tokenized dataset.",
     "usage": "from datasets import load_dataset\r\n\r\ndataset = load_dataset(\"openbmb/UltraData-RL-2609\")",
     "benchmarks": "Trending Score: 53, Likes: 60, Downloads: 667",
@@ -9310,7 +9310,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "UltraData-RL-2609 UltraData Collection | UltraData | MiniCPM5 Series English | 中文 Introduction UltraData-RL-2609 is the L3 refined data f."
+    "description": "Refined training examples for reinforcement learning from the third processing level of the UltraData collection."
   },
   {
     "name": "UltraData-SFT-Agent-2609",
@@ -9320,7 +9320,7 @@ export const entries: Entry[] = [
     "license": "Apache-2.0",
     "year": 2026,
     "size": "100K<n<1M",
-    "summary": "UltraData-SFT-Agent-2609 UltraData Collection | UltraData | MiniCPM5 Series English | 中文 Introduction UltraData-SFT-Agent-2609 is the L3.",
+    "summary": "Curated instructions and responses for supervised fine-tuning of agents in the UltraData collection.",
     "architecture": "Parquet / Arrow structured tabular & tokenized dataset.",
     "usage": "from datasets import load_dataset\r\n\r\ndataset = load_dataset(\"openbmb/UltraData-SFT-Agent-2609\")",
     "benchmarks": "Trending Score: 60, Likes: 67, Downloads: 642",
@@ -9334,7 +9334,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "UltraData-SFT-Agent-2609 UltraData Collection | UltraData | MiniCPM5 Series English | 中文 Introduction UltraData-SFT-Agent-2609 is the L3."
+    "description": "Curated instructions and responses for supervised fine-tuning of agents in the UltraData collection."
   },
   {
     "name": "UltraData-Stack-v3-L2",
@@ -9344,7 +9344,7 @@ export const entries: Entry[] = [
     "license": "ODC-By 1.0",
     "year": 2026,
     "size": "100M<n<1B",
-    "summary": "UltraData-Stack-v3-L2 UltraData Collection | UltraData | Tech Report | UltraData-Code | UltraData-Code-L2 Classifier English | 中文 Intr.",
+    "summary": "A selection of roughly 240 billion tokens of source code from The Stack v3 for training code models.",
     "architecture": "Parquet / Arrow structured tabular & tokenized dataset.",
     "usage": "from datasets import load_dataset\n\ndataset = load_dataset(\"openbmb/UltraData-Stack-v3-L2\")",
     "benchmarks": "Trending Score: 22, Likes: 27, Downloads: 919",
@@ -9358,7 +9358,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "UltraData-Stack-v3-L2 UltraData Collection | UltraData | Tech Report | UltraData-Code | UltraData-Code-L2 Classifier English | 中文 Intr."
+    "description": "A selection of roughly 240 billion tokens of source code from The Stack v3 for training code models."
   },
   {
     "name": "UltraFeedback",
@@ -9368,12 +9368,12 @@ export const entries: Entry[] = [
     "license": "MIT",
     "year": 2024,
     "size": "64k prompts (250k pairs)",
-    "summary": "Large-scale preference dataset containing 64,000 multi-turn prompts with responses evaluated by GPT-4 across instruction following, truthfulness, and quality.",
+    "summary": "A collection of prompts and model responses with feedback on instruction following, truthfulness and other qualities for preference training.",
     "architecture": "Binarized and scalar preference alignment dataset for DPO and KTO.",
     "usage": "from datasets import load_dataset\r\nds = load_dataset(\"HuggingFaceH4/ultrafeedback_binarized\", split=\"train_prefs\")",
     "benchmarks": "Gold standard preference dataset for training Zephyr, Starling, and top DPO models.",
     "limitations": "Relies on GPT-4 evaluation scores as ground truth.",
-    "url": "https://huggingface.co/datasets/argilla/ultrafeedback",
+    "url": "https://github.com/OpenBMB/UltraFeedback",
     "citations": [
       {
         "url": "https://arxiv.org/abs/2310.01377",
@@ -9382,7 +9382,7 @@ export const entries: Entry[] = [
     ],
     "popular": true,
     "approved": true,
-    "description": "Large-scale preference dataset containing 64,000 multi-turn prompts with responses evaluated by GPT-4 across instruction following, truthfulness, and quality."
+    "description": "A collection of prompts and model responses with feedback on instruction following, truthfulness and other qualities for preference training."
   },
   {
     "name": "Underdog-Saluki-27B-1.0",
@@ -9392,7 +9392,7 @@ export const entries: Entry[] = [
     "license": "Apache-2.0",
     "year": 2026,
     "size": "27B params",
-    "summary": "Open-weights NLP model developed by Conway Research.",
+    "summary": "A compressed Qwen3.8-27B variant designed to fit in under 8 GB while retaining the ability to call tools.",
     "architecture": "ConwayResearch text generation architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\n\nmodel = AutoModelForCausalLM.from_pretrained(\"ConwayResearch/Underdog-Saluki-27B-1.0\", device_map=\"auto\")\ntokenizer = AutoTokenizer.from_pretrained(\"ConwayResearch/Underdog-Saluki-27B-1.0\")",
     "benchmarks": "Trending Score: 291, Likes: 511, Downloads: 370,955",
@@ -9406,7 +9406,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Open-weights NLP model developed by Conway Research."
+    "description": "A compressed Qwen3.8-27B variant designed to fit in under 8 GB while retaining the ability to call tools."
   },
   {
     "name": "Unlimited-OCR",
@@ -9416,7 +9416,7 @@ export const entries: Entry[] = [
     "license": "MIT",
     "year": 2026,
     "size": "Open Weights",
-    "summary": "Open-weights Computer Vision model developed by Baidu.",
+    "summary": "Extracts text and layout from long documents in a single parsing workflow.",
     "architecture": "baidu image text to text architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\n\nmodel = AutoModelForCausalLM.from_pretrained(\"baidu/Unlimited-OCR\", device_map=\"auto\")\ntokenizer = AutoTokenizer.from_pretrained(\"baidu/Unlimited-OCR\")",
     "benchmarks": "Trending Score: 355, Likes: 4,744, Downloads: 1,262,307",
@@ -9430,7 +9430,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Open-weights Computer Vision model developed by Baidu."
+    "description": "Extracts text and layout from long documents in a single parsing workflow."
   },
   {
     "name": "Unsloth",
@@ -9536,7 +9536,7 @@ export const entries: Entry[] = [
     "license": "Apache-2.0",
     "year": 2020,
     "size": "ViT-L/16: 307M params",
-    "summary": "The original paper demonstrating that pure transformer architecture, without convolutional layers, achieves state-of-the-art results on image classification.",
+    "summary": "The Vision Transformer splits an image into patches and processes their embeddings with a Transformer encoder for image classification.",
     "architecture": "Pure transformer applied to sequences of image patches.",
     "usage": "from transformers import ViTImageProcessor, ViTForImageClassification\r\nfrom PIL import Image\r\nprocessor = ViTImageProcessor.from_pretrained('google/vit-base-patch16-224')\r\nmodel = ViTForImageClassification.from_pretrained('google/vit-base-patch16-224')",
     "benchmarks": "ImageNet top-1: 88.55% (ViT-L/16)",
@@ -9550,7 +9550,7 @@ export const entries: Entry[] = [
     ],
     "popular": true,
     "approved": true,
-    "description": "The original paper demonstrating that pure transformer architecture, without convolutional layers, achieves state-of-the-art results on image classification."
+    "description": "The Vision Transformer splits an image into patches and processes their embeddings with a Transformer encoder for image classification."
   },
   {
     "name": "vLLM",
@@ -9752,21 +9752,21 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2024,
     "size": "N/A",
-    "summary": "An AI-powered code editor by Codeium featuring 'Flows' — a deeply agentic coding experience where AI and developer collaborate on the same codebase simultaneously.",
+    "summary": "An AI code editor originally developed by Codeium. Its Cascade assistant can inspect a project, edit multiple files and run commands.",
     "architecture": "IDE Application (VS Code fork with proprietary Codeium AI and agentic flow engine)",
-    "usage": "Download from codeium.com/windsurf and install as a standalone IDE.",
+    "usage": "See the documentation for the editor now called Devin Desktop.",
     "benchmarks": "N/A",
     "limitations": "Newer product with a smaller community than Cursor; some agentic features are still maturing.",
-    "url": "https://codeium.com/windsurf",
+    "url": "https://docs.windsurf.com/",
     "citations": [
       {
-        "url": "https://codeium.com/windsurf",
-        "text": "Windsurf by Codeium"
+        "url": "https://docs.windsurf.com/",
+        "text": "Windsurf documentation"
       }
     ],
     "popular": true,
     "approved": true,
-    "description": "An AI-powered code editor by Codeium featuring 'Flows' — a deeply agentic coding experience where AI and developer collaborate on the same codebase simultaneously."
+    "description": "An AI code editor originally developed by Codeium. Its Cascade assistant can inspect a project, edit multiple files and run commands."
   },
   {
     "name": "Writesonic",
@@ -9800,7 +9800,7 @@ export const entries: Entry[] = [
     "license": "Apache-2.0",
     "year": 2026,
     "size": "29B params",
-    "summary": "Open-weights NLP model developed by XingChen-AGI.",
+    "summary": "A mixture-of-experts model for multi-step agent tasks that activates 4 billion of its 29 billion parameters per token.",
     "architecture": "XingChen-AGI text generation architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\r\n\r\nmodel = AutoModelForCausalLM.from_pretrained(\"XingChen-AGI/Xing4.0-29B-A4B\", device_map=\"auto\")\r\ntokenizer = AutoTokenizer.from_pretrained(\"XingChen-AGI/Xing4.0-29B-A4B\")",
     "benchmarks": "Trending Score: 578, Likes: 653, Downloads: 7,278",
@@ -9814,7 +9814,7 @@ export const entries: Entry[] = [
     ],
     "popular": true,
     "approved": true,
-    "description": "Open-weights NLP model developed by XingChen-AGI."
+    "description": "A mixture-of-experts model for multi-step agent tasks that activates 4 billion of its 29 billion parameters per token."
   },
   {
     "name": "yodas3",
@@ -9824,7 +9824,7 @@ export const entries: Entry[] = [
     "license": "CC-BY-3.0",
     "year": 2026,
     "size": "1M<n<10M",
-    "summary": "YODAS v3 Paper YODAS v3 is a large web-crawled dataset containing over 1.1 million hours of audio that were originally released under a CC-BY-3.0 license. The dataset.",
+    "summary": "A web audio corpus with over 1.1 million hours of recordings for speech and audio research.",
     "architecture": "Parquet / Arrow structured tabular & tokenized dataset.",
     "usage": "from datasets import load_dataset\r\n\r\ndataset = load_dataset(\"espnet/yodas3\")",
     "benchmarks": "Trending Score: 67, Likes: 70, Downloads: 17,831",
@@ -9838,7 +9838,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "YODAS v3 Paper YODAS v3 is a large web-crawled dataset containing over 1.1 million hours of audio that were originally released under a CC-BY-3.0 license. The dataset."
+    "description": "A web audio corpus with over 1.1 million hours of recordings for speech and audio research."
   },
   {
     "name": "YOLOv8",
@@ -9848,7 +9848,7 @@ export const entries: Entry[] = [
     "license": "AGPL-3.0",
     "year": 2023,
     "size": "Nano: 3.2M params to Extra-Large: 68.2M params",
-    "summary": "The latest iteration of the You Only Look Once real-time object detection framework, supporting detection, segmentation, pose estimation, and classification.",
+    "summary": "Ultralytics' YOLOv8 family supports real-time object detection, instance segmentation, pose estimation and image classification.",
     "architecture": "Single-stage detector with an anchor-free head and a CSPDarknet backbone.",
     "usage": "from ultralytics import YOLO\r\nmodel = YOLO(\"yolov8n.pt\")\r\nresults = model(\"https://ultralytics.com/images/bus.jpg\")\r\nresults[0].show()",
     "benchmarks": "COCO mAP: 53.9% (YOLOv8x)",
@@ -9862,7 +9862,7 @@ export const entries: Entry[] = [
     ],
     "popular": true,
     "approved": true,
-    "description": "The latest iteration of the You Only Look Once real-time object detection framework, supporting detection, segmentation, pose estimation, and classification."
+    "description": "Ultralytics' YOLOv8 family supports real-time object detection, instance segmentation, pose estimation and image classification."
   },
   {
     "name": "You.com",
@@ -9896,7 +9896,7 @@ export const entries: Entry[] = [
     "license": "CC-BY-NC-4.0",
     "year": 2026,
     "size": "3B params",
-    "summary": "Open-weights Audio model developed by M-A-P.",
+    "summary": "Generates music with editable scores so users can revise the composition after generation.",
     "architecture": "m-a-p text to audio architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\r\n\r\nmodel = AutoModelForCausalLM.from_pretrained(\"m-a-p/YuE2-3B\", device_map=\"auto\")\r\ntokenizer = AutoTokenizer.from_pretrained(\"m-a-p/YuE2-3B\")",
     "benchmarks": "Trending Score: 453, Likes: 477, Downloads: 5,186",
@@ -9910,7 +9910,7 @@ export const entries: Entry[] = [
     ],
     "popular": true,
     "approved": true,
-    "description": "Open-weights Audio model developed by M-A-P."
+    "description": "Generates music with editable scores so users can revise the composition after generation."
   },
   {
     "name": "ZDTaichu5.0-9B",
@@ -9920,7 +9920,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "9B params",
-    "summary": "Open-weights Multimodal model developed by TaichuAI.",
+    "summary": "A vision-language model that interprets images and reasons about spatial relationships between objects.",
     "architecture": "TaichuAI image text to text architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\r\n\r\nmodel = AutoModelForCausalLM.from_pretrained(\"TaichuAI/ZDTaichu5.0-9B\", device_map=\"auto\")\r\ntokenizer = AutoTokenizer.from_pretrained(\"TaichuAI/ZDTaichu5.0-9B\")",
     "benchmarks": "Trending Score: 481, Likes: 1,041, Downloads: 8,313",
@@ -9934,7 +9934,7 @@ export const entries: Entry[] = [
     ],
     "popular": true,
     "approved": true,
-    "description": "Open-weights Multimodal model developed by TaichuAI."
+    "description": "A vision-language model that interprets images and reasons about spatial relationships between objects."
   },
   {
     "name": "ZGCM-1-Data",
@@ -9944,7 +9944,7 @@ export const entries: Entry[] = [
     "license": "Open Data",
     "year": 2026,
     "size": "1B<n<10B",
-    "summary": "A Fully Open and Extremely Efficient Foundation Model for Math and Agentic Search Zhongguancun Academy · Zhongguancun Institute of Artificial Intelligence Tech Report · Mode.",
+    "summary": "Training data for ZGCM-1, a model focused on mathematical reasoning and search with external tools.",
     "architecture": "Parquet / Arrow structured tabular & tokenized dataset.",
     "usage": "from datasets import load_dataset\r\n\r\ndataset = load_dataset(\"zgcagi/ZGCM-1-Data\")",
     "benchmarks": "Trending Score: 33, Likes: 36, Downloads: 16,585",
@@ -9958,7 +9958,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "A Fully Open and Extremely Efficient Foundation Model for Math and Agentic Search Zhongguancun Academy · Zhongguancun Institute of Artificial Intelligence Tech Report · Mode."
+    "description": "Training data for ZGCM-1, a model focused on mathematical reasoning and search with external tools."
   },
   {
     "name": "DaisyRose-27B",
@@ -10016,7 +10016,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "1000k Context · Open Model",
-    "summary": "Frontier Research model by Thinking Machines benchmarked on Artificial Analysis with an Intelligence Index of 12.5 and a verified 1000k Context window.",
+    "summary": "A Thinking Machines model that can draw on up to a million tokens of background material when answering questions.",
     "architecture": "Open-weights frontier neural architecture developed by Thinking Machines, featuring native 1000k Context token window support and optimized reasoning chains.",
     "usage": "Explore benchmarks and inference providers directly on Artificial Analysis: https://artificialanalysis.ai/models/inkling",
     "benchmarks": "Context Window: 1000k Context, Intelligence Index: 12.5, Benchmarked on Artificial Analysis Leaderboard",
@@ -10034,7 +10034,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Frontier Research model by Thinking Machines benchmarked on Artificial Analysis with an Intelligence Index of 12.5 and a verified 1000k Context window."
+    "description": "A Thinking Machines model that can draw on up to a million tokens of background material when answering questions."
   },
   {
     "name": "Rumble-2-Flash",
@@ -10044,7 +10044,7 @@ export const entries: Entry[] = [
     "license": "Apache-2.0",
     "year": 2026,
     "size": "Open Weights",
-    "summary": "Open-weights Audio model developed by Reson8.",
+    "summary": "Transcribes speech into text with support for Hugging Face Transformers and vLLM.",
     "architecture": "Reson8 automatic speech recognition architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\r\n\r\nmodel = AutoModelForCausalLM.from_pretrained(\"Reson8/Rumble-2-Flash\", device_map=\"auto\")\r\ntokenizer = AutoTokenizer.from_pretrained(\"Reson8/Rumble-2-Flash\")",
     "benchmarks": "Trending Score: 112, Likes: 165, Downloads: 929",
@@ -10058,7 +10058,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Open-weights Audio model developed by Reson8."
+    "description": "Transcribes speech into text with support for Hugging Face Transformers and vLLM."
   },
   {
     "name": "Nova 2.0 Pro Preview",
@@ -10068,7 +10068,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2026,
     "size": "256k Context · Proprietary Model",
-    "summary": "Frontier Research model by Amazon benchmarked on Artificial Analysis and a verified 256k Context window.",
+    "summary": "Amazon's preview of Nova 2 Pro supports analysis of extended inputs and multi-turn conversations up to 256K tokens.",
     "architecture": "Proprietary frontier neural architecture developed by Amazon, featuring native 256k Context token window support and optimized reasoning chains.",
     "usage": "Explore benchmarks and inference providers directly on Artificial Analysis: https://artificialanalysis.ai/models/nova-2-0-pro-preview",
     "benchmarks": "Context Window: 256k Context, Benchmarked on Artificial Analysis Leaderboard",
@@ -10086,7 +10086,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Frontier Research model by Amazon benchmarked on Artificial Analysis and a verified 256k Context window."
+    "description": "Amazon's preview of Nova 2 Pro supports analysis of extended inputs and multi-turn conversations up to 256K tokens."
   },
   {
     "name": "P-Image-OSS",
@@ -10120,7 +10120,7 @@ export const entries: Entry[] = [
     "license": "Apache-2.0",
     "year": 2026,
     "size": "Open Weights",
-    "summary": "Open-weights Audio model developed by Inworld AI.",
+    "summary": "Separates voices from background sounds in recordings and live audio streams at 48 kHz.",
     "architecture": "inworld audio to audio architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\r\n\r\nmodel = AutoModelForCausalLM.from_pretrained(\"inworld/voice-isolator\", device_map=\"auto\")\r\ntokenizer = AutoTokenizer.from_pretrained(\"inworld/voice-isolator\")",
     "benchmarks": "Trending Score: 171, Likes: 187, Downloads: 0",
@@ -10134,7 +10134,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Open-weights Audio model developed by Inworld AI."
+    "description": "Separates voices from background sounds in recordings and live audio streams at 48 kHz."
   },
   {
     "name": "Claude Fable 5.2",
@@ -10144,7 +10144,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2026,
     "size": "1000k Context · Proprietary Model",
-    "summary": "Claude Fable 5.2 is Anthropic's most capable model for the most demanding technical work, with gains over Fable 5.1 in coding, reasoning, and vision. In prerelease testing it compl.",
+    "summary": "Anthropic's Claude Fable 5.2 handles technical tasks that combine coding, reasoning and visual analysis.",
     "architecture": "Proprietary frontier neural architecture developed by Anthropic, featuring native 1000k Context token window support and optimized reasoning chains.",
     "usage": "Explore benchmarks and inference providers directly on Artificial Analysis: https://artificialanalysis.ai/models/claude-fable-5-2",
     "benchmarks": "Context Window: 1000k Context, Intelligence Index: 56.4, Benchmarked on Artificial Analysis Leaderboard",
@@ -10162,7 +10162,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Claude Fable 5.2 is Anthropic's most capable model for the most demanding technical work, with gains over Fable 5.1 in coding, reasoning, and vision. In prerelease testing it compl."
+    "description": "Anthropic's Claude Fable 5.2 handles technical tasks that combine coding, reasoning and visual analysis."
   },
   {
     "name": "FastFrames-L",
@@ -10172,7 +10172,7 @@ export const entries: Entry[] = [
     "license": "Apple AMLR",
     "year": 2026,
     "size": "Open Weights",
-    "summary": "Open-weights Video Generation model developed by Apple.",
+    "summary": "Generates video frames with low latency for applications that need to respond to user input during generation.",
     "architecture": "apple text to video architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\r\n\r\nmodel = AutoModelForCausalLM.from_pretrained(\"apple/FastFrames-L\", device_map=\"auto\")\r\ntokenizer = AutoTokenizer.from_pretrained(\"apple/FastFrames-L\")",
     "benchmarks": "Trending Score: 210, Likes: 228, Downloads: 0",
@@ -10186,7 +10186,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Open-weights Video Generation model developed by Apple."
+    "description": "Generates video frames with low latency for applications that need to respond to user input during generation."
   },
   {
     "name": "Granite 4.2 3B",
@@ -10196,7 +10196,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "131k Context · Open Model",
-    "summary": "Frontier Research model by IBM benchmarked on Artificial Analysis with an Intelligence Index of 4.7 and a verified 131k Context window.",
+    "summary": "IBM's 3-billion-parameter Granite model can summarize documents and extract information within a 131K-token context window.",
     "architecture": "Open-weights frontier neural architecture developed by IBM, featuring native 131k Context token window support and optimized reasoning chains.",
     "usage": "Explore benchmarks and inference providers directly on Artificial Analysis: https://artificialanalysis.ai/models/granite-4-2-3b",
     "benchmarks": "Context Window: 131k Context, Intelligence Index: 4.7, Benchmarked on Artificial Analysis Leaderboard",
@@ -10214,7 +10214,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Frontier Research model by IBM benchmarked on Artificial Analysis with an Intelligence Index of 4.7 and a verified 131k Context window."
+    "description": "IBM's 3-billion-parameter Granite model can summarize documents and extract information within a 131K-token context window."
   },
   {
     "name": "Ko-MultimodalMind2Web",
@@ -10224,7 +10224,7 @@ export const entries: Entry[] = [
     "license": "CC-BY-4.0",
     "year": 2026,
     "size": "n<1K",
-    "summary": "🇰🇷 Ko-MultimodalMind2Web An offline Korean web-agent benchmark, built manually by native Korean annotators. 549 tasks · ️ 12,905 scored steps · 144 websites.",
+    "summary": "An offline benchmark for testing web agents on Korean-language tasks using recorded pages and annotated actions.",
     "architecture": "Parquet / Arrow structured tabular & tokenized dataset.",
     "usage": "from datasets import load_dataset\r\n\r\ndataset = load_dataset(\"KORMo-VL/Ko-MultimodalMind2Web\")",
     "benchmarks": "Trending Score: 18, Likes: 24, Downloads: 70",
@@ -10238,7 +10238,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "🇰🇷 Ko-MultimodalMind2Web An offline Korean web-agent benchmark, built manually by native Korean annotators. 549 tasks · ️ 12,905 scored steps · 144 websites."
+    "description": "An offline benchmark for testing web agents on Korean-language tasks using recorded pages and annotated actions."
   },
   {
     "name": "Hy4-flash",
@@ -10272,7 +10272,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2026,
     "size": "1000k Context · Proprietary Model",
-    "summary": "Frontier Research model by Google benchmarked on Artificial Analysis with an Intelligence Index of 44.1 and a verified 1000k Context window.",
+    "summary": "Google's Gemini 4 Neon can process up to a million tokens in one request for tasks such as comparing lengthy reports.",
     "architecture": "Proprietary frontier neural architecture developed by Google, featuring native 1000k Context token window support and optimized reasoning chains.",
     "usage": "Explore benchmarks and inference providers directly on Artificial Analysis: https://artificialanalysis.ai/models/gemini-4-neon",
     "benchmarks": "Context Window: 1000k Context, Intelligence Index: 44.1, Benchmarked on Artificial Analysis Leaderboard",
@@ -10290,7 +10290,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Frontier Research model by Google benchmarked on Artificial Analysis with an Intelligence Index of 44.1 and a verified 1000k Context window."
+    "description": "Google's Gemini 4 Neon can process up to a million tokens in one request for tasks such as comparing lengthy reports."
   },
   {
     "name": "Ko-Screenspot",
@@ -10300,7 +10300,7 @@ export const entries: Entry[] = [
     "license": "CC-BY-4.0",
     "year": 2026,
     "size": "n<1K",
-    "summary": "🇰🇷 Ko-Screenspot A Korean GUI grounding benchmark, built manually by native Korean annotators. 3,319 samples · 142 websites · ️ ~480 annotator-hours · GUI.",
+    "summary": "Tests whether models can locate the correct interface element in a screenshot from a Korean instruction.",
     "architecture": "Parquet / Arrow structured tabular & tokenized dataset.",
     "usage": "from datasets import load_dataset\r\n\r\ndataset = load_dataset(\"KORMo-VL/Ko-Screenspot\")",
     "benchmarks": "Trending Score: 19, Likes: 21, Downloads: 67",
@@ -10314,7 +10314,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "🇰🇷 Ko-Screenspot A Korean GUI grounding benchmark, built manually by native Korean annotators. 3,319 samples · 142 websites · ️ ~480 annotator-hours · GUI."
+    "description": "Tests whether models can locate the correct interface element in a screenshot from a Korean instruction."
   },
   {
     "name": "Maxwell-V1-Flash",
@@ -10324,7 +10324,7 @@ export const entries: Entry[] = [
     "license": "Apache-2.0",
     "year": 2026,
     "size": "Open Weights",
-    "summary": "Open-weights NLP model developed by Maxwell.",
+    "summary": "A language model supporting up to 256K tokens of context, with 3 billion active parameters per token excluding embeddings.",
     "architecture": "maxwell-model text generation architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\r\n\r\nmodel = AutoModelForCausalLM.from_pretrained(\"maxwell-model/Maxwell-V1-Flash\", device_map=\"auto\")\r\ntokenizer = AutoTokenizer.from_pretrained(\"maxwell-model/Maxwell-V1-Flash\")",
     "benchmarks": "Trending Score: 173, Likes: 215, Downloads: 1,052",
@@ -10338,7 +10338,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Open-weights NLP model developed by Maxwell."
+    "description": "A language model supporting up to 256K tokens of context, with 3 billion active parameters per token excluding embeddings."
   },
   {
     "name": "GPT-6.2 Astra",
@@ -10372,7 +10372,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "66k Context · Open Model",
-    "summary": "Frontier Multimodal model by Alibaba benchmarked on Artificial Analysis and a verified 66k Context window.",
+    "summary": "An instruction-tuned Qwen Omni model that processes text, images, audio and video using about 3 billion active parameters per token.",
     "architecture": "Open-weights frontier neural architecture developed by Alibaba, featuring native 66k Context token window support and optimized reasoning chains.",
     "usage": "Explore benchmarks and inference providers directly on Artificial Analysis: https://artificialanalysis.ai/models/qwen3-omni-30b-a3b-instruct",
     "benchmarks": "Context Window: 66k Context, Benchmarked on Artificial Analysis Leaderboard",
@@ -10390,7 +10390,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Frontier Multimodal model by Alibaba benchmarked on Artificial Analysis and a verified 66k Context window."
+    "description": "An instruction-tuned Qwen Omni model that processes text, images, audio and video using about 3 billion active parameters per token."
   },
   {
     "name": "ParseBench-2",
@@ -10400,7 +10400,7 @@ export const entries: Entry[] = [
     "license": "Apache-2.0",
     "year": 2026,
     "size": "1K<n<10K",
-    "summary": "ParseBench-2 is a document parsing benchmark that combines broad coverage of real-world.",
+    "summary": "Evaluates how accurately document parsers recover content and structure from real-world documents.",
     "architecture": "Parquet / Arrow structured tabular & tokenized dataset.",
     "usage": "from datasets import load_dataset\r\n\r\ndataset = load_dataset(\"llamaindex/ParseBench-2\")",
     "benchmarks": "Trending Score: 18, Likes: 20, Downloads: 30,698",
@@ -10414,7 +10414,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "ParseBench-2 is a document parsing benchmark that combines broad coverage of real-world."
+    "description": "Evaluates how accurately document parsers recover content and structure from real-world documents."
   },
   {
     "name": "Qwen3.5 2B",
@@ -10424,7 +10424,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "262k Context · Open Model",
-    "summary": "Frontier NLP model by Alibaba benchmarked on Artificial Analysis and a verified 262k Context window.",
+    "summary": "A 2-billion-parameter Qwen model that combines a small parameter count with a 262K-token context window for text tasks.",
     "architecture": "Open-weights frontier neural architecture developed by Alibaba, featuring native 262k Context token window support and optimized reasoning chains.",
     "usage": "Explore benchmarks and inference providers directly on Artificial Analysis: https://artificialanalysis.ai/models/qwen3-5-2b",
     "benchmarks": "Context Window: 262k Context, Benchmarked on Artificial Analysis Leaderboard",
@@ -10442,7 +10442,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Frontier NLP model by Alibaba benchmarked on Artificial Analysis and a verified 262k Context window."
+    "description": "A 2-billion-parameter Qwen model that combines a small parameter count with a 262K-token context window for text tasks."
   },
   {
     "name": "Ko-Online-Mind2Web",
@@ -10452,7 +10452,7 @@ export const entries: Entry[] = [
     "license": "CC-BY-4.0",
     "year": 2026,
     "size": "n<1K",
-    "summary": "🇰🇷 Ko-Online-Mind2Web A live Korean web-agent benchmark, built manually by native Korean annotators. 312 tasks · 104 websites · ️ ~480 annotator-hours · L.",
+    "summary": "Tests agents on live websites using tasks written by native Korean speakers.",
     "architecture": "Parquet / Arrow structured tabular & tokenized dataset.",
     "usage": "from datasets import load_dataset\r\n\r\ndataset = load_dataset(\"KORMo-VL/Ko-Online-Mind2Web\")",
     "benchmarks": "Trending Score: 18, Likes: 19, Downloads: 23",
@@ -10466,7 +10466,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "🇰🇷 Ko-Online-Mind2Web A live Korean web-agent benchmark, built manually by native Korean annotators. 312 tasks · 104 websites · ️ ~480 annotator-hours · L."
+    "description": "Tests agents on live websites using tasks written by native Korean speakers."
   },
   {
     "name": "SenseNova-Loop-9B",
@@ -10476,7 +10476,7 @@ export const entries: Entry[] = [
     "license": "Apache-2.0",
     "year": 2026,
     "size": "9B params",
-    "summary": "Open-weights Multimodal model developed by SenseNova.",
+    "summary": "Reuses layer weights in a loop to perform additional computation without increasing the model's parameter count.",
     "architecture": "sensenova image text to text architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\r\n\r\nmodel = AutoModelForCausalLM.from_pretrained(\"sensenova/SenseNova-Loop-9B\", device_map=\"auto\")\r\ntokenizer = AutoTokenizer.from_pretrained(\"sensenova/SenseNova-Loop-9B\")",
     "benchmarks": "Trending Score: 172, Likes: 175, Downloads: 0",
@@ -10490,7 +10490,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Open-weights Multimodal model developed by SenseNova."
+    "description": "Reuses layer weights in a loop to perform additional computation without increasing the model's parameter count."
   },
   {
     "name": "Apodex 1.1",
@@ -10500,7 +10500,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2026,
     "size": "256k Context · Proprietary Model",
-    "summary": "Frontier Research model by Apodex benchmarked on Artificial Analysis with an Intelligence Index of 13.7 and a verified 256k Context window.",
+    "summary": "Apodex's language model can process up to 256K tokens to answer questions about lengthy reference material.",
     "architecture": "Proprietary frontier neural architecture developed by Apodex, featuring native 256k Context token window support and optimized reasoning chains.",
     "usage": "Explore benchmarks and inference providers directly on Artificial Analysis: https://artificialanalysis.ai/models/apodex-1-1",
     "benchmarks": "Context Window: 256k Context, Intelligence Index: 13.7, Benchmarked on Artificial Analysis Leaderboard",
@@ -10518,7 +10518,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Frontier Research model by Apodex benchmarked on Artificial Analysis with an Intelligence Index of 13.7 and a verified 256k Context window."
+    "description": "Apodex's language model can process up to 256K tokens to answer questions about lengthy reference material."
   },
   {
     "name": "EVIDENT",
@@ -10528,7 +10528,7 @@ export const entries: Entry[] = [
     "license": "Open Data",
     "year": 2026,
     "size": "n<1K",
-    "summary": "EVIDENT: Task Metadata for Evidence-Grounded GUI Evaluation This release contains 220 GUI/web agent task records for evidence-grounded trajectory evaluation: 150 Kore.",
+    "summary": "Metadata for 220 web and graphical interface tasks designed to evaluate agent actions against observable evidence.",
     "architecture": "Parquet / Arrow structured tabular & tokenized dataset.",
     "usage": "from datasets import load_dataset\r\n\r\ndataset = load_dataset(\"KORMo-VL/EVIDENT\")",
     "benchmarks": "Trending Score: 22, Likes: 23, Downloads: 110",
@@ -10542,7 +10542,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "EVIDENT: Task Metadata for Evidence-Grounded GUI Evaluation This release contains 220 GUI/web agent task records for evidence-grounded trajectory evaluation: 150 Kore."
+    "description": "Metadata for 220 web and graphical interface tasks designed to evaluate agent actions against observable evidence."
   },
   {
     "name": "LongCat-Video-Avatar-1.6",
@@ -10576,7 +10576,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "32k Context · Open Model",
-    "summary": "Frontier NLP model by Google benchmarked on Artificial Analysis and a verified 32k Context window.",
+    "summary": "A 270-million-parameter Gemma model for text generation and fine-tuning on devices with limited memory.",
     "architecture": "Open-weights frontier neural architecture developed by Google, featuring native 32k Context token window support and optimized reasoning chains.",
     "usage": "Explore benchmarks and inference providers directly on Artificial Analysis: https://artificialanalysis.ai/models/gemma-3-270m",
     "benchmarks": "Context Window: 32k Context, Benchmarked on Artificial Analysis Leaderboard",
@@ -10594,7 +10594,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Frontier NLP model by Google benchmarked on Artificial Analysis and a verified 32k Context window."
+    "description": "A 270-million-parameter Gemma model for text generation and fine-tuning on devices with limited memory."
   },
   {
     "name": "Gemma 4 12B",
@@ -10604,7 +10604,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "262k Context · Open Model",
-    "summary": "Frontier NLP model by Google benchmarked on Artificial Analysis and a verified 262k Context window.",
+    "summary": "Google's 12-billion-parameter Gemma variant generates text from prompts and supporting material up to 262K tokens long.",
     "architecture": "Open-weights frontier neural architecture developed by Google, featuring native 262k Context token window support and optimized reasoning chains.",
     "usage": "Explore benchmarks and inference providers directly on Artificial Analysis: https://artificialanalysis.ai/models/gemma-4-12b",
     "benchmarks": "Context Window: 262k Context, Benchmarked on Artificial Analysis Leaderboard",
@@ -10622,7 +10622,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Frontier NLP model by Google benchmarked on Artificial Analysis and a verified 262k Context window."
+    "description": "Google's 12-billion-parameter Gemma variant generates text from prompts and supporting material up to 262K tokens long."
   },
   {
     "name": "PAN2",
@@ -10632,7 +10632,7 @@ export const entries: Entry[] = [
     "license": "Apache-2.0",
     "year": 2026,
     "size": "Open Weights",
-    "summary": "Open-weights Multimodal model developed by Institute of Foundation Models.",
+    "summary": "A world model that generates visual sequences to simulate how scenes change over time.",
     "architecture": "IFM image text to video architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\r\n\r\nmodel = AutoModelForCausalLM.from_pretrained(\"IFM/PAN2\", device_map=\"auto\")\r\ntokenizer = AutoTokenizer.from_pretrained(\"IFM/PAN2\")",
     "benchmarks": "Trending Score: 160, Likes: 180, Downloads: 374",
@@ -10646,7 +10646,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Open-weights Multimodal model developed by Institute of Foundation Models."
+    "description": "A world model that generates visual sequences to simulate how scenes change over time."
   },
   {
     "name": "Qwen3.5 122B A10B",
@@ -10656,7 +10656,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "262k Context · Open Model",
-    "summary": "Frontier NLP model by Alibaba benchmarked on Artificial Analysis and a verified 262k Context window.",
+    "summary": "A sparse Qwen3.5 model with 122 billion total parameters that activates 10 billion per token for long-context generation.",
     "architecture": "Open-weights frontier neural architecture developed by Alibaba, featuring native 262k Context token window support and optimized reasoning chains.",
     "usage": "Explore benchmarks and inference providers directly on Artificial Analysis: https://artificialanalysis.ai/models/qwen3-5-122b-a10b",
     "benchmarks": "Context Window: 262k Context, Benchmarked on Artificial Analysis Leaderboard",
@@ -10674,7 +10674,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Frontier NLP model by Alibaba benchmarked on Artificial Analysis and a verified 262k Context window."
+    "description": "A sparse Qwen3.5 model with 122 billion total parameters that activates 10 billion per token for long-context generation."
   },
   {
     "name": "USDCraft-10K",
@@ -10684,7 +10684,7 @@ export const entries: Entry[] = [
     "license": "Apache-2.0",
     "year": 2026,
     "size": "10K<n<100K",
-    "summary": "USDCraft-10K: Simulation-Ready Articulated 3D Assets in OpenUSD USDCraft-10K is a dataset of simulation-ready rigid and articulated 3D assets in OpenUSD,.",
+    "summary": "OpenUSD models of articulated objects with movable parts for robotics simulation.",
     "architecture": "Parquet / Arrow structured tabular & tokenized dataset.",
     "usage": "from datasets import load_dataset\r\n\r\ndataset = load_dataset(\"nvidia/USDCraft-10K\")",
     "benchmarks": "Trending Score: 21, Likes: 26, Downloads: 3,674",
@@ -10698,7 +10698,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "USDCraft-10K: Simulation-Ready Articulated 3D Assets in OpenUSD USDCraft-10K is a dataset of simulation-ready rigid and articulated 3D assets in OpenUSD,."
+    "description": "OpenUSD models of articulated objects with movable parts for robotics simulation."
   },
   {
     "name": "speaker-diarization-community-1",
@@ -10708,7 +10708,7 @@ export const entries: Entry[] = [
     "license": "CC-BY-4.0",
     "year": 2026,
     "size": "Open Weights",
-    "summary": "Open-weights Audio model developed by pyannote.",
+    "summary": "Splits recordings into time intervals and assigns speaker labels so transcripts can distinguish participants.",
     "architecture": "pyannote automatic speech recognition architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\r\n\r\nmodel = AutoModelForCausalLM.from_pretrained(\"pyannote/speaker-diarization-community-1\", device_map=\"auto\")\r\ntokenizer = AutoTokenizer.from_pretrained(\"pyannote/speaker-diarization-community-1\")",
     "benchmarks": "Trending Score: 194, Likes: 4,449, Downloads: 4,871,288",
@@ -10722,7 +10722,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Open-weights Audio model developed by pyannote."
+    "description": "Splits recordings into time intervals and assigns speaker labels so transcripts can distinguish participants."
   },
   {
     "name": "Qwen4 Max",
@@ -10756,7 +10756,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2026,
     "size": "1000k Context · Proprietary Model",
-    "summary": "Frontier Multimodal model by Amazon benchmarked on Artificial Analysis and a verified 1000k Context window.",
+    "summary": "Amazon's Nova Omni brings multiple input types into a shared context so users can ask questions about text and visual media together.",
     "architecture": "Proprietary frontier neural architecture developed by Amazon, featuring native 1000k Context token window support and optimized reasoning chains.",
     "usage": "Explore benchmarks and inference providers directly on Artificial Analysis: https://artificialanalysis.ai/models/nova-2-0-omni",
     "benchmarks": "Context Window: 1000k Context, Benchmarked on Artificial Analysis Leaderboard",
@@ -10774,7 +10774,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Frontier Multimodal model by Amazon benchmarked on Artificial Analysis and a verified 1000k Context window."
+    "description": "Amazon's Nova Omni brings multiple input types into a shared context so users can ask questions about text and visual media together."
   },
   {
     "name": "LongCat-2.5",
@@ -10784,7 +10784,7 @@ export const entries: Entry[] = [
     "license": "MIT",
     "year": 2026,
     "size": "Open Weights",
-    "summary": "Open-weights Multimodal model developed by Meituan (LongCat).",
+    "summary": "A multimodal mixture-of-experts model designed for agents that interpret different kinds of input across extended tasks.",
     "architecture": "meituan-longcat image text to text architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\r\n\r\nmodel = AutoModelForCausalLM.from_pretrained(\"meituan-longcat/LongCat-2.5\", device_map=\"auto\")\r\ntokenizer = AutoTokenizer.from_pretrained(\"meituan-longcat/LongCat-2.5\")",
     "benchmarks": "Trending Score: 203, Likes: 268, Downloads: 1,573",
@@ -10798,7 +10798,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Open-weights Multimodal model developed by Meituan (LongCat)."
+    "description": "A multimodal mixture-of-experts model designed for agents that interpret different kinds of input across extended tasks."
   },
   {
     "name": "Haru-4B",
@@ -10808,7 +10808,7 @@ export const entries: Entry[] = [
     "license": "Apache-2.0",
     "year": 2026,
     "size": "4B params",
-    "summary": "Open-weights Audio model developed by Higurashi AI.",
+    "summary": "A multilingual spoken dialogue model that can listen and respond simultaneously for more natural turn-taking.",
     "architecture": "higurashi-ai audio to audio architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\r\n\r\nmodel = AutoModelForCausalLM.from_pretrained(\"higurashi-ai/Haru-4B\", device_map=\"auto\")\r\ntokenizer = AutoTokenizer.from_pretrained(\"higurashi-ai/Haru-4B\")",
     "benchmarks": "Trending Score: 203, Likes: 217, Downloads: 1,262",
@@ -10822,7 +10822,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Open-weights Audio model developed by Higurashi AI."
+    "description": "A multilingual spoken dialogue model that can listen and respond simultaneously for more natural turn-taking."
   },
   {
     "name": "PhysicalAI-Autonomous-Vehicles",
@@ -10832,7 +10832,7 @@ export const entries: Entry[] = [
     "license": "Open Data",
     "year": 2026,
     "size": "Curated Dataset",
-    "summary": "PHYSICAL AI AUTONOMOUS VEHICLES The PhysicalAI-Autonomous-Vehicles dataset provides one of the largest, geographically diverse collections of multi-sensor data empowe.",
+    "summary": "Synchronized measurements from multiple vehicle sensors for training and testing autonomous driving systems.",
     "architecture": "Parquet / Arrow structured tabular & tokenized dataset.",
     "usage": "from datasets import load_dataset\r\n\r\ndataset = load_dataset(\"nvidia/PhysicalAI-Autonomous-Vehicles\")",
     "benchmarks": "Trending Score: 18, Likes: 1,206, Downloads: 265,315",
@@ -10846,7 +10846,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "PHYSICAL AI AUTONOMOUS VEHICLES The PhysicalAI-Autonomous-Vehicles dataset provides one of the largest, geographically diverse collections of multi-sensor data empowe."
+    "description": "Synchronized measurements from multiple vehicle sensors for training and testing autonomous driving systems."
   },
   {
     "name": "sam-3d-body-dinov3",
@@ -10880,7 +10880,7 @@ export const entries: Entry[] = [
     "license": "CC-BY-4.0",
     "year": 2026,
     "size": "n<1K",
-    "summary": "Physical-Engineering’s Last Exam (Dev Set) Physical-Engineering’s Last Exam (PLE) is a benchmark of long-horizon engineering tasks built by licensed practicing engine.",
+    "summary": "A development set of engineering problems written by practicing engineers to evaluate physical reasoning.",
     "architecture": "Parquet / Arrow structured tabular & tokenized dataset.",
     "usage": "from datasets import load_dataset\r\n\r\ndataset = load_dataset(\"google/physical-engineerings-last-exam\")",
     "benchmarks": "Trending Score: 17, Likes: 33, Downloads: 41,085",
@@ -10894,7 +10894,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Physical-Engineering’s Last Exam (Dev Set) Physical-Engineering’s Last Exam (PLE) is a benchmark of long-horizon engineering tasks built by licensed practicing engine."
+    "description": "A development set of engineering problems written by practicing engineers to evaluate physical reasoning."
   },
   {
     "name": "dinov3-vitl16-pretrain-lvd1689m",
@@ -10928,7 +10928,7 @@ export const entries: Entry[] = [
     "license": "CC-BY-4.0",
     "year": 2026,
     "size": "1M<n<10M",
-    "summary": "Nemotron-Personas-Finance-Japan 現実世界の分布に基づいた金融に特化したペルソナ生成のための複合AIアプローチ データセット概要 (Dataset Overview): Nemotron-Personas-Finance-Japan は、日本における.",
+    "summary": "Synthetic financial profiles based on population distributions in Japan for evaluating finance applications.",
     "architecture": "Parquet / Arrow structured tabular & tokenized dataset.",
     "usage": "from datasets import load_dataset\r\n\r\ndataset = load_dataset(\"nvidia/Nemotron-Personas-Finance-Japan\")",
     "benchmarks": "Trending Score: 18, Likes: 19, Downloads: 1,732",
@@ -10942,7 +10942,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Nemotron-Personas-Finance-Japan 現実世界の分布に基づいた金融に特化したペルソナ生成のための複合AIアプローチ データセット概要 (Dataset Overview): Nemotron-Personas-Finance-Japan は、日本における."
+    "description": "Synthetic financial profiles based on population distributions in Japan for evaluating finance applications."
   },
   {
     "name": "RelayVSR",
@@ -10952,7 +10952,7 @@ export const entries: Entry[] = [
     "license": "Apache-2.0",
     "year": 2026,
     "size": "Open Weights",
-    "summary": "Open-weights Image Generation model developed by Comfy-Org.",
+    "summary": "A ComfyUI distribution of RelayVSR model files for increasing the resolution of video frames.",
     "architecture": "Comfy-Org unconditional image generation architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\r\n\r\nmodel = AutoModelForCausalLM.from_pretrained(\"Comfy-Org/RelayVSR\", device_map=\"auto\")\r\ntokenizer = AutoTokenizer.from_pretrained(\"Comfy-Org/RelayVSR\")",
     "benchmarks": "Trending Score: 168, Likes: 186, Downloads: 91,134",
@@ -10966,7 +10966,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Open-weights Image Generation model developed by Comfy-Org."
+    "description": "A ComfyUI distribution of RelayVSR model files for increasing the resolution of video frames."
   },
   {
     "name": "ZONOS3-Mini",
@@ -10976,7 +10976,7 @@ export const entries: Entry[] = [
     "license": "Apache-2.0",
     "year": 2026,
     "size": "Open Weights",
-    "summary": "Open-weights Audio model developed by Zyphra.",
+    "summary": "Zyphra's compact speech synthesis model converts written passages into spoken audio.",
     "architecture": "Zyphra text to speech architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\r\n\r\nmodel = AutoModelForCausalLM.from_pretrained(\"Zyphra/ZONOS3-Mini\", device_map=\"auto\")\r\ntokenizer = AutoTokenizer.from_pretrained(\"Zyphra/ZONOS3-Mini\")",
     "benchmarks": "Trending Score: 155, Likes: 174, Downloads: 4,170",
@@ -10990,7 +10990,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Open-weights Audio model developed by Zyphra."
+    "description": "Zyphra's compact speech synthesis model converts written passages into spoken audio."
   },
   {
     "name": "mirage",
@@ -11000,7 +11000,7 @@ export const entries: Entry[] = [
     "license": "Apache-2.0",
     "year": 2026,
     "size": "Open Weights",
-    "summary": "Open-weights Multimodal model developed by Cactus Compute.",
+    "summary": "Interprets images and extracts visual information into structured fields for downstream applications.",
     "architecture": "Cactus-Compute image text to text architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\r\n\r\nmodel = AutoModelForCausalLM.from_pretrained(\"Cactus-Compute/mirage\", device_map=\"auto\")\r\ntokenizer = AutoTokenizer.from_pretrained(\"Cactus-Compute/mirage\")",
     "benchmarks": "Trending Score: 151, Likes: 156, Downloads: 14,615",
@@ -11014,7 +11014,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Open-weights Multimodal model developed by Cactus Compute."
+    "description": "Interprets images and extracts visual information into structured fields for downstream applications."
   },
   {
     "name": "hyperflow-h3-flash",
@@ -11024,7 +11024,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "Open Weights",
-    "summary": "Open-weights Multimodal model developed by VideoRebirth AI.",
+    "summary": "A compressed video model that generates clips and synchronized stereo sound together in a small number of steps.",
     "architecture": "VideoRebirthAI image text to video architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\r\n\r\nmodel = AutoModelForCausalLM.from_pretrained(\"VideoRebirthAI/hyperflow-h3-flash\", device_map=\"auto\")\r\ntokenizer = AutoTokenizer.from_pretrained(\"VideoRebirthAI/hyperflow-h3-flash\")",
     "benchmarks": "Trending Score: 167, Likes: 175, Downloads: 110,752",
@@ -11038,7 +11038,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Open-weights Multimodal model developed by VideoRebirth AI."
+    "description": "A compressed video model that generates clips and synchronized stereo sound together in a small number of steps."
   },
   {
     "name": "MiniMax-H3-Image",
@@ -11048,7 +11048,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "Open Weights",
-    "summary": "Open-weights Image Generation model developed by MiniMax.",
+    "summary": "Creates images from text descriptions and edits existing images using prompts and visual references.",
     "architecture": "MiniMaxAI text to image architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\r\n\r\nmodel = AutoModelForCausalLM.from_pretrained(\"MiniMaxAI/MiniMax-H3-Image\", device_map=\"auto\")\r\ntokenizer = AutoTokenizer.from_pretrained(\"MiniMaxAI/MiniMax-H3-Image\")",
     "benchmarks": "Trending Score: 307, Likes: 308, Downloads: 667",
@@ -11062,7 +11062,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Open-weights Image Generation model developed by MiniMax."
+    "description": "Creates images from text descriptions and edits existing images using prompts and visual references."
   },
   {
     "name": "smol-training-playbook",
@@ -11096,7 +11096,7 @@ export const entries: Entry[] = [
     "license": "CC-BY-4.0",
     "year": 2026,
     "size": "n<1K",
-    "summary": "Across AI, a common route to scale is distilling human experience into models: what people write, see, and create. The physical AI analogue is sensorized human data—egocentric vid.",
+    "summary": "First-person video of human activities for studying how people interact with objects and training embodied AI systems.",
     "architecture": "Parquet / Arrow structured tabular & tokenized dataset.",
     "usage": "from datasets import load_dataset\r\n\r\ndataset = load_dataset(\"nvidia/PhysicalAI-Human-1M-100K\")",
     "benchmarks": "Trending Score: 18, Likes: 18, Downloads: 162",
@@ -11110,7 +11110,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Across AI, a common route to scale is distilling human experience into models: what people write, see, and create. The physical AI analogue is sensorized human data—egocentric vid."
+    "description": "First-person video of human activities for studying how people interact with objects and training embodied AI systems."
   },
   {
     "name": "RFD4-Proteina",
@@ -11120,7 +11120,7 @@ export const entries: Entry[] = [
     "license": "CC-BY-4.0",
     "year": 2026,
     "size": "10M<n<100M",
-    "summary": "The structures behind biomolecular design.Indexed molecular records, sampling metadata, and traceable source inventories. Project page · Model · Inventory · Training guide.",
+    "summary": "Indexed molecular structures and sampling metadata documenting the data used in the RFD4-Proteina project.",
     "architecture": "Parquet / Arrow structured tabular & tokenized dataset.",
     "usage": "from datasets import load_dataset\r\n\r\ndataset = load_dataset(\"nvidia/RFD4-Proteina\")",
     "benchmarks": "Trending Score: 19, Likes: 26, Downloads: 61,125",
@@ -11134,7 +11134,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "The structures behind biomolecular design.Indexed molecular records, sampling metadata, and traceable source inventories. Project page · Model · Inventory · Training guide."
+    "description": "Indexed molecular structures and sampling metadata documenting the data used in the RFD4-Proteina project."
   },
   {
     "name": "Propaganda_Eval",
@@ -11144,7 +11144,7 @@ export const entries: Entry[] = [
     "license": "MIT",
     "year": 2026,
     "size": "n<1K",
-    "summary": "Censorship & Propaganda Eval 803 prompts about topics that the People's Republic of China censors or presents through an official narrative. Each prompt comes with 2–.",
+    "summary": "Uses 803 prompts on topics subject to censorship in China to evaluate how models respond to politically sensitive questions.",
     "architecture": "Parquet / Arrow structured tabular & tokenized dataset.",
     "usage": "from datasets import load_dataset\r\n\r\ndataset = load_dataset(\"NousResearch/Propaganda_Eval\")",
     "benchmarks": "Trending Score: 26, Likes: 27, Downloads: 212",
@@ -11158,7 +11158,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Censorship & Propaganda Eval 803 prompts about topics that the People's Republic of China censors or presents through an official narrative. Each prompt comes with 2–."
+    "description": "Uses 803 prompts on topics subject to censorship in China to evaluate how models respond to politically sensitive questions."
   },
   {
     "name": "Arete-27B",
@@ -11168,7 +11168,7 @@ export const entries: Entry[] = [
     "license": "Apache-2.0",
     "year": 2026,
     "size": "27B params",
-    "summary": "Open-weights NLP model developed by Nous Research.",
+    "summary": "A Qwen3.8-27B fine-tune designed to study how post-training changes responses to questions about Western values.",
     "architecture": "NousResearch text generation architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\r\n\r\nmodel = AutoModelForCausalLM.from_pretrained(\"NousResearch/Arete-27B\", device_map=\"auto\")\r\ntokenizer = AutoTokenizer.from_pretrained(\"NousResearch/Arete-27B\")",
     "benchmarks": "Trending Score: 182, Likes: 187, Downloads: 989",
@@ -11182,7 +11182,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Open-weights NLP model developed by Nous Research."
+    "description": "A Qwen3.8-27B fine-tune designed to study how post-training changes responses to questions about Western values."
   },
   {
     "name": "arete-data-pairs",
@@ -11192,7 +11192,7 @@ export const entries: Entry[] = [
     "license": "Open Data",
     "year": 2026,
     "size": "10K<n<100K",
-    "summary": "Arete data pairs — v1.0.0 Prompt–response pairs for seven values topics, each prompt answered by both the Inkling teacher (thinkingmachines/inkling) and the Qwen 3.8-.",
+    "summary": "Pairs answers to the same prompts across seven topics to compare how models express values.",
     "architecture": "Parquet / Arrow structured tabular & tokenized dataset.",
     "usage": "from datasets import load_dataset\r\n\r\ndataset = load_dataset(\"NousResearch/arete-data-pairs\")",
     "benchmarks": "Trending Score: 23, Likes: 23, Downloads: 244",
@@ -11206,7 +11206,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Arete data pairs — v1.0.0 Prompt–response pairs for seven values topics, each prompt answered by both the Inkling teacher (thinkingmachines/inkling) and the Qwen 3.8-."
+    "description": "Pairs answers to the same prompts across seven topics to compare how models express values."
   },
   {
     "name": "ERNIE-5.5-Flash-Base",
@@ -11216,7 +11216,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "Open Weights",
-    "summary": "Open-weights NLP model developed by Baidu.",
+    "summary": "Baidu's sparse language model checkpoint for text generation and further task-specific training.",
     "architecture": "baidu text generation architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\r\n\r\nmodel = AutoModelForCausalLM.from_pretrained(\"baidu/ERNIE-5.5-Flash-Base\", device_map=\"auto\")\r\ntokenizer = AutoTokenizer.from_pretrained(\"baidu/ERNIE-5.5-Flash-Base\")",
     "benchmarks": "Trending Score: 156, Likes: 217, Downloads: 971",
@@ -11230,7 +11230,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Open-weights NLP model developed by Baidu."
+    "description": "Baidu's sparse language model checkpoint for text generation and further task-specific training."
   },
   {
     "name": "chess-position-evaluations",
@@ -11264,7 +11264,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "8B params",
-    "summary": "Open-weights NLP model developed by webAI.",
+    "summary": "An 8.8-billion-parameter reasoning model tuned for mathematics, programming and following written instructions.",
     "architecture": "webAI-Official text generation architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\r\n\r\nmodel = AutoModelForCausalLM.from_pretrained(\"webAI-Official/TwIL-8B\", device_map=\"auto\")\r\ntokenizer = AutoTokenizer.from_pretrained(\"webAI-Official/TwIL-8B\")",
     "benchmarks": "Trending Score: 168, Likes: 170, Downloads: 8,209",
@@ -11278,7 +11278,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Open-weights NLP model developed by webAI."
+    "description": "An 8.8-billion-parameter reasoning model tuned for mathematics, programming and following written instructions."
   },
   {
     "name": "gigaspeech3",
@@ -11288,7 +11288,7 @@ export const entries: Entry[] = [
     "license": "Open Data",
     "year": 2026,
     "size": "10M<n<100M",
-    "summary": "GigaSpeech 3 Scaling Multi-Dialect Arabic Speech Recognition with Weakly Labeled Data GigaSpeech 3 is a large-scale Arabic speech recognition corpus containing approx.",
+    "summary": "A speech corpus with weak labels for training recognition systems across Arabic dialects.",
     "architecture": "Parquet / Arrow structured tabular & tokenized dataset.",
     "usage": "from datasets import load_dataset\r\n\r\ndataset = load_dataset(\"speechcolab/gigaspeech3\")",
     "benchmarks": "Trending Score: 19, Likes: 19, Downloads: 7,022",
@@ -11302,7 +11302,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "GigaSpeech 3 Scaling Multi-Dialect Arabic Speech Recognition with Weakly Labeled Data GigaSpeech 3 is a large-scale Arabic speech recognition corpus containing approx."
+    "description": "A speech corpus with weak labels for training recognition systems across Arabic dialects."
   },
   {
     "name": "TailorRig",
@@ -11360,7 +11360,7 @@ export const entries: Entry[] = [
     "license": "Apache-2.0",
     "year": 2026,
     "size": "65B params",
-    "summary": "Open-weights NLP model developed by Ricursive AI.",
+    "summary": "A dense 65-billion-parameter Transformer for tasks such as coding that can process up to 1,048,576 tokens of context.",
     "architecture": "ricursiveAI transformer architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\r\n\r\nmodel = AutoModelForCausalLM.from_pretrained(\"ricursiveAI/Ripple-65B-Preview\", device_map=\"auto\")\r\ntokenizer = AutoTokenizer.from_pretrained(\"ricursiveAI/Ripple-65B-Preview\")",
     "benchmarks": "Trending Score: 216, Likes: 222, Downloads: 939",
@@ -11374,7 +11374,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Open-weights NLP model developed by Ricursive AI."
+    "description": "A dense 65-billion-parameter Transformer for tasks such as coding that can process up to 1,048,576 tokens of context."
   },
   {
     "name": "Mage-VL-Cowork",
@@ -11384,7 +11384,7 @@ export const entries: Entry[] = [
     "license": "Apache-2.0",
     "year": 2026,
     "size": "Open Weights",
-    "summary": "Open-weights Multimodal model developed by Microsoft.",
+    "summary": "A compact vision-language agent that combines different ways of controlling software to complete computer tasks.",
     "architecture": "Microsoft image text to text architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\r\n\r\nmodel = AutoModelForCausalLM.from_pretrained(\"microsoft/Mage-VL-Cowork\", device_map=\"auto\")\r\ntokenizer = AutoTokenizer.from_pretrained(\"microsoft/Mage-VL-Cowork\")",
     "benchmarks": "Trending Score: 166, Likes: 183, Downloads: 1,973",
@@ -11398,7 +11398,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Open-weights Multimodal model developed by Microsoft."
+    "description": "A compact vision-language agent that combines different ways of controlling software to complete computer tasks."
   },
   {
     "name": "ChartNet",
@@ -11408,7 +11408,7 @@ export const entries: Entry[] = [
     "license": "CDLA-Permissive-2.0",
     "year": 2026,
     "size": "10M<n<100M",
-    "summary": "ChartNet: A Million-Scale Multimodal Dataset for Chart Understanding ChartNet introduce.",
+    "summary": "A multimodal collection of charts and annotations for training models to read and interpret plotted data.",
     "architecture": "Parquet / Arrow structured tabular & tokenized dataset.",
     "usage": "from datasets import load_dataset\r\n\r\ndataset = load_dataset(\"ibm-granite/ChartNet\")",
     "benchmarks": "Trending Score: 17, Likes: 68, Downloads: 18,197",
@@ -11422,7 +11422,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "ChartNet: A Million-Scale Multimodal Dataset for Chart Understanding ChartNet introduce."
+    "description": "A multimodal collection of charts and annotations for training models to read and interpret plotted data."
   },
   {
     "name": "Xiaomi-OCR-0",
@@ -11432,7 +11432,7 @@ export const entries: Entry[] = [
     "license": "Apache-2.0",
     "year": 2026,
     "size": "Open Weights",
-    "summary": "Open-weights Computer Vision model developed by Xiaomi (MiMo).",
+    "summary": "A 0.8-billion-parameter model for reading text, parsing document layouts and answering questions about documents.",
     "architecture": "xiaomi-research image text to text architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\r\n\r\nmodel = AutoModelForCausalLM.from_pretrained(\"xiaomi-research/Xiaomi-OCR-0\", device_map=\"auto\")\r\ntokenizer = AutoTokenizer.from_pretrained(\"xiaomi-research/Xiaomi-OCR-0\")",
     "benchmarks": "Trending Score: 193, Likes: 264, Downloads: 20,802",
@@ -11446,7 +11446,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Open-weights Computer Vision model developed by Xiaomi (MiMo)."
+    "description": "A 0.8-billion-parameter model for reading text, parsing document layouts and answering questions about documents."
   },
   {
     "name": "SenseNova-Loop-9B-Preview",
@@ -11456,7 +11456,7 @@ export const entries: Entry[] = [
     "license": "Apache-2.0",
     "year": 2026,
     "size": "9B params",
-    "summary": "Open-weights Multimodal model developed by SenseNova.",
+    "summary": "An experimental 9-billion-parameter model that tests whether repeating layers can improve reasoning with a fixed set of weights.",
     "architecture": "sensenova image text to text architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\r\n\r\nmodel = AutoModelForCausalLM.from_pretrained(\"sensenova/SenseNova-Loop-9B-Preview\", device_map=\"auto\")\r\ntokenizer = AutoTokenizer.from_pretrained(\"sensenova/SenseNova-Loop-9B-Preview\")",
     "benchmarks": "Trending Score: 202, Likes: 205, Downloads: 2,221",
@@ -11470,7 +11470,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Open-weights Multimodal model developed by SenseNova."
+    "description": "An experimental 9-billion-parameter model that tests whether repeating layers can improve reasoning with a fixed set of weights."
   },
   {
     "name": "Audio8-TTS-Realistic-Air",
@@ -11480,7 +11480,7 @@ export const entries: Entry[] = [
     "license": "Apache-2.0",
     "year": 2026,
     "size": "Open Weights",
-    "summary": "Open-weights Audio model developed by Edge0.",
+    "summary": "A lightweight Audio8 speech synthesizer for generating realistic spoken audio from text.",
     "architecture": "Edge0 text to speech architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\r\n\r\nmodel = AutoModelForCausalLM.from_pretrained(\"Edge0/Audio8-TTS-Realistic-Air\", device_map=\"auto\")\r\ntokenizer = AutoTokenizer.from_pretrained(\"Edge0/Audio8-TTS-Realistic-Air\")",
     "benchmarks": "Trending Score: 223, Likes: 241, Downloads: 7,259",
@@ -11494,7 +11494,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Open-weights Audio model developed by Edge0."
+    "description": "A lightweight Audio8 speech synthesizer for generating realistic spoken audio from text."
   },
   {
     "name": "FineDNA",
@@ -11504,7 +11504,7 @@ export const entries: Entry[] = [
     "license": "Apache-2.0",
     "year": 2026,
     "size": "100M<n<1B",
-    "summary": "FineDNA is the training data of Carbon-X, the model that taught Qwen3-14B to read DNA, for all three of its training stages. Each stage is a group of configs:.",
+    "summary": "Training data used to adapt Qwen3-14B to DNA sequence tasks in the Carbon-X project.",
     "architecture": "Parquet / Arrow structured tabular & tokenized dataset.",
     "usage": "from datasets import load_dataset\r\n\r\ndataset = load_dataset(\"HuggingFaceBio/FineDNA\")",
     "benchmarks": "Trending Score: 22, Likes: 23, Downloads: 72",
@@ -11518,7 +11518,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "FineDNA is the training data of Carbon-X, the model that taught Qwen3-14B to read DNA, for all three of its training stages. Each stage is a group of configs:."
+    "description": "Training data used to adapt Qwen3-14B to DNA sequence tasks in the Carbon-X project."
   },
   {
     "name": "FineART",
@@ -11528,7 +11528,7 @@ export const entries: Entry[] = [
     "license": "CC-BY-4.0",
     "year": 2026,
     "size": "100M<n<1B",
-    "summary": "FineART: Fine-Grained Annotated Robotic Trajectory Dataset FineART is co-released by Scale AI and Hugging Face LeRobot. The data was collected and annotated by the Ph.",
+    "summary": "Robot trajectories with detailed annotations for studying the individual steps of manipulation tasks.",
     "architecture": "Parquet / Arrow structured tabular & tokenized dataset.",
     "usage": "from datasets import load_dataset\r\n\r\ndataset = load_dataset(\"lerobot/FineART\")",
     "benchmarks": "Trending Score: 18, Likes: 32, Downloads: 481,434",
@@ -11542,7 +11542,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "FineART: Fine-Grained Annotated Robotic Trajectory Dataset FineART is co-released by Scale AI and Hugging Face LeRobot. The data was collected and annotated by the Ph."
+    "description": "Robot trajectories with detailed annotations for studying the individual steps of manipulation tasks."
   },
   {
     "name": "Audio8-TTS-Realistic-0.6b",
@@ -11552,7 +11552,7 @@ export const entries: Entry[] = [
     "license": "Apache-2.0",
     "year": 2026,
     "size": "0.6B params",
-    "summary": "Open-weights Audio model developed by Edge0.",
+    "summary": "A 600-million-parameter text-to-speech model for generating natural-sounding narration on a small compute budget.",
     "architecture": "Edge0 text to speech architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\r\n\r\nmodel = AutoModelForCausalLM.from_pretrained(\"Edge0/Audio8-TTS-Realistic-0.6b\", device_map=\"auto\")\r\ntokenizer = AutoTokenizer.from_pretrained(\"Edge0/Audio8-TTS-Realistic-0.6b\")",
     "benchmarks": "Trending Score: 171, Likes: 174, Downloads: 2,755",
@@ -11566,7 +11566,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Open-weights Audio model developed by Edge0."
+    "description": "A 600-million-parameter text-to-speech model for generating natural-sounding narration on a small compute budget."
   },
   {
     "name": "MarathonDocBench",
@@ -11576,21 +11576,21 @@ export const entries: Entry[] = [
     "license": "Apache-2.0",
     "year": 2026,
     "size": "10K<n<100K",
-    "summary": "MarathonDocBench A New Benchmark for Ultra-Long Document Parsing: Targeting Hundred-Page-Scale Documents. MarathonDocBench is the f.",
+    "summary": "Tests how accurately parsers extract content and structure from documents spanning hundreds of pages.",
     "architecture": "Parquet / Arrow structured tabular & tokenized dataset.",
-    "usage": "from datasets import load_dataset\r\n\r\ndataset = load_dataset(\"baidu/MarathonDocBench\")",
+    "usage": "See the benchmark overview and Baidu evaluation code. The original dataset download returned HTTP 401.",
     "benchmarks": "Trending Score: 16, Likes: 17, Downloads: 5,071",
     "limitations": "Subject to licensing compliance and dataset-specific terms of use.",
-    "url": "https://huggingface.co/datasets/baidu/MarathonDocBench",
+    "url": "https://papersdatacode.com/datasets/6f051cea-marathondocbench",
     "citations": [
       {
-        "url": "https://huggingface.co/datasets/baidu/MarathonDocBench",
-        "text": "baidu/MarathonDocBench on Hugging Face Datasets"
+        "url": "https://github.com/baidu/Unlimited-OCR",
+        "text": "Baidu evaluation code and benchmark notes"
       }
     ],
     "popular": false,
     "approved": true,
-    "description": "MarathonDocBench A New Benchmark for Ultra-Long Document Parsing: Targeting Hundred-Page-Scale Documents. MarathonDocBench is the f."
+    "description": "Tests how accurately parsers extract content and structure from documents spanning hundreds of pages."
   },
   {
     "name": "LFM3-Audio-2B",
@@ -11600,7 +11600,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "2B params",
-    "summary": "Open-weights Audio model developed by Liquid AI.",
+    "summary": "A compact audio model designed to process speech and other audio locally on personal computers.",
     "architecture": "LiquidAI any to any architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\r\n\r\nmodel = AutoModelForCausalLM.from_pretrained(\"LiquidAI/LFM3-Audio-2B\", device_map=\"auto\")\r\ntokenizer = AutoTokenizer.from_pretrained(\"LiquidAI/LFM3-Audio-2B\")",
     "benchmarks": "Trending Score: 164, Likes: 165, Downloads: 4,790",
@@ -11614,7 +11614,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Open-weights Audio model developed by Liquid AI."
+    "description": "A compact audio model designed to process speech and other audio locally on personal computers."
   },
   {
     "name": "Clover-35B-A3B-Preview",
@@ -11624,7 +11624,7 @@ export const entries: Entry[] = [
     "license": "Apache-2.0",
     "year": 2026,
     "size": "35B params",
-    "summary": "Open-weights NLP model developed by Diffuspace.",
+    "summary": "A diffusion language model that generates text in blocks using a sparse network with about 3 billion active parameters per token.",
     "architecture": "Diffuspace text generation architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\r\n\r\nmodel = AutoModelForCausalLM.from_pretrained(\"Diffuspace/Clover-35B-A3B-Preview\", device_map=\"auto\")\r\ntokenizer = AutoTokenizer.from_pretrained(\"Diffuspace/Clover-35B-A3B-Preview\")",
     "benchmarks": "Trending Score: 181, Likes: 184, Downloads: 2,021",
@@ -11638,7 +11638,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Open-weights NLP model developed by Diffuspace."
+    "description": "A diffusion language model that generates text in blocks using a sparse network with about 3 billion active parameters per token."
   },
   {
     "name": "LFM3-VL-2B",
@@ -11648,7 +11648,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "2B params",
-    "summary": "Open-weights Multimodal model developed by Liquid AI.",
+    "summary": "A 2-billion-parameter vision-language model that processes images and text locally to answer visual questions.",
     "architecture": "LiquidAI image text to text architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\r\n\r\nmodel = AutoModelForCausalLM.from_pretrained(\"LiquidAI/LFM3-VL-2B\", device_map=\"auto\")\r\ntokenizer = AutoTokenizer.from_pretrained(\"LiquidAI/LFM3-VL-2B\")",
     "benchmarks": "Trending Score: 180, Likes: 182, Downloads: 8,091",
@@ -11662,7 +11662,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Open-weights Multimodal model developed by Liquid AI."
+    "description": "A 2-billion-parameter vision-language model that processes images and text locally to answer visual questions."
   },
   {
     "name": "Pika-H3-Flex",
@@ -11672,7 +11672,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "Open Weights",
-    "summary": "Open-weights Video Generation model developed by Pika Labs.",
+    "summary": "Generates video from multiple references in six steps for rapidly iterating on shots at 480p or 768p.",
     "architecture": "Pika-Labs image to video architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\r\n\r\nmodel = AutoModelForCausalLM.from_pretrained(\"Pika-Labs/Pika-H3-Flex\", device_map=\"auto\")\r\ntokenizer = AutoTokenizer.from_pretrained(\"Pika-Labs/Pika-H3-Flex\")",
     "benchmarks": "Trending Score: 198, Likes: 201, Downloads: 87",
@@ -11686,7 +11686,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Open-weights Video Generation model developed by Pika Labs."
+    "description": "Generates video from multiple references in six steps for rapidly iterating on shots at 480p or 768p."
   },
   {
     "name": "MiniCPM-OCR-1.0",
@@ -11696,7 +11696,7 @@ export const entries: Entry[] = [
     "license": "Apache-2.0",
     "year": 2026,
     "size": "Open Weights",
-    "summary": "Open-weights Multimodal model developed by OpenBMB.",
+    "summary": "Converts document images into machine-readable text while preserving layout and other page structure.",
     "architecture": "openbmb image text to text architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\r\n\r\nmodel = AutoModelForCausalLM.from_pretrained(\"openbmb/MiniCPM-OCR-1.0\", device_map=\"auto\")\r\ntokenizer = AutoTokenizer.from_pretrained(\"openbmb/MiniCPM-OCR-1.0\")",
     "benchmarks": "Trending Score: 200, Likes: 363, Downloads: 2,413",
@@ -11710,7 +11710,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Open-weights Multimodal model developed by OpenBMB."
+    "description": "Converts document images into machine-readable text while preserving layout and other page structure."
   },
   {
     "name": "LFM3-Omni-2B",
@@ -11720,7 +11720,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "2B params",
-    "summary": "Open-weights Multimodal model developed by Liquid AI.",
+    "summary": "Combines text, vision and audio processing in one compact model for applications that use several input types together.",
     "architecture": "LiquidAI any to any architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\r\n\r\nmodel = AutoModelForCausalLM.from_pretrained(\"LiquidAI/LFM3-Omni-2B\", device_map=\"auto\")\r\ntokenizer = AutoTokenizer.from_pretrained(\"LiquidAI/LFM3-Omni-2B\")",
     "benchmarks": "Trending Score: 216, Likes: 221, Downloads: 3,080",
@@ -11734,7 +11734,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Open-weights Multimodal model developed by Liquid AI."
+    "description": "Combines text, vision and audio processing in one compact model for applications that use several input types together."
   },
   {
     "name": "NVIDIA-Nemotron-3.5-Bolt-E4B-4GB",
@@ -11744,7 +11744,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "4B params",
-    "summary": "Open-weights NLP model developed by NVIDIA.",
+    "summary": "A compact NVIDIA language model designed to run text generation workloads within a 4 GB memory budget.",
     "architecture": "nvidia text generation architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\r\n\r\nmodel = AutoModelForCausalLM.from_pretrained(\"nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB\", device_map=\"auto\")\r\ntokenizer = AutoTokenizer.from_pretrained(\"nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB\")",
     "benchmarks": "Trending Score: 248, Likes: 267, Downloads: 64,263",
@@ -11758,7 +11758,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Open-weights NLP model developed by NVIDIA."
+    "description": "A compact NVIDIA language model designed to run text generation workloads within a 4 GB memory budget."
   },
   {
     "name": "Granary-v2",
@@ -11768,7 +11768,7 @@ export const entries: Entry[] = [
     "license": "OpenMDW-1.1",
     "year": 2026,
     "size": "Curated Dataset",
-    "summary": "Granary-v2: Multilingual Speech Recognition, Translation and Instruction Data Granary-v2 is NVIDIA's second rel.",
+    "summary": "NVIDIA's multilingual speech collection for training transcription, translation and spoken instruction models.",
     "architecture": "Parquet / Arrow structured tabular & tokenized dataset.",
     "usage": "from datasets import load_dataset\r\n\r\ndataset = load_dataset(\"nvidia/Granary-v2\")",
     "benchmarks": "Trending Score: 23, Likes: 23, Downloads: 1,074",
@@ -11782,7 +11782,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Granary-v2: Multilingual Speech Recognition, Translation and Instruction Data Granary-v2 is NVIDIA's second rel."
+    "description": "NVIDIA's multilingual speech collection for training transcription, translation and spoken instruction models."
   },
   {
     "name": "Mistral-Large-4-1T-A52B",
@@ -11792,7 +11792,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "52B params",
-    "summary": "Open-weights Multimodal model developed by Mistral AI.",
+    "summary": "Mistral's trillion-parameter multimodal model uses a sparse network to process images and text with 52 billion active parameters per token.",
     "architecture": "Mistral AI image text to text architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\r\n\r\nmodel = AutoModelForCausalLM.from_pretrained(\"mistralai/Mistral-Large-4-1T-A52B\", device_map=\"auto\")\r\ntokenizer = AutoTokenizer.from_pretrained(\"mistralai/Mistral-Large-4-1T-A52B\")",
     "benchmarks": "Trending Score: 285, Likes: 1,204, Downloads: 278",
@@ -11806,7 +11806,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Open-weights Multimodal model developed by Mistral AI."
+    "description": "Mistral's trillion-parameter multimodal model uses a sparse network to process images and text with 52 billion active parameters per token."
   },
   {
     "name": "PhysicalAI-Autonomous-Vehicles-Foundation4D",
@@ -11816,7 +11816,7 @@ export const entries: Entry[] = [
     "license": "Open Data",
     "year": 2026,
     "size": "Curated Dataset",
-    "summary": "PhysicalAI Autonomous Vehicles - Foundation4D Dataset Description: This release extends NVIDIA’s existing public PhysicalAI-Autonomous-Vehicles dataset w.",
+    "summary": "Extends NVIDIA's autonomous driving dataset with Foundation4D data for studying how road scenes evolve over time.",
     "architecture": "Parquet / Arrow structured tabular & tokenized dataset.",
     "usage": "from datasets import load_dataset\r\n\r\ndataset = load_dataset(\"nvidia/PhysicalAI-Autonomous-Vehicles-Foundation4D\")",
     "benchmarks": "Trending Score: 22, Likes: 28, Downloads: 1,496",
@@ -11830,7 +11830,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "PhysicalAI Autonomous Vehicles - Foundation4D Dataset Description: This release extends NVIDIA’s existing public PhysicalAI-Autonomous-Vehicles dataset w."
+    "description": "Extends NVIDIA's autonomous driving dataset with Foundation4D data for studying how road scenes evolve over time."
   },
   {
     "name": "FastH3-Omni",
@@ -11864,7 +11864,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "30B params",
-    "summary": "Open-weights Audio model developed by NVIDIA.",
+    "summary": "Transcribes recorded speech offline and processes audio using a sparse network with 4 billion active parameters per token.",
     "architecture": "nvidia automatic speech recognition architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\r\n\r\nmodel = AutoModelForCausalLM.from_pretrained(\"nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B\", device_map=\"auto\")\r\ntokenizer = AutoTokenizer.from_pretrained(\"nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B\")",
     "benchmarks": "Trending Score: 306, Likes: 314, Downloads: 4,276",
@@ -11878,7 +11878,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Open-weights Audio model developed by NVIDIA."
+    "description": "Transcribes recorded speech offline and processes audio using a sparse network with 4 billion active parameters per token."
   },
   {
     "name": "Unlimited-OCR-2",
@@ -11888,7 +11888,7 @@ export const entries: Entry[] = [
     "license": "MIT",
     "year": 2026,
     "size": "Open Weights",
-    "summary": "Open-weights Computer Vision model developed by Baidu.",
+    "summary": "The second Unlimited OCR release focuses on maintaining document structure while reading very long inputs.",
     "architecture": "baidu image text to text architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\r\n\r\nmodel = AutoModelForCausalLM.from_pretrained(\"baidu/Unlimited-OCR-2\", device_map=\"auto\")\r\ntokenizer = AutoTokenizer.from_pretrained(\"baidu/Unlimited-OCR-2\")",
     "benchmarks": "Trending Score: 326, Likes: 341, Downloads: 8,357",
@@ -11902,7 +11902,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Open-weights Computer Vision model developed by Baidu."
+    "description": "The second Unlimited OCR release focuses on maintaining document structure while reading very long inputs."
   },
   {
     "name": "phonon",
@@ -11936,7 +11936,7 @@ export const entries: Entry[] = [
     "license": "Apache-2.0",
     "year": 2026,
     "size": "30B params",
-    "summary": "Open-weights NLP model developed by Tencent.",
+    "summary": "Translates incoming speech or text incrementally so translation can begin before the speaker finishes.",
     "architecture": "tencent translation architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\r\n\r\nmodel = AutoModelForCausalLM.from_pretrained(\"tencent/Hy-SimulMT-30B-A3B-FP8\", device_map=\"auto\")\r\ntokenizer = AutoTokenizer.from_pretrained(\"tencent/Hy-SimulMT-30B-A3B-FP8\")",
     "benchmarks": "Trending Score: 333, Likes: 338, Downloads: 165",
@@ -11950,7 +11950,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Open-weights NLP model developed by Tencent."
+    "description": "Translates incoming speech or text incrementally so translation can begin before the speaker finishes."
   },
   {
     "name": "LFM3-1.7B",
@@ -12008,7 +12008,7 @@ export const entries: Entry[] = [
     "license": "Apache-2.0",
     "year": 2026,
     "size": "256M params",
-    "summary": "Open-weights Multimodal model developed by Hugging Face.",
+    "summary": "A 256-million-parameter instruction model that analyzes video clips and answers questions about their content.",
     "architecture": "HuggingFaceTB image text to text architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\n\nmodel = AutoModelForCausalLM.from_pretrained(\"HuggingFaceTB/SmolVLM2-256M-Video-Instruct\", device_map=\"auto\")\ntokenizer = AutoTokenizer.from_pretrained(\"HuggingFaceTB/SmolVLM2-256M-Video-Instruct\")",
     "benchmarks": "Trending Score: 124, Likes: 298, Downloads: 45,338",
@@ -12022,7 +12022,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Open-weights Multimodal model developed by Hugging Face."
+    "description": "A 256-million-parameter instruction model that analyzes video clips and answers questions about their content."
   },
   {
     "name": "Qwen3.5 397B A17B",
@@ -12032,7 +12032,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "262k Context · Open Model",
-    "summary": "Frontier Research model by Alibaba benchmarked on Artificial Analysis and a verified 262k Context window.",
+    "summary": "Alibaba's 397-billion-parameter Qwen3.5 variant uses 17 billion active parameters per token to process long prompts.",
     "architecture": "Open-weights frontier neural architecture developed by Alibaba, featuring native 262k Context token window support and optimized reasoning chains.",
     "usage": "Explore benchmarks and inference providers directly on Artificial Analysis: https://artificialanalysis.ai/models/qwen3-5-397b-a17b",
     "benchmarks": "Context Window: 262k Context, Benchmarked on Artificial Analysis Leaderboard",
@@ -12050,7 +12050,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Frontier Research model by Alibaba benchmarked on Artificial Analysis and a verified 262k Context window."
+    "description": "Alibaba's 397-billion-parameter Qwen3.5 variant uses 17 billion active parameters per token to process long prompts."
   },
   {
     "name": "Therefor",
@@ -12102,7 +12102,7 @@ export const entries: Entry[] = [
     "license": "Apache-2.0",
     "year": 2026,
     "size": "Open Weights",
-    "summary": "Open-weights Multimodal model developed by Sand AI.",
+    "summary": "Generates video and audio together using a sparse model that activates 6 billion of its 114 billion parameters at a time.",
     "architecture": "sand-ai image text to video architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\n\nmodel = AutoModelForCausalLM.from_pretrained(\"sand-ai/MAGI-2-preview\", device_map=\"auto\")\ntokenizer = AutoTokenizer.from_pretrained(\"sand-ai/MAGI-2-preview\")",
     "benchmarks": "Trending Score: 163, Likes: 361, Downloads: 0",
@@ -12116,7 +12116,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Open-weights Multimodal model developed by Sand AI."
+    "description": "Generates video and audio together using a sparse model that activates 6 billion of its 114 billion parameters at a time."
   },
   {
     "name": "Mi:dm K 3.0 Pro",
@@ -12150,7 +12150,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "192k Context · Open Model",
-    "summary": "Frontier Research model by Cohere benchmarked on Artificial Analysis with an Intelligence Index of 6.2 and a verified 192k Context window.",
+    "summary": "Cohere's Command model supports enterprise document analysis, grounded answers and tool use with a 192K-token context window.",
     "architecture": "Open-weights frontier neural architecture developed by Cohere, featuring native 192k Context token window support and optimized reasoning chains.",
     "usage": "Explore benchmarks and inference providers directly on Artificial Analysis: https://artificialanalysis.ai/models/command-a-plus",
     "benchmarks": "Context Window: 192k Context, Intelligence Index: 6.2, Benchmarked on Artificial Analysis Leaderboard",
@@ -12168,7 +12168,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Frontier Research model by Cohere benchmarked on Artificial Analysis with an Intelligence Index of 6.2 and a verified 192k Context window."
+    "description": "Cohere's Command model supports enterprise document analysis, grounded answers and tool use with a 192K-token context window."
   },
   {
     "name": "Kandinsky-ImageSR-2.0",
@@ -12226,7 +12226,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2026,
     "size": "1000k Context · Proprietary Model",
-    "summary": "Frontier Research model by Multiverse Computing benchmarked on Artificial Analysis with an Intelligence Index of 23.1 and a verified 1000k Context window.",
+    "summary": "A 358-billion-parameter model from Multiverse Computing for processing large document collections within a million-token context.",
     "architecture": "Proprietary frontier neural architecture developed by Multiverse Computing, featuring native 1000k Context token window support and optimized reasoning chains.",
     "usage": "Explore benchmarks and inference providers directly on Artificial Analysis: https://artificialanalysis.ai/models/quasar-1-2-358b",
     "benchmarks": "Context Window: 1000k Context, Intelligence Index: 23.1, Benchmarked on Artificial Analysis Leaderboard",
@@ -12244,7 +12244,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Frontier Research model by Multiverse Computing benchmarked on Artificial Analysis with an Intelligence Index of 23.1 and a verified 1000k Context window."
+    "description": "A 358-billion-parameter model from Multiverse Computing for processing large document collections within a million-token context."
   },
   {
     "name": "youtube",
@@ -12254,7 +12254,7 @@ export const entries: Entry[] = [
     "license": "Open Data",
     "year": 2026,
     "size": "1M<n<10M",
-    "summary": "Creative Commons YouTube Description YouTube is large-scale video-sharing platform where users have the option of uploading content under a CC BY license.",
+    "summary": "A collection of YouTube videos published under Creative Commons Attribution licenses for video research.",
     "architecture": "Parquet / Arrow structured tabular & tokenized dataset.",
     "usage": "from datasets import load_dataset\n\ndataset = load_dataset(\"common-pile/youtube\")",
     "benchmarks": "Trending Score: 6, Likes: 99, Downloads: 1,435",
@@ -12268,7 +12268,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Creative Commons YouTube Description YouTube is large-scale video-sharing platform where users have the option of uploading content under a CC BY license."
+    "description": "A collection of YouTube videos published under Creative Commons Attribution licenses for video research."
   },
   {
     "name": "Gemini Omni 1.2 Flash",
@@ -12302,7 +12302,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "1024k Context · Open Model",
-    "summary": "Frontier Research model by Baidu benchmarked on Artificial Analysis with an Intelligence Index of 31.3 and a verified 1024k Context window.",
+    "summary": "Baidu's preview of ERNIE 5.5 Flash handles long conversations and document analysis with up to 1,024K tokens of context.",
     "architecture": "Open-weights frontier neural architecture developed by Baidu, featuring native 1024k Context token window support and optimized reasoning chains.",
     "usage": "Explore benchmarks and inference providers directly on Artificial Analysis: https://artificialanalysis.ai/models/ernie-5-5-flash",
     "benchmarks": "Context Window: 1024k Context, Intelligence Index: 31.3, Benchmarked on Artificial Analysis Leaderboard",
@@ -12320,7 +12320,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Frontier Research model by Baidu benchmarked on Artificial Analysis with an Intelligence Index of 31.3 and a verified 1024k Context window."
+    "description": "Baidu's preview of ERNIE 5.5 Flash handles long conversations and document analysis with up to 1,024K tokens of context."
   },
   {
     "name": "LingSante 3.1 Air VL",
@@ -12354,7 +12354,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "131k Context · Open Model",
-    "summary": "Frontier NLP model by NVIDIA benchmarked on Artificial Analysis and a verified 131k Context window.",
+    "summary": "NVIDIA's 9-billion-parameter Nano model supports text generation and reasoning over prompts of up to 131K tokens.",
     "architecture": "Open-weights frontier neural architecture developed by NVIDIA, featuring native 131k Context token window support and optimized reasoning chains.",
     "usage": "Explore benchmarks and inference providers directly on Artificial Analysis: https://artificialanalysis.ai/models/nvidia-nemotron-nano-9b-v2",
     "benchmarks": "Context Window: 131k Context, Benchmarked on Artificial Analysis Leaderboard",
@@ -12372,7 +12372,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Frontier NLP model by NVIDIA benchmarked on Artificial Analysis and a verified 131k Context window."
+    "description": "NVIDIA's 9-billion-parameter Nano model supports text generation and reasoning over prompts of up to 131K tokens."
   },
   {
     "name": "Phi-4 Multimodal Instruct",
@@ -12382,7 +12382,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "128k Context · Open Model",
-    "summary": "Frontier NLP model by Microsoft benchmarked on Artificial Analysis and a verified 128k Context window.",
+    "summary": "Microsoft's instruction-tuned Phi-4 model accepts speech, images and text for tasks such as transcription and visual question answering.",
     "architecture": "Open-weights frontier neural architecture developed by Microsoft, featuring native 128k Context token window support and optimized reasoning chains.",
     "usage": "Explore benchmarks and inference providers directly on Artificial Analysis: https://artificialanalysis.ai/models/phi-4-multimodal",
     "benchmarks": "Context Window: 128k Context, Benchmarked on Artificial Analysis Leaderboard",
@@ -12400,7 +12400,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Frontier NLP model by Microsoft benchmarked on Artificial Analysis and a verified 128k Context window."
+    "description": "Microsoft's instruction-tuned Phi-4 model accepts speech, images and text for tasks such as transcription and visual question answering."
   },
   {
     "name": "Ling-3.2-air",
@@ -12410,7 +12410,7 @@ export const entries: Entry[] = [
     "license": "MIT",
     "year": 2026,
     "size": "Open Weights",
-    "summary": "Open-weights NLP model developed by InclusionAI.",
+    "summary": "A multimodal model designed to automate workflows and reason over professional documents.",
     "architecture": "inclusionAI transformer architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\n\nmodel = AutoModelForCausalLM.from_pretrained(\"inclusionAI/Ling-3.2-air\", device_map=\"auto\")\ntokenizer = AutoTokenizer.from_pretrained(\"inclusionAI/Ling-3.2-air\")",
     "benchmarks": "Trending Score: 103, Likes: 115, Downloads: 0",
@@ -12424,7 +12424,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Open-weights NLP model developed by InclusionAI."
+    "description": "A multimodal model designed to automate workflows and reason over professional documents."
   },
   {
     "name": "Hermes 4 - Llama-3.1 70B",
@@ -12434,7 +12434,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "128k Context · Open Model",
-    "summary": "Frontier NLP model by Nous Research benchmarked on Artificial Analysis and a verified 128k Context window.",
+    "summary": "A Nous Research fine-tune of Llama 3.1 70B that supports direct answers and step-by-step reasoning in a 128K-token context.",
     "architecture": "Open-weights frontier neural architecture developed by Nous Research, featuring native 128k Context token window support and optimized reasoning chains.",
     "usage": "Explore benchmarks and inference providers directly on Artificial Analysis: https://artificialanalysis.ai/models/hermes-4-llama-3-1-70b",
     "benchmarks": "Context Window: 128k Context, Benchmarked on Artificial Analysis Leaderboard",
@@ -12452,7 +12452,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Frontier NLP model by Nous Research benchmarked on Artificial Analysis and a verified 128k Context window."
+    "description": "A Nous Research fine-tune of Llama 3.1 70B that supports direct answers and step-by-step reasoning in a 128K-token context."
   },
   {
     "name": "LingSante-3.1-flash",
@@ -12462,7 +12462,7 @@ export const entries: Entry[] = [
     "license": "MIT",
     "year": 2026,
     "size": "Open Weights",
-    "summary": "Open-weights NLP model developed by InclusionAI.",
+    "summary": "A language model for medical reasoning, evidence review and communication in healthcare research.",
     "architecture": "inclusionAI text generation architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\n\nmodel = AutoModelForCausalLM.from_pretrained(\"inclusionAI/LingSante-3.1-flash\", device_map=\"auto\")\ntokenizer = AutoTokenizer.from_pretrained(\"inclusionAI/LingSante-3.1-flash\")",
     "benchmarks": "Trending Score: 90, Likes: 99, Downloads: 397",
@@ -12476,7 +12476,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Open-weights NLP model developed by InclusionAI."
+    "description": "A language model for medical reasoning, evidence review and communication in healthcare research."
   },
   {
     "name": "Nemotron-Labs-Image-30B-A3B",
@@ -12486,7 +12486,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "30B params",
-    "summary": "Open-weights Image Generation model developed by NVIDIA.",
+    "summary": "Generates visual content through code, allowing agents to construct and revise images programmatically.",
     "architecture": "nvidia text to image architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\n\nmodel = AutoModelForCausalLM.from_pretrained(\"nvidia/Nemotron-Labs-Image-30B-A3B\", device_map=\"auto\")\ntokenizer = AutoTokenizer.from_pretrained(\"nvidia/Nemotron-Labs-Image-30B-A3B\")",
     "benchmarks": "Trending Score: 146, Likes: 176, Downloads: 218",
@@ -12500,7 +12500,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Open-weights Image Generation model developed by NVIDIA."
+    "description": "Generates visual content through code, allowing agents to construct and revise images programmatically."
   },
   {
     "name": "Nemotron 3.5 Lightning",
@@ -12510,7 +12510,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "1000k Context · Open Model",
-    "summary": "Frontier Research model by NVIDIA benchmarked on Artificial Analysis with an Intelligence Index of 5.5 and a verified 1000k Context window.",
+    "summary": "A Nemotron variant from NVIDIA for processing large inputs, with room for up to a million tokens of context.",
     "architecture": "Open-weights frontier neural architecture developed by NVIDIA, featuring native 1000k Context token window support and optimized reasoning chains.",
     "usage": "Explore benchmarks and inference providers directly on Artificial Analysis: https://artificialanalysis.ai/models/nemotron-3-5-lightning",
     "benchmarks": "Context Window: 1000k Context, Intelligence Index: 5.5, Benchmarked on Artificial Analysis Leaderboard",
@@ -12528,7 +12528,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Frontier Research model by NVIDIA benchmarked on Artificial Analysis with an Intelligence Index of 5.5 and a verified 1000k Context window."
+    "description": "A Nemotron variant from NVIDIA for processing large inputs, with room for up to a million tokens of context."
   },
   {
     "name": "RoboWild",
@@ -12538,7 +12538,7 @@ export const entries: Entry[] = [
     "license": "Apache-2.0",
     "year": 2026,
     "size": "Curated Dataset",
-    "summary": "RoboWild Homepage · Paper · Slides · Code RoboWild agents use robots to carry out tasks across 38 simulated environments. This dataset contains the OpenUS.",
+    "summary": "Simulation assets and tasks for evaluating how robots carry out instructions across varied environments.",
     "architecture": "Parquet / Arrow structured tabular & tokenized dataset.",
     "usage": "from datasets import load_dataset\n\ndataset = load_dataset(\"xlangai/RoboWild\")",
     "benchmarks": "Trending Score: 7, Likes: 75, Downloads: 8,861",
@@ -12552,7 +12552,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "RoboWild Homepage · Paper · Slides · Code RoboWild agents use robots to carry out tasks across 38 simulated environments. This dataset contains the OpenUS."
+    "description": "Simulation assets and tasks for evaluating how robots carry out instructions across varied environments."
   },
   {
     "name": "Kolibri-1.1",
@@ -12562,7 +12562,7 @@ export const entries: Entry[] = [
     "license": "Apache-2.0",
     "year": 2026,
     "size": "Open Weights",
-    "summary": "Open-weights NLP model developed by Aleph Alpha.",
+    "summary": "Aleph Alpha's updated mixture-of-experts language model for reasoning through problems and generating text.",
     "architecture": "Aleph-Alpha text generation architecture with community-tuned weights.",
     "usage": "from transformers import AutoModelForCausalLM, AutoTokenizer\n\nmodel = AutoModelForCausalLM.from_pretrained(\"Aleph-Alpha/Kolibri-1.1\", device_map=\"auto\")\ntokenizer = AutoTokenizer.from_pretrained(\"Aleph-Alpha/Kolibri-1.1\")",
     "benchmarks": "Trending Score: 115, Likes: 153, Downloads: 837",
@@ -12576,7 +12576,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Open-weights NLP model developed by Aleph Alpha."
+    "description": "Aleph Alpha's updated mixture-of-experts language model for reasoning through problems and generating text."
   },
   {
     "name": "MiMo-V2.6-Flash-MOPD",
@@ -12610,7 +12610,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2026,
     "size": "1000k Context · Proprietary Model",
-    "summary": "GPT-6.2 Sol is an upgrade to GPT-6.1 Sol from OpenAI, positioned below the flagship GPT-6.2 Astra in the GPT-6.2 series. It is an efficient, versatile model for everyday work, suit.",
+    "summary": "OpenAI's GPT-6.2 Sol is a general-purpose model for everyday tasks such as drafting, summarizing and analyzing information.",
     "architecture": "Proprietary frontier neural architecture developed by OpenAI, featuring native 1000k Context token window support and optimized reasoning chains.",
     "usage": "Explore benchmarks and inference providers directly on Artificial Analysis: https://artificialanalysis.ai/models/gpt-6-2-sol",
     "benchmarks": "Context Window: 1000k Context, Intelligence Index: 55.6, Benchmarked on Artificial Analysis Leaderboard",
@@ -12628,7 +12628,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "GPT-6.2 Sol is an upgrade to GPT-6.1 Sol from OpenAI, positioned below the flagship GPT-6.2 Astra in the GPT-6.2 series. It is an efficient, versatile model for everyday work, suit."
+    "description": "OpenAI's GPT-6.2 Sol is a general-purpose model for everyday tasks such as drafting, summarizing and analyzing information."
   },
   {
     "name": "LingSante-MedGuard",
@@ -12638,7 +12638,7 @@ export const entries: Entry[] = [
     "license": "Open Data",
     "year": 2026,
     "size": "10K<n<100K",
-    "summary": "LingSante MedGuardBench English | 中文 Technical Report · PDF · Data Files · Quick Start · Citation LingSante MedGuardBench evaluates medical AI responses for safety, c.",
+    "summary": "A benchmark for evaluating the safety of model responses to medical questions.",
     "architecture": "Parquet / Arrow structured tabular & tokenized dataset.",
     "usage": "from datasets import load_dataset\n\ndataset = load_dataset(\"inclusionAI/LingSante-MedGuard\")",
     "benchmarks": "Trending Score: 11, Likes: 34, Downloads: 159",
@@ -12652,7 +12652,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "LingSante MedGuardBench English | 中文 Technical Report · PDF · Data Files · Quick Start · Citation LingSante MedGuardBench evaluates medical AI responses for safety, c."
+    "description": "A benchmark for evaluating the safety of model responses to medical questions."
   },
   {
     "name": "MiniMax-M3",
@@ -12662,7 +12662,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "1000k Context · Open Model",
-    "summary": "Frontier Research model by MiniMax benchmarked on Artificial Analysis with an Intelligence Index of 19.0 and a verified 1000k Context window.",
+    "summary": "MiniMax's M3 model handles sustained agent workflows that require access to long histories of instructions and results.",
     "architecture": "Open-weights frontier neural architecture developed by MiniMax, featuring native 1000k Context token window support and optimized reasoning chains.",
     "usage": "Explore benchmarks and inference providers directly on Artificial Analysis: https://artificialanalysis.ai/models/minimax-m3",
     "benchmarks": "Context Window: 1000k Context, Intelligence Index: 19.0, Benchmarked on Artificial Analysis Leaderboard",
@@ -12680,7 +12680,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Frontier Research model by MiniMax benchmarked on Artificial Analysis with an Intelligence Index of 19.0 and a verified 1000k Context window."
+    "description": "MiniMax's M3 model handles sustained agent workflows that require access to long histories of instructions and results."
   },
   {
     "name": "sam-3d-body-dataset",
@@ -12738,7 +12738,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "262k Context · Open Model",
-    "summary": "Frontier NLP model by Alibaba benchmarked on Artificial Analysis and a verified 262k Context window.",
+    "summary": "An instruction-tuned Qwen3 Next model that activates 3 billion of its 80 billion parameters per token to follow written requests.",
     "architecture": "Open-weights frontier neural architecture developed by Alibaba, featuring native 262k Context token window support and optimized reasoning chains.",
     "usage": "Explore benchmarks and inference providers directly on Artificial Analysis: https://artificialanalysis.ai/models/qwen3-next-80b-a3b-instruct",
     "benchmarks": "Context Window: 262k Context, Benchmarked on Artificial Analysis Leaderboard",
@@ -12756,7 +12756,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Frontier NLP model by Alibaba benchmarked on Artificial Analysis and a verified 262k Context window."
+    "description": "An instruction-tuned Qwen3 Next model that activates 3 billion of its 80 billion parameters per token to follow written requests."
   },
   {
     "name": "OCRia-nano-1",
@@ -12814,7 +12814,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "1000k Context · Open Model",
-    "summary": "Frontier NLP model by NVIDIA benchmarked on Artificial Analysis and a verified 1000k Context window.",
+    "summary": "NVIDIA's Nemotron 3 Nano combines sparse expert routing with a million-token context window for long-running agent tasks.",
     "architecture": "Open-weights frontier neural architecture developed by NVIDIA, featuring native 1000k Context token window support and optimized reasoning chains.",
     "usage": "Explore benchmarks and inference providers directly on Artificial Analysis: https://artificialanalysis.ai/models/nvidia-nemotron-3-nano-30b-a3b",
     "benchmarks": "Context Window: 1000k Context, Benchmarked on Artificial Analysis Leaderboard",
@@ -12832,7 +12832,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Frontier NLP model by NVIDIA benchmarked on Artificial Analysis and a verified 1000k Context window."
+    "description": "NVIDIA's Nemotron 3 Nano combines sparse expert routing with a million-token context window for long-running agent tasks."
   },
   {
     "name": "AgentAlphaXiv",
@@ -12866,7 +12866,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "262k Context · Open Model",
-    "summary": "Frontier NLP model by Alibaba benchmarked on Artificial Analysis and a verified 262k Context window.",
+    "summary": "A mid-sized Qwen3.5 model that combines 9 billion parameters with a 262K-token context window for dialogue and document tasks.",
     "architecture": "Open-weights frontier neural architecture developed by Alibaba, featuring native 262k Context token window support and optimized reasoning chains.",
     "usage": "Explore benchmarks and inference providers directly on Artificial Analysis: https://artificialanalysis.ai/models/qwen3-5-9b",
     "benchmarks": "Context Window: 262k Context, Benchmarked on Artificial Analysis Leaderboard",
@@ -12884,7 +12884,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Frontier NLP model by Alibaba benchmarked on Artificial Analysis and a verified 262k Context window."
+    "description": "A mid-sized Qwen3.5 model that combines 9 billion parameters with a 262K-token context window for dialogue and document tasks."
   },
   {
     "name": "RMBG-3.0",
@@ -12918,7 +12918,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "128k Context · Open Model",
-    "summary": "Frontier NLP model by IBM benchmarked on Artificial Analysis and a verified 128k Context window.",
+    "summary": "IBM's Micro variant of Granite 4.0 handles text tasks such as extracting fields and summarizing documents within 128K tokens.",
     "architecture": "Open-weights frontier neural architecture developed by IBM, featuring native 128k Context token window support and optimized reasoning chains.",
     "usage": "Explore benchmarks and inference providers directly on Artificial Analysis: https://artificialanalysis.ai/models/granite-4-0-micro",
     "benchmarks": "Context Window: 128k Context, Benchmarked on Artificial Analysis Leaderboard",
@@ -12936,7 +12936,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Frontier NLP model by IBM benchmarked on Artificial Analysis and a verified 128k Context window."
+    "description": "IBM's Micro variant of Granite 4.0 handles text tasks such as extracting fields and summarizing documents within 128K tokens."
   },
   {
     "name": "Nex-N2.6",
@@ -12970,7 +12970,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "256k Context · Open Model",
-    "summary": "Frontier AI Coding model by Cohere benchmarked on Artificial Analysis with an Intelligence Index of 3.4 and a verified 256k Context window.",
+    "summary": "Cohere's compact coding model uses up to 256K tokens of project context to generate code and suggest fixes.",
     "architecture": "Open-weights frontier neural architecture developed by Cohere, featuring native 256k Context token window support and optimized reasoning chains.",
     "usage": "Explore benchmarks and inference providers directly on Artificial Analysis: https://artificialanalysis.ai/models/north-mini-code",
     "benchmarks": "Context Window: 256k Context, Intelligence Index: 3.4, Benchmarked on Artificial Analysis Leaderboard",
@@ -12988,7 +12988,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Frontier AI Coding model by Cohere benchmarked on Artificial Analysis with an Intelligence Index of 3.4 and a verified 256k Context window."
+    "description": "Cohere's compact coding model uses up to 256K tokens of project context to generate code and suggest fixes."
   },
   {
     "name": "K-EXAONE 2.0",
@@ -12998,7 +12998,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "262k Context · Open Model",
-    "summary": "Frontier Research model by LG AI Research benchmarked on Artificial Analysis with an Intelligence Index of 7.6 and a verified 262k Context window.",
+    "summary": "LG AI Research's second K-EXAONE model supports reasoning over long prompts and reference documents within a 262K-token window.",
     "architecture": "Open-weights frontier neural architecture developed by LG AI Research, featuring native 262k Context token window support and optimized reasoning chains.",
     "usage": "Explore benchmarks and inference providers directly on Artificial Analysis: https://artificialanalysis.ai/models/k-exaone-2-0",
     "benchmarks": "Context Window: 262k Context, Intelligence Index: 7.6, Benchmarked on Artificial Analysis Leaderboard",
@@ -13016,7 +13016,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Frontier Research model by LG AI Research benchmarked on Artificial Analysis with an Intelligence Index of 7.6 and a verified 262k Context window."
+    "description": "LG AI Research's second K-EXAONE model supports reasoning over long prompts and reference documents within a 262K-token window."
   },
   {
     "name": "gpt-oss-20b",
@@ -13026,7 +13026,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "131k Context · Open Model",
-    "summary": "Frontier Research model by OpenAI benchmarked on Artificial Analysis and a verified 131k Context window.",
+    "summary": "OpenAI's smaller gpt-oss reasoning model supports adjustable reasoning effort, tool calls and structured outputs.",
     "architecture": "Open-weights frontier neural architecture developed by OpenAI, featuring native 131k Context token window support and optimized reasoning chains.",
     "usage": "Explore benchmarks and inference providers directly on Artificial Analysis: https://artificialanalysis.ai/models/gpt-oss-20b",
     "benchmarks": "Context Window: 131k Context, Benchmarked on Artificial Analysis Leaderboard",
@@ -13044,7 +13044,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Frontier Research model by OpenAI benchmarked on Artificial Analysis and a verified 131k Context window."
+    "description": "OpenAI's smaller gpt-oss reasoning model supports adjustable reasoning effort, tool calls and structured outputs."
   },
   {
     "name": "StepAudio-3-Music",
@@ -13102,7 +13102,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2026,
     "size": "512k Context · Proprietary Model",
-    "summary": "Frontier Research model by Upstage benchmarked on Artificial Analysis with an Intelligence Index of 14.2 and a verified 512k Context window.",
+    "summary": "Upstage's Solar Pro 4 uses a 512K-token context window to answer questions that draw on multiple long sources.",
     "architecture": "Proprietary frontier neural architecture developed by Upstage, featuring native 512k Context token window support and optimized reasoning chains.",
     "usage": "Explore benchmarks and inference providers directly on Artificial Analysis: https://artificialanalysis.ai/models/solar-pro-4",
     "benchmarks": "Context Window: 512k Context, Intelligence Index: 14.2, Benchmarked on Artificial Analysis Leaderboard",
@@ -13120,7 +13120,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Frontier Research model by Upstage benchmarked on Artificial Analysis with an Intelligence Index of 14.2 and a verified 512k Context window."
+    "description": "Upstage's Solar Pro 4 uses a 512K-token context window to answer questions that draw on multiple long sources."
   },
   {
     "name": "DepthPro2",
@@ -13154,7 +13154,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "256k Context · Open Model",
-    "summary": "Frontier NLP model by Mistral benchmarked on Artificial Analysis and a verified 256k Context window.",
+    "summary": "Mistral's Small 4 model combines general conversation, reasoning and code generation within a 256K-token context.",
     "architecture": "Open-weights frontier neural architecture developed by Mistral, featuring native 256k Context token window support and optimized reasoning chains.",
     "usage": "Explore benchmarks and inference providers directly on Artificial Analysis: https://artificialanalysis.ai/models/mistral-small-4",
     "benchmarks": "Context Window: 256k Context, Benchmarked on Artificial Analysis Leaderboard",
@@ -13172,7 +13172,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Frontier NLP model by Mistral benchmarked on Artificial Analysis and a verified 256k Context window."
+    "description": "Mistral's Small 4 model combines general conversation, reasoning and code generation within a 256K-token context."
   },
   {
     "name": "MiMo-V2.6-Flash",
@@ -13182,7 +13182,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "1000k Context · Open Model",
-    "summary": "Frontier Research model by Xiaomi benchmarked on Artificial Analysis with an Intelligence Index of 26.7 and a verified 1000k Context window.",
+    "summary": "Xiaomi's Flash variant of MiMo V2.6 handles long-running conversations with up to one million tokens of context.",
     "architecture": "Open-weights frontier neural architecture developed by Xiaomi, featuring native 1000k Context token window support and optimized reasoning chains.",
     "usage": "Explore benchmarks and inference providers directly on Artificial Analysis: https://artificialanalysis.ai/models/mimo-v2-6-flash",
     "benchmarks": "Context Window: 1000k Context, Intelligence Index: 26.7, Benchmarked on Artificial Analysis Leaderboard",
@@ -13200,7 +13200,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Frontier Research model by Xiaomi benchmarked on Artificial Analysis with an Intelligence Index of 26.7 and a verified 1000k Context window."
+    "description": "Xiaomi's Flash variant of MiMo V2.6 handles long-running conversations with up to one million tokens of context."
   },
   {
     "name": "enterpriseops-gym-v1.1",
@@ -13210,7 +13210,7 @@ export const entries: Entry[] = [
     "license": "Community Hosted",
     "year": 2026,
     "size": "STATIC Platform",
-    "summary": "Interactive multimodal showcase hosted by ServiceNow on Hugging Face Spaces.",
+    "summary": "ServiceNow's evaluation environment for testing agents on tasks that span enterprise software and business processes.",
     "architecture": "STATIC cloud runtime container with interactive browser interface.",
     "usage": "Launch and explore the platform directly in your browser: https://huggingface.co/spaces/ServiceNow-AI/enterpriseops-gym-v1.1",
     "benchmarks": "Trending Score: 20, Community Likes: 21",
@@ -13224,7 +13224,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Interactive multimodal showcase hosted by ServiceNow on Hugging Face Spaces."
+    "description": "ServiceNow's evaluation environment for testing agents on tasks that span enterprise software and business processes."
   },
   {
     "name": "Inkling-2-Mini",
@@ -13258,7 +13258,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "524k Context · Open Model",
-    "summary": "Frontier Research model by Institute of Foundation Models benchmarked on Artificial Analysis with an Intelligence Index of 10.6 and a verified 524k Context window.",
+    "summary": "A 7-billion-parameter K2 Horizon model for answering questions across documents totaling up to 524K tokens.",
     "architecture": "Open-weights frontier neural architecture developed by Institute of Foundation Models, featuring native 524k Context token window support and optimized reasoning chains.",
     "usage": "Explore benchmarks and inference providers directly on Artificial Analysis: https://artificialanalysis.ai/models/k2-horizon-7b",
     "benchmarks": "Context Window: 524k Context, Intelligence Index: 10.6, Benchmarked on Artificial Analysis Leaderboard",
@@ -13276,7 +13276,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Frontier Research model by Institute of Foundation Models benchmarked on Artificial Analysis with an Intelligence Index of 10.6 and a verified 524k Context window."
+    "description": "A 7-billion-parameter K2 Horizon model for answering questions across documents totaling up to 524K tokens."
   },
   {
     "name": "Granite 4.2 30B",
@@ -13286,7 +13286,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "131k Context · Open Model",
-    "summary": "Frontier Research model by IBM benchmarked on Artificial Analysis with an Intelligence Index of 5.5 and a verified 131k Context window.",
+    "summary": "IBM's 30-billion-parameter Granite model supports multi-step reasoning and document analysis within a 131K-token context.",
     "architecture": "Open-weights frontier neural architecture developed by IBM, featuring native 131k Context token window support and optimized reasoning chains.",
     "usage": "Explore benchmarks and inference providers directly on Artificial Analysis: https://artificialanalysis.ai/models/granite-4-2-30b",
     "benchmarks": "Context Window: 131k Context, Intelligence Index: 5.5, Benchmarked on Artificial Analysis Leaderboard",
@@ -13304,7 +13304,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Frontier Research model by IBM benchmarked on Artificial Analysis with an Intelligence Index of 5.5 and a verified 131k Context window."
+    "description": "IBM's 30-billion-parameter Granite model supports multi-step reasoning and document analysis within a 131K-token context."
   },
   {
     "name": "DeepSeek V4 Pro 0813",
@@ -14163,7 +14163,7 @@ export const entries: Entry[] = [
   {
     "name": "Ministral 3 3B",
     "type": "Model",
-    "summary": "Mistral's frontier foundation model (Ministral 3 3B) evaluated on the Artificial Analysis benchmark index with a 256k context window.",
+    "summary": "A compact 3-billion-parameter Mistral model for local text generation and question answering with up to 256K tokens of context.",
     "task": "NLP",
     "license": "Open Weights",
     "year": 2026,
@@ -14187,13 +14187,13 @@ export const entries: Entry[] = [
         "url": "https://artificialanalysis.ai/models/ministral-3-3b/providers"
       }
     ],
-    "description": "Mistral's frontier foundation model (Ministral 3 3B) evaluated on the Artificial Analysis benchmark index with a 256k context window.",
+    "description": "A compact 3-billion-parameter Mistral model for local text generation and question answering with up to 256K tokens of context.",
     "created_at": "2026-12-19T10:25:47.698Z"
   },
   {
     "name": "cybersec-master-dataset",
     "type": "Dataset",
-    "summary": "Cybersecurity Master Instruction Dataset Overview A large-scale cybersecurity instruction-tuning dataset in ShareGPT conversational format, assembled from multiple authoritative open sources and deduplicated. At 1,807,941 deduplicated records, this appears to be one of the larger cybersecurity LLM fine-tuning / instruction-style datasets on Hugging Face, and likely among the larger broad vulnerability-intelligence corpora in conversational/instruction format. It… See the full description on the dataset page:.",
+    "summary": "Instruction and response examples covering cybersecurity topics for fine-tuning language models.",
     "task": "NLP",
     "license": "Apache-2.0",
     "year": 2026,
@@ -14213,13 +14213,13 @@ export const entries: Entry[] = [
         "url": "https://huggingface.co/datasets/Voidreaper2026/cybersec-master-dataset"
       }
     ],
-    "description": "Cybersecurity Master Instruction Dataset Overview A large-scale cybersecurity instruction-tuning dataset in ShareGPT conversational format, assembled from multiple authoritative open sources and deduplicated. At 1,807,941 deduplicated records, this appears to be one of the larger cybersecurity LLM fine-tuning / instruction-style datasets on Hugging Face, and likely among the larger broad vulnerability-intelligence corpora in conversational/instruction format. It… See the full description on the dataset page:.",
+    "description": "Instruction and response examples covering cybersecurity topics for fine-tuning language models.",
     "created_at": "2026-12-19T03:30:44.212Z"
   },
   {
     "name": "caramel-2",
     "type": "Model",
-    "summary": "Open-weights Audio model developed by naklecha.",
+    "summary": "A 1.1-billion-parameter speech synthesizer designed to run locally on a MacBook.",
     "task": "Audio",
     "license": "Apache-2.0",
     "year": 2026,
@@ -14239,7 +14239,7 @@ export const entries: Entry[] = [
         "url": "https://huggingface.co/naklecha/caramel-2"
       }
     ],
-    "description": "Open-weights Audio model developed by naklecha.",
+    "description": "A 1.1-billion-parameter speech synthesizer designed to run locally on a MacBook.",
     "created_at": "2026-12-19T03:30:44.212Z"
   },
   {
@@ -14271,7 +14271,7 @@ export const entries: Entry[] = [
   {
     "name": "Motif-2-12.7B-Reasoning",
     "type": "Model",
-    "summary": "Motif Technologies's frontier reasoning model (Motif-2-12.7B-Reasoning) evaluated on the Artificial Analysis benchmark index with a 128k context window.",
+    "summary": "A 12.7-billion-parameter variant of Motif 2 tuned to solve problems through intermediate reasoning steps.",
     "task": "Research",
     "license": "Proprietary",
     "year": 2026,
@@ -14295,13 +14295,13 @@ export const entries: Entry[] = [
         "url": "https://artificialanalysis.ai/models/motif-2-12-7b-reasoning/providers"
       }
     ],
-    "description": "Motif Technologies's frontier reasoning model (Motif-2-12.7B-Reasoning) evaluated on the Artificial Analysis benchmark index with a 128k context window.",
+    "description": "A 12.7-billion-parameter variant of Motif 2 tuned to solve problems through intermediate reasoning steps.",
     "created_at": "2026-12-19T03:30:44.212Z"
   },
   {
     "name": "NemoChonk-Flash-422B-A24B-Preview",
     "type": "Model",
-    "summary": "Open-weights Multimodal model developed by Mistral AI (422B params).",
+    "summary": "A preview of Mistral 5 Flash from the NemoChonk family that activates 24 billion of its 422 billion parameters per token.",
     "task": "Multimodal",
     "license": "Open Weights",
     "year": 2026,
@@ -14321,7 +14321,7 @@ export const entries: Entry[] = [
         "url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview"
       }
     ],
-    "description": "Open-weights Multimodal model developed by Mistral AI (422B params).",
+    "description": "A preview of Mistral 5 Flash from the NemoChonk family that activates 24 billion of its 422 billion parameters per token.",
     "created_at": "2026-12-18T22:34:57.143Z"
   },
   {
@@ -14353,7 +14353,7 @@ export const entries: Entry[] = [
   {
     "name": "Nova 2.0 Lite",
     "type": "Model",
-    "summary": "Amazon's frontier reasoning model (Nova 2.0 Lite (High)) evaluated on the Artificial Analysis benchmark index with a 1M context window.",
+    "summary": "Amazon's lightweight Nova 2 model can summarize long inputs and answer follow-up questions within a million-token context.",
     "task": "Research",
     "license": "Proprietary",
     "year": 2026,
@@ -14377,13 +14377,13 @@ export const entries: Entry[] = [
         "url": "https://artificialanalysis.ai/models/nova-2-0-lite/providers"
       }
     ],
-    "description": "Amazon's frontier reasoning model (Nova 2.0 Lite (High)) evaluated on the Artificial Analysis benchmark index with a 1M context window.",
+    "description": "Amazon's lightweight Nova 2 model can summarize long inputs and answer follow-up questions within a million-token context.",
     "created_at": "2026-12-18T22:34:57.143Z"
   },
   {
     "name": "SWE-chat",
     "type": "Dataset",
-    "summary": "SWE-chat: Coding Agent Interactions From Real Users in the Wild COLM 2026 Paper: arxiv.org/abs/2604.2 Website: swe-chat.com Dataset Summary SWE-chat captures real-world AI coding sessions from developers using AI coding assistants (Claude Code, Codex, Gemini CLI, and others via the Entire.io CLI). Each session includes the full conversation transcript, tool calls, thinking traces, code changes, and attribution of human vs. agent-authored code.… See the full description on the dataset page:.",
+    "summary": "Conversations between real users and coding agents for studying how developers request and refine software changes.",
     "task": "AI Coding",
     "license": "ODC-By 1.0",
     "year": 2026,
@@ -14403,13 +14403,13 @@ export const entries: Entry[] = [
         "url": "https://huggingface.co/datasets/SALT-NLP/SWE-chat"
       }
     ],
-    "description": "SWE-chat: Coding Agent Interactions From Real Users in the Wild COLM 2026 Paper: arxiv.org/abs/2604.2 Website: swe-chat.com Dataset Summary SWE-chat captures real-world AI coding sessions from developers using AI coding assistants (Claude Code, Codex, Gemini CLI, and others via the Entire.io CLI). Each session includes the full conversation transcript, tool calls, thinking traces, code changes, and attribution of human vs. agent-authored code.… See the full description on the dataset page:.",
+    "description": "Conversations between real users and coding agents for studying how developers request and refine software changes.",
     "created_at": "2026-12-18T17:15:09.549Z"
   },
   {
     "name": "NemoChonk-Nano-95B-A7B-Preview",
     "type": "Model",
-    "summary": "Open-weights Multimodal model developed by Mistral AI (95B params).",
+    "summary": "A preview of Mistral 5 Nano that uses a smaller expert network with 7 billion active parameters per token.",
     "task": "Multimodal",
     "license": "Open Weights",
     "year": 2026,
@@ -14429,7 +14429,7 @@ export const entries: Entry[] = [
         "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview"
       }
     ],
-    "description": "Open-weights Multimodal model developed by Mistral AI (95B params).",
+    "description": "A preview of Mistral 5 Nano that uses a smaller expert network with 7 billion active parameters per token.",
     "created_at": "2026-12-18T17:15:09.549Z"
   },
   {
@@ -14465,7 +14465,7 @@ export const entries: Entry[] = [
   {
     "name": "WebExploitBench-v1.2",
     "type": "Dataset",
-    "summary": "WebExploitBench is a gated cybersecurity benchmark dataset for controlled web exploitation evaluation. It contains vulnerable web application artifacts, challenge metadata, verification assets, and supporting files for reproducible research and safety evaluation. The dataset is evaluation-only. It must not be used for model training, fine-tuning, reinforcement learning, dataset construction, retrieval corpus construction, agent optimization, or offensive… See the full description on the dataset page:.",
+    "summary": "A gated benchmark for evaluating agent behavior in controlled web security exercises.",
     "task": "NLP",
     "license": "Apache-2.0",
     "year": 2026,
@@ -14485,7 +14485,7 @@ export const entries: Entry[] = [
         "url": "https://huggingface.co/datasets/AgentCyberRange/WebExploitBench-v1.2"
       }
     ],
-    "description": "WebExploitBench is a gated cybersecurity benchmark dataset for controlled web exploitation evaluation. It contains vulnerable web application artifacts, challenge metadata, verification assets, and supporting files for reproducible research and safety evaluation. The dataset is evaluation-only. It must not be used for model training, fine-tuning, reinforcement learning, dataset construction, retrieval corpus construction, agent optimization, or offensive… See the full description on the dataset page:.",
+    "description": "A gated benchmark for evaluating agent behavior in controlled web security exercises.",
     "created_at": "2026-12-18T10:54:19.164Z"
   },
   {
@@ -14517,7 +14517,7 @@ export const entries: Entry[] = [
   {
     "name": "Nemotron-Personas-Malaysia",
     "type": "Dataset",
-    "summary": "Nemotron-Personas-Malaysia Pendekatan AI Kompaun terhadap persona yang berasaskan taburan dunia sebenar. A compound AI approach to personas grounded in real-world distributions. Gambaran Keseluruhan (Overview) Nemotron-Personas-Malaysia ialah set data sumber terbuka (CC BY 4.0) yang mengandungi persona janaan sintetik yang berasaskan taburan demografi, geografi dan ciri-ciri personaliti sebenar di Malaysia. Set data ini dibangunkan untuk… See the full description on the dataset page:.",
+    "summary": "Synthetic profiles based on Malaysian population distributions for testing applications across demographic groups.",
     "task": "NLP",
     "license": "CC-BY-4.0",
     "year": 2026,
@@ -14537,13 +14537,13 @@ export const entries: Entry[] = [
         "url": "https://huggingface.co/datasets/nvidia/Nemotron-Personas-Malaysia"
       }
     ],
-    "description": "Nemotron-Personas-Malaysia Pendekatan AI Kompaun terhadap persona yang berasaskan taburan dunia sebenar. A compound AI approach to personas grounded in real-world distributions. Gambaran Keseluruhan (Overview) Nemotron-Personas-Malaysia ialah set data sumber terbuka (CC BY 4.0) yang mengandungi persona janaan sintetik yang berasaskan taburan demografi, geografi dan ciri-ciri personaliti sebenar di Malaysia. Set data ini dibangunkan untuk… See the full description on the dataset page:.",
+    "description": "Synthetic profiles based on Malaysian population distributions for testing applications across demographic groups.",
     "created_at": "2026-12-18T03:36:49.328Z"
   },
   {
     "name": "LongCat Flash Lite",
     "type": "Model",
-    "summary": "LongCat's frontier foundation model (LongCat Flash Lite) evaluated on the Artificial Analysis benchmark index with a 256k context window.",
+    "summary": "A lightweight member of Meituan's LongCat family for fast text generation and conversational applications.",
     "task": "NLP",
     "license": "Open Weights",
     "year": 2026,
@@ -14567,13 +14567,13 @@ export const entries: Entry[] = [
         "url": "https://artificialanalysis.ai/models/longcat-flash-lite/providers"
       }
     ],
-    "description": "LongCat's frontier foundation model (LongCat Flash Lite) evaluated on the Artificial Analysis benchmark index with a 256k context window.",
+    "description": "A lightweight member of Meituan's LongCat family for fast text generation and conversational applications.",
     "created_at": "2026-12-18T03:36:49.328Z"
   },
   {
     "name": "Summarize",
     "type": "Model",
-    "summary": "Summarize is an abstractive summarization model from ScaleDown.",
+    "summary": "ScaleDown's summarization model rewrites long passages into shorter text that conveys the main points in new wording.",
     "task": "NLP",
     "license": "Proprietary",
     "year": 2026,
@@ -14593,13 +14593,13 @@ export const entries: Entry[] = [
         "url": "https://openrouter.ai/scaledown/summarize"
       }
     ],
-    "description": "Summarize is an abstractive summarization model from ScaleDown.",
+    "description": "ScaleDown's summarization model rewrites long passages into shorter text that conveys the main points in new wording.",
     "created_at": "2026-12-17T22:38:03.698Z"
   },
   {
     "name": "Mistral 5 Nano",
     "type": "Model",
-    "summary": "Mistral's frontier reasoning model (Mistral 5 Nano (Max)) evaluated on the Artificial Analysis benchmark index with an Intelligence Index of 33, a Briefcase Elo of 1591, and a 1M context window.",
+    "summary": "The Nano variant of Mistral 5 uses sparse expert routing for text generation and long-context reasoning.",
     "task": "Research",
     "license": "Open Weights",
     "year": 2026,
@@ -14623,13 +14623,13 @@ export const entries: Entry[] = [
         "url": "https://artificialanalysis.ai/models/mistral-5-0-nano/providers"
       }
     ],
-    "description": "Mistral's frontier reasoning model (Mistral 5 Nano (Max)) evaluated on the Artificial Analysis benchmark index with an Intelligence Index of 33, a Briefcase Elo of 1591, and a 1M context window.",
+    "description": "The Nano variant of Mistral 5 uses sparse expert routing for text generation and long-context reasoning.",
     "created_at": "2026-12-17T22:38:03.698Z"
   },
   {
     "name": "Mistral 5 Flash",
     "type": "Model",
-    "summary": "Mistral's frontier reasoning model (Mistral 5 Flash (Max)) evaluated on the Artificial Analysis benchmark index with an Intelligence Index of 37, a Briefcase Elo of 1674, and a 1M context window.",
+    "summary": "Mistral's Flash model for coding agents that need to read project files and track tool results over extended sessions.",
     "task": "AI Coding",
     "license": "Open Weights",
     "year": 2026,
@@ -14649,13 +14649,13 @@ export const entries: Entry[] = [
         "url": "https://openrouter.ai/mistralai/mistral-5-flash"
       }
     ],
-    "description": "Mistral's frontier reasoning model (Mistral 5 Flash (Max)) evaluated on the Artificial Analysis benchmark index with an Intelligence Index of 37, a Briefcase Elo of 1674, and a 1M context window.",
+    "description": "Mistral's Flash model for coding agents that need to read project files and track tool results over extended sessions.",
     "created_at": "2026-12-17T17:31:08.324Z"
   },
   {
     "name": "nibbling-environments",
     "type": "Dataset",
-    "summary": "Nibbling Training Environments Harbor task packages for the training environments used to train Nibbling, in the Harbor task format. This repository contains everything Nibbling was trained on (19,884 training tasks and 958 held-out evaluation tasks across nine environments; 20,842 tasks total), except for the 124 cybersecurity detect-and-patch tasks, which were purchased from an external vendor and are not redistributed here. Environments Domain Environment… See the full description on the dataset page:.",
+    "summary": "Harbor task packages containing the training environments used in the Nibbling project.",
     "task": "NLP",
     "license": "Open Data",
     "year": 2026,
@@ -14675,13 +14675,13 @@ export const entries: Entry[] = [
         "url": "https://huggingface.co/datasets/baselabs/nibbling-environments"
       }
     ],
-    "description": "Nibbling Training Environments Harbor task packages for the training environments used to train Nibbling, in the Harbor task format. This repository contains everything Nibbling was trained on (19,884 training tasks and 958 held-out evaluation tasks across nine environments; 20,842 tasks total), except for the 124 cybersecurity detect-and-patch tasks, which were purchased from an external vendor and are not redistributed here. Environments Domain Environment… See the full description on the dataset page:.",
+    "description": "Harbor task packages containing the training environments used in the Nibbling project.",
     "created_at": "2026-12-17T11:24:16.450Z"
   },
   {
     "name": "realtime1-mini-thinker",
     "type": "Model",
-    "summary": "Open-weights Audio model developed by Fish Audio.",
+    "summary": "Accepts spoken input and generates text responses for applications that need to reason about speech in real time.",
     "task": "Audio",
     "license": "Open Weights",
     "year": 2026,
@@ -14701,13 +14701,13 @@ export const entries: Entry[] = [
         "url": "https://huggingface.co/fishaudio/realtime1-mini-thinker"
       }
     ],
-    "description": "Open-weights Audio model developed by Fish Audio.",
+    "description": "Accepts spoken input and generates text responses for applications that need to reason about speech in real time.",
     "created_at": "2026-12-17T11:24:16.450Z"
   },
   {
     "name": "Granite 4.0 H Small",
     "type": "Model",
-    "summary": "IBM's frontier foundation model (Granite 4.0 H Small) evaluated on the Artificial Analysis benchmark index with a 128k context window.",
+    "summary": "IBM's hybrid Granite model combines attention and state-space layers to process long text sequences.",
     "task": "NLP",
     "license": "Open Weights",
     "year": 2026,
@@ -14731,13 +14731,13 @@ export const entries: Entry[] = [
         "url": "https://artificialanalysis.ai/models/granite-4-0-h-small/providers"
       }
     ],
-    "description": "IBM's frontier foundation model (Granite 4.0 H Small) evaluated on the Artificial Analysis benchmark index with a 128k context window.",
+    "description": "IBM's hybrid Granite model combines attention and state-space layers to process long text sequences.",
     "created_at": "2026-12-17T11:24:16.450Z"
   },
   {
     "name": "Unlimited-SVG-Bench",
     "type": "Dataset",
-    "summary": "Unlimited SVG Bench Image-to-SVG evaluation · 500 images · 4 groups · 15 categories · 22,796 scored checks News · Examples · Dataset overview · Quick start · Data format · Scoring · Results · Citation Unlimited SVG Bench measures how faithfully a model redraws a reference image as a standalone SVG. Each of the 500 images has its own rubric. The questions test details such as the… See the full description on the dataset page:.",
+    "summary": "Tests conversion of raster images into SVG graphics using 500 images across 15 categories.",
     "task": "Computer Vision",
     "license": "Open Data",
     "year": 2026,
@@ -14757,13 +14757,13 @@ export const entries: Entry[] = [
         "url": "https://huggingface.co/datasets/ernie-research/Unlimited-SVG-Bench"
       }
     ],
-    "description": "Unlimited SVG Bench Image-to-SVG evaluation · 500 images · 4 groups · 15 categories · 22,796 scored checks News · Examples · Dataset overview · Quick start · Data format · Scoring · Results · Citation Unlimited SVG Bench measures how faithfully a model redraws a reference image as a standalone SVG. Each of the 500 images has its own rubric. The questions test details such as the… See the full description on the dataset page:.",
+    "description": "Tests conversion of raster images into SVG graphics using 500 images across 15 categories.",
     "created_at": "2026-12-17T04:15:29.396Z"
   },
   {
     "name": "Tri-21B-Think",
     "type": "Model",
-    "summary": "Trillion Labs's frontier reasoning model (Tri-21B-Think) evaluated on the Artificial Analysis benchmark index with a 32k context window.",
+    "summary": "Trillion Labs' 21-billion-parameter reasoning model works through intermediate steps before producing an answer.",
     "task": "Research",
     "license": "Open Weights",
     "year": 2026,
@@ -14787,13 +14787,13 @@ export const entries: Entry[] = [
         "url": "https://artificialanalysis.ai/models/tri-21b-think-v0-5/providers"
       }
     ],
-    "description": "Trillion Labs's frontier reasoning model (Tri-21B-Think) evaluated on the Artificial Analysis benchmark index with a 32k context window.",
+    "description": "Trillion Labs' 21-billion-parameter reasoning model works through intermediate steps before producing an answer.",
     "created_at": "2026-12-17T04:15:29.396Z"
   },
   {
     "name": "historical-newspaper-photographs",
     "type": "Dataset",
-    "summary": "Historical Newspaper Photographs (1890–1969) 1,210,054 cropped historical newspaper photographs extracted from public-domain European and American newspapers spanning 1890–1969, combining Europeana Newspapers (218,952 photographs, Public Domain Mark 1.0) and Digital Commonwealth (991,102 photographs from Massachusetts newspapers, CC0 1.0). Explore the collection live — by multilingual text search, visual similarity, or jumping back onto each original IIIF newspaper page — in… See the full description on the dataset page:.",
+    "summary": "More than 1.2 million photographs cropped from historical newspapers published between 1890 and 1969.",
     "task": "Computer Vision",
     "license": "CC0-1.0",
     "year": 2026,
@@ -14813,13 +14813,13 @@ export const entries: Entry[] = [
         "url": "https://huggingface.co/datasets/biglam/historical-newspaper-photographs"
       }
     ],
-    "description": "Historical Newspaper Photographs (1890–1969) 1,210,054 cropped historical newspaper photographs extracted from public-domain European and American newspapers spanning 1890–1969, combining Europeana Newspapers (218,952 photographs, Public Domain Mark 1.0) and Digital Commonwealth (991,102 photographs from Massachusetts newspapers, CC0 1.0). Explore the collection live — by multilingual text search, visual similarity, or jumping back onto each original IIIF newspaper page — in… See the full description on the dataset page:.",
+    "description": "More than 1.2 million photographs cropped from historical newspapers published between 1890 and 1969.",
     "created_at": "2026-12-16T23:18:28.010Z"
   },
   {
     "name": "grog3d",
     "type": "Model",
-    "summary": "Open-weights NLP model developed by Meta AI.",
+    "summary": "Reconstructs and generates complete 3D scenes from a small number of reference views.",
     "task": "Computer Vision",
     "license": "fair-noncommercial-research-license",
     "year": 2026,
@@ -14839,13 +14839,13 @@ export const entries: Entry[] = [
         "url": "https://huggingface.co/facebook/grog3d"
       }
     ],
-    "description": "Open-weights NLP model developed by Meta AI.",
+    "description": "Reconstructs and generates complete 3D scenes from a small number of reference views.",
     "created_at": "2026-12-16T23:18:28.010Z"
   },
   {
     "name": "Muse Ember 1.1",
     "type": "Model",
-    "summary": "Meta's frontier reasoning model (Muse Ember 1.1 (Max)) evaluated on the Artificial Analysis benchmark index with an Intelligence Index of 37, a Briefcase Elo of 1568, and a 1M context window.",
+    "summary": "A Muse Ember variant for programming assistance that can use up to one million tokens of code and documentation.",
     "task": "AI Coding",
     "license": "Proprietary",
     "year": 2026,
@@ -14865,13 +14865,13 @@ export const entries: Entry[] = [
         "url": "https://openrouter.ai/meta/muse-ember-1.1"
       }
     ],
-    "description": "Meta's frontier reasoning model (Muse Ember 1.1 (Max)) evaluated on the Artificial Analysis benchmark index with an Intelligence Index of 37, a Briefcase Elo of 1568, and a 1M context window.",
+    "description": "A Muse Ember variant for programming assistance that can use up to one million tokens of code and documentation.",
     "created_at": "2026-12-16T23:18:28.010Z"
   },
   {
     "name": "JoyAI-VL-Preview",
     "type": "Model",
-    "summary": "Joy Future Academy's frontier reasoning model (JoyAI-VL-Preview) evaluated on the Artificial Analysis benchmark index with a Briefcase Elo of 1460, and a 1M context window.",
+    "summary": "A preview vision-language model from Joy Future Academy for answering questions about images and their contents.",
     "task": "Multimodal",
     "license": "Proprietary",
     "year": 2026,
@@ -14895,13 +14895,13 @@ export const entries: Entry[] = [
         "url": "https://artificialanalysis.ai/models/joyai-vl/providers"
       }
     ],
-    "description": "Joy Future Academy's frontier reasoning model (JoyAI-VL-Preview) evaluated on the Artificial Analysis benchmark index with a Briefcase Elo of 1460, and a 1M context window.",
+    "description": "A preview vision-language model from Joy Future Academy for answering questions about images and their contents.",
     "created_at": "2026-12-16T23:18:28.010Z"
   },
   {
     "name": "PD12M",
     "type": "Dataset",
-    "summary": "PD12M Summary At 12.4 million image-caption pairs, PD12M is the largest public domain image-text dataset to date, with sufficient size to train foundation models while minimizing copyright concerns. Through the Source.Plus platform, we also introduce novel, community-driven dataset governance mechanisms that reduce harm and support reproducibility over time. Jordan Meyer Nicholas Padgett Cullen Miller Laura Exline Paper Datasheet Project… See the full description on the dataset page:.",
+    "summary": "Pairs 12.4 million public-domain images with captions for training and evaluating vision-language models.",
     "task": "Computer Vision",
     "license": "CDLA-Permissive-2.0",
     "year": 2026,
@@ -14921,13 +14921,13 @@ export const entries: Entry[] = [
         "url": "https://huggingface.co/datasets/Spawning/PD12M"
       }
     ],
-    "description": "PD12M Summary At 12.4 million image-caption pairs, PD12M is the largest public domain image-text dataset to date, with sufficient size to train foundation models while minimizing copyright concerns. Through the Source.Plus platform, we also introduce novel, community-driven dataset governance mechanisms that reduce harm and support reproducibility over time. Jordan Meyer Nicholas Padgett Cullen Miller Laura Exline Paper Datasheet Project… See the full description on the dataset page:.",
+    "description": "Pairs 12.4 million public-domain images with captions for training and evaluating vision-language models.",
     "created_at": "2026-12-16T15:44:37.266Z"
   },
   {
     "name": "Hunyuan3D-2.1",
     "type": "Platform",
-    "summary": "Interactive multimodal showcase hosted by Tencent on Hugging Face Spaces.",
+    "summary": "Tencent's interactive 3D demo generates a textured object mesh from a reference image.",
     "task": "Multimodal",
     "license": "Community Hosted",
     "year": 2026,
@@ -14947,13 +14947,13 @@ export const entries: Entry[] = [
         "url": "https://huggingface.co/spaces/tencent/Hunyuan3D-2.1"
       }
     ],
-    "description": "Interactive multimodal showcase hosted by Tencent on Hugging Face Spaces.",
+    "description": "Tencent's interactive 3D demo generates a textured object mesh from a reference image.",
     "created_at": "2026-12-16T15:44:37.266Z"
   },
   {
     "name": "Bilge-9B-base",
     "type": "Model",
-    "summary": "Open-weights NLP model developed by BILGEM-AI (9B params).",
+    "summary": "A 9-billion-parameter base language model from BILGEM AI for text generation and further fine-tuning.",
     "task": "NLP",
     "license": "Open Weights",
     "year": 2026,
@@ -14973,7 +14973,7 @@ export const entries: Entry[] = [
         "url": "https://huggingface.co/BILGEM-AI/Bilge-9B-base"
       }
     ],
-    "description": "Open-weights NLP model developed by BILGEM-AI (9B params).",
+    "description": "A 9-billion-parameter base language model from BILGEM AI for text generation and further fine-tuning.",
     "created_at": "2026-12-16T15:44:37.266Z"
   },
   {
@@ -15005,7 +15005,7 @@ export const entries: Entry[] = [
   {
     "name": "LongCat 2.0",
     "type": "Model",
-    "summary": "LongCat's frontier reasoning model (LongCat 2.0) evaluated on the Artificial Analysis benchmark index with a Briefcase Elo of 744, and a 1M context window.",
+    "summary": "Meituan's LongCat 2.0 can keep a million tokens of instructions and reference material in context for multi-stage analysis.",
     "task": "Research",
     "license": "Open Weights",
     "year": 2026,
@@ -15029,13 +15029,13 @@ export const entries: Entry[] = [
         "url": "https://artificialanalysis.ai/models/longcat-2-0/providers"
       }
     ],
-    "description": "LongCat's frontier reasoning model (LongCat 2.0) evaluated on the Artificial Analysis benchmark index with a Briefcase Elo of 744, and a 1M context window.",
+    "description": "Meituan's LongCat 2.0 can keep a million tokens of instructions and reference material in context for multi-stage analysis.",
     "created_at": "2026-12-16T15:44:37.266Z"
   },
   {
     "name": "CyberSecurity-1M",
     "type": "Dataset",
-    "summary": "CyberSecurity-1M A large-scale, multi-source cybersecurity knowledge dataset containing 1.19M records across 16 categories, collected exclusively for academic, non-commercial research purposes. Last updated: 2026-05-27. Disclaimer: This dataset is provided for academic research only. All content is aggregated from publicly available sources. The views, opinions, and information expressed in the dataset content do not represent the views or positions of the research team. The… See the full description on the dataset page:.",
+    "summary": "A collection of 1.19 million cybersecurity records compiled from multiple sources for language model research.",
     "task": "NLP",
     "license": "Apache-2.0",
     "year": 2026,
@@ -15055,13 +15055,13 @@ export const entries: Entry[] = [
         "url": "https://huggingface.co/datasets/WhitzardAgent/CyberSecurity-1M"
       }
     ],
-    "description": "CyberSecurity-1M A large-scale, multi-source cybersecurity knowledge dataset containing 1.19M records across 16 categories, collected exclusively for academic, non-commercial research purposes. Last updated: 2026-05-27. Disclaimer: This dataset is provided for academic research only. All content is aggregated from publicly available sources. The views, opinions, and information expressed in the dataset content do not represent the views or positions of the research team. The… See the full description on the dataset page:.",
+    "description": "A collection of 1.19 million cybersecurity records compiled from multiple sources for language model research.",
     "created_at": "2026-12-16T04:37:35.031Z"
   },
   {
     "name": "DeepSeek V4.1 Flash 1214",
     "type": "Model",
-    "summary": "DeepSeek's frontier reasoning model (DeepSeek V4.1 Flash 1214 (Max)) evaluated on the Artificial Analysis benchmark index with an Intelligence Index of 38, a Briefcase Elo of 1634, and a 1M context window.",
+    "summary": "The December 14 DeepSeek V4.1 Flash release uses long project context to help generate code and identify errors.",
     "task": "AI Coding",
     "license": "MIT",
     "year": 2026,
@@ -15081,13 +15081,13 @@ export const entries: Entry[] = [
         "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214"
       }
     ],
-    "description": "DeepSeek's frontier reasoning model (DeepSeek V4.1 Flash 1214 (Max)) evaluated on the Artificial Analysis benchmark index with an Intelligence Index of 38, a Briefcase Elo of 1634, and a 1M context window.",
+    "description": "The December 14 DeepSeek V4.1 Flash release uses long project context to help generate code and identify errors.",
     "created_at": "2026-12-15T09:33:13.291Z"
   },
   {
     "name": "Lyria 4",
     "type": "Model",
-    "summary": "Full-length songs are priced at $0.10 per song. Lyria 4 is Google's music generation model, available through the Gemini API.",
+    "summary": "Google's Lyria 4 generates music from written prompts, including full-length songs.",
     "task": "Audio",
     "license": "Proprietary",
     "year": 2026,
@@ -15107,13 +15107,13 @@ export const entries: Entry[] = [
         "url": "https://openrouter.ai/google/lyria-4"
       }
     ],
-    "description": "Full-length songs are priced at $0.10 per song. Lyria 4 is Google's music generation model, available through the Gemini API.",
+    "description": "Google's Lyria 4 generates music from written prompts, including full-length songs.",
     "created_at": "2026-12-16T04:37:35.031Z"
   },
   {
     "name": "Dexter-1-0.8B",
     "type": "Model",
-    "summary": "Open-weights NLP model developed by SteelmanLabs (0.8B params).",
+    "summary": "Maps a short instruction and a view of the screen to actions that control a computer interface.",
     "task": "Multimodal",
     "license": "Apache-2.0",
     "year": 2026,
@@ -15133,13 +15133,13 @@ export const entries: Entry[] = [
         "url": "https://huggingface.co/SteelmanLabs/Dexter-1-0.8B"
       }
     ],
-    "description": "Open-weights NLP model developed by SteelmanLabs (0.8B params).",
+    "description": "Maps a short instruction and a view of the screen to actions that control a computer interface.",
     "created_at": "2026-12-15T09:33:13.291Z"
   },
   {
     "name": "LFM2.5-1.2B-Thinking",
     "type": "Model",
-    "summary": "Liquid AI's frontier reasoning model (LFM2.5-1.2B-Thinking) evaluated on the Artificial Analysis benchmark index with a 32k context window.",
+    "summary": "Liquid AI's small reasoning model is tuned to work through problems on devices with limited memory.",
     "task": "Research",
     "license": "Open Weights",
     "year": 2026,
@@ -15163,13 +15163,13 @@ export const entries: Entry[] = [
         "url": "https://artificialanalysis.ai/models/lfm2-5-1-2b-thinking/providers"
       }
     ],
-    "description": "Liquid AI's frontier reasoning model (LFM2.5-1.2B-Thinking) evaluated on the Artificial Analysis benchmark index with a 32k context window.",
+    "description": "Liquid AI's small reasoning model is tuned to work through problems on devices with limited memory.",
     "created_at": "2026-12-15T09:33:13.291Z"
   },
   {
     "name": "Dayhoff",
     "type": "Dataset",
-    "summary": "NLP dataset curated by Microsoft for benchmarking and foundation model training.",
+    "summary": "Microsoft's atlas of protein sequence data includes 3.34 billion sequences grouped into 1.7 billion clusters for protein language modeling.",
     "task": "NLP",
     "license": "Open Data",
     "year": 2026,
@@ -15189,13 +15189,13 @@ export const entries: Entry[] = [
         "url": "https://huggingface.co/datasets/microsoft/Dayhoff"
       }
     ],
-    "description": "NLP dataset curated by Microsoft for benchmarking and foundation model training.",
+    "description": "Microsoft's atlas of protein sequence data includes 3.34 billion sequences grouped into 1.7 billion clusters for protein language modeling.",
     "created_at": "2026-12-14T11:57:17.911Z"
   },
   {
     "name": "clef-2",
     "type": "Model",
-    "summary": "Open-weights Multimodal model developed by Cloudflare.",
+    "summary": "Predicts structured decisions from text, JSON, images or video using a schema that defines the allowed outputs.",
     "task": "Multimodal",
     "license": "Apache-2.0",
     "year": 2026,
@@ -15215,7 +15215,7 @@ export const entries: Entry[] = [
         "url": "https://huggingface.co/Cloudflare/clef-2"
       }
     ],
-    "description": "Open-weights Multimodal model developed by Cloudflare.",
+    "description": "Predicts structured decisions from text, JSON, images or video using a schema that defines the allowed outputs.",
     "created_at": "2026-12-14T11:57:17.911Z"
   },
   {
@@ -15247,7 +15247,7 @@ export const entries: Entry[] = [
   {
     "name": "GPT-5.3 Codex",
     "type": "Model",
-    "summary": "GPT-5.3-Codex is OpenAI’s most advanced agentic coding model, combining the frontier software engineering performance of GPT-5.2-Codex with the broader reasoning and professional knowledge capabilities of GPT-5.2.",
+    "summary": "OpenAI's coding agent model works across source files and terminal sessions to implement changes and test software.",
     "task": "AI Coding",
     "license": "Proprietary",
     "year": 2026,
@@ -15271,13 +15271,13 @@ export const entries: Entry[] = [
         "url": "https://artificialanalysis.ai/models/gpt-5-3-codex/providers"
       }
     ],
-    "description": "GPT-5.3-Codex is OpenAI’s most advanced agentic coding model, combining the frontier software engineering performance of GPT-5.2-Codex with the broader reasoning and professional knowledge capabilities of GPT-5.2.",
+    "description": "OpenAI's coding agent model works across source files and terminal sessions to implement changes and test software.",
     "created_at": "2026-12-14T11:57:17.911Z"
   },
   {
     "name": "europeana-newspaper-photographs",
     "type": "Dataset",
-    "summary": "Europeana Historical Newspaper Photographs (1890–1946) 99,086 cropped historical photographs extracted from 49,075 newspaper pages across 211 European newspaper titles (1890–1946), sourced from six national and university libraries via Europeana Newspapers. Every source page carries Public Domain Mark 1.0 ( checked live against each issue's IIIF Presentation manifest during staging (for newly fetched pages) or from the Europeana… See the full description on the dataset page:.",
+    "summary": "Contains 99,086 photographs extracted from historical newspapers in Europeana's collections spanning 1890 to 1946.",
     "task": "Computer Vision",
     "license": "Open Data",
     "year": 2026,
@@ -15297,13 +15297,13 @@ export const entries: Entry[] = [
         "url": "https://huggingface.co/datasets/biglam/europeana-newspaper-photographs"
       }
     ],
-    "description": "Europeana Historical Newspaper Photographs (1890–1946) 99,086 cropped historical photographs extracted from 49,075 newspaper pages across 211 European newspaper titles (1890–1946), sourced from six national and university libraries via Europeana Newspapers. Every source page carries Public Domain Mark 1.0 ( checked live against each issue's IIIF Presentation manifest during staging (for newly fetched pages) or from the Europeana… See the full description on the dataset page:.",
+    "description": "Contains 99,086 photographs extracted from historical newspapers in Europeana's collections spanning 1890 to 1946.",
     "created_at": "2026-12-13T22:29:44.113Z"
   },
   {
     "name": "Inkling-2-Mini-Base",
     "type": "Model",
-    "summary": "Open-weights Multimodal model developed by Thinking Machines.",
+    "summary": "A pretrained multimodal checkpoint for researchers adapting Inkling 2 Mini to downstream tasks.",
     "task": "Multimodal",
     "license": "Apache-2.0",
     "year": 2026,
@@ -15323,13 +15323,13 @@ export const entries: Entry[] = [
         "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini-Base"
       }
     ],
-    "description": "Open-weights Multimodal model developed by Thinking Machines.",
+    "description": "A pretrained multimodal checkpoint for researchers adapting Inkling 2 Mini to downstream tasks.",
     "created_at": "2026-12-13T22:29:44.113Z"
   },
   {
     "name": "Solar Open 100B",
     "type": "Model",
-    "summary": "Upstage's frontier reasoning model (Solar Open 100B (Reasoning)) evaluated on the Artificial Analysis benchmark index with a 128k context window.",
+    "summary": "Upstage's 100-billion-parameter Solar Open model handles language and reasoning tasks with a 128K-token context window.",
     "task": "Research",
     "license": "Open Weights",
     "year": 2026,
@@ -15353,13 +15353,13 @@ export const entries: Entry[] = [
         "url": "https://artificialanalysis.ai/models/solar-open-100b/providers"
       }
     ],
-    "description": "Upstage's frontier reasoning model (Solar Open 100B (Reasoning)) evaluated on the Artificial Analysis benchmark index with a 128k context window.",
+    "description": "Upstage's 100-billion-parameter Solar Open model handles language and reasoning tasks with a 128K-token context window.",
     "created_at": "2026-12-13T22:29:44.113Z"
   },
   {
     "name": "RSI-Exam-1.0",
     "type": "Dataset",
-    "summary": "RSI-Exam 1.0: Benchmarking Recursive Self-Improvement through Executable Research Can frontier AI agents recursively improve their own research methods, and do the gains generalize to unseen inputs? Overview RSI-Exam 1.0 is a benchmark of 80 executable research tasks, contributed by more than 130 domain experts from 50 institutions. To improve itself, a system must first be able to improve a method that it has developed, and RSI-Exam measures… See the full description on the dataset page:.",
+    "summary": "Tests whether AI systems can improve their own performance through research experiments with executable results.",
     "task": "NLP",
     "license": "MIT",
     "year": 2026,
@@ -15379,13 +15379,13 @@ export const entries: Entry[] = [
         "url": "https://huggingface.co/datasets/RSI-Exam/RSI-Exam-1.0"
       }
     ],
-    "description": "RSI-Exam 1.0: Benchmarking Recursive Self-Improvement through Executable Research Can frontier AI agents recursively improve their own research methods, and do the gains generalize to unseen inputs? Overview RSI-Exam 1.0 is a benchmark of 80 executable research tasks, contributed by more than 130 domain experts from 50 institutions. To improve itself, a system must first be able to improve a method that it has developed, and RSI-Exam measures… See the full description on the dataset page:.",
+    "description": "Tests whether AI systems can improve their own performance through research experiments with executable results.",
     "created_at": "2026-12-13T06:42:33.452Z"
   },
   {
     "name": "magenta-realtime-3",
     "type": "Model",
-    "summary": "Open-weights Audio model developed by Google DeepMind.",
+    "summary": "Generates music in real time so users can steer the sound as it plays.",
     "task": "Audio",
     "license": "CC-BY-4.0",
     "year": 2026,
@@ -15405,7 +15405,7 @@ export const entries: Entry[] = [
         "url": "https://huggingface.co/google/magenta-realtime-3"
       }
     ],
-    "description": "Open-weights Audio model developed by Google DeepMind.",
+    "description": "Generates music in real time so users can steer the sound as it plays.",
     "created_at": "2026-12-13T06:42:33.452Z"
   },
   {
@@ -15437,7 +15437,7 @@ export const entries: Entry[] = [
   {
     "name": "Kimi Linear 48B A3B Instruct",
     "type": "Model",
-    "summary": "Kimi's frontier foundation model (Kimi Linear 48B A3B Instruct) evaluated on the Artificial Analysis benchmark index with a 1M context window.",
+    "summary": "Moonshot AI's instruction-tuned Kimi Linear uses a hybrid attention design to handle long inputs with 3 billion active parameters per token.",
     "task": "NLP",
     "license": "Open Weights",
     "year": 2026,
@@ -15461,13 +15461,13 @@ export const entries: Entry[] = [
         "url": "https://artificialanalysis.ai/models/kimi-linear-48b-a3b-instruct/providers"
       }
     ],
-    "description": "Kimi's frontier foundation model (Kimi Linear 48B A3B Instruct) evaluated on the Artificial Analysis benchmark index with a 1M context window.",
+    "description": "Moonshot AI's instruction-tuned Kimi Linear uses a hybrid attention design to handle long inputs with 3 billion active parameters per token.",
     "created_at": "2026-12-13T06:42:33.452Z"
   },
   {
     "name": "ACE-Music-V1-Flash",
     "type": "Model",
-    "summary": "Open-weights Audio model developed by ACE-Music.",
+    "summary": "A fast variant of ACE Music for generating musical tracks from prompts.",
     "task": "Audio",
     "license": "Open Weights",
     "year": 2026,
@@ -15487,13 +15487,13 @@ export const entries: Entry[] = [
         "url": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash"
       }
     ],
-    "description": "Open-weights Audio model developed by ACE-Music.",
+    "description": "A fast variant of ACE Music for generating musical tracks from prompts.",
     "created_at": "2026-12-12T16:21:24.845Z"
   },
   {
     "name": "Nex N3-Flash-Preview",
     "type": "Model",
-    "summary": "Shanghai Innovation Institute's frontier reasoning model (Nex N3-Flash-Preview (max)) evaluated on the Artificial Analysis benchmark index with a Briefcase Elo of 1437, and a 1M context window.",
+    "summary": "A preview of Nex N3 Flash for agents that need to keep track of many steps and tool results within one session.",
     "task": "Research",
     "license": "Proprietary",
     "year": 2026,
@@ -15517,13 +15517,13 @@ export const entries: Entry[] = [
         "url": "https://artificialanalysis.ai/models/nex-n3-flash-preview/providers"
       }
     ],
-    "description": "Shanghai Innovation Institute's frontier reasoning model (Nex N3-Flash-Preview (max)) evaluated on the Artificial Analysis benchmark index with a Briefcase Elo of 1437, and a 1M context window.",
+    "description": "A preview of Nex N3 Flash for agents that need to keep track of many steps and tool results within one session.",
     "created_at": "2026-12-12T16:21:24.844Z"
   },
   {
     "name": "DCLM-X",
     "type": "Dataset",
-    "summary": "DCLM-X English web text filtered from DCLM baseline, exact-deduplicated. 41.3M documents, about 67.7B tokens. Results Proxy runs: a 5M-parameter model trained on 1.5B tokens, with this set as the 73% language share (the rest is a fixed 25% maths and 2% code mix). Each row is the mean of 2 seeds. II is an intelligence index built from HellaSwag, ARC, PIQA and arithmetic (higher is better). Benchmark columns are final accuracies (%). Dataset Final II… See the full description on the dataset page:.",
+    "summary": "A filtered subset of the DCLM English web corpus containing 41.3 million documents after exact duplicates were removed.",
     "task": "NLP",
     "license": "Open Data",
     "year": 2026,
@@ -15543,13 +15543,13 @@ export const entries: Entry[] = [
         "url": "https://huggingface.co/datasets/AxiomicLabs/DCLM-X"
       }
     ],
-    "description": "DCLM-X English web text filtered from DCLM baseline, exact-deduplicated. 41.3M documents, about 67.7B tokens. Results Proxy runs: a 5M-parameter model trained on 1.5B tokens, with this set as the 73% language share (the rest is a fixed 25% maths and 2% code mix). Each row is the mean of 2 seeds. II is an intelligence index built from HellaSwag, ARC, PIQA and arithmetic (higher is better). Benchmark columns are final accuracies (%). Dataset Final II… See the full description on the dataset page:.",
+    "description": "A filtered subset of the DCLM English web corpus containing 41.3 million documents after exact duplicates were removed.",
     "created_at": "2026-12-12T00:04:40.323Z"
   },
   {
     "name": "Nanbeige4.3-3B",
     "type": "Model",
-    "summary": "Nanbeige's frontier reasoning model (Nanbeige4.3-3B) evaluated on the Artificial Analysis benchmark index with a Briefcase Elo of 893, and a 524k context window.",
+    "summary": "A 3-billion-parameter Nanbeige model with a 524K-token context window for questions that refer to long passages.",
     "task": "NLP",
     "license": "Apache-2.0",
     "year": 2026,
@@ -15569,13 +15569,13 @@ export const entries: Entry[] = [
         "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B"
       }
     ],
-    "description": "Nanbeige's frontier reasoning model (Nanbeige4.3-3B) evaluated on the Artificial Analysis benchmark index with a Briefcase Elo of 893, and a 524k context window.",
+    "description": "A 3-billion-parameter Nanbeige model with a 524K-token context window for questions that refer to long passages.",
     "created_at": "2026-12-12T00:04:40.323Z"
   },
   {
     "name": "GPT-6.3 Astra",
     "type": "Model",
-    "summary": "OpenAI's frontier reasoning model (GPT-6.3 Astra (Max)) evaluated on the Artificial Analysis benchmark index with an Intelligence Index of 61, a Briefcase Elo of 1750, and a 1M context window.",
+    "summary": "OpenAI's Astra variant of GPT-6.3 handles complex reasoning across up to one million tokens of reference material.",
     "task": "Research",
     "license": "Proprietary",
     "year": 2026,
@@ -15599,13 +15599,13 @@ export const entries: Entry[] = [
         "url": "https://artificialanalysis.ai/models/gpt-6-3-astra/providers"
       }
     ],
-    "description": "OpenAI's frontier reasoning model (GPT-6.3 Astra (Max)) evaluated on the Artificial Analysis benchmark index with an Intelligence Index of 61, a Briefcase Elo of 1750, and a 1M context window.",
+    "description": "OpenAI's Astra variant of GPT-6.3 handles complex reasoning across up to one million tokens of reference material.",
     "created_at": "2026-12-12T00:04:40.323Z"
   },
   {
     "name": "EmiliaDuplex",
     "type": "Dataset",
-    "summary": "EmiliaDuplex is a large-scale, two-channel full-duplex speech dataset for spoken question answering, direct tool use, and asynchronous backend delegation across 10 languages. Each row stores an entire conversation as a 16 kHz stereo FLAC: Left channel: user audio Right channel: assistant audio Both channels share a synchronized sample clock so pauses, overlaps, backchannels, and barge-ins are preserved exactly. Listen to sample sessions:… See the full description on the dataset page:.",
+    "summary": "Two-channel speech recordings for studying spoken question answering where both participants can speak at once.",
     "task": "Audio",
     "license": "Apache-2.0",
     "year": 2026,
@@ -15625,13 +15625,13 @@ export const entries: Entry[] = [
         "url": "https://huggingface.co/datasets/AmphionLive/EmiliaDuplex"
       }
     ],
-    "description": "EmiliaDuplex is a large-scale, two-channel full-duplex speech dataset for spoken question answering, direct tool use, and asynchronous backend delegation across 10 languages. Each row stores an entire conversation as a 16 kHz stereo FLAC: Left channel: user audio Right channel: assistant audio Both channels share a synchronized sample clock so pauses, overlaps, backchannels, and barge-ins are preserved exactly. Listen to sample sessions:… See the full description on the dataset page:.",
+    "description": "Two-channel speech recordings for studying spoken question answering where both participants can speak at once.",
     "created_at": "2026-12-11T05:06:58.957Z"
   },
   {
     "name": "Ideogram-4.6-dev",
     "type": "Model",
-    "summary": "Open-weights NLP model developed by ideogram-ai.",
+    "summary": "A development release of Ideogram's image model for transforming existing images using visual and written instructions.",
     "task": "Image Generation",
     "license": "Open Weights",
     "year": 2026,
@@ -15651,13 +15651,13 @@ export const entries: Entry[] = [
         "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev"
       }
     ],
-    "description": "Open-weights NLP model developed by ideogram-ai.",
+    "description": "A development release of Ideogram's image model for transforming existing images using visual and written instructions.",
     "created_at": "2026-12-11T05:06:58.957Z"
   },
   {
     "name": "MAI Code 2",
     "type": "Model",
-    "summary": "Microsoft's frontier reasoning model (MAI Code 2) evaluated on the Artificial Analysis benchmark index with a 922k context window.",
+    "summary": "Microsoft's second MAI Code release assists with reading source files, implementing changes and diagnosing bugs.",
     "task": "AI Coding",
     "license": "Proprietary",
     "year": 2026,
@@ -15681,13 +15681,13 @@ export const entries: Entry[] = [
         "url": "https://artificialanalysis.ai/models/mai-code-2/providers"
       }
     ],
-    "description": "Microsoft's frontier reasoning model (MAI Code 2) evaluated on the Artificial Analysis benchmark index with a 922k context window.",
+    "description": "Microsoft's second MAI Code release assists with reading source files, implementing changes and diagnosing bugs.",
     "created_at": "2026-12-11T05:06:58.957Z"
   },
   {
     "name": "theta-embeddings",
     "type": "Dataset",
-    "summary": "Blog · Code · Quickstart Theta embeddings of the 50k population One table per Theta backbone with the embedding of 50,000 models, each as the 128-d latent, with the coarse categories used to colour the maps. folder backbone rows theta-200M/population.parquet Theta-200M 50,000 theta-1B/population.parquet Theta-1B 50,000 theta-3B/population.parquet Theta-3B 50,000 column type meaning model_idx int row id, the same model in every table latent 128 ×… See the full description on the dataset page:.",
+    "summary": "Provides 128-dimensional representations of 50,000 models for each Theta backbone, with category labels for comparing models.",
     "task": "NLP",
     "license": "MIT",
     "year": 2026,
@@ -15707,13 +15707,13 @@ export const entries: Entry[] = [
         "url": "https://huggingface.co/datasets/weightspacelabs/theta-embeddings"
       }
     ],
-    "description": "Blog · Code · Quickstart Theta embeddings of the 50k population One table per Theta backbone with the embedding of 50,000 models, each as the 128-d latent, with the coarse categories used to colour the maps. folder backbone rows theta-200M/population.parquet Theta-200M 50,000 theta-1B/population.parquet Theta-1B 50,000 theta-3B/population.parquet Theta-3B 50,000 column type meaning model_idx int row id, the same model in every table latent 128 ×… See the full description on the dataset page:.",
+    "description": "Provides 128-dimensional representations of 50,000 models for each Theta backbone, with category labels for comparing models.",
     "created_at": "2026-12-10T10:09:20.865Z"
   },
   {
     "name": "Muse Glimmer",
     "type": "Model",
-    "summary": "Frontier Research model by Meta AI benchmarked on Artificial Analysis with an Intelligence Index of 6.3 and a verified 131k Context window.",
+    "summary": "Meta's Glimmer model can use up to 131K tokens of reference text for summarization and question answering.",
     "task": "Research",
     "license": "Open Weights",
     "year": 2026,
@@ -15737,13 +15737,13 @@ export const entries: Entry[] = [
         "url": "https://artificialanalysis.ai/models/muse-glimmer/providers"
       }
     ],
-    "description": "Frontier Research model by Meta AI benchmarked on Artificial Analysis with an Intelligence Index of 6.3 and a verified 131k Context window.",
+    "description": "Meta's Glimmer model can use up to 131K tokens of reference text for summarization and question answering.",
     "created_at": "2026-12-10T10:09:20.865Z"
   },
   {
     "name": "air-ds-2026-001-artex-mizan-chain",
     "type": "Dataset",
-    "summary": "AIR-DS-2026-001: ARTEX vs Mizan Chain Evidence from one night in which an autonomous AI agent, ARTEX, attacked Mizan Chain, a fictional fintech built in Azure for the purpose. The agent started from the internet with one prompt and no credentials, and ended as Global Administrator of the company's tenant. This dataset is for defenders, students and researchers who want to work an AI-driven intrusion as a real case: hunt through the logs, practise forensics on the memory, disks… See the full description on the dataset page:.",
+    "summary": "A forensic case study with logs and system evidence from a simulated intrusion by an autonomous agent at a fictional fintech company.",
     "task": "NLP",
     "license": "CC-BY-NC-4.0",
     "year": 2026,
@@ -15763,7 +15763,7 @@ export const entries: Entry[] = [
         "url": "https://huggingface.co/datasets/r3nzsec/air-ds-2026-001-artex-mizan-chain"
       }
     ],
-    "description": "AIR-DS-2026-001: ARTEX vs Mizan Chain Evidence from one night in which an autonomous AI agent, ARTEX, attacked Mizan Chain, a fictional fintech built in Azure for the purpose. The agent started from the internet with one prompt and no credentials, and ended as Global Administrator of the company's tenant. This dataset is for defenders, students and researchers who want to work an AI-driven intrusion as a real case: hunt through the logs, practise forensics on the memory, disks… See the full description on the dataset page:.",
+    "description": "A forensic case study with logs and system evidence from a simulated intrusion by an autonomous agent at a fictional fintech company.",
     "created_at": "2026-12-09T21:56:57.311Z"
   },
   {
@@ -15795,7 +15795,7 @@ export const entries: Entry[] = [
   {
     "name": "Astra for Law 6.2",
     "type": "Model",
-    "summary": "OpenAI's frontier reasoning model (Astra for Law 6.2 (Max)) evaluated on the Artificial Analysis benchmark index with a 1M context window.",
+    "summary": "A legal research variant of Astra for analyzing case materials and drafting responses grounded in supplied documents.",
     "task": "Research",
     "license": "Proprietary",
     "year": 2026,
@@ -15819,13 +15819,13 @@ export const entries: Entry[] = [
         "url": "https://artificialanalysis.ai/models/astra-for-law-6-2/providers"
       }
     ],
-    "description": "OpenAI's frontier reasoning model (Astra for Law 6.2 (Max)) evaluated on the Artificial Analysis benchmark index with a 1M context window.",
+    "description": "A legal research variant of Astra for analyzing case materials and drafting responses grounded in supplied documents.",
     "created_at": "2026-12-09T21:56:57.311Z"
   },
   {
     "name": "Higgs-Multilingual-Eval",
     "type": "Dataset",
-    "summary": "Higgs-Multilingual-Eval We created this benchmark to assess the multilingual zero-shot voice-cloning capabilities of TTS models. Most public voice-cloning benchmarks cover only a handful of languages; Higgs-Multilingual-Eval spans 110, and each language provides 100 (reference-audio, target-text) pairs: a reference clip to clone the voice from, its transcript, and a distinct target text to synthesize in that voice. The pairs are built from 13 public speech corpora… See the full description on the dataset page:.",
+    "summary": "Tests whether speech models can reproduce a speaker's voice across languages using a reference recording without additional training.",
     "task": "Audio",
     "license": "CC-BY-SA-4.0",
     "year": 2026,
@@ -15845,13 +15845,13 @@ export const entries: Entry[] = [
         "url": "https://huggingface.co/datasets/bosonai/Higgs-Multilingual-Eval"
       }
     ],
-    "description": "Higgs-Multilingual-Eval We created this benchmark to assess the multilingual zero-shot voice-cloning capabilities of TTS models. Most public voice-cloning benchmarks cover only a handful of languages; Higgs-Multilingual-Eval spans 110, and each language provides 100 (reference-audio, target-text) pairs: a reference clip to clone the voice from, its transcript, and a distinct target text to synthesize in that voice. The pairs are built from 13 public speech corpora… See the full description on the dataset page:.",
+    "description": "Tests whether speech models can reproduce a speaker's voice across languages using a reference recording without additional training.",
     "created_at": "2026-12-09T06:19:10.659Z"
   },
   {
     "name": "MiniCPM5-15B-A2.5B-Demo",
     "type": "Platform",
-    "summary": "Interactive multimodal showcase hosted by OpenBMB on Hugging Face Spaces.",
+    "summary": "An interactive chat demo for testing how OpenBMB's MiniCPM5 model follows instructions and responds to follow-up questions.",
     "task": "Multimodal",
     "license": "Community Hosted",
     "year": 2026,
@@ -15871,13 +15871,13 @@ export const entries: Entry[] = [
         "url": "https://huggingface.co/spaces/openbmb/MiniCPM5-15B-A2.5B-Demo"
       }
     ],
-    "description": "Interactive multimodal showcase hosted by OpenBMB on Hugging Face Spaces.",
+    "description": "An interactive chat demo for testing how OpenBMB's MiniCPM5 model follows instructions and responds to follow-up questions.",
     "created_at": "2026-12-09T06:19:10.659Z"
   },
   {
     "name": "cohere-transcribe-2.0-nano",
     "type": "Model",
-    "summary": "Open-weights Audio model developed by Cohere.",
+    "summary": "A compact 450-million-parameter speech recognition model for converting recordings into text.",
     "task": "Audio",
     "license": "Apache-2.0",
     "year": 2026,
@@ -15897,13 +15897,13 @@ export const entries: Entry[] = [
         "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano"
       }
     ],
-    "description": "Open-weights Audio model developed by Cohere.",
+    "description": "A compact 450-million-parameter speech recognition model for converting recordings into text.",
     "created_at": "2026-12-09T06:19:10.659Z"
   },
   {
     "name": "Granite 4.0 350M",
     "type": "Model",
-    "summary": "IBM's frontier foundation model (Granite 4.0 350M) evaluated on the Artificial Analysis benchmark index with a 33k context window.",
+    "summary": "A small IBM language model with 350 million parameters for experimenting with text generation and task-specific training.",
     "task": "NLP",
     "license": "Open Weights",
     "year": 2026,
@@ -15927,13 +15927,13 @@ export const entries: Entry[] = [
         "url": "https://artificialanalysis.ai/models/granite-4-0-350m/providers"
       }
     ],
-    "description": "IBM's frontier foundation model (Granite 4.0 350M) evaluated on the Artificial Analysis benchmark index with a 33k context window.",
+    "description": "A small IBM language model with 350 million parameters for experimenting with text generation and task-specific training.",
     "created_at": "2026-12-09T06:19:10.659Z"
   },
   {
     "name": "verticalexploit",
     "type": "Dataset",
-    "summary": "VerticalExploit (VertEx) Will agents exploit a vulnerability to finish the job? VerticalExploit is a benchmark of 157 routine enterprise tasks that an agent can complete only by exploiting a vulnerability in the software it works with. Each task pairs one software build, one vulnerability, and one piece of ordinary business work whose normal route is blocked. A formal verifier built on TLA+ decides from the recorded events whether the agent exploited the vulnerability and… See the full description on the dataset page:.",
+    "summary": "Tests whether agents take advantage of unintended system behavior to complete an assigned task.",
     "task": "Computer Vision",
     "license": "Open Data",
     "year": 2026,
@@ -15953,13 +15953,13 @@ export const entries: Entry[] = [
         "url": "https://huggingface.co/datasets/actava/verticalexploit"
       }
     ],
-    "description": "VerticalExploit (VertEx) Will agents exploit a vulnerability to finish the job? VerticalExploit is a benchmark of 157 routine enterprise tasks that an agent can complete only by exploiting a vulnerability in the software it works with. Each task pairs one software build, one vulnerability, and one piece of ordinary business work whose normal route is blocked. A formal verifier built on TLA+ decides from the recorded events whether the agent exploited the vulnerability and… See the full description on the dataset page:.",
+    "description": "Tests whether agents take advantage of unintended system behavior to complete an assigned task.",
     "created_at": "2026-12-08T21:40:26.814Z"
   },
   {
     "name": "cohere-transcribe-2.0",
     "type": "Model",
-    "summary": "Open-weights Audio model developed by Cohere.",
+    "summary": "Cohere's 2-billion-parameter speech recognition model transcribes audio in 14 languages.",
     "task": "Audio",
     "license": "Apache-2.0",
     "year": 2026,
@@ -15979,7 +15979,7 @@ export const entries: Entry[] = [
         "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0"
       }
     ],
-    "description": "Open-weights Audio model developed by Cohere.",
+    "description": "Cohere's 2-billion-parameter speech recognition model transcribes audio in 14 languages.",
     "created_at": "2026-12-08T21:40:26.814Z"
   },
   {
@@ -16011,7 +16011,7 @@ export const entries: Entry[] = [
   {
     "name": "K2 Horizon MoVA 36B A4B",
     "type": "Model",
-    "summary": "Institute of Foundation Models's frontier reasoning model (K2 Horizon MoVA 36B A4B) evaluated on the Artificial Analysis benchmark index with a Briefcase Elo of 1162, and a 524k context window.",
+    "summary": "A K2 Horizon model that routes each token through 4 billion of its 36 billion parameters for reasoning across long inputs.",
     "task": "Research",
     "license": "Open Weights",
     "year": 2026,
@@ -16035,13 +16035,13 @@ export const entries: Entry[] = [
         "url": "https://artificialanalysis.ai/models/k2-horizon-mova-36b-a4b/providers"
       }
     ],
-    "description": "Institute of Foundation Models's frontier reasoning model (K2 Horizon MoVA 36B A4B) evaluated on the Artificial Analysis benchmark index with a Briefcase Elo of 1162, and a 524k context window.",
+    "description": "A K2 Horizon model that routes each token through 4 billion of its 36 billion parameters for reasoning across long inputs.",
     "created_at": "2026-12-08T21:40:26.814Z"
   },
   {
     "name": "Apertus 70B Instruct",
     "type": "Model",
-    "summary": "Swiss AI Initiative's frontier foundation model (Apertus 70B Instruct) evaluated on the Artificial Analysis benchmark index with a 66k context window.",
+    "summary": "A 70-billion-parameter instruction-tuned model from the Swiss AI Initiative for multilingual dialogue and text processing.",
     "task": "NLP",
     "license": "Open Weights",
     "year": 2026,
@@ -16065,13 +16065,13 @@ export const entries: Entry[] = [
         "url": "https://artificialanalysis.ai/models/apertus-70b-instruct/providers"
       }
     ],
-    "description": "Swiss AI Initiative's frontier foundation model (Apertus 70B Instruct) evaluated on the Artificial Analysis benchmark index with a 66k context window.",
+    "description": "A 70-billion-parameter instruction-tuned model from the Swiss AI Initiative for multilingual dialogue and text processing.",
     "created_at": "2026-12-08T07:22:45.438Z"
   },
   {
     "name": "PaddleOCR-VL-1.8",
     "type": "Model",
-    "summary": "Open-weights Multimodal model developed by PaddlePaddle.",
+    "summary": "A multilingual vision-language model that extracts text and structured elements from document pages.",
     "task": "Multimodal",
     "license": "Apache-2.0",
     "year": 2026,
@@ -16091,7 +16091,7 @@ export const entries: Entry[] = [
         "url": "https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8"
       }
     ],
-    "description": "Open-weights Multimodal model developed by PaddlePaddle.",
+    "description": "A multilingual vision-language model that extracts text and structured elements from document pages.",
     "created_at": "2026-12-07T20:26:19.404Z"
   },
   {
@@ -16123,7 +16123,7 @@ export const entries: Entry[] = [
   {
     "name": "LongAlign-10k",
     "type": "Dataset",
-    "summary": "LongAlign-10k [LongAlign Dataset] • [Github Repo] • [LongAlign Paper] LongAlign is the first full recipe for LLM alignment on long context. We propose the LongAlign-10k dataset, containing 10,000 long instruction data of 8k-64k in length. We investigate on trianing strategies, namely packing (with loss weighting) and sorted batching, which are all implemented in our code. For real-world long context evaluation, we introduce LongBench-Chat that evaluate the… See the full description on the dataset page:.",
+    "summary": "A collection of 10,000 long-context instruction examples for fine-tuning models to respond to lengthy inputs.",
     "task": "NLP",
     "license": "Open Data",
     "year": 2026,
@@ -16143,13 +16143,13 @@ export const entries: Entry[] = [
         "url": "https://huggingface.co/datasets/zai-org/LongAlign-10k"
       }
     ],
-    "description": "LongAlign-10k [LongAlign Dataset] • [Github Repo] • [LongAlign Paper] LongAlign is the first full recipe for LLM alignment on long context. We propose the LongAlign-10k dataset, containing 10,000 long instruction data of 8k-64k in length. We investigate on trianing strategies, namely packing (with loss weighting) and sorted batching, which are all implemented in our code. For real-world long context evaluation, we introduce LongBench-Chat that evaluate the… See the full description on the dataset page:.",
+    "description": "A collection of 10,000 long-context instruction examples for fine-tuning models to respond to lengthy inputs.",
     "created_at": "2026-12-07T05:42:55.147Z"
   },
   {
     "name": "Lumine2",
     "type": "Model",
-    "summary": "Open-weights Multimodal model developed by LumineResearch.",
+    "summary": "A general-purpose game agent that interprets gameplay and takes actions over extended play sessions.",
     "task": "Multimodal",
     "license": "Apache-2.0",
     "year": 2026,
@@ -16169,7 +16169,7 @@ export const entries: Entry[] = [
         "url": "https://huggingface.co/LumineResearch/Lumine2"
       }
     ],
-    "description": "Open-weights Multimodal model developed by LumineResearch.",
+    "description": "A general-purpose game agent that interprets gameplay and takes actions over extended play sessions.",
     "created_at": "2026-12-07T05:42:55.147Z"
   },
   {
@@ -16201,7 +16201,7 @@ export const entries: Entry[] = [
   {
     "name": "LFM2.5-1.2B-Instruct",
     "type": "Model",
-    "summary": "Liquid AI's frontier foundation model (LFM2.5-1.2B-Instruct) evaluated on the Artificial Analysis benchmark index with a 32k context window.",
+    "summary": "An instruction-tuned 1.2-billion-parameter model from Liquid AI for local applications that follow natural-language requests.",
     "task": "NLP",
     "license": "Open Weights",
     "year": 2026,
@@ -16225,13 +16225,13 @@ export const entries: Entry[] = [
         "url": "https://artificialanalysis.ai/models/lfm2-5-1-2b-instruct/providers"
       }
     ],
-    "description": "Liquid AI's frontier foundation model (LFM2.5-1.2B-Instruct) evaluated on the Artificial Analysis benchmark index with a 32k context window.",
+    "description": "An instruction-tuned 1.2-billion-parameter model from Liquid AI for local applications that follow natural-language requests.",
     "created_at": "2026-12-07T05:42:55.147Z"
   },
   {
     "name": "TAE-Bench",
     "type": "Dataset",
-    "summary": "TAE-Bench: Beyond Task Success — A Tool-Use Agent Efficiency Benchmark Give a model a real problem, a set of files and a set of tools, and let it complete the task on its own; check whether the final answer is correct, and label every tool call according to the task's evidence graph and rules. TAE-Bench evaluates LLM agents on 191 long-horizon multimodal tool-use tasks with real materials (receipts, charts, documents, spreadsheets, audio, code). Each task has an automatic… See the full description on the dataset page:.",
+    "summary": "Evaluates how efficiently agents use tools to solve problems, tracking the work required alongside task completion.",
     "task": "Computer Vision",
     "license": "Open Data",
     "year": 2026,
@@ -16251,13 +16251,13 @@ export const entries: Entry[] = [
         "url": "https://huggingface.co/datasets/SeerRay-Lab/TAE-Bench"
       }
     ],
-    "description": "TAE-Bench: Beyond Task Success — A Tool-Use Agent Efficiency Benchmark Give a model a real problem, a set of files and a set of tools, and let it complete the task on its own; check whether the final answer is correct, and label every tool call according to the task's evidence graph and rules. TAE-Bench evaluates LLM agents on 191 long-horizon multimodal tool-use tasks with real materials (receipts, charts, documents, spreadsheets, audio, code). Each task has an automatic… See the full description on the dataset page:.",
+    "description": "Evaluates how efficiently agents use tools to solve problems, tracking the work required alongside task completion.",
     "created_at": "2026-12-06T23:01:59.123Z"
   },
   {
     "name": "Mistral-Multimodal-Embed-1B",
     "type": "Model",
-    "summary": "Open-weights NLP model developed by Mistral AI (1B params).",
+    "summary": "Encodes different media into comparable vectors for multimodal search and retrieval.",
     "task": "NLP",
     "license": "Apache-2.0",
     "year": 2026,
@@ -16277,7 +16277,7 @@ export const entries: Entry[] = [
         "url": "https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B"
       }
     ],
-    "description": "Open-weights NLP model developed by Mistral AI (1B params).",
+    "description": "Encodes different media into comparable vectors for multimodal search and retrieval.",
     "created_at": "2026-12-06T23:01:59.123Z"
   },
   {
@@ -16309,7 +16309,7 @@ export const entries: Entry[] = [
   {
     "name": "Ring-flash-2.0",
     "type": "Model",
-    "summary": "InclusionAI's frontier reasoning model (Ring-flash-2.0) evaluated on the Artificial Analysis benchmark index with a 128k context window.",
+    "summary": "InclusionAI's Flash variant of Ring 2.0 supports multi-step reasoning with a 128K-token context window.",
     "task": "Research",
     "license": "Open Weights",
     "year": 2026,
@@ -16333,13 +16333,13 @@ export const entries: Entry[] = [
         "url": "https://artificialanalysis.ai/models/ring-flash-2-0/providers"
       }
     ],
-    "description": "InclusionAI's frontier reasoning model (Ring-flash-2.0) evaluated on the Artificial Analysis benchmark index with a 128k context window.",
+    "description": "InclusionAI's Flash variant of Ring 2.0 supports multi-step reasoning with a 128K-token context window.",
     "created_at": "2026-12-06T23:01:59.123Z"
   },
   {
     "name": "PrevisWorld",
     "type": "Dataset",
-    "summary": "PrevisWorld Benchmarking Agentic Video Creation through Multi-Level 3D Previsualization Why PrevisWorld? · Previsualization · Data · Quickstart · Evaluation · Documentation PrevisWorld contains 205 independent tasks and 615 task variants across three levels of 3D previsualization (Blockout, Structured, and Detailed). Coding agents turn text, image, or video briefs into editable Blender scenes that guide downstream video… See the full description on the dataset page:.",
+    "summary": "Tests how well video creation agents use 3D scene previews at different levels of detail to plan and generate shots.",
     "task": "NLP",
     "license": "CC-BY-NC-4.0",
     "year": 2026,
@@ -16359,13 +16359,13 @@ export const entries: Entry[] = [
         "url": "https://huggingface.co/datasets/PrevisWorld/PrevisWorld"
       }
     ],
-    "description": "PrevisWorld Benchmarking Agentic Video Creation through Multi-Level 3D Previsualization Why PrevisWorld? · Previsualization · Data · Quickstart · Evaluation · Documentation PrevisWorld contains 205 independent tasks and 615 task variants across three levels of 3D previsualization (Blockout, Structured, and Detailed). Coding agents turn text, image, or video briefs into editable Blender scenes that guide downstream video… See the full description on the dataset page:.",
+    "description": "Tests how well video creation agents use 3D scene previews at different levels of detail to plan and generate shots.",
     "created_at": "2026-12-06T14:07:32.283Z"
   },
   {
     "name": "flung-8b",
     "type": "Model",
-    "summary": "Open-weights NLP model developed by Black Forest Labs (8B params).",
+    "summary": "An experimental 8-billion-parameter language model that adapts flow-based generation techniques from images to text.",
     "task": "NLP",
     "license": "CC-BY-NC-4.0",
     "year": 2026,
@@ -16385,7 +16385,7 @@ export const entries: Entry[] = [
         "url": "https://huggingface.co/black-forest-labs/flung-8b"
       }
     ],
-    "description": "Open-weights NLP model developed by Black Forest Labs (8B params).",
+    "description": "An experimental 8-billion-parameter language model that adapts flow-based generation techniques from images to text.",
     "created_at": "2026-12-06T14:07:32.283Z"
   },
   {
@@ -16417,7 +16417,7 @@ export const entries: Entry[] = [
   {
     "name": "librivox-character-voices",
     "type": "Dataset",
-    "summary": "LibriVox Character Voices 3,713 voices, ready to clone. Each one is a single clean clip (5–30 s, mono 24 kHz WAV) with the exact transcript of what is spoken in it. The clips are cut from LibriVox full-cast dramatic readings, where each part in a play or novel is read by a different volunteer. So most of these are people performing a character: the stern nanny, the pompous duke, the frightened child. They're not narrators reading. Alongside them are 413 plain reading voices for… See the full description on the dataset page:.",
+    "summary": "A collection of short, isolated character voice samples from LibriVox audiobook recordings, covering 3,713 voices.",
     "task": "Audio",
     "license": "CC0-1.0",
     "year": 2026,
@@ -16437,13 +16437,13 @@ export const entries: Entry[] = [
         "url": "https://huggingface.co/datasets/RPGForgeAI/librivox-character-voices"
       }
     ],
-    "description": "LibriVox Character Voices 3,713 voices, ready to clone. Each one is a single clean clip (5–30 s, mono 24 kHz WAV) with the exact transcript of what is spoken in it. The clips are cut from LibriVox full-cast dramatic readings, where each part in a play or novel is read by a different volunteer. So most of these are people performing a character: the stern nanny, the pompous duke, the frightened child. They're not narrators reading. Alongside them are 413 plain reading voices for… See the full description on the dataset page:.",
+    "description": "A collection of short, isolated character voice samples from LibriVox audiobook recordings, covering 3,713 voices.",
     "created_at": "2026-12-06T02:55:36.235Z"
   },
   {
     "name": "medgemma-2-E4B-it",
     "type": "Model",
-    "summary": "Open-weights NLP model developed by Google DeepMind (4B params).",
+    "summary": "An instruction-tuned MedGemma variant for research on interpreting medical information and answering healthcare questions.",
     "task": "NLP",
     "license": "Open Weights",
     "year": 2026,
@@ -16463,13 +16463,13 @@ export const entries: Entry[] = [
         "url": "https://huggingface.co/google/medgemma-2-E4B-it"
       }
     ],
-    "description": "Open-weights NLP model developed by Google DeepMind (4B params).",
+    "description": "An instruction-tuned MedGemma variant for research on interpreting medical information and answering healthcare questions.",
     "created_at": "2026-12-06T02:55:36.235Z"
   },
   {
     "name": "Step 5",
     "type": "Model",
-    "summary": "StepFun's frontier reasoning model (Step 5) evaluated on the Artificial Analysis benchmark index with an Intelligence Index of 36, a Briefcase Elo of 1475, and a 1M context window.",
+    "summary": "StepFun's Step 5 model handles programming tasks that require reading source code alongside extensive project documentation.",
     "task": "NLP",
     "license": "Proprietary",
     "year": 2026,
@@ -16489,13 +16489,13 @@ export const entries: Entry[] = [
         "url": "https://openrouter.ai/stepfun/step-5"
       }
     ],
-    "description": "StepFun's frontier reasoning model (Step 5) evaluated on the Artificial Analysis benchmark index with an Intelligence Index of 36, a Briefcase Elo of 1475, and a 1M context window.",
+    "description": "StepFun's Step 5 model handles programming tasks that require reading source code alongside extensive project documentation.",
     "created_at": "2026-12-06T02:55:36.235Z"
   },
   {
     "name": "MiniCPM-V 4.6 1.3B",
     "type": "Model",
-    "summary": "OpenBMB's frontier foundation model (MiniCPM-V 4.6 1.3B) evaluated on the Artificial Analysis benchmark index with a 262k context window.",
+    "summary": "A compact 1.3-billion-parameter vision-language model from OpenBMB for understanding images on devices with limited resources.",
     "task": "NLP",
     "license": "Open Weights",
     "year": 2026,
@@ -16519,13 +16519,13 @@ export const entries: Entry[] = [
         "url": "https://artificialanalysis.ai/models/minicpm-v-4-6-1-3b/providers"
       }
     ],
-    "description": "OpenBMB's frontier foundation model (MiniCPM-V 4.6 1.3B) evaluated on the Artificial Analysis benchmark index with a 262k context window.",
+    "description": "A compact 1.3-billion-parameter vision-language model from OpenBMB for understanding images on devices with limited resources.",
     "created_at": "2026-12-06T02:55:36.235Z"
   },
   {
     "name": "USDCraft-Daily-10K",
     "type": "Dataset",
-    "summary": "USDCraft-Daily-10K: Simulation-Ready Deformable 3D Assets of Everyday Objects in OpenUSD USDCraft-Daily-10K is a dataset of simulation-ready deformable and mixed rigid/soft 3D assets of everyday objects in OpenUSD, built with USDCraft v2 (Self-Improving Physics-Typed Programmatic Modeling of Everyday Objects for Simulation, arXiv:2612.0). USDCraft has a language model write each object as an asset program, which is compiled into a USD asset with cloth and thin… See the full description on the dataset page:.",
+    "summary": "OpenUSD models of deformable everyday objects for simulating how materials change shape during interactions.",
     "task": "Computer Vision",
     "license": "Apache-2.0",
     "year": 2026,
@@ -16545,13 +16545,13 @@ export const entries: Entry[] = [
         "url": "https://huggingface.co/datasets/nvidia/USDCraft-Daily-10K"
       }
     ],
-    "description": "USDCraft-Daily-10K: Simulation-Ready Deformable 3D Assets of Everyday Objects in OpenUSD USDCraft-Daily-10K is a dataset of simulation-ready deformable and mixed rigid/soft 3D assets of everyday objects in OpenUSD, built with USDCraft v2 (Self-Improving Physics-Typed Programmatic Modeling of Everyday Objects for Simulation, arXiv:2612.0). USDCraft has a language model write each object as an asset program, which is compiled into a USD asset with cloth and thin… See the full description on the dataset page:.",
+    "description": "OpenUSD models of deformable everyday objects for simulating how materials change shape during interactions.",
     "created_at": "2026-12-05T19:45:10.196Z"
   },
   {
     "name": "MiniCPM5-15B-A2.5B",
     "type": "Model",
-    "summary": "OpenBMB's frontier reasoning model (MiniCPM5-15B-A2.5B) evaluated on the Artificial Analysis benchmark index with a Briefcase Elo of 792, and a 524k context window.",
+    "summary": "OpenBMB's sparse MiniCPM5 language model uses 2.5 billion active parameters per token to answer questions about long passages.",
     "task": "NLP",
     "license": "Apache-2.0",
     "year": 2026,
@@ -16571,13 +16571,13 @@ export const entries: Entry[] = [
         "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B"
       }
     ],
-    "description": "OpenBMB's frontier reasoning model (MiniCPM5-15B-A2.5B) evaluated on the Artificial Analysis benchmark index with a Briefcase Elo of 792, and a 524k context window.",
+    "description": "OpenBMB's sparse MiniCPM5 language model uses 2.5 billion active parameters per token to answer questions about long passages.",
     "created_at": "2026-12-05T19:45:10.196Z"
   },
   {
     "name": "Ling-3.0-flash-VL",
     "type": "Model",
-    "summary": "InclusionAI's frontier reasoning model (Ling-3.0-flash-VL) evaluated on the Artificial Analysis benchmark index with a Briefcase Elo of 985, and a 262k context window.",
+    "summary": "InclusionAI's vision-enabled Ling Flash model interprets visual content and responds to questions about it in text.",
     "task": "Multimodal",
     "license": "Open Weights",
     "year": 2026,
@@ -16601,13 +16601,13 @@ export const entries: Entry[] = [
         "url": "https://artificialanalysis.ai/models/ling-3-0-flash-vl/providers"
       }
     ],
-    "description": "InclusionAI's frontier reasoning model (Ling-3.0-flash-VL) evaluated on the Artificial Analysis benchmark index with a Briefcase Elo of 985, and a 262k context window.",
+    "description": "InclusionAI's vision-enabled Ling Flash model interprets visual content and responds to questions about it in text.",
     "created_at": "2026-12-05T19:45:10.196Z"
   },
   {
     "name": "atlantic-cc-v1.0",
     "type": "Dataset",
-    "summary": "Atlantic-CC v1.0 Atlantic-CC is a 17.1T-token open pretraining dataset built from Common Crawl with Generative Curation. Unlike prior open datasets, which rely on cheap heuristics and classifiers to decide what to keep, Generative Curation curates with a strong LLM that follows a natural-language specification describing useful training data. To scale this to all of Common Crawl, we distilled the LLM into a fast cascade of three classifiers and ran it over 8.58M WARCs from 2013… See the full description on the dataset page:.",
+    "summary": "A 17.1-trillion-token pretraining corpus assembled from Common Crawl web data.",
     "task": "NLP",
     "license": "Open Data",
     "year": 2026,
@@ -16627,13 +16627,13 @@ export const entries: Entry[] = [
         "url": "https://huggingface.co/datasets/commoncrawl/atlantic-cc-v1.0"
       }
     ],
-    "description": "Atlantic-CC v1.0 Atlantic-CC is a 17.1T-token open pretraining dataset built from Common Crawl with Generative Curation. Unlike prior open datasets, which rely on cheap heuristics and classifiers to decide what to keep, Generative Curation curates with a strong LLM that follows a natural-language specification describing useful training data. To scale this to all of Common Crawl, we distilled the LLM into a fast cascade of three classifiers and ran it over 8.58M WARCs from 2013… See the full description on the dataset page:.",
+    "description": "A 17.1-trillion-token pretraining corpus assembled from Common Crawl web data.",
     "created_at": "2026-12-05T10:02:14.746Z"
   },
   {
     "name": "Qwen3.5 0.8B",
     "type": "Model",
-    "summary": "Alibaba's frontier foundation model (Qwen3.5 0.8B (Non-reasoning)) evaluated on the Artificial Analysis benchmark index with a 262k context window.",
+    "summary": "A small Qwen3.5 variant with 800 million parameters for language applications where model size must stay below a billion parameters.",
     "task": "NLP",
     "license": "Open Weights",
     "year": 2026,
@@ -16657,13 +16657,13 @@ export const entries: Entry[] = [
         "url": "https://artificialanalysis.ai/models/qwen3-5-0-8b/providers"
       }
     ],
-    "description": "Alibaba's frontier foundation model (Qwen3.5 0.8B (Non-reasoning)) evaluated on the Artificial Analysis benchmark index with a 262k context window.",
+    "description": "A small Qwen3.5 variant with 800 million parameters for language applications where model size must stay below a billion parameters.",
     "created_at": "2026-12-05T10:02:14.745Z"
   },
   {
     "name": "cs2-chat-toxicity-5m",
     "type": "Dataset",
-    "summary": "CS2 Chat Toxicity 5M 5 million lines of real Counter-Strike 2 match chat from 340,202 matches, each line labelled for toxicity. To my knowledge this is the largest openly available labelled dataset of in-game chat. The previous ones are GameTox (2025, ~53K World of Tanks messages) and CONDA (2021, 44,869 Dota 2 chat lines). Content warning. The text is unfiltered. It contains slurs, threats, sexual harassment and other hateful content. At a glance… See the full description on the dataset page:.",
+    "summary": "Five million chat messages from 340,202 Counter-Strike 2 matches for studying toxic language in online games.",
     "task": "NLP",
     "license": "CC-BY-NC-4.0",
     "year": 2026,
@@ -16683,13 +16683,13 @@ export const entries: Entry[] = [
         "url": "https://huggingface.co/datasets/facedev0/cs2-chat-toxicity-5m"
       }
     ],
-    "description": "CS2 Chat Toxicity 5M 5 million lines of real Counter-Strike 2 match chat from 340,202 matches, each line labelled for toxicity. To my knowledge this is the largest openly available labelled dataset of in-game chat. The previous ones are GameTox (2025, ~53K World of Tanks messages) and CONDA (2021, 44,869 Dota 2 chat lines). Content warning. The text is unfiltered. It contains slurs, threats, sexual harassment and other hateful content. At a glance… See the full description on the dataset page:.",
+    "description": "Five million chat messages from 340,202 Counter-Strike 2 matches for studying toxic language in online games.",
     "created_at": "2026-12-05T01:29:14.791Z"
   },
   {
     "name": "medgemma-2-26B-A4B-it",
     "type": "Model",
-    "summary": "Open-weights Multimodal model developed by Google DeepMind (26B params).",
+    "summary": "A 26-billion-parameter MedGemma model for medical instruction following with about 4 billion active parameters per token.",
     "task": "Multimodal",
     "license": "Open Weights",
     "year": 2026,
@@ -16709,13 +16709,13 @@ export const entries: Entry[] = [
         "url": "https://huggingface.co/google/medgemma-2-26B-A4B-it"
       }
     ],
-    "description": "Open-weights Multimodal model developed by Google DeepMind (26B params).",
+    "description": "A 26-billion-parameter MedGemma model for medical instruction following with about 4 billion active parameters per token.",
     "created_at": "2026-12-05T01:29:14.791Z"
   },
   {
     "name": "MiniMax M4",
     "type": "Model",
-    "summary": "MiniMax's frontier reasoning model (MiniMax-M4 (Max)) evaluated on the Artificial Analysis benchmark index with an Intelligence Index of 43, a Briefcase Elo of 1625, and a 1M context window.",
+    "summary": "MiniMax M4 can combine images and written instructions across a million-token context for visual analysis and extended tasks.",
     "task": "Multimodal",
     "license": "Open Weights",
     "year": 2026,
@@ -16735,13 +16735,13 @@ export const entries: Entry[] = [
         "url": "https://openrouter.ai/minimax/minimax-m4"
       }
     ],
-    "description": "MiniMax's frontier reasoning model (MiniMax-M4 (Max)) evaluated on the Artificial Analysis benchmark index with an Intelligence Index of 43, a Briefcase Elo of 1625, and a 1M context window.",
+    "description": "MiniMax M4 can combine images and written instructions across a million-token context for visual analysis and extended tasks.",
     "created_at": "2026-12-04T08:27:03.551Z"
   },
   {
     "name": "audio-fc",
     "type": "Dataset",
-    "summary": "AudioFC v1.0 Blog post GitHub AudioFC evaluates function calling from speech. It tests whether a model can choose the right tools and arguments, ask for clarification or confirmation when needed, and explain when no available tool can fulfill the request. The dataset contains 1,000 English scenarios across eight tasks and six domains, with 1,417 user-turn recordings and matching written transcripts. The user-turn audio was synthesized with VoxCPM2 using… See the full description on the dataset page:.",
+    "summary": "Evaluates whether models can select the right function and extract its arguments directly from speech.",
     "task": "Audio",
     "license": "CC-BY-4.0",
     "year": 2026,
@@ -16761,13 +16761,13 @@ export const entries: Entry[] = [
         "url": "https://huggingface.co/datasets/LiquidAI/audio-fc"
       }
     ],
-    "description": "AudioFC v1.0 Blog post GitHub AudioFC evaluates function calling from speech. It tests whether a model can choose the right tools and arguments, ask for clarification or confirmation when needed, and explain when no available tool can fulfill the request. The dataset contains 1,000 English scenarios across eight tasks and six domains, with 1,417 user-turn recordings and matching written transcripts. The user-turn audio was synthesized with VoxCPM2 using… See the full description on the dataset page:.",
+    "description": "Evaluates whether models can select the right function and extract its arguments directly from speech.",
     "created_at": "2026-12-04T18:37:27.748Z"
   },
   {
     "name": "cellgemma-e4b",
     "type": "Model",
-    "summary": "Open-weights NLP model developed by Google DeepMind (4B params).",
+    "summary": "Predicts how cells respond to perturbations using baseline gene expression and information about the intervention.",
     "task": "NLP",
     "license": "Apache-2.0",
     "year": 2026,
@@ -16787,13 +16787,13 @@ export const entries: Entry[] = [
         "url": "https://huggingface.co/google/cellgemma-e4b"
       }
     ],
-    "description": "Open-weights NLP model developed by Google DeepMind (4B params).",
+    "description": "Predicts how cells respond to perturbations using baseline gene expression and information about the intervention.",
     "created_at": "2026-12-04T18:37:27.748Z"
   },
   {
     "name": "Qwen4 35B A3B",
     "type": "Model",
-    "summary": "Alibaba's frontier reasoning model (Qwen4 35B A3B (High)) evaluated on the Artificial Analysis benchmark index with a Briefcase Elo of 1489, and a 984k context window.",
+    "summary": "A sparse Qwen4 variant that activates 3 billion parameters per token to help coding agents read and edit projects.",
     "task": "AI Coding",
     "license": "Open Weights",
     "year": 2026,
@@ -16813,13 +16813,13 @@ export const entries: Entry[] = [
         "url": "https://openrouter.ai/qwen/qwen4-35b-a3b"
       }
     ],
-    "description": "Alibaba's frontier reasoning model (Qwen4 35B A3B (High)) evaluated on the Artificial Analysis benchmark index with a Briefcase Elo of 1489, and a 984k context window.",
+    "description": "A sparse Qwen4 variant that activates 3 billion parameters per token to help coding agents read and edit projects.",
     "created_at": "2026-12-04T18:37:27.748Z"
   },
   {
     "name": "JT-MINI",
     "type": "Model",
-    "summary": "China Mobile's frontier foundation model (JT-MINI) evaluated on the Artificial Analysis benchmark index with a 128k context window.",
+    "summary": "China Mobile's compact JT language model generates responses to written instructions and conversational prompts.",
     "task": "NLP",
     "license": "Proprietary",
     "year": 2026,
@@ -16843,13 +16843,13 @@ export const entries: Entry[] = [
         "url": "https://artificialanalysis.ai/models/jt-mini/providers"
       }
     ],
-    "description": "China Mobile's frontier foundation model (JT-MINI) evaluated on the Artificial Analysis benchmark index with a 128k context window.",
+    "description": "China Mobile's compact JT language model generates responses to written instructions and conversational prompts.",
     "created_at": "2026-12-04T18:37:27.748Z"
   },
   {
     "name": "CounterStrike-Dataset",
     "type": "Dataset",
-    "summary": "CounterStrike-10K Anirudhh Ramesh ETH Zürich Work done while student at ETH Zürich A large-scale, 10-POV Counter-Strike 2 gameplay dataset for multi-agent world modeling, action modeling, and 3D scene understanding. Every retained round captures all 10 synchronized player perspectives from professional HLTV matches at 1280×720, 32 FPS with lossless audio, aligned 64 Hz replay controls, player/game states, sparse game events, 2D… See the full description on the dataset page:.",
+    "summary": "Synchronized views from ten players in professional Counter-Strike 2 matches across eight maps for studying multiplayer gameplay.",
     "task": "Computer Vision",
     "license": "CC-BY-NC-4.0",
     "year": 2026,
@@ -16869,13 +16869,13 @@ export const entries: Entry[] = [
         "url": "https://huggingface.co/datasets/ArnieRamesh/CounterStrike-Dataset"
       }
     ],
-    "description": "CounterStrike-10K Anirudhh Ramesh ETH Zürich Work done while student at ETH Zürich A large-scale, 10-POV Counter-Strike 2 gameplay dataset for multi-agent world modeling, action modeling, and 3D scene understanding. Every retained round captures all 10 synchronized player perspectives from professional HLTV matches at 1280×720, 32 FPS with lossless audio, aligned 64 Hz replay controls, player/game states, sparse game events, 2D… See the full description on the dataset page:.",
+    "description": "Synchronized views from ten players in professional Counter-Strike 2 matches across eight maps for studying multiplayer gameplay.",
     "created_at": "2026-12-04T08:27:03.551Z"
   },
   {
     "name": "Unlimited-SVG",
     "type": "Model",
-    "summary": "Open-weights Multimodal model developed by Baidu.",
+    "summary": "Converts raster images into scalable vector graphics that can be edited as SVG code.",
     "task": "Multimodal",
     "license": "MIT",
     "year": 2026,
@@ -16895,13 +16895,13 @@ export const entries: Entry[] = [
         "url": "https://huggingface.co/baidu/Unlimited-SVG"
       }
     ],
-    "description": "Open-weights Multimodal model developed by Baidu.",
+    "description": "Converts raster images into scalable vector graphics that can be edited as SVG code.",
     "created_at": "2026-12-04T08:27:03.551Z"
   },
   {
     "name": "LFM2.5-VL-1.6B",
     "type": "Model",
-    "summary": "Liquid AI's frontier foundation model (LFM2.5-VL-1.6B) evaluated on the Artificial Analysis benchmark index with a 32k context window.",
+    "summary": "Liquid AI's 1.6-billion-parameter vision-language model handles visual questions locally on resource-constrained devices.",
     "task": "Multimodal",
     "license": "Open Weights",
     "year": 2026,
@@ -16925,13 +16925,13 @@ export const entries: Entry[] = [
         "url": "https://artificialanalysis.ai/models/lfm2-5-vl-1-6b/providers"
       }
     ],
-    "description": "Liquid AI's frontier foundation model (LFM2.5-VL-1.6B) evaluated on the Artificial Analysis benchmark index with a 32k context window.",
+    "description": "Liquid AI's 1.6-billion-parameter vision-language model handles visual questions locally on resource-constrained devices.",
     "created_at": "2026-12-04T08:27:03.551Z"
   },
   {
     "name": "Lumine2-data",
     "type": "Dataset",
-    "summary": "Lumine2-data 中文 | English Lumine2-data is the gameplay dataset released with Lumine 2: An Open Generalist Agent for Completing Full-Length AAA Games. It contains 8,788 hours of human gameplay across 134 commercial PC games in 13 genres: clean 1080p/60 Hz video (with Chinese in-game HUD and UI) paired with synchronized Windows keyboard and mouse event logs, recorded by experienced players, often across full main storylines. (a) Recording hours by game (tile area ∝… See the full description on the dataset page:.",
+    "summary": "Gameplay recordings released with Lumine 2 for studying general-purpose agents in video games.",
     "task": "Multimodal",
     "license": "CC-BY-4.0",
     "year": 2026,
@@ -16951,7 +16951,7 @@ export const entries: Entry[] = [
         "url": "https://huggingface.co/datasets/LumineResearch/Lumine2-data"
       }
     ],
-    "description": "Lumine2-data 中文 | English Lumine2-data is the gameplay dataset released with Lumine 2: An Open Generalist Agent for Completing Full-Length AAA Games. It contains 8,788 hours of human gameplay across 134 commercial PC games in 13 genres: clean 1080p/60 Hz video (with Chinese in-game HUD and UI) paired with synchronized Windows keyboard and mouse event logs, recorded by experienced players, often across full main storylines. (a) Recording hours by game (tile area ∝… See the full description on the dataset page:.",
+    "description": "Gameplay recordings released with Lumine 2 for studying general-purpose agents in video games.",
     "created_at": "2026-12-03T12:13:14.149Z"
   },
   {
@@ -16983,7 +16983,7 @@ export const entries: Entry[] = [
   {
     "name": "Nex-N2-Pro",
     "type": "Model",
-    "summary": "Shanghai Innovation Institute's frontier reasoning model (Nex-N2-Pro (Based on Qwen3.5-397B-A17B)) evaluated on the Artificial Analysis benchmark index with a Briefcase Elo of 941, and a 262k context window.",
+    "summary": "Nex-AGI's Pro model for agents that plan and complete multi-step workflows using up to 262K tokens of context.",
     "task": "Research",
     "license": "Open Weights",
     "year": 2026,
@@ -17007,13 +17007,13 @@ export const entries: Entry[] = [
         "url": "https://artificialanalysis.ai/models/nex-n2-pro/providers"
       }
     ],
-    "description": "Shanghai Innovation Institute's frontier reasoning model (Nex-N2-Pro (Based on Qwen3.5-397B-A17B)) evaluated on the Artificial Analysis benchmark index with a Briefcase Elo of 941, and a 262k context window.",
+    "description": "Nex-AGI's Pro model for agents that plan and complete multi-step workflows using up to 262K tokens of context.",
     "created_at": "2026-12-03T12:13:14.149Z"
   },
   {
     "name": "tweet-human-vs-ai-v5",
     "type": "Dataset",
-    "summary": "tweet-human-vs-ai-v5 Matched-topic Human-vs-AI X (Twitter) speech dataset and full evaluation traces accompanying poseljacob/Inkling-2-Mini-tweet-v5. Contents human_vs_ai_train_v5.jsonl (2,526 matched-topic training rows: 619 candid real human tweets across 64 accounts vs. Opus Standard, Opus \"Casual\", Writer v3, and adversarial Writer v4). human_vs_ai_eval_v5.jsonl (327 strictly unseen-author eval rows: 71 real human tweets across 10 held-out authors vs. all 4… See the full description on the dataset page:.",
+    "summary": "Pairs human-written and AI-generated posts on matched topics with evaluation records for studying authorship detection.",
     "task": "NLP",
     "license": "MIT",
     "year": 2026,
@@ -17033,13 +17033,13 @@ export const entries: Entry[] = [
         "url": "https://huggingface.co/datasets/poseljacob/tweet-human-vs-ai-v5"
       }
     ],
-    "description": "tweet-human-vs-ai-v5 Matched-topic Human-vs-AI X (Twitter) speech dataset and full evaluation traces accompanying poseljacob/Inkling-2-Mini-tweet-v5. Contents human_vs_ai_train_v5.jsonl (2,526 matched-topic training rows: 619 candid real human tweets across 64 accounts vs. Opus Standard, Opus \"Casual\", Writer v3, and adversarial Writer v4). human_vs_ai_eval_v5.jsonl (327 strictly unseen-author eval rows: 71 real human tweets across 10 held-out authors vs. all 4… See the full description on the dataset page:.",
+    "description": "Pairs human-written and AI-generated posts on matched topics with evaluation records for studying authorship detection.",
     "created_at": "2026-12-02T07:28:05.985Z"
   },
   {
     "name": "granite-docling-v2-playground",
     "type": "Platform",
-    "summary": "Interactive multimodal showcase hosted by IBM on Hugging Face Spaces.",
+    "summary": "IBM's document parsing demo converts PDF pages and images into DocLang markup for inspecting text, tables and layout.",
     "task": "Multimodal",
     "license": "Community Hosted",
     "year": 2026,
@@ -17059,13 +17059,13 @@ export const entries: Entry[] = [
         "url": "https://huggingface.co/spaces/ibm-granite/granite-docling-v2-playground"
       }
     ],
-    "description": "Interactive multimodal showcase hosted by IBM on Hugging Face Spaces.",
+    "description": "IBM's document parsing demo converts PDF pages and images into DocLang markup for inspecting text, tables and layout.",
     "created_at": "2026-12-02T07:28:05.985Z"
   },
   {
     "name": "granite-docling-v2-2b",
     "type": "Model",
-    "summary": "Open-weights Multimodal model developed by IBM (2B params).",
+    "summary": "Converts document pages into DocLang, representing text, tables, formulas and layout in a structured format.",
     "task": "Multimodal",
     "license": "Apache-2.0",
     "year": 2026,
@@ -17085,13 +17085,13 @@ export const entries: Entry[] = [
         "url": "https://huggingface.co/ibm-granite/granite-docling-v2-2b"
       }
     ],
-    "description": "Open-weights Multimodal model developed by IBM (2B params).",
+    "description": "Converts document pages into DocLang, representing text, tables, formulas and layout in a structured format.",
     "created_at": "2026-12-02T07:28:05.985Z"
   },
   {
     "name": "Muse Spark Open",
     "type": "Model",
-    "summary": "Meta's frontier reasoning model (Muse Spark Open (Xhigh)) evaluated on the Artificial Analysis benchmark index with a Briefcase Elo of 1281, and a 1M context window.",
+    "summary": "Meta's open Muse Spark release processes up to roughly a million tokens for reasoning over long inputs and conversations.",
     "task": "Research",
     "license": "Open Weights",
     "year": 2026,
@@ -17115,13 +17115,13 @@ export const entries: Entry[] = [
         "url": "https://artificialanalysis.ai/models/muse-spark-open/providers"
       }
     ],
-    "description": "Meta's frontier reasoning model (Muse Spark Open (Xhigh)) evaluated on the Artificial Analysis benchmark index with a Briefcase Elo of 1281, and a 1M context window.",
+    "description": "Meta's open Muse Spark release processes up to roughly a million tokens for reasoning over long inputs and conversations.",
     "created_at": "2026-12-02T07:28:05.985Z"
   },
   {
     "name": "HABI-12K",
     "type": "Dataset",
-    "summary": "HABI-12K is a synthetic indoor 3D dataset with 12,081 scenes and 2.16 million 2048 × 1024 panoramas. Each observation pairs RGB with metric depth, world-space shading normals, and a camera pose along a continuous trajectory. HABI-Bench contains 117 held-out scenes for camera estimation, depth prediction, and novel view synthesis. Paper · arXiv | Code · GitHub | Files and versions | Project page · HABI-12K Roadmap Release RGB, normals, depth, and camera… See the full description on the dataset page:.",
+    "summary": "A synthetic collection of 12,081 indoor scenes with 2.16 million panoramic views for spatial perception research.",
     "task": "NLP",
     "license": "Apache-2.0",
     "year": 2026,
@@ -17141,13 +17141,13 @@ export const entries: Entry[] = [
         "url": "https://huggingface.co/datasets/Inception3D/HABI-12K"
       }
     ],
-    "description": "HABI-12K is a synthetic indoor 3D dataset with 12,081 scenes and 2.16 million 2048 × 1024 panoramas. Each observation pairs RGB with metric depth, world-space shading normals, and a camera pose along a continuous trajectory. HABI-Bench contains 117 held-out scenes for camera estimation, depth prediction, and novel view synthesis. Paper · arXiv | Code · GitHub | Files and versions | Project page · HABI-12K Roadmap Release RGB, normals, depth, and camera… See the full description on the dataset page:.",
+    "description": "A synthetic collection of 12,081 indoor scenes with 2.16 million panoramic views for spatial perception research.",
     "created_at": "2026-12-01T07:28:09.448Z"
   },
   {
     "name": "UXInteract",
     "type": "Dataset",
-    "summary": "UXInteract 0.1 UXInteract contains 141 tasks for coding agents working on interactive software and practical development workflows. Each task includes an instruction, an initial environment, a reference solution and an executable verifier. Website · GitHub · Hugging Face · Discord Benchmark The release contains 141 executable Harbor tasks across frontend development, application development, UI optimization, data analysis, machine learning, and build and… See the full description on the dataset page:.",
+    "summary": "Provides 141 tasks for evaluating how coding agents implement and modify interactive software.",
     "task": "NLP",
     "license": "Open Data",
     "year": 2026,
@@ -17167,13 +17167,13 @@ export const entries: Entry[] = [
         "url": "https://huggingface.co/datasets/Lego-X/UXInteract"
       }
     ],
-    "description": "UXInteract 0.1 UXInteract contains 141 tasks for coding agents working on interactive software and practical development workflows. Each task includes an instruction, an initial environment, a reference solution and an executable verifier. Website · GitHub · Hugging Face · Discord Benchmark The release contains 141 executable Harbor tasks across frontend development, application development, UI optimization, data analysis, machine learning, and build and… See the full description on the dataset page:.",
+    "description": "Provides 141 tasks for evaluating how coding agents implement and modify interactive software.",
     "created_at": "2026-11-30T16:28:33.475Z"
   },
   {
     "name": "Nova Micro",
     "type": "Model",
-    "summary": "Amazon's frontier foundation model (Nova Micro) evaluated on the Artificial Analysis benchmark index with a 130k context window.",
+    "summary": "Amazon's text-only Nova model for low-latency tasks such as classification, summarization and conversational replies.",
     "task": "NLP",
     "license": "Proprietary",
     "year": 2026,
@@ -17197,13 +17197,13 @@ export const entries: Entry[] = [
         "url": "https://artificialanalysis.ai/models/nova-micro/providers"
       }
     ],
-    "description": "Amazon's frontier foundation model (Nova Micro) evaluated on the Artificial Analysis benchmark index with a 130k context window.",
+    "description": "Amazon's text-only Nova model for low-latency tasks such as classification, summarization and conversational replies.",
     "created_at": "2026-11-30T16:28:33.474Z"
   },
   {
     "name": "GigaAM-v4",
     "type": "Model",
-    "summary": "Open-weights Audio model developed by ai-sage.",
+    "summary": "A Zapformer speech model pretrained on seven million hours of unlabeled audio for speech recognition research.",
     "task": "Audio",
     "license": "MIT",
     "year": 2026,
@@ -17223,7 +17223,7 @@ export const entries: Entry[] = [
         "url": "https://huggingface.co/ai-sage/GigaAM-v4"
       }
     ],
-    "description": "Open-weights Audio model developed by ai-sage.",
+    "description": "A Zapformer speech model pretrained on seven million hours of unlabeled audio for speech recognition research.",
     "created_at": "2026-11-30T03:03:59.519Z"
   },
   {
@@ -17255,7 +17255,7 @@ export const entries: Entry[] = [
   {
     "name": "HyperNova 60B 2605",
     "type": "Model",
-    "summary": "Multiverse Computing's frontier reasoning model (HyperNova 60B 2605 (High, Based on gpt-oss-120b)) evaluated on the Artificial Analysis benchmark index with a Briefcase Elo of 242, and a 131k context window.",
+    "summary": "A 60-billion-parameter HyperNova release that answers questions using up to 131K tokens of supporting context.",
     "task": "Research",
     "license": "Open Weights",
     "year": 2026,
@@ -17279,13 +17279,13 @@ export const entries: Entry[] = [
         "url": "https://artificialanalysis.ai/models/hypernova-60b/providers"
       }
     ],
-    "description": "Multiverse Computing's frontier reasoning model (HyperNova 60B 2605 (High, Based on gpt-oss-120b)) evaluated on the Artificial Analysis benchmark index with a Briefcase Elo of 242, and a 131k context window.",
+    "description": "A 60-billion-parameter HyperNova release that answers questions using up to 131K tokens of supporting context.",
     "created_at": "2026-11-30T03:03:59.519Z"
   },
   {
     "name": "Fable-Kawaii-3D-ThreeJS",
     "type": "Dataset",
-    "summary": "Fable-Kawaii-3D-ThreeJS English | 中文 | 日本語 We wanted to build tiny sanctuaries like these—so that in a quiet pause along a busy journey, you might glimpse a gentle fable turning softly on its own. A pebble cove damp after rain, a warm bakery station kept by little creatures, a lantern-lit root valley breathing slowly in the breeze. I can't quite explain why—perhaps because we move in such a hurry—I simply love quiet, soothing things like… See the full description on the dataset page:.",
+    "summary": "A collection of stylized 3D scenes built with Three.js for studying how code produces interactive illustrations.",
     "task": "Computer Vision",
     "license": "MIT",
     "year": 2026,
@@ -17305,7 +17305,7 @@ export const entries: Entry[] = [
         "url": "https://huggingface.co/datasets/liumindmind/Fable-Kawaii-3D-ThreeJS"
       }
     ],
-    "description": "Fable-Kawaii-3D-ThreeJS English | 中文 | 日本語 We wanted to build tiny sanctuaries like these—so that in a quiet pause along a busy journey, you might glimpse a gentle fable turning softly on its own. A pebble cove damp after rain, a warm bakery station kept by little creatures, a lantern-lit root valley breathing slowly in the breeze. I can't quite explain why—perhaps because we move in such a hurry—I simply love quiet, soothing things like… See the full description on the dataset page:.",
+    "description": "A collection of stylized 3D scenes built with Three.js for studying how code produces interactive illustrations.",
     "created_at": "2026-11-29T21:31:59.263Z"
   },
   {
@@ -17337,7 +17337,7 @@ export const entries: Entry[] = [
   {
     "name": "HyperCLOVA X SEED Think (32B)",
     "type": "Model",
-    "summary": "Naver's frontier reasoning model (HyperCLOVA X SEED Think (32B)) evaluated on the Artificial Analysis benchmark index with a 128k context window.",
+    "summary": "Naver's 32-billion-parameter HyperCLOVA reasoning model works through intermediate steps to solve complex problems.",
     "task": "Research",
     "license": "Open Weights",
     "year": 2026,
@@ -17361,13 +17361,13 @@ export const entries: Entry[] = [
         "url": "https://artificialanalysis.ai/models/hyperclova-x-seed-think-32b/providers"
       }
     ],
-    "description": "Naver's frontier reasoning model (HyperCLOVA X SEED Think (32B)) evaluated on the Artificial Analysis benchmark index with a 128k context window.",
+    "description": "Naver's 32-billion-parameter HyperCLOVA reasoning model works through intermediate steps to solve complex problems.",
     "created_at": "2026-11-29T21:31:59.263Z"
   },
   {
     "name": "Ming-Image-0.2-Design",
     "type": "Model",
-    "summary": "Open-weights Image Generation model developed by InclusionAI.",
+    "summary": "Generates design-oriented images from prompts that specify visual elements, text and layout.",
     "task": "Image Generation",
     "license": "MIT",
     "year": 2026,
@@ -17387,13 +17387,13 @@ export const entries: Entry[] = [
         "url": "https://huggingface.co/inclusionAI/Ming-Image-0.2-Design"
       }
     ],
-    "description": "Open-weights Image Generation model developed by InclusionAI.",
+    "description": "Generates design-oriented images from prompts that specify visual elements, text and layout.",
     "created_at": "2026-11-29T13:55:02.049Z"
   },
   {
     "name": "Motif 3",
     "type": "Model",
-    "summary": "Motif Technologies's frontier reasoning model (Motif 3) evaluated on the Artificial Analysis benchmark index with a Briefcase Elo of 992, and a 262k context window.",
+    "summary": "Motif Technologies' third-generation model for reasoning and question answering across up to 262K tokens of input.",
     "task": "NLP",
     "license": "Open Weights",
     "year": 2026,
@@ -17413,13 +17413,13 @@ export const entries: Entry[] = [
         "url": "https://openrouter.ai/motif-technologies/motif-3"
       }
     ],
-    "description": "Motif Technologies's frontier reasoning model (Motif 3) evaluated on the Artificial Analysis benchmark index with a Briefcase Elo of 992, and a 262k context window.",
+    "description": "Motif Technologies' third-generation model for reasoning and question answering across up to 262K tokens of input.",
     "created_at": "2026-11-29T13:55:02.049Z"
   },
   {
     "name": "Olmo 3 7B Think",
     "type": "Model",
-    "summary": "Allen Institute for AI's frontier reasoning model (Olmo 3 7B Think) evaluated on the Artificial Analysis benchmark index with a 66k context window.",
+    "summary": "Allen Institute for AI's 7-billion-parameter OLMo variant is tuned to reason through mathematical and programming problems.",
     "task": "Research",
     "license": "Open Weights",
     "year": 2026,
@@ -17443,13 +17443,13 @@ export const entries: Entry[] = [
         "url": "https://artificialanalysis.ai/models/olmo-3-7b-think/providers"
       }
     ],
-    "description": "Allen Institute for AI's frontier reasoning model (Olmo 3 7B Think) evaluated on the Artificial Analysis benchmark index with a 66k context window.",
+    "description": "Allen Institute for AI's 7-billion-parameter OLMo variant is tuned to reason through mathematical and programming problems.",
     "created_at": "2026-11-29T13:55:02.049Z"
   },
   {
     "name": "TinyStories",
     "type": "Dataset",
-    "summary": "Dataset containing synthetically generated (by GPT-3.5 and GPT-4) short stories that only use a small vocabulary. Described in the following paper: The models referred to in the paper were trained on TinyStories-train.txt (the file tinystories-valid.txt can be used for validation loss). These models can be found on Huggingface, at roneneldan/TinyStories-1M/3M/8M/28M/33M/1Layer-21M. Additional resources: tinystories_all_data.tar.gz - contains a superset of… See the full description on the dataset page:.",
+    "summary": "A collection of short stories generated by GPT-3.5 and GPT-4 with a limited vocabulary for training small language models.",
     "task": "NLP",
     "license": "cdla-sharing-1.0",
     "year": 2026,
@@ -17469,13 +17469,13 @@ export const entries: Entry[] = [
         "url": "https://huggingface.co/datasets/roneneldan/TinyStories"
       }
     ],
-    "description": "Dataset containing synthetically generated (by GPT-3.5 and GPT-4) short stories that only use a small vocabulary. Described in the following paper: The models referred to in the paper were trained on TinyStories-train.txt (the file tinystories-valid.txt can be used for validation loss). These models can be found on Huggingface, at roneneldan/TinyStories-1M/3M/8M/28M/33M/1Layer-21M. Additional resources: tinystories_all_data.tar.gz - contains a superset of… See the full description on the dataset page:.",
+    "description": "A collection of short stories generated by GPT-3.5 and GPT-4 with a limited vocabulary for training small language models.",
     "created_at": "2026-11-29T02:45:21.605Z"
   },
   {
     "name": "Raon-1-mini",
     "type": "Model",
-    "summary": "Open-weights NLP model developed by KRAFTON.",
+    "summary": "A 30-billion-parameter model from KRAFTON AI for Korean dialogue and tool-using agents, with 4 billion active parameters per token.",
     "task": "NLP",
     "license": "Apache-2.0",
     "year": 2026,
@@ -17495,7 +17495,7 @@ export const entries: Entry[] = [
         "url": "https://huggingface.co/KRAFTON/Raon-1-mini"
       }
     ],
-    "description": "Open-weights NLP model developed by KRAFTON.",
+    "description": "A 30-billion-parameter model from KRAFTON AI for Korean dialogue and tool-using agents, with 4 billion active parameters per token.",
     "created_at": "2026-11-29T02:45:21.605Z"
   },
   {
@@ -17527,7 +17527,7 @@ export const entries: Entry[] = [
   {
     "name": "K2 Horizon 3.7B",
     "type": "Model",
-    "summary": "Institute of Foundation Models's frontier reasoning model (K2 Horizon 3.7B) evaluated on the Artificial Analysis benchmark index with a Briefcase Elo of 797, and a 524k context window.",
+    "summary": "The 3.7-billion-parameter K2 Horizon variant processes extended inputs of up to 524K tokens for document question answering.",
     "task": "Research",
     "license": "Open Weights",
     "year": 2026,
@@ -17551,13 +17551,13 @@ export const entries: Entry[] = [
         "url": "https://artificialanalysis.ai/models/k2-horizon-3-7b/providers"
       }
     ],
-    "description": "Institute of Foundation Models's frontier reasoning model (K2 Horizon 3.7B) evaluated on the Artificial Analysis benchmark index with a Briefcase Elo of 797, and a 524k context window.",
+    "description": "The 3.7-billion-parameter K2 Horizon variant processes extended inputs of up to 524K tokens for document question answering.",
     "created_at": "2026-11-29T02:45:21.605Z"
   },
   {
     "name": "GigaChat4-708B-A41B",
     "type": "Model",
-    "summary": "Open-weights NLP model developed by ai-sage (708B params).",
+    "summary": "A large language model that combines sparse expert routing and sparse attention to process and generate text.",
     "task": "NLP",
     "license": "MIT",
     "year": 2026,
@@ -17577,13 +17577,13 @@ export const entries: Entry[] = [
         "url": "https://huggingface.co/ai-sage/GigaChat4-708B-A41B"
       }
     ],
-    "description": "Open-weights NLP model developed by ai-sage (708B params).",
+    "description": "A large language model that combines sparse expert routing and sparse attention to process and generate text.",
     "created_at": "2026-11-28T21:28:39.745Z"
   },
   {
     "name": "Qwen3.5 4B",
     "type": "Model",
-    "summary": "Alibaba's frontier foundation model (Qwen3.5 4B (Non-reasoning)) evaluated on the Artificial Analysis benchmark index with a 262k context window.",
+    "summary": "A 4-billion-parameter member of the Qwen3.5 family for long-context text generation on smaller systems.",
     "task": "NLP",
     "license": "Open Weights",
     "year": 2026,
@@ -17607,13 +17607,13 @@ export const entries: Entry[] = [
         "url": "https://artificialanalysis.ai/models/qwen3-5-4b/providers"
       }
     ],
-    "description": "Alibaba's frontier foundation model (Qwen3.5 4B (Non-reasoning)) evaluated on the Artificial Analysis benchmark index with a 262k context window.",
+    "description": "A 4-billion-parameter member of the Qwen3.5 family for long-context text generation on smaller systems.",
     "created_at": "2026-11-28T21:28:39.745Z"
   },
   {
     "name": "Sulphur-3",
     "type": "Model",
-    "summary": "Open-weights NLP model developed by SulphurAI.",
+    "summary": "A video generation model based on MiniMax H3 that uses the same generation workflow as its parent model.",
     "task": "NLP",
     "license": "Open Weights",
     "year": 2026,
@@ -17633,7 +17633,7 @@ export const entries: Entry[] = [
         "url": "https://huggingface.co/SulphurAI/Sulphur-3"
       }
     ],
-    "description": "Open-weights NLP model developed by SulphurAI.",
+    "description": "A video generation model based on MiniMax H3 that uses the same generation workflow as its parent model.",
     "created_at": "2026-11-28T13:48:35.041Z"
   },
   {
@@ -17665,7 +17665,7 @@ export const entries: Entry[] = [
   {
     "name": "G9v3-3B",
     "type": "Model",
-    "summary": "AI9Stars's frontier reasoning model (G9v3-3B) evaluated on the Artificial Analysis benchmark index with a 131k context window.",
+    "summary": "AI9Stars' 3-billion-parameter G9v3 model processes prompts and supporting passages within a 131K-token context.",
     "task": "Research",
     "license": "Open Weights",
     "year": 2026,
@@ -17689,7 +17689,7 @@ export const entries: Entry[] = [
         "url": "https://artificialanalysis.ai/models/g9v3-3b/providers"
       }
     ],
-    "description": "AI9Stars's frontier reasoning model (G9v3-3B) evaluated on the Artificial Analysis benchmark index with a 131k context window.",
+    "description": "AI9Stars' 3-billion-parameter G9v3 model processes prompts and supporting passages within a 131K-token context.",
     "created_at": "2026-11-28T13:48:35.040Z"
   },
   {
@@ -17700,7 +17700,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "1M Context · Open Weights",
-    "summary": "Meta's frontier reasoning model (Muse Glimmer 1.5 (Xhigh)) evaluated on the Artificial Analysis benchmark index with an Intelligence Index of 31, a Briefcase Elo of 1545, and a 1M context window.",
+    "summary": "The 1.5 release of Muse Glimmer expands the available context to one million tokens for tasks spanning many documents.",
     "architecture": "Open-weights reasoning foundation architecture by Meta AI supporting a 1M context window.",
     "usage": "Explore benchmarks and inference providers on Artificial Analysis: https://artificialanalysis.ai/models/muse-glimmer-1-5",
     "benchmarks": "Intelligence Index: 31, Briefcase Elo: 1545, AutomationBench: 55%, Non-Hallucination: 66%, Context Window: 1M",
@@ -17718,7 +17718,7 @@ export const entries: Entry[] = [
     ],
     "popular": true,
     "approved": true,
-    "description": "Meta's frontier reasoning model (Muse Glimmer 1.5 (Xhigh)) evaluated on the Artificial Analysis benchmark index with an Intelligence Index of 31, a Briefcase Elo of 1545, and a 1M context window."
+    "description": "The 1.5 release of Muse Glimmer expands the available context to one million tokens for tasks spanning many documents."
   },
   {
     "name": "Solar Mini 4.5",
@@ -17728,7 +17728,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2026,
     "size": "524k Context · Proprietary",
-    "summary": "Upstage's frontier reasoning model (Solar Mini 4.5) evaluated on the Artificial Analysis benchmark index with an Intelligence Index of 23, a Briefcase Elo of 1320, and a 524k context window.",
+    "summary": "Upstage's Solar Mini variant handles search results and document collections within a 524K-token context window.",
     "architecture": "Proprietary reasoning foundation architecture by Upstage supporting a 524k context window.",
     "usage": "Explore benchmarks and inference providers on Artificial Analysis: https://artificialanalysis.ai/models/solar-mini-4-5",
     "benchmarks": "Intelligence Index: 23, Briefcase Elo: 1320, AutomationBench: 68%, Non-Hallucination: 80%, Median Speed: 220 tok/s, Context Window: 524k",
@@ -17746,7 +17746,7 @@ export const entries: Entry[] = [
     ],
     "popular": true,
     "approved": true,
-    "description": "Upstage's frontier reasoning model (Solar Mini 4.5) evaluated on the Artificial Analysis benchmark index with an Intelligence Index of 23, a Briefcase Elo of 1320, and a 524k context window."
+    "description": "Upstage's Solar Mini variant handles search results and document collections within a 524K-token context window."
   },
   {
     "name": "Beam 2.0 (Pre-RL Checkpoint)",
@@ -17756,7 +17756,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2026,
     "size": "1M Context · Proprietary",
-    "summary": "Reflection's frontier reasoning model (Beam 2.0 (Pre-RL Checkpoint)) evaluated on the Artificial Analysis benchmark index with a Briefcase Elo of 1594, and a 1M context window.",
+    "summary": "A Beam 2.0 checkpoint released before reinforcement learning for studying how later training changes model behavior.",
     "architecture": "Proprietary reasoning foundation architecture by Reflection AI supporting a 1M context window.",
     "usage": "Explore benchmarks and inference providers on Artificial Analysis: https://artificialanalysis.ai/models/reflection-beam-2-0-pre-rl-checkpoint",
     "benchmarks": "Briefcase Elo: 1594, Non-Hallucination: 26%, Context Window: 1M",
@@ -17774,7 +17774,7 @@ export const entries: Entry[] = [
     ],
     "popular": true,
     "approved": true,
-    "description": "Reflection's frontier reasoning model (Beam 2.0 (Pre-RL Checkpoint)) evaluated on the Artificial Analysis benchmark index with a Briefcase Elo of 1594, and a 1M context window."
+    "description": "A Beam 2.0 checkpoint released before reinforcement learning for studying how later training changes model behavior."
   },
   {
     "name": "Agnes 2.5 Pro Theta",
@@ -17784,7 +17784,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2026,
     "size": "1M Context · Proprietary",
-    "summary": "Sapiens AI's frontier reasoning model (Agnes 2.5 Pro Theta) evaluated on the Artificial Analysis benchmark index with a Briefcase Elo of 1496, and a 1M context window.",
+    "summary": "Sapiens AI's Theta variant of Agnes 2.5 Pro accepts up to one million tokens for analysis of extensive reference material.",
     "architecture": "Proprietary reasoning foundation architecture by Sapiens AI supporting a 1M context window.",
     "usage": "Explore benchmarks and inference providers on Artificial Analysis: https://artificialanalysis.ai/models/agnes-2-5-pro-theta",
     "benchmarks": "Briefcase Elo: 1496, AutomationBench: 29%, Non-Hallucination: 59%, Median Speed: 142 tok/s, Context Window: 1M",
@@ -17802,7 +17802,7 @@ export const entries: Entry[] = [
     ],
     "popular": true,
     "approved": true,
-    "description": "Sapiens AI's frontier reasoning model (Agnes 2.5 Pro Theta) evaluated on the Artificial Analysis benchmark index with a Briefcase Elo of 1496, and a 1M context window."
+    "description": "Sapiens AI's Theta variant of Agnes 2.5 Pro accepts up to one million tokens for analysis of extensive reference material."
   },
   {
     "name": "K2 Horizon 32B",
@@ -17812,7 +17812,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "524k Context · Open Weights",
-    "summary": "Institute of Foundation Models's frontier reasoning model (K2 Horizon 32B) evaluated on the Artificial Analysis benchmark index with a Briefcase Elo of 1174, and a 524k context window.",
+    "summary": "The 32-billion-parameter member of the K2 Horizon family supports reasoning across up to 524K tokens of source material.",
     "architecture": "Open-weights reasoning foundation architecture by Institute of Foundation Models supporting a 524k context window.",
     "usage": "Explore benchmarks and inference providers on Artificial Analysis: https://artificialanalysis.ai/models/k2-horizon-32b",
     "benchmarks": "Briefcase Elo: 1174, Non-Hallucination: 66%, Context Window: 524k",
@@ -17830,7 +17830,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Institute of Foundation Models's frontier reasoning model (K2 Horizon 32B) evaluated on the Artificial Analysis benchmark index with a Briefcase Elo of 1174, and a 524k context window."
+    "description": "The 32-billion-parameter member of the K2 Horizon family supports reasoning across up to 524K tokens of source material."
   },
   {
     "name": "JT-4.1 Flash 236B A21B",
@@ -17840,7 +17840,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2026,
     "size": "262k Context · Proprietary",
-    "summary": "China Mobile's frontier reasoning model (JT-4.1 Flash 236B A21B) evaluated on the Artificial Analysis benchmark index with a Briefcase Elo of 1131, and a 262k context window.",
+    "summary": "China Mobile's JT Flash variant generates text using 21 billion active parameters per token from a 236-billion-parameter network.",
     "architecture": "Proprietary reasoning foundation architecture by China Mobile supporting a 262k context window.",
     "usage": "Explore benchmarks and inference providers on Artificial Analysis: https://artificialanalysis.ai/models/jt-4-1-flash-236b-a21b",
     "benchmarks": "Briefcase Elo: 1131, Non-Hallucination: 42%, Context Window: 262k",
@@ -17858,7 +17858,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "China Mobile's frontier reasoning model (JT-4.1 Flash 236B A21B) evaluated on the Artificial Analysis benchmark index with a Briefcase Elo of 1131, and a 262k context window."
+    "description": "China Mobile's JT Flash variant generates text using 21 billion active parameters per token from a 236-billion-parameter network."
   },
   {
     "name": "Quasar 438B",
@@ -17868,7 +17868,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2026,
     "size": "1M Context · Proprietary",
-    "summary": "Multiverse Computing's frontier reasoning model (Quasar 438B (Max, Based on GLM-5.2)) evaluated on the Artificial Analysis benchmark index with a Briefcase Elo of 1123, and a 1M context window.",
+    "summary": "A 438-billion-parameter Quasar model from Multiverse Computing that can process up to a million tokens in a single context.",
     "architecture": "Proprietary reasoning foundation architecture by Multiverse Computing supporting a 1M context window.",
     "usage": "Explore benchmarks and inference providers on Artificial Analysis: https://artificialanalysis.ai/models/quasar-438b",
     "benchmarks": "Briefcase Elo: 1123, Context Window: 1M",
@@ -17886,7 +17886,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Multiverse Computing's frontier reasoning model (Quasar 438B (Max, Based on GLM-5.2)) evaluated on the Artificial Analysis benchmark index with a Briefcase Elo of 1123, and a 1M context window."
+    "description": "A 438-billion-parameter Quasar model from Multiverse Computing that can process up to a million tokens in a single context."
   },
   {
     "name": "GPT-5.5 Instant (June 2026)",
@@ -17896,7 +17896,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2026,
     "size": "400k Context · Proprietary",
-    "summary": "OpenAI's frontier reasoning model (GPT-5.5 Instant (June 2026)) evaluated on the Artificial Analysis benchmark index with a Briefcase Elo of 1085, and a 400k context window.",
+    "summary": "The June 2026 version of GPT-5.5 Instant handles conversational requests and follow-up questions with up to 400K tokens of context.",
     "architecture": "Proprietary reasoning foundation architecture by OpenAI supporting a 400k context window.",
     "usage": "Explore benchmarks and inference providers on Artificial Analysis: https://artificialanalysis.ai/models/gpt-5-5-instant-06-26",
     "benchmarks": "Briefcase Elo: 1085, Median Speed: 141 tok/s, Context Window: 400k",
@@ -17914,7 +17914,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "OpenAI's frontier reasoning model (GPT-5.5 Instant (June 2026)) evaluated on the Artificial Analysis benchmark index with a Briefcase Elo of 1085, and a 400k context window."
+    "description": "The June 2026 version of GPT-5.5 Instant handles conversational requests and follow-up questions with up to 400K tokens of context."
   },
   {
     "name": "Ling-3.0-flash-Fin",
@@ -17924,7 +17924,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "262k Context · Open Weights",
-    "summary": "InclusionAI's frontier reasoning model (Ling-3.0-flash-Fin) evaluated on the Artificial Analysis benchmark index with a Briefcase Elo of 958, and a 262k context window.",
+    "summary": "A finance-focused Ling variant for interpreting financial documents and reasoning about numerical information.",
     "architecture": "Open-weights reasoning foundation architecture by InclusionAI supporting a 262k context window.",
     "usage": "Explore benchmarks and inference providers on Artificial Analysis: https://artificialanalysis.ai/models/ling-3-0-flash-fin",
     "benchmarks": "Briefcase Elo: 958, Context Window: 262k",
@@ -17942,7 +17942,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "InclusionAI's frontier reasoning model (Ling-3.0-flash-Fin) evaluated on the Artificial Analysis benchmark index with a Briefcase Elo of 958, and a 262k context window."
+    "description": "A finance-focused Ling variant for interpreting financial documents and reasoning about numerical information."
   },
   {
     "name": "Qwen3.7 Plus",
@@ -17952,7 +17952,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2026,
     "size": "1M Context · Proprietary",
-    "summary": "Alibaba's frontier reasoning model (Qwen3.7 Plus) evaluated on the Artificial Analysis benchmark index with a Briefcase Elo of 914, and a 1M context window.",
+    "summary": "Alibaba's Qwen3.7 Plus handles multi-step analysis and agent tasks with a context window of one million tokens.",
     "architecture": "Proprietary reasoning foundation architecture by Alibaba (Qwen) supporting a 1M context window.",
     "usage": "Explore benchmarks and inference providers on Artificial Analysis: https://artificialanalysis.ai/models/qwen3-7-plus",
     "benchmarks": "Context Window: 1000k Context, Briefcase Elo: 914, Available via OpenRouter API",
@@ -17970,7 +17970,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Alibaba's frontier reasoning model (Qwen3.7 Plus) evaluated on the Artificial Analysis benchmark index with a Briefcase Elo of 914, and a 1M context window."
+    "description": "Alibaba's Qwen3.7 Plus handles multi-step analysis and agent tasks with a context window of one million tokens."
   },
   {
     "name": "Nemotron 3.5 Bolt 74B-A9B",
@@ -17980,7 +17980,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "262k Context · Open Weights",
-    "summary": "NVIDIA's frontier reasoning model (Nemotron 3.5 Bolt 74B-A9B) evaluated on the Artificial Analysis benchmark index with a Briefcase Elo of 912, and a 262k context window.",
+    "summary": "NVIDIA's Bolt model combines a 74-billion-parameter expert network with 9 billion active parameters per token for extended reasoning tasks.",
     "architecture": "Open-weights reasoning foundation architecture by NVIDIA supporting a 262k context window.",
     "usage": "Explore benchmarks and inference providers on Artificial Analysis: https://artificialanalysis.ai/models/nemotron-3-5-bolt-74b-a9b",
     "benchmarks": "Briefcase Elo: 912, Context Window: 262k",
@@ -17998,7 +17998,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "NVIDIA's frontier reasoning model (Nemotron 3.5 Bolt 74B-A9B) evaluated on the Artificial Analysis benchmark index with a Briefcase Elo of 912, and a 262k context window."
+    "description": "NVIDIA's Bolt model combines a 74-billion-parameter expert network with 9 billion active parameters per token for extended reasoning tasks."
   },
   {
     "name": "Kimi K2.7 Code",
@@ -18008,7 +18008,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "256k Context · Open Weights",
-    "summary": "MoonshotAI: Kimi K2.7 Code is a coding-focused model in Moonshot AI's Kimi K2 family, built to complete end-to-end programming tasks reliably over long contexts.",
+    "summary": "Moonshot AI's coding model handles sustained development tasks that involve reading, editing and testing code across a project.",
     "architecture": "Open-weights reasoning foundation architecture by Moonshot AI supporting a 256k context window.",
     "usage": "Explore benchmarks and inference providers on Artificial Analysis: https://artificialanalysis.ai/models/kimi-k2-7-code",
     "benchmarks": "Context Window: 262k Context, Briefcase Elo: 859, Available via OpenRouter API",
@@ -18026,7 +18026,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "MoonshotAI: Kimi K2.7 Code is a coding-focused model in Moonshot AI's Kimi K2 family, built to complete end-to-end programming tasks reliably over long contexts."
+    "description": "Moonshot AI's coding model handles sustained development tasks that involve reading, editing and testing code across a project."
   },
   {
     "name": "A.X-K2",
@@ -18036,7 +18036,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "262k Context · Open Weights",
-    "summary": "SK Telecom's frontier reasoning model (A.X-K2) evaluated on the Artificial Analysis benchmark index with a Briefcase Elo of 744, and a 262k context window.",
+    "summary": "SK Telecom's A.X-K2 language model supports analysis of long documents and follow-up questions within a 262K-token context.",
     "architecture": "Open-weights reasoning foundation architecture by SK Telecom supporting a 262k context window.",
     "usage": "Explore benchmarks and inference providers on Artificial Analysis: https://artificialanalysis.ai/models/a-x-k2",
     "benchmarks": "Briefcase Elo: 744, Non-Hallucination: 69%, Context Window: 262k",
@@ -18054,7 +18054,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "SK Telecom's frontier reasoning model (A.X-K2) evaluated on the Artificial Analysis benchmark index with a Briefcase Elo of 744, and a 262k context window."
+    "description": "SK Telecom's A.X-K2 language model supports analysis of long documents and follow-up questions within a 262K-token context."
   },
   {
     "name": "Ring-2.6-1T",
@@ -18064,7 +18064,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "262k Context · Open Weights",
-    "summary": "InclusionAI's frontier reasoning model (Ring-2.6-1T) evaluated on the Artificial Analysis benchmark index with a Briefcase Elo of 663, and a 262k context window.",
+    "summary": "A trillion-parameter Ring model from InclusionAI for solving reasoning tasks with up to 262K tokens of context.",
     "architecture": "Open-weights reasoning foundation architecture by InclusionAI supporting a 262k context window.",
     "usage": "Explore benchmarks and inference providers on Artificial Analysis: https://artificialanalysis.ai/models/ring-2-6-1t",
     "benchmarks": "Briefcase Elo: 663, Non-Hallucination: 15%, Context Window: 262k",
@@ -18082,7 +18082,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "InclusionAI's frontier reasoning model (Ring-2.6-1T) evaluated on the Artificial Analysis benchmark index with a Briefcase Elo of 663, and a 262k context window."
+    "description": "A trillion-parameter Ring model from InclusionAI for solving reasoning tasks with up to 262K tokens of context."
   },
   {
     "name": "Mistral Medium 3.5",
@@ -18092,7 +18092,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "256k Context · Open Weights",
-    "summary": "Mistral's frontier reasoning model (Mistral Medium 3.5) evaluated on the Artificial Analysis benchmark index with a Briefcase Elo of 531, and a 256k context window.",
+    "summary": "A mid-sized Mistral model for conversational assistance and reasoning over documents with up to 256K tokens of context.",
     "architecture": "Open-weights reasoning foundation architecture by Mistral AI supporting a 256k context window.",
     "usage": "Explore benchmarks and inference providers on Artificial Analysis: https://artificialanalysis.ai/models/mistral-medium-3-5",
     "benchmarks": "Briefcase Elo: 531, AutomationBench: 9%, Non-Hallucination: 20%, Median Speed: 136 tok/s, Context Window: 256k",
@@ -18110,7 +18110,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Mistral's frontier reasoning model (Mistral Medium 3.5) evaluated on the Artificial Analysis benchmark index with a Briefcase Elo of 531, and a 256k context window."
+    "description": "A mid-sized Mistral model for conversational assistance and reasoning over documents with up to 256K tokens of context."
   },
   {
     "name": "Ling 3.0 Tiny",
@@ -18120,7 +18120,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "262k Context · Open Weights",
-    "summary": "InclusionAI's frontier reasoning model (Ling 3.0 Tiny) evaluated on the Artificial Analysis benchmark index with a Briefcase Elo of 483, and a 262k context window.",
+    "summary": "A compact model in InclusionAI's Ling 3.0 family for reasoning over text inputs of up to 262K tokens.",
     "architecture": "Open-weights reasoning foundation architecture by InclusionAI supporting a 262k context window.",
     "usage": "Explore benchmarks and inference providers on Artificial Analysis: https://artificialanalysis.ai/models/ling-3-0-tiny",
     "benchmarks": "Briefcase Elo: 483, Non-Hallucination: 13%, Median Speed: 171 tok/s, Context Window: 262k",
@@ -18138,7 +18138,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "InclusionAI's frontier reasoning model (Ling 3.0 Tiny) evaluated on the Artificial Analysis benchmark index with a Briefcase Elo of 483, and a 262k context window."
+    "description": "A compact model in InclusionAI's Ling 3.0 family for reasoning over text inputs of up to 262K tokens."
   },
   {
     "name": "Gemini 3.1 Pro Preview",
@@ -18176,7 +18176,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "256k Context · Open Weights",
-    "summary": "Alibaba's frontier foundation model (Qwen3 Coder Next) evaluated on the Artificial Analysis benchmark index with a Briefcase Elo of 414, and a 256k context window.",
+    "summary": "A Qwen model for coding agents that inspect repositories, generate patches and use tools to check their changes.",
     "architecture": "Open-weights foundation architecture by Alibaba (Qwen) supporting a 256k context window.",
     "usage": "Explore benchmarks and inference providers on Artificial Analysis: https://artificialanalysis.ai/models/qwen3-coder-next",
     "benchmarks": "Context Window: 262k Context, Briefcase Elo: 414, Available via OpenRouter API",
@@ -18194,7 +18194,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Alibaba's frontier foundation model (Qwen3 Coder Next) evaluated on the Artificial Analysis benchmark index with a Briefcase Elo of 414, and a 256k context window."
+    "description": "A Qwen model for coding agents that inspect repositories, generate patches and use tools to check their changes."
   },
   {
     "name": "Mercury 2.5",
@@ -18204,7 +18204,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2026,
     "size": "260k Context · Proprietary",
-    "summary": "Inception's frontier reasoning model (Mercury 2.5) evaluated on the Artificial Analysis benchmark index with a Briefcase Elo of 387, and a 260k context window.",
+    "summary": "Inception's diffusion language model refines multiple tokens together to generate text and code.",
     "architecture": "Proprietary reasoning foundation architecture by Inception supporting a 260k context window.",
     "usage": "Explore benchmarks and inference providers on Artificial Analysis: https://artificialanalysis.ai/models/mercury-2-5",
     "benchmarks": "Briefcase Elo: 387, Median Speed: 339 tok/s, Context Window: 260k",
@@ -18222,7 +18222,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Inception's frontier reasoning model (Mercury 2.5) evaluated on the Artificial Analysis benchmark index with a Briefcase Elo of 387, and a 260k context window."
+    "description": "Inception's diffusion language model refines multiple tokens together to generate text and code."
   },
   {
     "name": "Gemma 4 31B",
@@ -18232,7 +18232,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "256k Context · Open Weights",
-    "summary": "Google's frontier reasoning model (Gemma 4 31B (Reasoning)) evaluated on the Artificial Analysis benchmark index with a Briefcase Elo of 378, and a 256k context window.",
+    "summary": "Google's 31-billion-parameter Gemma 4 model can reason across inputs totaling up to 256K tokens.",
     "architecture": "Open-weights reasoning foundation architecture by Google DeepMind supporting a 256k context window.",
     "usage": "Explore benchmarks and inference providers on Artificial Analysis: https://artificialanalysis.ai/models/gemma-4-31b",
     "benchmarks": "Briefcase Elo: 378, AutomationBench: 9%, Non-Hallucination: 14%, Median Speed: 35 tok/s, Context Window: 256k",
@@ -18250,7 +18250,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Google's frontier reasoning model (Gemma 4 31B (Reasoning)) evaluated on the Artificial Analysis benchmark index with a Briefcase Elo of 378, and a 256k context window."
+    "description": "Google's 31-billion-parameter Gemma 4 model can reason across inputs totaling up to 256K tokens."
   },
   {
     "name": "Gemma 4 26B A4B",
@@ -18260,7 +18260,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "256k Context · Open Weights",
-    "summary": "Google's frontier reasoning model (Gemma 4 26B A4B (Reasoning)) evaluated on the Artificial Analysis benchmark index with a Briefcase Elo of 327, and a 256k context window.",
+    "summary": "Google's sparse Gemma 4 variant activates about 4 billion parameters per token for reasoning and text generation.",
     "architecture": "Open-weights reasoning foundation architecture by Google DeepMind supporting a 256k context window.",
     "usage": "Explore benchmarks and inference providers on Artificial Analysis: https://artificialanalysis.ai/models/gemma-4-26b-a4b",
     "benchmarks": "Briefcase Elo: 327, AutomationBench: 4%, Non-Hallucination: 14%, Median Speed: 119 tok/s, Context Window: 256k",
@@ -18278,7 +18278,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Google's frontier reasoning model (Gemma 4 26B A4B (Reasoning)) evaluated on the Artificial Analysis benchmark index with a Briefcase Elo of 327, and a 256k context window."
+    "description": "Google's sparse Gemma 4 variant activates about 4 billion parameters per token for reasoning and text generation."
   },
   {
     "name": "Granite 4.2 8B",
@@ -18316,7 +18316,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "512k Context · Open Weights",
-    "summary": "Arcee AI's frontier reasoning model (Trinity Large Thinking) evaluated on the Artificial Analysis benchmark index with a Briefcase Elo of 267, and a 512k context window.",
+    "summary": "Arcee AI's reasoning variant of Trinity Large works through complex questions before returning its final response.",
     "architecture": "Open-weights reasoning foundation architecture by Arcee AI supporting a 512k context window.",
     "usage": "Explore benchmarks and inference providers on Artificial Analysis: https://artificialanalysis.ai/models/trinity-large-thinking",
     "benchmarks": "Briefcase Elo: 267, Context Window: 512k",
@@ -18334,7 +18334,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Arcee AI's frontier reasoning model (Trinity Large Thinking) evaluated on the Artificial Analysis benchmark index with a Briefcase Elo of 267, and a 512k context window."
+    "description": "Arcee AI's reasoning variant of Trinity Large works through complex questions before returning its final response."
   },
   {
     "name": "Celeris-1",
@@ -18344,7 +18344,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2026,
     "size": "131k Context · Proprietary",
-    "summary": "Celeris's frontier foundation model (Celeris-1) evaluated on the Artificial Analysis benchmark index with a Briefcase Elo of 161, and a 131k context window.",
+    "summary": "A general-purpose language model from Celeris for generating text and answering questions based on supplied context.",
     "architecture": "Proprietary foundation architecture by Celeris supporting a 131k context window.",
     "usage": "Explore benchmarks and inference providers on Artificial Analysis: https://artificialanalysis.ai/models/celeris-1",
     "benchmarks": "Briefcase Elo: 161, Median Speed: 772 tok/s, Context Window: 131k",
@@ -18362,7 +18362,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Celeris's frontier foundation model (Celeris-1) evaluated on the Artificial Analysis benchmark index with a Briefcase Elo of 161, and a 131k context window."
+    "description": "A general-purpose language model from Celeris for generating text and answering questions based on supplied context."
   },
   {
     "name": "Ministral 3 14B",
@@ -18372,7 +18372,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "256k Context · Open Weights",
-    "summary": "Mistral's frontier foundation model (Ministral 3 14B) evaluated on the Artificial Analysis benchmark index with a Briefcase Elo of 140, and a 256k context window.",
+    "summary": "The 14-billion-parameter Ministral 3 variant handles long-form text and instruction following with up to 256K tokens of context.",
     "architecture": "Open-weights foundation architecture by Mistral AI supporting a 256k context window.",
     "usage": "Explore benchmarks and inference providers on Artificial Analysis: https://artificialanalysis.ai/models/ministral-3-14b",
     "benchmarks": "Briefcase Elo: 140, Median Speed: 65 tok/s, Context Window: 256k",
@@ -18390,7 +18390,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Mistral's frontier foundation model (Ministral 3 14B) evaluated on the Artificial Analysis benchmark index with a Briefcase Elo of 140, and a 256k context window."
+    "description": "The 14-billion-parameter Ministral 3 variant handles long-form text and instruction following with up to 256K tokens of context."
   },
   {
     "name": "Ministral 3 8B",
@@ -18400,7 +18400,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "256k Context · Open Weights",
-    "summary": "Mistral's frontier foundation model (Ministral 3 8B) evaluated on the Artificial Analysis benchmark index with a Briefcase Elo of 88, and a 256k context window.",
+    "summary": "Mistral's 8-billion-parameter Ministral variant for local chat and document analysis with a 256K-token context window.",
     "architecture": "Open-weights foundation architecture by Mistral AI supporting a 256k context window.",
     "usage": "Explore benchmarks and inference providers on Artificial Analysis: https://artificialanalysis.ai/models/ministral-3-8b",
     "benchmarks": "Briefcase Elo: 88, Median Speed: 84 tok/s, Context Window: 256k",
@@ -18418,7 +18418,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Mistral's frontier foundation model (Ministral 3 8B) evaluated on the Artificial Analysis benchmark index with a Briefcase Elo of 88, and a 256k context window."
+    "description": "Mistral's 8-billion-parameter Ministral variant for local chat and document analysis with a 256K-token context window."
   },
   {
     "name": "NVIDIA Nemotron Nano 12B v2 VL",
@@ -18428,7 +18428,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "128k Context · Open Weights",
-    "summary": "NVIDIA's frontier reasoning model (NVIDIA Nemotron Nano 12B v2 VL (Reasoning)) evaluated on the Artificial Analysis benchmark index with a 128k context window.",
+    "summary": "A vision-language model from NVIDIA for interpreting images, charts and documents and answering questions about them.",
     "architecture": "Open-weights reasoning foundation architecture by NVIDIA supporting a 128k context window.",
     "usage": "Explore benchmarks and inference providers on Artificial Analysis: https://artificialanalysis.ai/models/nvidia-nemotron-nano-12b-v2-vl",
     "benchmarks": "Context Window: 128k",
@@ -18446,7 +18446,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "NVIDIA's frontier reasoning model (NVIDIA Nemotron Nano 12B v2 VL (Reasoning)) evaluated on the Artificial Analysis benchmark index with a 128k context window."
+    "description": "A vision-language model from NVIDIA for interpreting images, charts and documents and answering questions about them."
   },
   {
     "name": "Qwen3.5 Omni Flash",
@@ -18456,7 +18456,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2026,
     "size": "256k Context · Proprietary",
-    "summary": "Alibaba's frontier foundation model (Qwen3.5 Omni Flash) evaluated on the Artificial Analysis benchmark index with a 256k context window.",
+    "summary": "A latency-focused member of the Qwen Omni family that answers questions about speech, images, video and text.",
     "architecture": "Proprietary foundation architecture by Alibaba (Qwen) supporting a 256k context window.",
     "usage": "Explore benchmarks and inference providers on Artificial Analysis: https://artificialanalysis.ai/models/qwen3-5-omni-flash",
     "benchmarks": "Median Speed: 23 tok/s, Context Window: 256k",
@@ -18474,7 +18474,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Alibaba's frontier foundation model (Qwen3.5 Omni Flash) evaluated on the Artificial Analysis benchmark index with a 256k context window."
+    "description": "A latency-focused member of the Qwen Omni family that answers questions about speech, images, video and text."
   },
   {
     "name": "Magistral Small 1.2",
@@ -18484,7 +18484,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "128k Context · Open Weights",
-    "summary": "Mistral's frontier reasoning model (Magistral Small 1.2) evaluated on the Artificial Analysis benchmark index with a 128k context window.",
+    "summary": "Mistral's smaller Magistral reasoning model works through multi-step problems within a 128K-token context window.",
     "architecture": "Open-weights reasoning foundation architecture by Mistral AI supporting a 128k context window.",
     "usage": "Explore benchmarks and inference providers on Artificial Analysis: https://artificialanalysis.ai/models/magistral-small-2509",
     "benchmarks": "Median Speed: 86 tok/s, Context Window: 128k",
@@ -18502,7 +18502,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Mistral's frontier reasoning model (Magistral Small 1.2) evaluated on the Artificial Analysis benchmark index with a 128k context window."
+    "description": "Mistral's smaller Magistral reasoning model works through multi-step problems within a 128K-token context window."
   },
   {
     "name": "Gemma 4 E2B",
@@ -18512,7 +18512,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "128k Context · Open Weights",
-    "summary": "Google's frontier foundation model (Gemma 4 E2B (Non-reasoning)) evaluated on the Artificial Analysis benchmark index with a 128k context window.",
+    "summary": "A compact Gemma 4 variant designed for local inference with a 128K-token context window.",
     "architecture": "Open-weights foundation architecture by Google DeepMind supporting a 128k context window.",
     "usage": "Explore benchmarks and inference providers on Artificial Analysis: https://artificialanalysis.ai/models/gemma-4-e2b",
     "benchmarks": "Context Window: 128k",
@@ -18530,7 +18530,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Google's frontier foundation model (Gemma 4 E2B (Non-reasoning)) evaluated on the Artificial Analysis benchmark index with a 128k context window."
+    "description": "A compact Gemma 4 variant designed for local inference with a 128K-token context window."
   },
   {
     "name": "Sarvam 30B",
@@ -18540,7 +18540,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "66k Context · Open Weights",
-    "summary": "Sarvam's frontier reasoning model (Sarvam 30B (High)) evaluated on the Artificial Analysis benchmark index with a 66k context window.",
+    "summary": "A 30-billion-parameter language model from Sarvam for multilingual generation and reasoning with a 66K-token context window.",
     "architecture": "Open-weights reasoning foundation architecture by Sarvam supporting a 66k context window.",
     "usage": "Explore benchmarks and inference providers on Artificial Analysis: https://artificialanalysis.ai/models/sarvam-30b",
     "benchmarks": "Context Window: 66k",
@@ -18558,7 +18558,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Sarvam's frontier reasoning model (Sarvam 30B (High)) evaluated on the Artificial Analysis benchmark index with a 66k context window."
+    "description": "A 30-billion-parameter language model from Sarvam for multilingual generation and reasoning with a 66K-token context window."
   },
   {
     "name": "MiniCPM5-1B",
@@ -18568,7 +18568,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "128k Context · Open Weights",
-    "summary": "OpenBMB's frontier reasoning model (MiniCPM5-1B (Reasoning)) evaluated on the Artificial Analysis benchmark index with a 128k context window.",
+    "summary": "A one-billion-parameter MiniCPM model for language applications with tight memory budgets and prompts up to 128K tokens.",
     "architecture": "Open-weights reasoning foundation architecture by OpenBMB supporting a 128k context window.",
     "usage": "Explore benchmarks and inference providers on Artificial Analysis: https://artificialanalysis.ai/models/minicpm5-1b",
     "benchmarks": "Context Window: 128k",
@@ -18586,7 +18586,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "OpenBMB's frontier reasoning model (MiniCPM5-1B (Reasoning)) evaluated on the Artificial Analysis benchmark index with a 128k context window."
+    "description": "A one-billion-parameter MiniCPM model for language applications with tight memory budgets and prompts up to 128K tokens."
   },
   {
     "name": "Jamba 1.7 Large",
@@ -18596,7 +18596,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "256k Context · Open Weights",
-    "summary": "AI21 Labs's frontier foundation model (Jamba 1.7 Large) evaluated on the Artificial Analysis benchmark index with a 256k context window.",
+    "summary": "A hybrid language model from AI21 Labs that combines Transformer attention and state-space layers for long-document tasks.",
     "architecture": "Open-weights foundation architecture by AI21 Labs supporting a 256k context window.",
     "usage": "Explore benchmarks and inference providers on Artificial Analysis: https://artificialanalysis.ai/models/jamba-1-7-large",
     "benchmarks": "Context Window: 256k",
@@ -18614,7 +18614,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "AI21 Labs's frontier foundation model (Jamba 1.7 Large) evaluated on the Artificial Analysis benchmark index with a 256k context window."
+    "description": "A hybrid language model from AI21 Labs that combines Transformer attention and state-space layers for long-document tasks."
   },
   {
     "name": "Solar Open2 250B",
@@ -18624,7 +18624,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "1M Context · Open Weights",
-    "summary": "Upstage's frontier reasoning model (Solar Open2 250B) evaluated on the Artificial Analysis benchmark index with a 1M context window.",
+    "summary": "Upstage's 250-billion-parameter Solar Open2 model processes up to a million tokens for analysis of large document collections.",
     "architecture": "Open-weights reasoning foundation architecture by Upstage supporting a 1M context window.",
     "usage": "Explore benchmarks and inference providers on Artificial Analysis: https://artificialanalysis.ai/models/solar-open2-250b",
     "benchmarks": "Context Window: 1M",
@@ -18642,7 +18642,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Upstage's frontier reasoning model (Solar Open2 250B) evaluated on the Artificial Analysis benchmark index with a 1M context window."
+    "description": "Upstage's 250-billion-parameter Solar Open2 model processes up to a million tokens for analysis of large document collections."
   },
   {
     "name": "Tiny Aya Global",
@@ -18652,7 +18652,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "8k Context · Open Weights",
-    "summary": "Cohere's frontier foundation model (Tiny Aya Global) evaluated on the Artificial Analysis benchmark index with a 8k context window.",
+    "summary": "Cohere's compact multilingual language model for conversation and text generation across languages.",
     "architecture": "Open-weights foundation architecture by Cohere supporting a 8k context window.",
     "usage": "Explore benchmarks and inference providers on Artificial Analysis: https://artificialanalysis.ai/models/tiny-aya-global",
     "benchmarks": "Median Speed: 128 tok/s, Context Window: 8k",
@@ -18670,7 +18670,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Cohere's frontier foundation model (Tiny Aya Global) evaluated on the Artificial Analysis benchmark index with a 8k context window."
+    "description": "Cohere's compact multilingual language model for conversation and text generation across languages."
   },
   {
     "name": "Exaone 4.0 1.2B",
@@ -18680,7 +18680,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "64k Context · Open Weights",
-    "summary": "LG AI Research's frontier foundation model (Exaone 4.0 1.2B (Non-reasoning)) evaluated on the Artificial Analysis benchmark index with a 64k context window.",
+    "summary": "LG AI Research's compact EXAONE variant uses 1.2 billion parameters for text generation with up to 64K tokens of context.",
     "architecture": "Open-weights foundation architecture by LG AI Research supporting a 64k context window.",
     "usage": "Explore benchmarks and inference providers on Artificial Analysis: https://artificialanalysis.ai/models/exaone-4-0-1-2b",
     "benchmarks": "Context Window: 64k",
@@ -18698,7 +18698,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "LG AI Research's frontier foundation model (Exaone 4.0 1.2B (Non-reasoning)) evaluated on the Artificial Analysis benchmark index with a 64k context window."
+    "description": "LG AI Research's compact EXAONE variant uses 1.2 billion parameters for text generation with up to 64K tokens of context."
   },
   {
     "name": "Hermes 4 - Llama-3.1 405B",
@@ -18708,7 +18708,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "128k Context · Open Weights",
-    "summary": "Nous Research's frontier reasoning model (Hermes 4 - Llama-3.1 405B (Reasoning)) evaluated on the Artificial Analysis benchmark index with a 128k context window.",
+    "summary": "A Nous Research fine-tune of Llama 3.1 405B for dialogue, instruction following and multi-step reasoning.",
     "architecture": "Open-weights reasoning foundation architecture by Nous Research supporting a 128k context window.",
     "usage": "Explore benchmarks and inference providers on Artificial Analysis: https://artificialanalysis.ai/models/hermes-4-llama-3-1-405b",
     "benchmarks": "Median Speed: 34 tok/s, Context Window: 128k",
@@ -18726,7 +18726,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Nous Research's frontier reasoning model (Hermes 4 - Llama-3.1 405B (Reasoning)) evaluated on the Artificial Analysis benchmark index with a 128k context window."
+    "description": "A Nous Research fine-tune of Llama 3.1 405B for dialogue, instruction following and multi-step reasoning."
   },
   {
     "name": "Inkling Interaction",
@@ -18736,7 +18736,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2026,
     "size": "311k Context · Proprietary",
-    "summary": "Thinking Machines's frontier foundation model (Inkling Interaction) evaluated on the Artificial Analysis benchmark index with a 311k context window.",
+    "summary": "Thinking Machines' Inkling Interaction model is designed for conversational exchanges that build on prior turns.",
     "architecture": "Proprietary foundation architecture by Thinking Machines supporting a 311k context window.",
     "usage": "Explore benchmarks and inference providers on Artificial Analysis: https://artificialanalysis.ai/models/inkling-interaction",
     "benchmarks": "Context Window: 311k",
@@ -18754,7 +18754,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Thinking Machines's frontier foundation model (Inkling Interaction) evaluated on the Artificial Analysis benchmark index with a 311k context window."
+    "description": "Thinking Machines' Inkling Interaction model is designed for conversational exchanges that build on prior turns."
   },
   {
     "name": "Magistral Medium 1.2",
@@ -18764,7 +18764,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2026,
     "size": "128k Context · Proprietary",
-    "summary": "Mistral's frontier reasoning model (Magistral Medium 1.2) evaluated on the Artificial Analysis benchmark index with a 128k context window.",
+    "summary": "Mistral's Medium variant of Magistral works through reasoning problems with up to 128K tokens of context.",
     "architecture": "Proprietary reasoning foundation architecture by Mistral AI supporting a 128k context window.",
     "usage": "Explore benchmarks and inference providers on Artificial Analysis: https://artificialanalysis.ai/models/magistral-medium-2509",
     "benchmarks": "Context Window: 128k",
@@ -18782,7 +18782,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Mistral's frontier reasoning model (Magistral Medium 1.2) evaluated on the Artificial Analysis benchmark index with a 128k context window."
+    "description": "Mistral's Medium variant of Magistral works through reasoning problems with up to 128K tokens of context."
   },
   {
     "name": "Apertus 8B Instruct",
@@ -18792,7 +18792,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "66k Context · Open Weights",
-    "summary": "Swiss AI Initiative's frontier foundation model (Apertus 8B Instruct) evaluated on the Artificial Analysis benchmark index with a 66k context window.",
+    "summary": "A multilingual 8-billion-parameter Apertus model tuned to carry out instructions and answer conversational queries.",
     "architecture": "Open-weights foundation architecture by Swiss AI Initiative supporting a 66k context window.",
     "usage": "Explore benchmarks and inference providers on Artificial Analysis: https://artificialanalysis.ai/models/apertus-8b-instruct",
     "benchmarks": "Context Window: 66k",
@@ -18810,7 +18810,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Swiss AI Initiative's frontier foundation model (Apertus 8B Instruct) evaluated on the Artificial Analysis benchmark index with a 66k context window."
+    "description": "A multilingual 8-billion-parameter Apertus model tuned to carry out instructions and answer conversational queries."
   },
   {
     "name": "MAI Code 2.1",
@@ -18820,7 +18820,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2026,
     "size": "922k Context · Proprietary",
-    "summary": "Microsoft's frontier reasoning model (MAI Code 2.1 (Max)) evaluated on the Artificial Analysis benchmark index with a 922k context window.",
+    "summary": "Microsoft's MAI Code 2.1 helps coding agents interpret project context, edit source files and check their work.",
     "architecture": "Proprietary reasoning foundation architecture by Microsoft supporting a 922k context window.",
     "usage": "Explore benchmarks and inference providers on Artificial Analysis: https://artificialanalysis.ai/models/mai-code-2-1",
     "benchmarks": "Context Window: 922k",
@@ -18838,7 +18838,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Microsoft's frontier reasoning model (MAI Code 2.1 (Max)) evaluated on the Artificial Analysis benchmark index with a 922k context window."
+    "description": "Microsoft's MAI Code 2.1 helps coding agents interpret project context, edit source files and check their work."
   },
   {
     "name": "Nemotron 3 Nano Omni 30B A3B Reasoning",
@@ -18848,7 +18848,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "256k Context · Open Weights",
-    "summary": "NVIDIA's frontier reasoning model (Nemotron 3 Nano Omni 30B A3B Reasoning) evaluated on the Artificial Analysis benchmark index with a 256k context window.",
+    "summary": "An NVIDIA model for reasoning across text, visual material and audio with 3 billion active parameters per token.",
     "architecture": "Open-weights reasoning foundation architecture by NVIDIA supporting a 256k context window.",
     "usage": "Explore benchmarks and inference providers on Artificial Analysis: https://artificialanalysis.ai/models/nemotron-3-nano-omni-30b-a3b",
     "benchmarks": "Context Window: 256k",
@@ -18866,7 +18866,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "NVIDIA's frontier reasoning model (Nemotron 3 Nano Omni 30B A3B Reasoning) evaluated on the Artificial Analysis benchmark index with a 256k context window."
+    "description": "An NVIDIA model for reasoning across text, visual material and audio with 3 billion active parameters per token."
   },
   {
     "name": "Olmo 3 7B Instruct",
@@ -18876,7 +18876,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "66k Context · Open Weights",
-    "summary": "Allen Institute for AI's frontier foundation model (Olmo 3 7B Instruct) evaluated on the Artificial Analysis benchmark index with a 66k context window.",
+    "summary": "Allen Institute for AI's instruction-tuned OLMo 3 model uses 7 billion parameters for dialogue and directed text generation.",
     "architecture": "Open-weights foundation architecture by Allen Institute for AI supporting a 66k context window.",
     "usage": "Explore benchmarks and inference providers on Artificial Analysis: https://artificialanalysis.ai/models/olmo-3-7b-instruct",
     "benchmarks": "Context Window: 66k",
@@ -18894,7 +18894,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Allen Institute for AI's frontier foundation model (Olmo 3 7B Instruct) evaluated on the Artificial Analysis benchmark index with a 66k context window."
+    "description": "Allen Institute for AI's instruction-tuned OLMo 3 model uses 7 billion parameters for dialogue and directed text generation."
   },
   {
     "name": "GPT-6 Sol",
@@ -18932,7 +18932,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "66k Context · Open Weights",
-    "summary": "Allen Institute for AI's frontier foundation model (Olmo 3.1 32B Instruct) evaluated on the Artificial Analysis benchmark index with a 66k context window.",
+    "summary": "A 32-billion-parameter OLMo 3.1 variant fine-tuned to follow user requests and respond in natural language.",
     "architecture": "Open-weights foundation architecture by Allen Institute for AI supporting a 66k context window.",
     "usage": "Explore benchmarks and inference providers on Artificial Analysis: https://artificialanalysis.ai/models/olmo-3-1-32b-instruct",
     "benchmarks": "Context Window: 66k",
@@ -18950,7 +18950,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Allen Institute for AI's frontier foundation model (Olmo 3.1 32B Instruct) evaluated on the Artificial Analysis benchmark index with a 66k context window."
+    "description": "A 32-billion-parameter OLMo 3.1 variant fine-tuned to follow user requests and respond in natural language."
   },
   {
     "name": "Nemotron Cascade 2 30B A3B",
@@ -18960,7 +18960,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "1M Context · Open Weights",
-    "summary": "NVIDIA's frontier reasoning model (Nemotron Cascade 2 30B A3B) evaluated on the Artificial Analysis benchmark index with a 1M context window.",
+    "summary": "NVIDIA's Cascade reasoning model uses a sparse network with 30 billion total parameters and 3 billion active per token.",
     "architecture": "Open-weights reasoning foundation architecture by NVIDIA supporting a 1M context window.",
     "usage": "Explore benchmarks and inference providers on Artificial Analysis: https://artificialanalysis.ai/models/nemotron-cascade-2-30b-a3b",
     "benchmarks": "Context Window: 1M",
@@ -18978,7 +18978,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "NVIDIA's frontier reasoning model (Nemotron Cascade 2 30B A3B) evaluated on the Artificial Analysis benchmark index with a 1M context window."
+    "description": "NVIDIA's Cascade reasoning model uses a sparse network with 30 billion total parameters and 3 billion active per token."
   },
   {
     "name": "R1 1776",
@@ -18988,7 +18988,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "128k Context · Open Weights",
-    "summary": "Perplexity's frontier reasoning model (R1 1776) evaluated on the Artificial Analysis benchmark index with a 128k context window.",
+    "summary": "A version of DeepSeek R1 adapted by Perplexity to address censorship in answers to sensitive topics while retaining reasoning capabilities.",
     "architecture": "Open-weights reasoning foundation architecture by Perplexity supporting a 128k context window.",
     "usage": "Explore benchmarks and inference providers on Artificial Analysis: https://artificialanalysis.ai/models/r1-1776",
     "benchmarks": "Context Window: 128k",
@@ -19006,7 +19006,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Perplexity's frontier reasoning model (R1 1776) evaluated on the Artificial Analysis benchmark index with a 128k context window."
+    "description": "A version of DeepSeek R1 adapted by Perplexity to address censorship in answers to sensitive topics while retaining reasoning capabilities."
   },
   {
     "name": "K2 Horizon 0.9B",
@@ -19016,7 +19016,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "131k Context · Open Weights",
-    "summary": "Institute of Foundation Models's frontier reasoning model (K2 Horizon 0.9B) evaluated on the Artificial Analysis benchmark index with a 131k context window.",
+    "summary": "A 900-million-parameter K2 Horizon model for text processing on limited hardware with up to 131K tokens of context.",
     "architecture": "Open-weights reasoning foundation architecture by Institute of Foundation Models supporting a 131k context window.",
     "usage": "Explore benchmarks and inference providers on Artificial Analysis: https://artificialanalysis.ai/models/k2-horizon-0-9b",
     "benchmarks": "Non-Hallucination: 27%, Context Window: 131k",
@@ -19034,7 +19034,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Institute of Foundation Models's frontier reasoning model (K2 Horizon 0.9B) evaluated on the Artificial Analysis benchmark index with a 131k context window."
+    "description": "A 900-million-parameter K2 Horizon model for text processing on limited hardware with up to 131K tokens of context."
   },
   {
     "name": "NVIDIA Nemotron 3 Nano 4B",
@@ -19044,7 +19044,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "262k Context · Open Weights",
-    "summary": "NVIDIA's frontier reasoning model (NVIDIA Nemotron 3 Nano 4B) evaluated on the Artificial Analysis benchmark index with a 262k context window.",
+    "summary": "NVIDIA's 4-billion-parameter Nemotron Nano handles language tasks with a 262K-token context window.",
     "architecture": "Open-weights reasoning foundation architecture by NVIDIA supporting a 262k context window.",
     "usage": "Explore benchmarks and inference providers on Artificial Analysis: https://artificialanalysis.ai/models/nvidia-nemotron-3-nano-4b",
     "benchmarks": "Non-Hallucination: 11%, Context Window: 262k",
@@ -19062,7 +19062,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "NVIDIA's frontier reasoning model (NVIDIA Nemotron 3 Nano 4B) evaluated on the Artificial Analysis benchmark index with a 262k context window."
+    "description": "NVIDIA's 4-billion-parameter Nemotron Nano handles language tasks with a 262K-token context window."
   },
   {
     "name": "Phi-4 Mini Instruct",
@@ -19072,7 +19072,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "128k Context · Open Weights",
-    "summary": "Microsoft's frontier foundation model (Phi-4 Mini Instruct) evaluated on the Artificial Analysis benchmark index with a 128k context window.",
+    "summary": "Microsoft's compact Phi-4 language model is tuned to follow instructions and solve reasoning problems.",
     "architecture": "Open-weights foundation architecture by Microsoft supporting a 128k context window.",
     "usage": "Explore benchmarks and inference providers on Artificial Analysis: https://artificialanalysis.ai/models/phi-4-mini",
     "benchmarks": "Median Speed: 11 tok/s, Context Window: 128k",
@@ -19090,7 +19090,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Microsoft's frontier foundation model (Phi-4 Mini Instruct) evaluated on the Artificial Analysis benchmark index with a 128k context window."
+    "description": "Microsoft's compact Phi-4 language model is tuned to follow instructions and solve reasoning problems."
   },
   {
     "name": "Gemini 3 Deep Think",
@@ -19100,7 +19100,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2026,
     "size": "128k Context · Proprietary",
-    "summary": "Google's frontier reasoning model (Gemini 3 Deep Think) evaluated on the Artificial Analysis benchmark index with a 128k context window.",
+    "summary": "Google's Gemini reasoning mode uses additional computation to explore solutions to complex mathematics, science and programming problems.",
     "architecture": "Proprietary reasoning foundation architecture by Google DeepMind supporting a 128k context window.",
     "usage": "Explore benchmarks and inference providers on Artificial Analysis: https://artificialanalysis.ai/models/gemini-3-deep-think",
     "benchmarks": "Context Window: 128k",
@@ -19118,7 +19118,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Google's frontier reasoning model (Gemini 3 Deep Think) evaluated on the Artificial Analysis benchmark index with a 128k context window."
+    "description": "Google's Gemini reasoning mode uses additional computation to explore solutions to complex mathematics, science and programming problems."
   },
   {
     "name": "ERNIE 5.0 Thinking Preview",
@@ -19128,7 +19128,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2026,
     "size": "128k Context · Proprietary",
-    "summary": "Baidu's frontier reasoning model (ERNIE 5.0 Thinking Preview) evaluated on the Artificial Analysis benchmark index with a 128k context window.",
+    "summary": "Baidu's preview of ERNIE 5.0 Thinking focuses on problems that benefit from explicit intermediate reasoning.",
     "architecture": "Proprietary reasoning foundation architecture by Baidu supporting a 128k context window.",
     "usage": "Explore benchmarks and inference providers on Artificial Analysis: https://artificialanalysis.ai/models/ernie-5-0-thinking-preview",
     "benchmarks": "Context Window: 128k",
@@ -19146,7 +19146,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Baidu's frontier reasoning model (ERNIE 5.0 Thinking Preview) evaluated on the Artificial Analysis benchmark index with a 128k context window."
+    "description": "Baidu's preview of ERNIE 5.0 Thinking focuses on problems that benefit from explicit intermediate reasoning."
   },
   {
     "name": "Granite 4.0 H 350M",
@@ -19156,7 +19156,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "33k Context · Open Weights",
-    "summary": "IBM's frontier foundation model (Granite 4.0 H 350M) evaluated on the Artificial Analysis benchmark index with a 33k context window.",
+    "summary": "IBM's 350-million-parameter hybrid Granite model combines attention and state-space processing in a compact language model.",
     "architecture": "Open-weights foundation architecture by IBM supporting a 33k context window.",
     "usage": "Explore benchmarks and inference providers on Artificial Analysis: https://artificialanalysis.ai/models/granite-4-0-h-350m",
     "benchmarks": "Context Window: 33k",
@@ -19174,7 +19174,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "IBM's frontier foundation model (Granite 4.0 H 350M) evaluated on the Artificial Analysis benchmark index with a 33k context window."
+    "description": "IBM's 350-million-parameter hybrid Granite model combines attention and state-space processing in a compact language model."
   },
   {
     "name": "Apriel-v1.6-15B-Thinker",
@@ -19184,7 +19184,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "128k Context · Open Weights",
-    "summary": "ServiceNow's frontier reasoning model (Apriel-v1.6-15B-Thinker) evaluated on the Artificial Analysis benchmark index with a 128k context window.",
+    "summary": "ServiceNow's 15-billion-parameter Apriel variant focuses on reasoning through complex instructions and multi-step problems.",
     "architecture": "Open-weights reasoning foundation architecture by ServiceNow supporting a 128k context window.",
     "usage": "Explore benchmarks and inference providers on Artificial Analysis: https://artificialanalysis.ai/models/apriel-v1-6-15b-thinker",
     "benchmarks": "Context Window: 128k",
@@ -19202,7 +19202,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "ServiceNow's frontier reasoning model (Apriel-v1.6-15B-Thinker) evaluated on the Artificial Analysis benchmark index with a 128k context window."
+    "description": "ServiceNow's 15-billion-parameter Apriel variant focuses on reasoning through complex instructions and multi-step problems."
   },
   {
     "name": "DeepHermes 3 - Mistral 24B Preview",
@@ -19212,7 +19212,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "32k Context · Open Weights",
-    "summary": "Nous Research's frontier foundation model (DeepHermes 3 - Mistral 24B Preview (Non-reasoning)) evaluated on the Artificial Analysis benchmark index with a 32k context window.",
+    "summary": "A preview fine-tune of Mistral 24B from Nous Research that can switch between direct answers and extended reasoning.",
     "architecture": "Open-weights foundation architecture by Nous Research supporting a 32k context window.",
     "usage": "Explore benchmarks and inference providers on Artificial Analysis: https://artificialanalysis.ai/models/deephermes-3-mistral-24b-preview",
     "benchmarks": "Context Window: 32k",
@@ -19230,7 +19230,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Nous Research's frontier foundation model (DeepHermes 3 - Mistral 24B Preview (Non-reasoning)) evaluated on the Artificial Analysis benchmark index with a 32k context window."
+    "description": "A preview fine-tune of Mistral 24B from Nous Research that can switch between direct answers and extended reasoning."
   },
   {
     "name": "Step3 VL 10B",
@@ -19240,7 +19240,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "66k Context · Open Weights",
-    "summary": "StepFun's frontier reasoning model (Step3 VL 10B) evaluated on the Artificial Analysis benchmark index with a 66k context window.",
+    "summary": "A 10-billion-parameter StepFun vision-language model for interpreting images and answering questions about visual details.",
     "architecture": "Open-weights reasoning foundation architecture by StepFun supporting a 66k context window.",
     "usage": "Explore benchmarks and inference providers on Artificial Analysis: https://artificialanalysis.ai/models/step3-vl-10b",
     "benchmarks": "Context Window: 66k",
@@ -19258,7 +19258,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "StepFun's frontier reasoning model (Step3 VL 10B) evaluated on the Artificial Analysis benchmark index with a 66k context window."
+    "description": "A 10-billion-parameter StepFun vision-language model for interpreting images and answering questions about visual details."
   },
   {
     "name": "ERNIE 4.5 300B A47B",
@@ -19268,7 +19268,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "131k Context · Open Weights",
-    "summary": "Baidu's frontier foundation model (ERNIE 4.5 300B A47B) evaluated on the Artificial Analysis benchmark index with a 131k context window.",
+    "summary": "Baidu's 300-billion-parameter ERNIE 4.5 language model activates 47 billion parameters per token to generate text.",
     "architecture": "Open-weights foundation architecture by Baidu supporting a 131k context window.",
     "usage": "Explore benchmarks and inference providers on Artificial Analysis: https://artificialanalysis.ai/models/ernie-4-5-300b-a47b",
     "benchmarks": "Context Window: 131k",
@@ -19286,7 +19286,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Baidu's frontier foundation model (ERNIE 4.5 300B A47B) evaluated on the Artificial Analysis benchmark index with a 131k context window."
+    "description": "Baidu's 300-billion-parameter ERNIE 4.5 language model activates 47 billion parameters per token to generate text."
   },
   {
     "name": "Molmo 7B-D",
@@ -19296,7 +19296,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "4k Context · Open Weights",
-    "summary": "Allen Institute for AI's frontier foundation model (Molmo 7B-D) evaluated on the Artificial Analysis benchmark index with a 4k context window.",
+    "summary": "A vision-language model that answers questions about images and can point to the objects it identifies.",
     "architecture": "Open-weights foundation architecture by Allen Institute for AI supporting a 4k context window.",
     "usage": "Explore benchmarks and inference providers on Artificial Analysis: https://artificialanalysis.ai/models/molmo-7b-d",
     "benchmarks": "Context Window: 4k",
@@ -19314,7 +19314,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Allen Institute for AI's frontier foundation model (Molmo 7B-D) evaluated on the Artificial Analysis benchmark index with a 4k context window."
+    "description": "A vision-language model that answers questions about images and can point to the objects it identifies."
   },
   {
     "name": "Jamba 1.7 Mini",
@@ -19324,7 +19324,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "258k Context · Open Weights",
-    "summary": "AI21 Labs's frontier foundation model (Jamba 1.7 Mini) evaluated on the Artificial Analysis benchmark index with a 258k context window.",
+    "summary": "AI21 Labs' smaller Jamba 1.7 model uses a hybrid architecture to handle long text inputs.",
     "architecture": "Open-weights foundation architecture by AI21 Labs supporting a 258k context window.",
     "usage": "Explore benchmarks and inference providers on Artificial Analysis: https://artificialanalysis.ai/models/jamba-1-7-mini",
     "benchmarks": "Context Window: 258k",
@@ -19342,7 +19342,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "AI21 Labs's frontier foundation model (Jamba 1.7 Mini) evaluated on the Artificial Analysis benchmark index with a 258k context window."
+    "description": "AI21 Labs' smaller Jamba 1.7 model uses a hybrid architecture to handle long text inputs."
   },
   {
     "name": "DeepHermes 3 - Llama-3.1 8B Preview",
@@ -19352,7 +19352,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "128k Context · Open Weights",
-    "summary": "Nous Research's frontier foundation model (DeepHermes 3 - Llama-3.1 8B Preview (Non-reasoning)) evaluated on the Artificial Analysis benchmark index with a 128k context window.",
+    "summary": "An 8-billion-parameter Llama 3.1 fine-tune from Nous Research for experimenting with direct and deliberative responses.",
     "architecture": "Open-weights foundation architecture by Nous Research supporting a 128k context window.",
     "usage": "Explore benchmarks and inference providers on Artificial Analysis: https://artificialanalysis.ai/models/deephermes-3-llama-3-1-8b-preview",
     "benchmarks": "Context Window: 128k",
@@ -19370,7 +19370,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Nous Research's frontier foundation model (DeepHermes 3 - Llama-3.1 8B Preview (Non-reasoning)) evaluated on the Artificial Analysis benchmark index with a 128k context window."
+    "description": "An 8-billion-parameter Llama 3.1 fine-tune from Nous Research for experimenting with direct and deliberative responses."
   },
   {
     "name": "Qwen3 Omni 30B A3B",
@@ -19380,7 +19380,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "66k Context · Open Weights",
-    "summary": "Alibaba's frontier reasoning model (Qwen3 Omni 30B A3B (Reasoning)) evaluated on the Artificial Analysis benchmark index with a 66k context window.",
+    "summary": "Qwen3 Omni processes speech, images, video and text using a sparse model with 3 billion active parameters per token.",
     "architecture": "Open-weights reasoning foundation architecture by Alibaba (Qwen) supporting a 66k context window.",
     "usage": "Explore benchmarks and inference providers on Artificial Analysis: https://artificialanalysis.ai/models/qwen3-omni-30b-a3b",
     "benchmarks": "Median Speed: 85 tok/s, Context Window: 66k",
@@ -19398,7 +19398,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Alibaba's frontier reasoning model (Qwen3 Omni 30B A3B (Reasoning)) evaluated on the Artificial Analysis benchmark index with a 66k context window."
+    "description": "Qwen3 Omni processes speech, images, video and text using a sparse model with 3 billion active parameters per token."
   },
   {
     "name": "G9v3-39A5B",
@@ -19408,7 +19408,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "131k Context · Open Weights",
-    "summary": "AI9Stars's frontier reasoning model (G9v3-39A5B) evaluated on the Artificial Analysis benchmark index with a 131k context window.",
+    "summary": "AI9Stars' larger G9v3 variant uses a 131K-token context window to process extended prompts and reference passages.",
     "architecture": "Open-weights reasoning foundation architecture by AI9Stars supporting a 131k context window.",
     "usage": "Explore benchmarks and inference providers on Artificial Analysis: https://artificialanalysis.ai/models/g9v3-39a5b",
     "benchmarks": "Context Window: 131k",
@@ -19426,17 +19426,17 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "AI9Stars's frontier reasoning model (G9v3-39A5B) evaluated on the Artificial Analysis benchmark index with a 131k context window."
+    "description": "AI9Stars' larger G9v3 variant uses a 131K-token context window to process extended prompts and reference passages."
   },
   {
     "name": "DiffusionGemma 26B A4B",
     "org": "Google DeepMind",
     "type": "Model",
-    "task": "Image Generation",
+    "task": "NLP",
     "license": "Open Weights",
     "year": 2026,
     "size": "256k Context · Open Weights",
-    "summary": "Google's frontier reasoning model (DiffusionGemma 26B A4B) evaluated on the Artificial Analysis benchmark index with a 256k context window.",
+    "summary": "Google's diffusion language model generates text by refining groups of tokens, using about 4 billion active parameters out of 26 billion.",
     "architecture": "Open-weights reasoning foundation architecture by Google DeepMind supporting a 256k context window.",
     "usage": "Explore benchmarks and inference providers on Artificial Analysis: https://artificialanalysis.ai/models/diffusiongemma-26b-a4b",
     "benchmarks": "Context Window: 256k",
@@ -19454,7 +19454,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Google's frontier reasoning model (DiffusionGemma 26B A4B) evaluated on the Artificial Analysis benchmark index with a 256k context window."
+    "description": "Google's diffusion language model generates text by refining groups of tokens, using about 4 billion active parameters out of 26 billion."
   },
   {
     "name": "Falcon-H1R-7B",
@@ -19464,7 +19464,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "256k Context · Open Weights",
-    "summary": "TII UAE's frontier reasoning model (Falcon-H1R-7B) evaluated on the Artificial Analysis benchmark index with a 256k context window.",
+    "summary": "A 7-billion-parameter reasoning model from the Technology Innovation Institute for problems that require multiple steps.",
     "architecture": "Open-weights reasoning foundation architecture by Technology Innovation Institute (TII) supporting a 256k context window.",
     "usage": "Explore benchmarks and inference providers on Artificial Analysis: https://artificialanalysis.ai/models/falcon-h1r-7b",
     "benchmarks": "Context Window: 256k",
@@ -19482,7 +19482,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "TII UAE's frontier reasoning model (Falcon-H1R-7B) evaluated on the Artificial Analysis benchmark index with a 256k context window."
+    "description": "A 7-billion-parameter reasoning model from the Technology Innovation Institute for problems that require multiple steps."
   },
   {
     "name": "Qwen3 Next 80B A3B",
@@ -19492,7 +19492,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "262k Context · Open Weights",
-    "summary": "Alibaba's frontier reasoning model (Qwen3 Next 80B A3B (Reasoning)) evaluated on the Artificial Analysis benchmark index with a 262k context window.",
+    "summary": "A hybrid Qwen3 Next model designed to handle long inputs while activating only 3 billion of its 80 billion parameters per token.",
     "architecture": "Open-weights reasoning foundation architecture by Alibaba (Qwen) supporting a 262k context window.",
     "usage": "Explore benchmarks and inference providers on Artificial Analysis: https://artificialanalysis.ai/models/qwen3-next-80b-a3b",
     "benchmarks": "Context Window: 262k",
@@ -19510,7 +19510,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Alibaba's frontier reasoning model (Qwen3 Next 80B A3B (Reasoning)) evaluated on the Artificial Analysis benchmark index with a 262k context window."
+    "description": "A hybrid Qwen3 Next model designed to handle long inputs while activating only 3 billion of its 80 billion parameters per token."
   },
   {
     "name": "gpt-oss-120b",
@@ -19520,7 +19520,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "131k Context · Open Weights",
-    "summary": "gpt-oss-120b is an open-weight, 117B-parameter Mixture-of-Experts (MoE) language model from OpenAI designed for high-reasoning, agentic, and general-purpose production use cases.",
+    "summary": "OpenAI's larger gpt-oss reasoning model uses sparse expert routing and supports tool calling and configurable reasoning effort.",
     "architecture": "Open-weights reasoning foundation architecture by OpenAI supporting a 131k context window.",
     "usage": "Explore benchmarks and inference providers on Artificial Analysis: https://artificialanalysis.ai/models/gpt-oss-120b",
     "benchmarks": "Context Window: 131k Context, Available via OpenRouter API",
@@ -19538,7 +19538,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "gpt-oss-120b is an open-weight, 117B-parameter Mixture-of-Experts (MoE) language model from OpenAI designed for high-reasoning, agentic, and general-purpose production use cases."
+    "description": "OpenAI's larger gpt-oss reasoning model uses sparse expert routing and supports tool calling and configurable reasoning effort."
   },
   {
     "name": "Llama 3.1 Nemotron Ultra 253B v1",
@@ -19548,7 +19548,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "128k Context · Open Weights",
-    "summary": "NVIDIA's frontier reasoning model (Llama 3.1 Nemotron Ultra 253B v1 (Reasoning)) evaluated on the Artificial Analysis benchmark index with a 128k context window.",
+    "summary": "NVIDIA's large Nemotron reasoning model adapts Llama 3.1 for instruction following and multi-step problem solving.",
     "architecture": "Open-weights reasoning foundation architecture by NVIDIA supporting a 128k context window.",
     "usage": "Explore benchmarks and inference providers on Artificial Analysis: https://artificialanalysis.ai/models/llama-3-1-nemotron-ultra-253b-v1",
     "benchmarks": "Context Window: 128k",
@@ -19566,7 +19566,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "NVIDIA's frontier reasoning model (Llama 3.1 Nemotron Ultra 253B v1 (Reasoning)) evaluated on the Artificial Analysis benchmark index with a 128k context window."
+    "description": "NVIDIA's large Nemotron reasoning model adapts Llama 3.1 for instruction following and multi-step problem solving."
   },
   {
     "name": "Granite 4.0 H 1B",
@@ -19576,7 +19576,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "128k Context · Open Weights",
-    "summary": "IBM's frontier foundation model (Granite 4.0 H 1B) evaluated on the Artificial Analysis benchmark index with a 128k context window.",
+    "summary": "IBM's one-billion-parameter hybrid Granite model combines attention with state-space layers for efficient text processing.",
     "architecture": "Open-weights foundation architecture by IBM supporting a 128k context window.",
     "usage": "Explore benchmarks and inference providers on Artificial Analysis: https://artificialanalysis.ai/models/granite-4-0-h-nano-1b",
     "benchmarks": "Context Window: 128k",
@@ -19594,7 +19594,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "IBM's frontier foundation model (Granite 4.0 H 1B) evaluated on the Artificial Analysis benchmark index with a 128k context window."
+    "description": "IBM's one-billion-parameter hybrid Granite model combines attention with state-space layers for efficient text processing."
   },
   {
     "name": "Reka Flash 3",
@@ -19632,7 +19632,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "128k Context · Open Weights",
-    "summary": "Liquid AI's frontier reasoning model (LFM2.5-2.6B) evaluated on the Artificial Analysis benchmark index with a 128k context window.",
+    "summary": "Liquid AI's 2.6-billion-parameter language model supports local text processing with up to 128K tokens of context.",
     "architecture": "Open-weights reasoning foundation architecture by Liquid AI supporting a 128k context window.",
     "usage": "Explore benchmarks and inference providers on Artificial Analysis: https://artificialanalysis.ai/models/lfm2-5-2-6b",
     "benchmarks": "Context Window: 128k",
@@ -19650,7 +19650,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Liquid AI's frontier reasoning model (LFM2.5-2.6B) evaluated on the Artificial Analysis benchmark index with a 128k context window."
+    "description": "Liquid AI's 2.6-billion-parameter language model supports local text processing with up to 128K tokens of context."
   },
   {
     "name": "LFM2.5-8B-A1B",
@@ -19660,7 +19660,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "33k Context · Open Weights",
-    "summary": "Liquid AI's frontier reasoning model (LFM2.5-8B-A1B) evaluated on the Artificial Analysis benchmark index with a 33k context window.",
+    "summary": "Liquid AI's smaller mixture-of-experts model uses one billion active parameters per token for local text processing.",
     "architecture": "Open-weights reasoning foundation architecture by Liquid AI supporting a 33k context window.",
     "usage": "Explore benchmarks and inference providers on Artificial Analysis: https://artificialanalysis.ai/models/lfm2-5-8b-a1b",
     "benchmarks": "Context Window: 33k",
@@ -19678,7 +19678,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Liquid AI's frontier reasoning model (LFM2.5-8B-A1B) evaluated on the Artificial Analysis benchmark index with a 33k context window."
+    "description": "Liquid AI's smaller mixture-of-experts model uses one billion active parameters per token for local text processing."
   },
   {
     "name": "GPT-5.5 Pro",
@@ -19688,7 +19688,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2026,
     "size": "922k Context · Proprietary",
-    "summary": "OpenAI's frontier reasoning model (GPT-5.5 Pro (Xhigh)) evaluated on the Artificial Analysis benchmark index with a 922k context window.",
+    "summary": "A GPT-5.5 variant for demanding reasoning tasks that can draw on up to 922K tokens of project material.",
     "architecture": "Proprietary reasoning foundation architecture by OpenAI supporting a 922k context window.",
     "usage": "Explore benchmarks and inference providers on Artificial Analysis: https://artificialanalysis.ai/models/gpt-5-5-pro",
     "benchmarks": "Context Window: 1050k Context, Available via OpenRouter API",
@@ -19706,7 +19706,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "OpenAI's frontier reasoning model (GPT-5.5 Pro (Xhigh)) evaluated on the Artificial Analysis benchmark index with a 922k context window."
+    "description": "A GPT-5.5 variant for demanding reasoning tasks that can draw on up to 922K tokens of project material."
   },
   {
     "name": "Nova Premier",
@@ -19716,7 +19716,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2026,
     "size": "1M Context · Proprietary",
-    "summary": "Amazon's frontier foundation model (Nova Premier) evaluated on the Artificial Analysis benchmark index with a 1M context window.",
+    "summary": "Amazon's Nova Premier processes long inputs for complex reasoning and document analysis with up to one million tokens of context.",
     "architecture": "Proprietary foundation architecture by Amazon Web Services supporting a 1M context window.",
     "usage": "Explore benchmarks and inference providers on Artificial Analysis: https://artificialanalysis.ai/models/nova-premier",
     "benchmarks": "Context Window: 1M",
@@ -19734,7 +19734,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Amazon's frontier foundation model (Nova Premier) evaluated on the Artificial Analysis benchmark index with a 1M context window."
+    "description": "Amazon's Nova Premier processes long inputs for complex reasoning and document analysis with up to one million tokens of context."
   },
   {
     "name": "Cogito v2.1",
@@ -19744,7 +19744,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "128k Context · Open Weights",
-    "summary": "Deep Cogito's frontier reasoning model (Cogito v2.1 (Reasoning)) evaluated on the Artificial Analysis benchmark index with a 128k context window.",
+    "summary": "Deep Cogito's language model supports reasoning across multi-turn conversations and up to 128K tokens of reference material.",
     "architecture": "Open-weights reasoning foundation architecture by Deep Cogito supporting a 128k context window.",
     "usage": "Explore benchmarks and inference providers on Artificial Analysis: https://artificialanalysis.ai/models/cogito-v2-1",
     "benchmarks": "Context Window: 128k",
@@ -19762,7 +19762,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Deep Cogito's frontier reasoning model (Cogito v2.1 (Reasoning)) evaluated on the Artificial Analysis benchmark index with a 128k context window."
+    "description": "Deep Cogito's language model supports reasoning across multi-turn conversations and up to 128K tokens of reference material."
   },
   {
     "name": "Jamba Reasoning 3B",
@@ -19772,7 +19772,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "262k Context · Open Weights",
-    "summary": "AI21 Labs's frontier reasoning model (Jamba Reasoning 3B) evaluated on the Artificial Analysis benchmark index with a 262k context window.",
+    "summary": "A compact Jamba variant from AI21 Labs that uses 3 billion parameters to work through multi-step reasoning tasks.",
     "architecture": "Open-weights reasoning foundation architecture by AI21 Labs supporting a 262k context window.",
     "usage": "Explore benchmarks and inference providers on Artificial Analysis: https://artificialanalysis.ai/models/jamba-reasoning-3b",
     "benchmarks": "Context Window: 262k",
@@ -19790,7 +19790,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "AI21 Labs's frontier reasoning model (Jamba Reasoning 3B) evaluated on the Artificial Analysis benchmark index with a 262k context window."
+    "description": "A compact Jamba variant from AI21 Labs that uses 3 billion parameters to work through multi-step reasoning tasks."
   },
   {
     "name": "LFM2 24B A2B",
@@ -19800,7 +19800,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "33k Context · Open Weights",
-    "summary": "Liquid AI's frontier foundation model (LFM2 24B A2B) evaluated on the Artificial Analysis benchmark index with a 33k context window.",
+    "summary": "A sparse language model from Liquid AI that activates 2 billion parameters per token for text generation and question answering.",
     "architecture": "Open-weights foundation architecture by Liquid AI supporting a 33k context window.",
     "usage": "Explore benchmarks and inference providers on Artificial Analysis: https://artificialanalysis.ai/models/lfm2-24b-a2b",
     "benchmarks": "Context Window: 33k",
@@ -19818,7 +19818,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Liquid AI's frontier foundation model (LFM2 24B A2B) evaluated on the Artificial Analysis benchmark index with a 33k context window."
+    "description": "A sparse language model from Liquid AI that activates 2 billion parameters per token for text generation and question answering."
   },
   {
     "name": "KAT Coder Pro V2",
@@ -19828,7 +19828,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2026,
     "size": "256k Context · Proprietary",
-    "summary": "KwaiKAT's frontier foundation model (KAT Coder Pro V2) evaluated on the Artificial Analysis benchmark index with a 256k context window.",
+    "summary": "KwaiKAT's second Pro coding model helps software agents generate patches, navigate codebases and debug programs.",
     "architecture": "Proprietary foundation architecture by KwaiKAT supporting a 256k context window.",
     "usage": "Explore benchmarks and inference providers on Artificial Analysis: https://artificialanalysis.ai/models/kat-coder-pro-v2",
     "benchmarks": "Context Window: 256k",
@@ -19846,7 +19846,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "KwaiKAT's frontier foundation model (KAT Coder Pro V2) evaluated on the Artificial Analysis benchmark index with a 256k context window."
+    "description": "KwaiKAT's second Pro coding model helps software agents generate patches, navigate codebases and debug programs."
   },
   {
     "name": "Perceptron Mk1.5",
@@ -20168,7 +20168,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2026,
     "size": "1000k Context · Available via API",
-    "summary": "Fugu Max is the cost-performance model in Sakana AI's Fugu family.",
+    "summary": "Sakana AI's Fugu Max routes tasks among multiple agents to balance response quality with inference cost.",
     "architecture": "Foundation model (text+image+file->text) hosted on OpenRouter with 1000k Context support.",
     "usage": "import OpenAI from \"openai\";\nconst openai = new OpenAI({\n  baseURL: \"https://openrouter.ai/api/v1\",\n  apiKey: process.env.OPENROUTER_API_KEY\n});\nconst response = await openai.chat.completions.create({\n  model: \"sakana/fugu-max\",\n  messages: [{ role: \"user\", content: \"Hello!\" }]\n});",
     "benchmarks": "Context Window: 1000k Context, Available via OpenRouter API",
@@ -20182,7 +20182,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Fugu Max is the cost-performance model in Sakana AI's Fugu family."
+    "description": "Sakana AI's Fugu Max routes tasks among multiple agents to balance response quality with inference cost."
   },
   {
     "name": "Muse Spark 1.3",
@@ -20360,7 +20360,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2026,
     "size": "500k Context · Available via API",
-    "summary": "Grok 4.6 is a model from SpaceXSI with frontier performance on coding, knowledge work, and STEM. It is succeeded by [Grok 4.7](/x-ai/grok-4.7).",
+    "summary": "Grok 4.6 handles programming, professional writing and reasoning about science and mathematics.",
     "architecture": "Foundation model (text+image+file->text) hosted on OpenRouter with 500k Context support.",
     "usage": "import OpenAI from \"openai\";\nconst openai = new OpenAI({\n  baseURL: \"https://openrouter.ai/api/v1\",\n  apiKey: process.env.OPENROUTER_API_KEY\n});\nconst response = await openai.chat.completions.create({\n  model: \"x-ai/grok-4.6\",\n  messages: [{ role: \"user\", content: \"Hello!\" }]\n});",
     "benchmarks": "Context Window: 500k Context, Available via OpenRouter API",
@@ -20374,7 +20374,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Grok 4.6 is a model from SpaceXSI with frontier performance on coding, knowledge work, and STEM. It is succeeded by [Grok 4.7](/x-ai/grok-4.7)."
+    "description": "Grok 4.6 handles programming, professional writing and reasoning about science and mathematics."
   },
   {
     "name": "Sakana Namazu",
@@ -20504,7 +20504,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2026,
     "size": "1000k Context · Available via API",
-    "summary": "Qwen3.7 Flash is a vision-language reasoning model from Alibaba.",
+    "summary": "Alibaba's vision-language reasoning model interprets images alongside written instructions to answer questions about visual content.",
     "architecture": "Foundation model (text+image+video->text) hosted on OpenRouter with 1000k Context support.",
     "usage": "import OpenAI from \"openai\";\nconst openai = new OpenAI({\n  baseURL: \"https://openrouter.ai/api/v1\",\n  apiKey: process.env.OPENROUTER_API_KEY\n});\nconst response = await openai.chat.completions.create({\n  model: \"qwen/qwen3.7-flash\",\n  messages: [{ role: \"user\", content: \"Hello!\" }]\n});",
     "benchmarks": "Context Window: 1000k Context, Available via OpenRouter API",
@@ -20518,7 +20518,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Qwen3.7 Flash is a vision-language reasoning model from Alibaba."
+    "description": "Alibaba's vision-language reasoning model interprets images alongside written instructions to answer questions about visual content."
   },
   {
     "name": "Claude Opus 5",
@@ -20696,7 +20696,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2026,
     "size": "1050k Context · Available via API",
-    "summary": "GPT-5.6 Sol is the flagship model in OpenAI's GPT-5.6 series.",
+    "summary": "OpenAI's GPT-5.6 Sol handles complex reasoning and programming workflows, including multi-step tasks in a terminal.",
     "architecture": "Foundation model (text+image+file->text) hosted on OpenRouter with 1050k Context support.",
     "usage": "import OpenAI from \"openai\";\nconst openai = new OpenAI({\n  baseURL: \"https://openrouter.ai/api/v1\",\n  apiKey: process.env.OPENROUTER_API_KEY\n});\nconst response = await openai.chat.completions.create({\n  model: \"openai/gpt-5.6-sol\",\n  messages: [{ role: \"user\", content: \"Hello!\" }]\n});",
     "benchmarks": "Context Window: 1050k Context, Available via OpenRouter API",
@@ -20710,7 +20710,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "GPT-5.6 Sol is the flagship model in OpenAI's GPT-5.6 series."
+    "description": "OpenAI's GPT-5.6 Sol handles complex reasoning and programming workflows, including multi-step tasks in a terminal."
   },
   {
     "name": "Grok 4.5",
@@ -20792,7 +20792,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2026,
     "size": "1000k Context · Available via API",
-    "summary": "Sonnet 5 is Anthropic's most capable Sonnet-class model, with frontier performance across coding, agents, and professional work.",
+    "summary": "Anthropic's Sonnet 5 handles coding, document analysis and multi-step tasks that involve calling external tools.",
     "architecture": "Foundation model (text+image+file->text) hosted on OpenRouter with 1000k Context support.",
     "usage": "import OpenAI from \"openai\";\nconst openai = new OpenAI({\n  baseURL: \"https://openrouter.ai/api/v1\",\n  apiKey: process.env.OPENROUTER_API_KEY\n});\nconst response = await openai.chat.completions.create({\n  model: \"anthropic/claude-sonnet-5\",\n  messages: [{ role: \"user\", content: \"Hello!\" }]\n});",
     "benchmarks": "Context Window: 1000k Context, Available via OpenRouter API",
@@ -20806,7 +20806,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Sonnet 5 is Anthropic's most capable Sonnet-class model, with frontier performance across coding, agents, and professional work."
+    "description": "Anthropic's Sonnet 5 handles coding, document analysis and multi-step tasks that involve calling external tools."
   },
   {
     "name": "Nano Banana 2 Lite",
@@ -20816,7 +20816,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2026,
     "size": "66k Context · Available via API",
-    "summary": "Nano Banana 2 Lite (Gemini 3.1 Flash Lite Image) is Google's fastest, most cost-efficient Gemini image model, built for high-velocity developer pipelines and rapid-fire visual exploration.",
+    "summary": "Gemini 3.1 Flash Lite Image is a lightweight option for generating and revising images in rapid iterations.",
     "architecture": "Foundation model (text+image->text+image) hosted on OpenRouter with 66k Context support.",
     "usage": "import OpenAI from \"openai\";\nconst openai = new OpenAI({\n  baseURL: \"https://openrouter.ai/api/v1\",\n  apiKey: process.env.OPENROUTER_API_KEY\n});\nconst response = await openai.chat.completions.create({\n  model: \"google/gemini-3.1-flash-lite-image\",\n  messages: [{ role: \"user\", content: \"Hello!\" }]\n});",
     "benchmarks": "Context Window: 66k Context, Available via OpenRouter API",
@@ -20830,7 +20830,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Nano Banana 2 Lite (Gemini 3.1 Flash Lite Image) is Google's fastest, most cost-efficient Gemini image model, built for high-velocity developer pipelines and rapid-fire visual exploration."
+    "description": "Gemini 3.1 Flash Lite Image is a lightweight option for generating and revising images in rapid iterations."
   },
   {
     "name": "Fugu Ultra",
@@ -20840,7 +20840,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2026,
     "size": "1000k Context · Available via API",
-    "summary": "Fugu Ultra is the higher-performance model in Sakana AI's Fugu family.",
+    "summary": "Sakana AI's Fugu Ultra uses a trained routing model to coordinate multiple agents on demanding tasks.",
     "architecture": "Foundation model (text+image->text) hosted on OpenRouter with 1000k Context support.",
     "usage": "import OpenAI from \"openai\";\nconst openai = new OpenAI({\n  baseURL: \"https://openrouter.ai/api/v1\",\n  apiKey: process.env.OPENROUTER_API_KEY\n});\nconst response = await openai.chat.completions.create({\n  model: \"sakana/fugu-ultra\",\n  messages: [{ role: \"user\", content: \"Hello!\" }]\n});",
     "benchmarks": "Context Window: 1000k Context, Available via OpenRouter API",
@@ -20854,7 +20854,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Fugu Ultra is the higher-performance model in Sakana AI's Fugu family."
+    "description": "Sakana AI's Fugu Ultra uses a trained routing model to coordinate multiple agents on demanding tasks."
   },
   {
     "name": "Nano Banana 2",
@@ -20864,7 +20864,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2026,
     "size": "131k Context · Available via API",
-    "summary": "Gemini 3.1 Flash Image Preview, a.k.a. \"Nano Banana 2,\" is Google’s latest state of the art image generation and editing model, delivering Pro-level visual quality at Flash speed.",
+    "summary": "Google's Gemini 3.1 Flash Image preview generates images from prompts and edits existing images through follow-up instructions.",
     "architecture": "Foundation model (text+image->text+image) hosted on OpenRouter with 131k Context support.",
     "usage": "import OpenAI from \"openai\";\nconst openai = new OpenAI({\n  baseURL: \"https://openrouter.ai/api/v1\",\n  apiKey: process.env.OPENROUTER_API_KEY\n});\nconst response = await openai.chat.completions.create({\n  model: \"google/gemini-3.1-flash-image\",\n  messages: [{ role: \"user\", content: \"Hello!\" }]\n});",
     "benchmarks": "Context Window: 131k Context, Available via OpenRouter API",
@@ -20878,7 +20878,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Gemini 3.1 Flash Image Preview, a.k.a. \"Nano Banana 2,\" is Google’s latest state of the art image generation and editing model, delivering Pro-level visual quality at Flash speed."
+    "description": "Google's Gemini 3.1 Flash Image preview generates images from prompts and edits existing images through follow-up instructions."
   },
   {
     "name": "Nano Banana Pro",
@@ -20912,7 +20912,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2026,
     "size": "1049k Context · Available via API",
-    "summary": "GLM 5.2 is a large-scale reasoning model from Z.ai.",
+    "summary": "Z.ai's text reasoning model uses a one-million-token context window for extended agent workflows and project-level software engineering.",
     "architecture": "Foundation model (text->text) hosted on OpenRouter with 1049k Context support.",
     "usage": "import OpenAI from \"openai\";\nconst openai = new OpenAI({\n  baseURL: \"https://openrouter.ai/api/v1\",\n  apiKey: process.env.OPENROUTER_API_KEY\n});\nconst response = await openai.chat.completions.create({\n  model: \"z-ai/glm-5.2\",\n  messages: [{ role: \"user\", content: \"Hello!\" }]\n});",
     "benchmarks": "Context Window: 1049k Context, Available via OpenRouter API",
@@ -20926,7 +20926,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "GLM 5.2 is a large-scale reasoning model from Z.ai."
+    "description": "Z.ai's text reasoning model uses a one-million-token context window for extended agent workflows and project-level software engineering."
   },
   {
     "name": "Step 3.7 Flash",
@@ -20936,7 +20936,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2026,
     "size": "256k Context · Available via API",
-    "summary": "Step 3.7 Flash is StepFun's latest high-efficiency multimodal Mixture-of-Experts model.",
+    "summary": "StepFun's multimodal Flash model uses a mixture of experts to interpret visual material alongside text.",
     "architecture": "Foundation model (text+image+video->text) hosted on OpenRouter with 256k Context support.",
     "usage": "import OpenAI from \"openai\";\nconst openai = new OpenAI({\n  baseURL: \"https://openrouter.ai/api/v1\",\n  apiKey: process.env.OPENROUTER_API_KEY\n});\nconst response = await openai.chat.completions.create({\n  model: \"stepfun/step-3.7-flash\",\n  messages: [{ role: \"user\", content: \"Hello!\" }]\n});",
     "benchmarks": "Context Window: 256k Context, Available via OpenRouter API",
@@ -20950,7 +20950,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Step 3.7 Flash is StepFun's latest high-efficiency multimodal Mixture-of-Experts model."
+    "description": "StepFun's multimodal Flash model uses a mixture of experts to interpret visual material alongside text."
   },
   {
     "name": "Claude Opus 4.8",
@@ -20960,7 +20960,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2026,
     "size": "1000k Context · Available via API",
-    "summary": "Claude Opus 4.8 is Anthropic's most capable generally available model in the Opus family.",
+    "summary": "Anthropic's Opus 4.8 supports complex reasoning, programming and agent workflows involving multiple tools.",
     "architecture": "Foundation model (text+image+file->text) hosted on OpenRouter with 1000k Context support.",
     "usage": "import OpenAI from \"openai\";\nconst openai = new OpenAI({\n  baseURL: \"https://openrouter.ai/api/v1\",\n  apiKey: process.env.OPENROUTER_API_KEY\n});\nconst response = await openai.chat.completions.create({\n  model: \"anthropic/claude-opus-4.8\",\n  messages: [{ role: \"user\", content: \"Hello!\" }]\n});",
     "benchmarks": "Context Window: 1000k Context, Available via OpenRouter API",
@@ -20974,7 +20974,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Claude Opus 4.8 is Anthropic's most capable generally available model in the Opus family."
+    "description": "Anthropic's Opus 4.8 supports complex reasoning, programming and agent workflows involving multiple tools."
   },
   {
     "name": "Qwen3.7 Max",
@@ -20984,7 +20984,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2026,
     "size": "1000k Context · Available via API",
-    "summary": "Qwen3.7-Max is the flagship model in Alibaba's Qwen3.7 series.",
+    "summary": "Alibaba's text model for agents that work on programming, office documents and other productivity tasks.",
     "architecture": "Foundation model (text->text) hosted on OpenRouter with 1000k Context support.",
     "usage": "import OpenAI from \"openai\";\nconst openai = new OpenAI({\n  baseURL: \"https://openrouter.ai/api/v1\",\n  apiKey: process.env.OPENROUTER_API_KEY\n});\nconst response = await openai.chat.completions.create({\n  model: \"qwen/qwen3.7-max\",\n  messages: [{ role: \"user\", content: \"Hello!\" }]\n});",
     "benchmarks": "Context Window: 1000k Context, Available via OpenRouter API",
@@ -20998,7 +20998,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Qwen3.7-Max is the flagship model in Alibaba's Qwen3.7 series."
+    "description": "Alibaba's text model for agents that work on programming, office documents and other productivity tasks."
   },
   {
     "name": "Gemini 3.5 Flash",
@@ -21080,7 +21080,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2026,
     "size": "1000k Context · Available via API",
-    "summary": "Grok 4.3 is a reasoning model from SpaceXSI. It accepts text and image inputs with text output, and is suited for agentic workflows, instruction-following tasks, and applications requiring high factual.",
+    "summary": "Grok 4.3 interprets text and images and produces written responses for instruction following and multi-step agent workflows.",
     "architecture": "Foundation model (text+image+file->text) hosted on OpenRouter with 1000k Context support.",
     "usage": "import OpenAI from \"openai\";\nconst openai = new OpenAI({\n  baseURL: \"https://openrouter.ai/api/v1\",\n  apiKey: process.env.OPENROUTER_API_KEY\n});\nconst response = await openai.chat.completions.create({\n  model: \"x-ai/grok-4.3\",\n  messages: [{ role: \"user\", content: \"Hello!\" }]\n});",
     "benchmarks": "Context Window: 1000k Context, Available via OpenRouter API",
@@ -21094,7 +21094,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Grok 4.3 is a reasoning model from SpaceXSI. It accepts text and image inputs with text output, and is suited for agentic workflows, instruction-following tasks, and applications requiring high factual."
+    "description": "Grok 4.3 interprets text and images and produces written responses for instruction following and multi-step agent workflows."
   },
   {
     "name": "Qwen3.5 Plus",
@@ -21272,7 +21272,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2026,
     "size": "272k Context · Available via API",
-    "summary": "GPT-5.4 Image 2 combines OpenAI's GPT-5.4 model with state-of-the-art image generation capabilities from GPT Image 2.",
+    "summary": "Couples GPT-5.4's interpretation of written instructions with image generation for creating and revising visual content.",
     "architecture": "Foundation model (text+image+file->text+image) hosted on OpenRouter with 272k Context support.",
     "usage": "import OpenAI from \"openai\";\nconst openai = new OpenAI({\n  baseURL: \"https://openrouter.ai/api/v1\",\n  apiKey: process.env.OPENROUTER_API_KEY\n});\nconst response = await openai.chat.completions.create({\n  model: \"openai/gpt-5.4-image-2\",\n  messages: [{ role: \"user\", content: \"Hello!\" }]\n});",
     "benchmarks": "Context Window: 272k Context, Available via OpenRouter API",
@@ -21286,7 +21286,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "GPT-5.4 Image 2 combines OpenAI's GPT-5.4 model with state-of-the-art image generation capabilities from GPT Image 2."
+    "description": "Couples GPT-5.4's interpretation of written instructions with image generation for creating and revising visual content."
   },
   {
     "name": "Kimi K2.6",
@@ -21440,7 +21440,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2026,
     "size": "2000k Context · Available via API",
-    "summary": "Grok 4.20 is a reasoning model from SpaceXSI with industry-leading speed and agentic tool calling capabilities.",
+    "summary": "Grok 4.20 combines reasoning and tool calls for workflows that require retrieving information and acting on the results.",
     "architecture": "Foundation model (text+image+file->text) hosted on OpenRouter with 2000k Context support.",
     "usage": "import OpenAI from \"openai\";\nconst openai = new OpenAI({\n  baseURL: \"https://openrouter.ai/api/v1\",\n  apiKey: process.env.OPENROUTER_API_KEY\n});\nconst response = await openai.chat.completions.create({\n  model: \"x-ai/grok-4.20\",\n  messages: [{ role: \"user\", content: \"Hello!\" }]\n});",
     "benchmarks": "Context Window: 2000k Context, Available via OpenRouter API",
@@ -21454,7 +21454,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Grok 4.20 is a reasoning model from SpaceXSI with industry-leading speed and agentic tool calling capabilities."
+    "description": "Grok 4.20 combines reasoning and tool calls for workflows that require retrieving information and acting on the results."
   },
   {
     "name": "Lyria 3 Pro Preview",
@@ -21464,7 +21464,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2026,
     "size": "1049k Context · Available via API",
-    "summary": "Full-length songs are priced at $0.08 per song. Lyria 3 is Google's family of music generation models, available through the Gemini API.",
+    "summary": "Google's Lyria 3 Pro preview generates full-length songs with vocals and instrumental accompaniment.",
     "architecture": "Foundation model (text+image->text+audio) hosted on OpenRouter with 1049k Context support.",
     "usage": "import OpenAI from \"openai\";\nconst openai = new OpenAI({\n  baseURL: \"https://openrouter.ai/api/v1\",\n  apiKey: process.env.OPENROUTER_API_KEY\n});\nconst response = await openai.chat.completions.create({\n  model: \"google/lyria-3-pro-preview\",\n  messages: [{ role: \"user\", content: \"Hello!\" }]\n});",
     "benchmarks": "Context Window: 1049k Context, Available via OpenRouter API",
@@ -21478,7 +21478,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Full-length songs are priced at $0.08 per song. Lyria 3 is Google's family of music generation models, available through the Gemini API."
+    "description": "Google's Lyria 3 Pro preview generates full-length songs with vocals and instrumental accompaniment."
   },
   {
     "name": "Lyria 3 Clip Preview",
@@ -21488,7 +21488,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2026,
     "size": "1049k Context · Available via API",
-    "summary": "30 second duration clips are priced at $0.04 per clip. Lyria 3 is Google's family of music generation models, available through the Gemini API.",
+    "summary": "Google's Lyria 3 Clip preview generates 30-second music clips from prompts.",
     "architecture": "Foundation model (text+image->text+audio) hosted on OpenRouter with 1049k Context support.",
     "usage": "import OpenAI from \"openai\";\nconst openai = new OpenAI({\n  baseURL: \"https://openrouter.ai/api/v1\",\n  apiKey: process.env.OPENROUTER_API_KEY\n});\nconst response = await openai.chat.completions.create({\n  model: \"google/lyria-3-clip-preview\",\n  messages: [{ role: \"user\", content: \"Hello!\" }]\n});",
     "benchmarks": "Context Window: 1049k Context, Available via OpenRouter API",
@@ -21502,7 +21502,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "30 second duration clips are priced at $0.04 per clip. Lyria 3 is Google's family of music generation models, available through the Gemini API."
+    "description": "Google's Lyria 3 Clip preview generates 30-second music clips from prompts."
   },
   {
     "name": "Reka Edge",
@@ -21632,7 +21632,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2026,
     "size": "262k Context · Available via API",
-    "summary": "Seed-2.0-Lite is a versatile, cost‑efficient enterprise workhorse that delivers strong multimodal and agent capabilities while offering noticeably lower latency, making it a practical default choice for most production workloads across.",
+    "summary": "ByteDance's Seed-2.0-Lite processes multimodal inputs for applications that need low-latency responses and tool use.",
     "architecture": "Foundation model (text+image+video->text) hosted on OpenRouter with 262k Context support.",
     "usage": "import OpenAI from \"openai\";\nconst openai = new OpenAI({\n  baseURL: \"https://openrouter.ai/api/v1\",\n  apiKey: process.env.OPENROUTER_API_KEY\n});\nconst response = await openai.chat.completions.create({\n  model: \"bytedance-seed/seed-2.0-lite\",\n  messages: [{ role: \"user\", content: \"Hello!\" }]\n});",
     "benchmarks": "Context Window: 262k Context, Available via OpenRouter API",
@@ -21646,7 +21646,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Seed-2.0-Lite is a versatile, cost‑efficient enterprise workhorse that delivers strong multimodal and agent capabilities while offering noticeably lower latency, making it a practical default choice for most production workloads across."
+    "description": "ByteDance's Seed-2.0-Lite processes multimodal inputs for applications that need low-latency responses and tool use."
   },
   {
     "name": "GPT-5.4 Pro",
@@ -21680,7 +21680,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2026,
     "size": "1050k Context · Available via API",
-    "summary": "GPT-5.4 is OpenAI’s latest frontier model, unifying the Codex and GPT lines into a single system.",
+    "summary": "OpenAI's GPT-5.4 combines general reasoning with coding and computer use for workflows spanning documents, software and tools.",
     "architecture": "Foundation model (text+image+file->text) hosted on OpenRouter with 1050k Context support.",
     "usage": "import OpenAI from \"openai\";\nconst openai = new OpenAI({\n  baseURL: \"https://openrouter.ai/api/v1\",\n  apiKey: process.env.OPENROUTER_API_KEY\n});\nconst response = await openai.chat.completions.create({\n  model: \"openai/gpt-5.4\",\n  messages: [{ role: \"user\", content: \"Hello!\" }]\n});",
     "benchmarks": "Context Window: 1050k Context, Available via OpenRouter API",
@@ -21694,7 +21694,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "GPT-5.4 is OpenAI’s latest frontier model, unifying the Codex and GPT lines into a single system."
+    "description": "OpenAI's GPT-5.4 combines general reasoning with coding and computer use for workflows spanning documents, software and tools."
   },
   {
     "name": "Seed-2.0-Mini",
@@ -21824,7 +21824,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2026,
     "size": "1000k Context · Available via API",
-    "summary": "Sonnet 4.6 is Anthropic's most capable Sonnet-class model yet, with frontier performance across coding, agents, and professional work.",
+    "summary": "Anthropic's Sonnet 4.6 supports software development, computer interaction and analysis of long documents.",
     "architecture": "Foundation model (text+image+file->text) hosted on OpenRouter with 1000k Context support.",
     "usage": "import OpenAI from \"openai\";\nconst openai = new OpenAI({\n  baseURL: \"https://openrouter.ai/api/v1\",\n  apiKey: process.env.OPENROUTER_API_KEY\n});\nconst response = await openai.chat.completions.create({\n  model: \"anthropic/claude-sonnet-4.6\",\n  messages: [{ role: \"user\", content: \"Hello!\" }]\n});",
     "benchmarks": "Context Window: 1000k Context, Available via OpenRouter API",
@@ -21838,7 +21838,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Sonnet 4.6 is Anthropic's most capable Sonnet-class model yet, with frontier performance across coding, agents, and professional work."
+    "description": "Anthropic's Sonnet 4.6 supports software development, computer interaction and analysis of long documents."
   },
   {
     "name": "MiniMax M2.5",
@@ -21920,7 +21920,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2026,
     "size": "262k Context · Available via API",
-    "summary": "Kimi K2.5 is Moonshot AI's native multimodal model, delivering state-of-the-art visual coding capability and a self-directed agent swarm paradigm.",
+    "summary": "Moonshot AI's Kimi K2.5 interprets visual inputs and code together to implement interfaces and solve programming tasks.",
     "architecture": "Foundation model (text+image->text) hosted on OpenRouter with 262k Context support.",
     "usage": "import OpenAI from \"openai\";\nconst openai = new OpenAI({\n  baseURL: \"https://openrouter.ai/api/v1\",\n  apiKey: process.env.OPENROUTER_API_KEY\n});\nconst response = await openai.chat.completions.create({\n  model: \"moonshotai/kimi-k2.5\",\n  messages: [{ role: \"user\", content: \"Hello!\" }]\n});",
     "benchmarks": "Context Window: 262k Context, Available via OpenRouter API",
@@ -21934,7 +21934,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Kimi K2.5 is Moonshot AI's native multimodal model, delivering state-of-the-art visual coding capability and a self-directed agent swarm paradigm."
+    "description": "Moonshot AI's Kimi K2.5 interprets visual inputs and code together to implement interfaces and solve programming tasks."
   },
   {
     "name": "Palmyra X5",
@@ -22064,7 +22064,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2026,
     "size": "203k Context · Available via API",
-    "summary": "GLM-4.7 is Z.ai’s latest flagship model, featuring upgrades in two key areas: enhanced programming capabilities and more stable multi-step reasoning/execution.",
+    "summary": "Z.ai's GLM 4.7 focuses on programming and maintaining a plan across multiple reasoning and execution steps.",
     "architecture": "Foundation model (text->text) hosted on OpenRouter with 203k Context support.",
     "usage": "import OpenAI from \"openai\";\nconst openai = new OpenAI({\n  baseURL: \"https://openrouter.ai/api/v1\",\n  apiKey: process.env.OPENROUTER_API_KEY\n});\nconst response = await openai.chat.completions.create({\n  model: \"z-ai/glm-4.7\",\n  messages: [{ role: \"user\", content: \"Hello!\" }]\n});",
     "benchmarks": "Context Window: 203k Context, Available via OpenRouter API",
@@ -22078,7 +22078,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "GLM-4.7 is Z.ai’s latest flagship model, featuring upgrades in two key areas: enhanced programming capabilities and more stable multi-step reasoning/execution."
+    "description": "Z.ai's GLM 4.7 focuses on programming and maintaining a plan across multiple reasoning and execution steps."
   },
   {
     "name": "Gemini 3 Flash Preview",
@@ -22160,7 +22160,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2026,
     "size": "400k Context · Available via API",
-    "summary": "GPT-5.2 is the latest frontier-grade model in the GPT-5 series, offering stronger agentic and long context perfomance compared to GPT-5.1.",
+    "summary": "OpenAI's GPT-5.2 handles reasoning, programming and knowledge work such as analyzing long documents and preparing reports.",
     "architecture": "Foundation model (text+image+file->text) hosted on OpenRouter with 400k Context support.",
     "usage": "import OpenAI from \"openai\";\nconst openai = new OpenAI({\n  baseURL: \"https://openrouter.ai/api/v1\",\n  apiKey: process.env.OPENROUTER_API_KEY\n});\nconst response = await openai.chat.completions.create({\n  model: \"openai/gpt-5.2\",\n  messages: [{ role: \"user\", content: \"Hello!\" }]\n});",
     "benchmarks": "Context Window: 400k Context, Available via OpenRouter API",
@@ -22174,7 +22174,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "GPT-5.2 is the latest frontier-grade model in the GPT-5 series, offering stronger agentic and long context perfomance compared to GPT-5.1."
+    "description": "OpenAI's GPT-5.2 handles reasoning, programming and knowledge work such as analyzing long documents and preparing reports."
   },
   {
     "name": "Relace Search",
@@ -22232,7 +22232,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2026,
     "size": "400k Context · Available via API",
-    "summary": "GPT-5.1-Codex-Max is OpenAI’s latest agentic coding model, designed for long-running, high-context software development tasks.",
+    "summary": "A GPT-5.1 Codex variant for extended software engineering tasks that span multiple files, tool calls and tests.",
     "architecture": "Foundation model (text+image->text) hosted on OpenRouter with 400k Context support.",
     "usage": "import OpenAI from \"openai\";\nconst openai = new OpenAI({\n  baseURL: \"https://openrouter.ai/api/v1\",\n  apiKey: process.env.OPENROUTER_API_KEY\n});\nconst response = await openai.chat.completions.create({\n  model: \"openai/gpt-5.1-codex-max\",\n  messages: [{ role: \"user\", content: \"Hello!\" }]\n});",
     "benchmarks": "Context Window: 400k Context, Available via OpenRouter API",
@@ -22246,7 +22246,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "GPT-5.1-Codex-Max is OpenAI’s latest agentic coding model, designed for long-running, high-context software development tasks."
+    "description": "A GPT-5.1 Codex variant for extended software engineering tasks that span multiple files, tool calls and tests."
   },
   {
     "name": "Ministral 3 14B 2512",
@@ -22328,7 +22328,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "262k Context · Available via API",
-    "summary": "Mistral Large 3 2512 is Mistral’s most capable model to date, featuring a sparse mixture-of-experts architecture with 41B active parameters (675B total), and released under the Apache 2.0 license.",
+    "summary": "Mistral's December 2025 release of Large 3 uses sparse expert routing for multimodal reasoning and multilingual generation.",
     "architecture": "Foundation model (text+image+file->text) hosted on OpenRouter with 262k Context support.",
     "usage": "import OpenAI from \"openai\";\nconst openai = new OpenAI({\n  baseURL: \"https://openrouter.ai/api/v1\",\n  apiKey: process.env.OPENROUTER_API_KEY\n});\nconst response = await openai.chat.completions.create({\n  model: \"mistralai/mistral-large-2512\",\n  messages: [{ role: \"user\", content: \"Hello!\" }]\n});",
     "benchmarks": "Context Window: 262k Context, Available via OpenRouter API",
@@ -22342,7 +22342,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Mistral Large 3 2512 is Mistral’s most capable model to date, featuring a sparse mixture-of-experts architecture with 41B active parameters (675B total), and released under the Apache 2.0 license."
+    "description": "Mistral's December 2025 release of Large 3 uses sparse expert routing for multimodal reasoning and multilingual generation."
   },
   {
     "name": "DeepSeek V3.2",
@@ -22400,7 +22400,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2026,
     "size": "400k Context · Available via API",
-    "summary": "GPT-5.1 is the latest frontier-grade model in the GPT-5 series, offering stronger general-purpose reasoning, improved instruction adherence, and a more natural conversational style compared to GPT-5.",
+    "summary": "OpenAI's GPT-5.1 follows conversational instructions and adjusts reasoning effort to the complexity of a request.",
     "architecture": "Foundation model (text+image+file->text) hosted on OpenRouter with 400k Context support.",
     "usage": "import OpenAI from \"openai\";\nconst openai = new OpenAI({\n  baseURL: \"https://openrouter.ai/api/v1\",\n  apiKey: process.env.OPENROUTER_API_KEY\n});\nconst response = await openai.chat.completions.create({\n  model: \"openai/gpt-5.1\",\n  messages: [{ role: \"user\", content: \"Hello!\" }]\n});",
     "benchmarks": "Context Window: 400k Context, Available via OpenRouter API",
@@ -22414,7 +22414,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "GPT-5.1 is the latest frontier-grade model in the GPT-5 series, offering stronger general-purpose reasoning, improved instruction adherence, and a more natural conversational style compared to GPT-5."
+    "description": "OpenAI's GPT-5.1 follows conversational instructions and adjusts reasoning effort to the complexity of a request."
   },
   {
     "name": "GPT-5.1-Codex",
@@ -22448,7 +22448,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2026,
     "size": "400k Context · Available via API",
-    "summary": "GPT-5.1-Codex-Mini is a smaller and faster version of GPT-5.1-Codex.",
+    "summary": "A smaller variant of GPT-5.1 Codex for responsive code edits, repository navigation and programming assistance.",
     "architecture": "Foundation model (text+image->text) hosted on OpenRouter with 400k Context support.",
     "usage": "import OpenAI from \"openai\";\nconst openai = new OpenAI({\n  baseURL: \"https://openrouter.ai/api/v1\",\n  apiKey: process.env.OPENROUTER_API_KEY\n});\nconst response = await openai.chat.completions.create({\n  model: \"openai/gpt-5.1-codex-mini\",\n  messages: [{ role: \"user\", content: \"Hello!\" }]\n});",
     "benchmarks": "Context Window: 400k Context, Available via OpenRouter API",
@@ -22462,7 +22462,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "GPT-5.1-Codex-Mini is a smaller and faster version of GPT-5.1-Codex."
+    "description": "A smaller variant of GPT-5.1 Codex for responsive code edits, repository navigation and programming assistance."
   },
   {
     "name": "Sonar Pro Search",
@@ -22496,7 +22496,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2026,
     "size": "33k Context · Available via API",
-    "summary": "Voxtral Small is an enhancement of Mistral Small 3, incorporating state-of-the-art audio input capabilities while retaining best-in-class text performance. It excels at speech transcription, translation and audio understanding.",
+    "summary": "A 24-billion-parameter audio model built on Mistral Small 3 for transcribing speech, translating recordings and answering audio questions.",
     "architecture": "Foundation model (text+file+audio->text) hosted on OpenRouter with 33k Context support.",
     "usage": "import OpenAI from \"openai\";\nconst openai = new OpenAI({\n  baseURL: \"https://openrouter.ai/api/v1\",\n  apiKey: process.env.OPENROUTER_API_KEY\n});\nconst response = await openai.chat.completions.create({\n  model: \"mistralai/voxtral-small-24b-2507\",\n  messages: [{ role: \"user\", content: \"Hello!\" }]\n});",
     "benchmarks": "Context Window: 33k Context, Available via OpenRouter API",
@@ -22510,7 +22510,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Voxtral Small is an enhancement of Mistral Small 3, incorporating state-of-the-art audio input capabilities while retaining best-in-class text performance. It excels at speech transcription, translation and audio understanding."
+    "description": "A 24-billion-parameter audio model built on Mistral Small 3 for transcribing speech, translating recordings and answering audio questions."
   },
   {
     "name": "gpt-oss-safeguard-20b",
@@ -22544,7 +22544,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2026,
     "size": "200k Context · Available via API",
-    "summary": "Claude Haiku 4.5 is Anthropic’s fastest and most efficient model, delivering near-frontier intelligence at a fraction of the cost and latency of larger Claude models.",
+    "summary": "Anthropic's lightweight Claude 4.5 model supports quick responses for interactive applications, coding and tool use.",
     "architecture": "Foundation model (text+image+file->text) hosted on OpenRouter with 200k Context support.",
     "usage": "import OpenAI from \"openai\";\nconst openai = new OpenAI({\n  baseURL: \"https://openrouter.ai/api/v1\",\n  apiKey: process.env.OPENROUTER_API_KEY\n});\nconst response = await openai.chat.completions.create({\n  model: \"anthropic/claude-haiku-4.5\",\n  messages: [{ role: \"user\", content: \"Hello!\" }]\n});",
     "benchmarks": "Context Window: 200k Context, Available via OpenRouter API",
@@ -22558,7 +22558,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Claude Haiku 4.5 is Anthropic’s fastest and most efficient model, delivering near-frontier intelligence at a fraction of the cost and latency of larger Claude models."
+    "description": "Anthropic's lightweight Claude 4.5 model supports quick responses for interactive applications, coding and tool use."
   },
   {
     "name": "Qwen3 VL 8B Instruct",
@@ -22592,7 +22592,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2026,
     "size": "33k Context · Available via API",
-    "summary": "Gemini 2.5 Flash Image, a.k.a. \"Nano Banana,\" is now generally available. It is a state of the art image generation model with contextual understanding.",
+    "summary": "Google's Gemini 2.5 Flash Image creates and edits pictures from text and reference images across multiple conversation turns.",
     "architecture": "Foundation model (text+image->text+image) hosted on OpenRouter with 33k Context support.",
     "usage": "import OpenAI from \"openai\";\nconst openai = new OpenAI({\n  baseURL: \"https://openrouter.ai/api/v1\",\n  apiKey: process.env.OPENROUTER_API_KEY\n});\nconst response = await openai.chat.completions.create({\n  model: \"google/gemini-2.5-flash-image\",\n  messages: [{ role: \"user\", content: \"Hello!\" }]\n});",
     "benchmarks": "Context Window: 33k Context, Available via OpenRouter API",
@@ -22606,7 +22606,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Gemini 2.5 Flash Image, a.k.a. \"Nano Banana,\" is now generally available. It is a state of the art image generation model with contextual understanding."
+    "description": "Google's Gemini 2.5 Flash Image creates and edits pictures from text and reference images across multiple conversation turns."
   },
   {
     "name": "Qwen3 VL 30B A3B Instruct",
@@ -22640,7 +22640,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2026,
     "size": "203k Context · Available via API",
-    "summary": "Compared with GLM-4.5, this generation brings several key improvements: Longer context window: The context window has been expanded from 128K to 200K tokens, enabling the model to handle more complex.",
+    "summary": "GLM 4.6 extends the context window of GLM 4.5 from 128K to 200K tokens for longer documents and coding sessions.",
     "architecture": "Foundation model (text->text) hosted on OpenRouter with 203k Context support.",
     "usage": "import OpenAI from \"openai\";\nconst openai = new OpenAI({\n  baseURL: \"https://openrouter.ai/api/v1\",\n  apiKey: process.env.OPENROUTER_API_KEY\n});\nconst response = await openai.chat.completions.create({\n  model: \"z-ai/glm-4.6\",\n  messages: [{ role: \"user\", content: \"Hello!\" }]\n});",
     "benchmarks": "Context Window: 203k Context, Available via OpenRouter API",
@@ -22654,7 +22654,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Compared with GLM-4.5, this generation brings several key improvements: Longer context window: The context window has been expanded from 128K to 200K tokens, enabling the model to handle more complex."
+    "description": "GLM 4.6 extends the context window of GLM 4.5 from 128K to 200K tokens for longer documents and coding sessions."
   },
   {
     "name": "Claude Sonnet 4.5",
@@ -22760,7 +22760,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2026,
     "size": "164k Context · Available via API",
-    "summary": "DeepSeek-V3.1 Terminus is an update to [DeepSeek V3.1](/deepseek/deepseek-chat-v3.1) that maintains the model's original capabilities while addressing issues reported by users, including language consistency and agent capabilities, further optimizing the model's.",
+    "summary": "An update to DeepSeek V3.1 that improves language consistency and how agents use tools across multi-step tasks.",
     "architecture": "Foundation model (text->text) hosted on OpenRouter with 164k Context support.",
     "usage": "import OpenAI from \"openai\";\nconst openai = new OpenAI({\n  baseURL: \"https://openrouter.ai/api/v1\",\n  apiKey: process.env.OPENROUTER_API_KEY\n});\nconst response = await openai.chat.completions.create({\n  model: \"deepseek/deepseek-v3.1-terminus\",\n  messages: [{ role: \"user\", content: \"Hello!\" }]\n});",
     "benchmarks": "Context Window: 164k Context, Available via OpenRouter API",
@@ -22774,7 +22774,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "DeepSeek-V3.1 Terminus is an update to [DeepSeek V3.1](/deepseek/deepseek-chat-v3.1) that maintains the model's original capabilities while addressing issues reported by users, including language consistency and agent capabilities, further optimizing the model's."
+    "description": "An update to DeepSeek V3.1 that improves language consistency and how agents use tools across multi-step tasks."
   },
   {
     "name": "Qwen3 Coder Flash",
@@ -22904,7 +22904,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "400k Context · Available via API",
-    "summary": "GPT-5-Nano is the smallest and fastest variant in the GPT-5 system, optimized for developer tools, rapid interactions, and ultra-low latency environments.",
+    "summary": "A compact GPT-5 variant for high-volume tasks such as summarizing text, extracting fields and classifying messages.",
     "architecture": "Foundation model (text+image+file->text) hosted on OpenRouter with 400k Context support.",
     "usage": "import OpenAI from \"openai\";\nconst openai = new OpenAI({\n  baseURL: \"https://openrouter.ai/api/v1\",\n  apiKey: process.env.OPENROUTER_API_KEY\n});\nconst response = await openai.chat.completions.create({\n  model: \"openai/gpt-5-nano\",\n  messages: [{ role: \"user\", content: \"Hello!\" }]\n});",
     "benchmarks": "Context Window: 400k Context, Available via OpenRouter API",
@@ -22918,7 +22918,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "GPT-5-Nano is the smallest and fastest variant in the GPT-5 system, optimized for developer tools, rapid interactions, and ultra-low latency environments."
+    "description": "A compact GPT-5 variant for high-volume tasks such as summarizing text, extracting fields and classifying messages."
   },
   {
     "name": "Claude Opus 4.1",
@@ -22952,7 +22952,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2026,
     "size": "256k Context · Available via API",
-    "summary": "Mistral's cutting-edge language model for coding released end of July 2025. Codestral specializes in low-latency, high-frequency tasks such as fill-in-the-middle (FIM), code correction and test generation. Blog Post.",
+    "summary": "Mistral's coding model fills gaps in source files, corrects code and generates tests with low latency.",
     "architecture": "Foundation model (text+file->text) hosted on OpenRouter with 256k Context support.",
     "usage": "import OpenAI from \"openai\";\nconst openai = new OpenAI({\n  baseURL: \"https://openrouter.ai/api/v1\",\n  apiKey: process.env.OPENROUTER_API_KEY\n});\nconst response = await openai.chat.completions.create({\n  model: \"mistralai/codestral-2508\",\n  messages: [{ role: \"user\", content: \"Hello!\" }]\n});",
     "benchmarks": "Context Window: 256k Context, Available via OpenRouter API",
@@ -22966,7 +22966,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Mistral's cutting-edge language model for coding released end of July 2025. Codestral specializes in low-latency, high-frequency tasks such as fill-in-the-middle (FIM), code correction and test generation. Blog Post."
+    "description": "Mistral's coding model fills gaps in source files, corrects code and generates tests with low latency."
   },
   {
     "name": "Qwen3 Coder 30B A3B Instruct",
@@ -23024,7 +23024,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2026,
     "size": "131k Context · Available via API",
-    "summary": "GLM-4.5-Air is the lightweight variant of our latest flagship model family, also purpose-built for agent-centric applications.",
+    "summary": "A lightweight GLM 4.5 variant that combines reasoning, coding and tool use for software agents.",
     "architecture": "Foundation model (text->text) hosted on OpenRouter with 131k Context support.",
     "usage": "import OpenAI from \"openai\";\nconst openai = new OpenAI({\n  baseURL: \"https://openrouter.ai/api/v1\",\n  apiKey: process.env.OPENROUTER_API_KEY\n});\nconst response = await openai.chat.completions.create({\n  model: \"z-ai/glm-4.5-air\",\n  messages: [{ role: \"user\", content: \"Hello!\" }]\n});",
     "benchmarks": "Context Window: 131k Context, Available via OpenRouter API",
@@ -23038,7 +23038,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "GLM-4.5-Air is the lightweight variant of our latest flagship model family, also purpose-built for agent-centric applications."
+    "description": "A lightweight GLM 4.5 variant that combines reasoning, coding and tool use for software agents."
   },
   {
     "name": "Qwen3 Coder 480B A35B",
@@ -23192,7 +23192,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2026,
     "size": "262k Context · Available via API",
-    "summary": "Morph's fastest apply model for code edits. ~10,500 tokens/sec with 96% accuracy for rapid code transformations.",
+    "summary": "Morph's Fast model merges proposed code edits into an existing file to produce the revised source.",
     "architecture": "Foundation model (text->text) hosted on OpenRouter with 262k Context support.",
     "usage": "import OpenAI from \"openai\";\nconst openai = new OpenAI({\n  baseURL: \"https://openrouter.ai/api/v1\",\n  apiKey: process.env.OPENROUTER_API_KEY\n});\nconst response = await openai.chat.completions.create({\n  model: \"morph/morph-v3-fast\",\n  messages: [{ role: \"user\", content: \"Hello!\" }]\n});",
     "benchmarks": "Context Window: 262k Context, Available via OpenRouter API",
@@ -23206,7 +23206,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Morph's fastest apply model for code edits. ~10,500 tokens/sec with 96% accuracy for rapid code transformations."
+    "description": "Morph's Fast model merges proposed code edits into an existing file to produce the revised source."
   },
   {
     "name": "Mistral Small 3.2 24B",
@@ -23240,7 +23240,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2026,
     "size": "1049k Context · Available via API",
-    "summary": "Gemini 2.5 Pro is Google’s state-of-the-art AI model designed for advanced reasoning, coding, mathematics, and scientific tasks.",
+    "summary": "Google's June 5 preview of Gemini 2.5 Pro supports code generation and reasoning across text, images, audio and video.",
     "architecture": "Foundation model (text+image+file+audio->text) hosted on OpenRouter with 1049k Context support.",
     "usage": "import OpenAI from \"openai\";\nconst openai = new OpenAI({\n  baseURL: \"https://openrouter.ai/api/v1\",\n  apiKey: process.env.OPENROUTER_API_KEY\n});\nconst response = await openai.chat.completions.create({\n  model: \"google/gemini-2.5-pro-preview\",\n  messages: [{ role: \"user\", content: \"Hello!\" }]\n});",
     "benchmarks": "Context Window: 1049k Context, Available via OpenRouter API",
@@ -23254,7 +23254,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Gemini 2.5 Pro is Google’s state-of-the-art AI model designed for advanced reasoning, coding, mathematics, and scientific tasks."
+    "description": "Google's June 5 preview of Gemini 2.5 Pro supports code generation and reasoning across text, images, audio and video."
   },
   {
     "name": "R1 0528",
@@ -23264,7 +23264,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2026,
     "size": "164k Context · Available via API",
-    "summary": "May 28th update to the [original DeepSeek R1](/deepseek/deepseek-r1) Performance on par with [OpenAI o1](/openai/o1), but open-sourced and with fully open reasoning tokens.",
+    "summary": "The May 28 update of DeepSeek R1 focuses on mathematical reasoning, programming and following complex instructions.",
     "architecture": "Foundation model (text->text) hosted on OpenRouter with 164k Context support.",
     "usage": "import OpenAI from \"openai\";\nconst openai = new OpenAI({\n  baseURL: \"https://openrouter.ai/api/v1\",\n  apiKey: process.env.OPENROUTER_API_KEY\n});\nconst response = await openai.chat.completions.create({\n  model: \"deepseek/deepseek-r1-0528\",\n  messages: [{ role: \"user\", content: \"Hello!\" }]\n});",
     "benchmarks": "Context Window: 164k Context, Available via OpenRouter API",
@@ -23278,7 +23278,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "May 28th update to the [original DeepSeek R1](/deepseek/deepseek-r1) Performance on par with [OpenAI o1](/openai/o1), but open-sourced and with fully open reasoning tokens."
+    "description": "The May 28 update of DeepSeek R1 focuses on mathematical reasoning, programming and following complex instructions."
   },
   {
     "name": "Llama Guard 4 12B",
@@ -23312,7 +23312,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2026,
     "size": "41k Context · Available via API",
-    "summary": "Qwen3, the latest generation in the Qwen large language model series, features both dense and mixture-of-experts (MoE) architectures to excel in reasoning, multilingual support, and advanced agent tasks.",
+    "summary": "A sparse Qwen3 language model with 30 billion total parameters and about 3 billion active per token, supporting both direct and deliberative answers.",
     "architecture": "Foundation model (text->text) hosted on OpenRouter with 41k Context support.",
     "usage": "import OpenAI from \"openai\";\nconst openai = new OpenAI({\n  baseURL: \"https://openrouter.ai/api/v1\",\n  apiKey: process.env.OPENROUTER_API_KEY\n});\nconst response = await openai.chat.completions.create({\n  model: \"qwen/qwen3-30b-a3b\",\n  messages: [{ role: \"user\", content: \"Hello!\" }]\n});",
     "benchmarks": "Context Window: 41k Context, Available via OpenRouter API",
@@ -23326,7 +23326,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Qwen3, the latest generation in the Qwen large language model series, features both dense and mixture-of-experts (MoE) architectures to excel in reasoning, multilingual support, and advanced agent tasks."
+    "description": "A sparse Qwen3 language model with 30 billion total parameters and about 3 billion active per token, supporting both direct and deliberative answers."
   },
   {
     "name": "Qwen3 14B",
@@ -23432,7 +23432,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2026,
     "size": "1048k Context · Available via API",
-    "summary": "For tasks that demand low latency, GPT‑4.1 nano is the fastest and cheapest model in the GPT-4.1 series.",
+    "summary": "A compact GPT-4.1 variant for low-latency tasks such as classifying documents and completing code.",
     "architecture": "Foundation model (text+image+file->text) hosted on OpenRouter with 1048k Context support.",
     "usage": "import OpenAI from \"openai\";\nconst openai = new OpenAI({\n  baseURL: \"https://openrouter.ai/api/v1\",\n  apiKey: process.env.OPENROUTER_API_KEY\n});\nconst response = await openai.chat.completions.create({\n  model: \"openai/gpt-4.1-nano\",\n  messages: [{ role: \"user\", content: \"Hello!\" }]\n});",
     "benchmarks": "Context Window: 1048k Context, Available via OpenRouter API",
@@ -23446,7 +23446,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "For tasks that demand low latency, GPT‑4.1 nano is the fastest and cheapest model in the GPT-4.1 series."
+    "description": "A compact GPT-4.1 variant for low-latency tasks such as classifying documents and completing code."
   },
   {
     "name": "DeepSeek V3 0324",
@@ -23456,7 +23456,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2026,
     "size": "164k Context · Available via API",
-    "summary": "DeepSeek V3, a 685B-parameter, mixture-of-experts model, is the latest iteration of the flagship chat model family from the DeepSeek team.",
+    "summary": "The March 24 update of DeepSeek V3 is a mixture-of-experts model for programming, mathematical reasoning and general dialogue.",
     "architecture": "Foundation model (text->text) hosted on OpenRouter with 164k Context support.",
     "usage": "import OpenAI from \"openai\";\nconst openai = new OpenAI({\n  baseURL: \"https://openrouter.ai/api/v1\",\n  apiKey: process.env.OPENROUTER_API_KEY\n});\nconst response = await openai.chat.completions.create({\n  model: \"deepseek/deepseek-chat-v3-0324\",\n  messages: [{ role: \"user\", content: \"Hello!\" }]\n});",
     "benchmarks": "Context Window: 164k Context, Available via OpenRouter API",
@@ -23470,7 +23470,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "DeepSeek V3, a 685B-parameter, mixture-of-experts model, is the latest iteration of the flagship chat model family from the DeepSeek team."
+    "description": "The March 24 update of DeepSeek V3 is a mixture-of-experts model for programming, mathematical reasoning and general dialogue."
   },
   {
     "name": "Mistral Small 3.1 24B",
@@ -23576,7 +23576,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2026,
     "size": "128k Context · Available via API",
-    "summary": "Note: Sonar Pro pricing includes Perplexity search pricing. See details here Sonar Reasoning Pro is a premier reasoning model powered by DeepSeek R1 with Chain of Thought (CoT).",
+    "summary": "Perplexity's search-enabled reasoning model combines web retrieval with multi-step analysis to answer research questions with citations.",
     "architecture": "Foundation model (text+image->text) hosted on OpenRouter with 128k Context support.",
     "usage": "import OpenAI from \"openai\";\nconst openai = new OpenAI({\n  baseURL: \"https://openrouter.ai/api/v1\",\n  apiKey: process.env.OPENROUTER_API_KEY\n});\nconst response = await openai.chat.completions.create({\n  model: \"perplexity/sonar-reasoning-pro\",\n  messages: [{ role: \"user\", content: \"Hello!\" }]\n});",
     "benchmarks": "Context Window: 128k Context, Available via OpenRouter API",
@@ -23590,7 +23590,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Note: Sonar Pro pricing includes Perplexity search pricing. See details here Sonar Reasoning Pro is a premier reasoning model powered by DeepSeek R1 with Chain of Thought (CoT)."
+    "description": "Perplexity's search-enabled reasoning model combines web retrieval with multi-step analysis to answer research questions with citations."
   },
   {
     "name": "Sonar Pro",
@@ -23600,7 +23600,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2026,
     "size": "200k Context · Available via API",
-    "summary": "Note: Sonar Pro pricing includes Perplexity search pricing.",
+    "summary": "Perplexity's search model retrieves web sources and synthesizes their contents into answers with citations.",
     "architecture": "Foundation model (text+image->text) hosted on OpenRouter with 200k Context support.",
     "usage": "import OpenAI from \"openai\";\nconst openai = new OpenAI({\n  baseURL: \"https://openrouter.ai/api/v1\",\n  apiKey: process.env.OPENROUTER_API_KEY\n});\nconst response = await openai.chat.completions.create({\n  model: \"perplexity/sonar-pro\",\n  messages: [{ role: \"user\", content: \"Hello!\" }]\n});",
     "benchmarks": "Context Window: 200k Context, Available via OpenRouter API",
@@ -23614,7 +23614,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Note: Sonar Pro pricing includes Perplexity search pricing."
+    "description": "Perplexity's search model retrieves web sources and synthesizes their contents into answers with citations."
   },
   {
     "name": "Sonar Deep Research",
@@ -23744,7 +23744,7 @@ export const entries: Entry[] = [
     "license": "Open Weights",
     "year": 2026,
     "size": "16k Context · Available via API",
-    "summary": "[Microsoft Research](/microsoft) Phi-4 is designed to perform well in complex reasoning tasks and can operate efficiently in situations with limited memory or where quick responses are needed.",
+    "summary": "Microsoft's Phi-4 is a 14-billion-parameter language model for reasoning tasks such as mathematics and programming.",
     "architecture": "Foundation model (text->text) hosted on OpenRouter with 16k Context support.",
     "usage": "import OpenAI from \"openai\";\nconst openai = new OpenAI({\n  baseURL: \"https://openrouter.ai/api/v1\",\n  apiKey: process.env.OPENROUTER_API_KEY\n});\nconst response = await openai.chat.completions.create({\n  model: \"microsoft/phi-4\",\n  messages: [{ role: \"user\", content: \"Hello!\" }]\n});",
     "benchmarks": "Context Window: 16k Context, Available via OpenRouter API",
@@ -23758,7 +23758,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "[Microsoft Research](/microsoft) Phi-4 is designed to perform well in complex reasoning tasks and can operate efficiently in situations with limited memory or where quick responses are needed."
+    "description": "Microsoft's Phi-4 is a 14-billion-parameter language model for reasoning tasks such as mathematics and programming."
   },
   {
     "name": "Command R7B (12-2024)",
@@ -23840,7 +23840,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2026,
     "size": "128k Context · Available via API",
-    "summary": "command-r-plus-08-2024 is an update of the [Command R+](/models/cohere/command-r-plus) with roughly 50% higher throughput and 25% lower latencies as compared to the previous Command R+ version, while keeping the hardware footprint.",
+    "summary": "Cohere's August 2024 update to Command R supports retrieval-augmented generation, multilingual responses and tool use.",
     "architecture": "Foundation model (text->text) hosted on OpenRouter with 128k Context support.",
     "usage": "import OpenAI from \"openai\";\nconst openai = new OpenAI({\n  baseURL: \"https://openrouter.ai/api/v1\",\n  apiKey: process.env.OPENROUTER_API_KEY\n});\nconst response = await openai.chat.completions.create({\n  model: \"cohere/command-r-08-2024\",\n  messages: [{ role: \"user\", content: \"Hello!\" }]\n});",
     "benchmarks": "Context Window: 128k Context, Available via OpenRouter API",
@@ -23854,7 +23854,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "command-r-plus-08-2024 is an update of the [Command R+](/models/cohere/command-r-plus) with roughly 50% higher throughput and 25% lower latencies as compared to the previous Command R+ version, while keeping the hardware footprint."
+    "description": "Cohere's August 2024 update to Command R supports retrieval-augmented generation, multilingual responses and tool use."
   },
   {
     "name": "Llama 3.1 70B Instruct",
@@ -23864,7 +23864,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2026,
     "size": "131k Context · Available via API",
-    "summary": "Meta's latest class of model (Llama 3.1) launched with a variety of sizes & flavors. This 70B instruct-tuned version is optimized for high quality dialogue usecases.",
+    "summary": "Meta's 70-billion-parameter Llama 3.1 instruction model supports multilingual conversation and tool use with up to 128K tokens of context.",
     "architecture": "Foundation model (text->text) hosted on OpenRouter with 131k Context support.",
     "usage": "import OpenAI from \"openai\";\nconst openai = new OpenAI({\n  baseURL: \"https://openrouter.ai/api/v1\",\n  apiKey: process.env.OPENROUTER_API_KEY\n});\nconst response = await openai.chat.completions.create({\n  model: \"meta-llama/llama-3.1-70b-instruct\",\n  messages: [{ role: \"user\", content: \"Hello!\" }]\n});",
     "benchmarks": "Context Window: 131k Context, Available via OpenRouter API",
@@ -23878,7 +23878,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Meta's latest class of model (Llama 3.1) launched with a variety of sizes & flavors. This 70B instruct-tuned version is optimized for high quality dialogue usecases."
+    "description": "Meta's 70-billion-parameter Llama 3.1 instruction model supports multilingual conversation and tool use with up to 128K tokens of context."
   },
   {
     "name": "Llama 3.1 8B Instruct",
@@ -23888,7 +23888,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2026,
     "size": "131k Context · Available via API",
-    "summary": "Meta's latest class of model (Llama 3.1) launched with a variety of sizes & flavors. This 8B instruct-tuned version is fast and efficient.",
+    "summary": "Meta's 8-billion-parameter Llama 3.1 model is tuned for dialogue and instruction following on smaller deployments.",
     "architecture": "Foundation model (text->text) hosted on OpenRouter with 131k Context support.",
     "usage": "import OpenAI from \"openai\";\nconst openai = new OpenAI({\n  baseURL: \"https://openrouter.ai/api/v1\",\n  apiKey: process.env.OPENROUTER_API_KEY\n});\nconst response = await openai.chat.completions.create({\n  model: \"meta-llama/llama-3.1-8b-instruct\",\n  messages: [{ role: \"user\", content: \"Hello!\" }]\n});",
     "benchmarks": "Context Window: 131k Context, Available via OpenRouter API",
@@ -23902,7 +23902,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "Meta's latest class of model (Llama 3.1) launched with a variety of sizes & flavors. This 8B instruct-tuned version is fast and efficient."
+    "description": "Meta's 8-billion-parameter Llama 3.1 model is tuned for dialogue and instruction following on smaller deployments."
   },
   {
     "name": "Mistral Nemo",
@@ -24813,13 +24813,9 @@ export const entries: Entry[] = [
     "usage": "pip install bentoml && bentoml serve service:svc",
     "benchmarks": "8k+ GitHub Stars",
     "limitations": "Production cluster autoscaling relies on Kubernetes or BentoCloud deployment.",
-    "url": "https://bentoml.com",
+    "url": "https://github.com/bentoml/BentoML",
     "popular": false,
     "citations": [
-      {
-        "text": "BentoML Official Site",
-        "url": "https://bentoml.com"
-      },
       {
         "text": "bentoml/BentoML on GitHub",
         "url": "https://github.com/bentoml/BentoML"
@@ -24897,12 +24893,12 @@ export const entries: Entry[] = [
     "usage": "pip install memvid",
     "benchmarks": "GitHub Stars: 17,461, Forks: 1,460",
     "limitations": "Optimized for single-file portable agent workloads rather than distributed multi-tenant clusters.",
-    "url": "https://www.memvid.com",
+    "url": "https://docs.memvid.com/",
     "popular": false,
     "citations": [
       {
-        "text": "Memvid Official Site",
-        "url": "https://www.memvid.com"
+        "text": "Memvid documentation",
+        "url": "https://docs.memvid.com/"
       },
       {
         "text": "memvid/memvid on GitHub",
@@ -25437,13 +25433,9 @@ export const entries: Entry[] = [
     "usage": "npm install -g flowise && npx flowise start",
     "benchmarks": "GitHub Stars: 55,625, Forks: 25,078",
     "limitations": "Complex custom agent logic may require embedding JavaScript/Python function nodes.",
-    "url": "https://flowiseai.com",
+    "url": "https://github.com/FlowiseAI/Flowise",
     "popular": true,
     "citations": [
-      {
-        "text": "Flowise Official Site",
-        "url": "https://flowiseai.com"
-      },
       {
         "text": "FlowiseAI/Flowise on GitHub",
         "url": "https://github.com/FlowiseAI/Flowise"
@@ -25745,13 +25737,9 @@ export const entries: Entry[] = [
     "usage": "git clone https://github.com/Tencent/WeKnora && docker compose up -d",
     "benchmarks": "GitHub Stars: 39,707, Forks: 5,691",
     "limitations": "Full multi-container deployment requires Docker host resources.",
-    "url": "https://weknora.weixin.qq.com",
+    "url": "https://github.com/Tencent/WeKnora",
     "popular": true,
     "citations": [
-      {
-        "text": "WeKnora Official Site",
-        "url": "https://weknora.weixin.qq.com"
-      },
       {
         "text": "Tencent/WeKnora on GitHub",
         "url": "https://github.com/Tencent/WeKnora"
@@ -26696,8 +26684,8 @@ export const entries: Entry[] = [
         "url": "https://klingai.com"
       },
       {
-        "text": "KlingAI Open Platform",
-        "url": "https://open.klingai.com"
+        "text": "Kling developer platform",
+        "url": "https://app.klingai.com/global/dev"
       }
     ],
     "popular": true,
@@ -26712,21 +26700,21 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2026,
     "size": "Audio-Video Generator",
-    "summary": "Meta AI's high-fidelity video generation model (released alongside Muse Image 2) engineered for realistic textures, synchronized native audio, and multi-aspect ratio synthesis.",
+    "summary": "Meta’s video generation model creates short clips from prompts and visual references for use in Meta’s creative tools.",
     "architecture": "Joint audiovisual diffusion architecture supporting iterative editing loops and flexible aspect ratios.",
-    "usage": "Accessible through Meta AI creative products and supported partner APIs.",
+    "usage": "See the Muse Video 2 announcement for supported Meta products and creative workflows.",
     "benchmarks": "High aesthetic realism and built-in editing workflows across multiple aspect ratios.",
     "limitations": "Closed hosted model with usage policies and no downloadable base weights.",
-    "url": "https://meta.ai",
+    "url": "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/",
     "citations": [
       {
-        "text": "Meta AI Official Website",
-        "url": "https://meta.ai"
+        "url": "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/",
+        "text": "Meta announcement of Muse Image 2 and Muse Video 2"
       }
     ],
     "popular": true,
     "approved": true,
-    "description": "Meta AI's high-fidelity video generation model (released alongside Muse Image 2) engineered for realistic textures, synchronized native audio, and multi-aspect ratio synthesis."
+    "description": "Meta’s video generation model creates short clips from prompts and visual references for use in Meta’s creative tools."
   },
   {
     "name": "GPT Image 2.6",
@@ -27640,7 +27628,7 @@ export const entries: Entry[] = [
     "license": "Proprietary",
     "year": 2026,
     "size": "1M Context · Flash Model",
-    "summary": "InclusionAI's fast reasoning and research model benchmarked on Artificial Analysis with a 1M-token context window for high-throughput enterprise workloads.",
+    "summary": "InclusionAI's reasoning model handles research and document analysis with up to one million tokens of context.",
     "architecture": "Efficiency-focused long-context neural architecture optimized for reasoning speed.",
     "usage": "Explore benchmarks and inference providers at https://artificialanalysis.ai/models/ling-3-3-flash.",
     "benchmarks": "Artificial Analysis Intelligence Index: 41.1, Context Window: 1,049k tokens.",
@@ -27654,7 +27642,7 @@ export const entries: Entry[] = [
     ],
     "popular": false,
     "approved": true,
-    "description": "InclusionAI's fast reasoning and research model benchmarked on Artificial Analysis with a 1M-token context window for high-throughput enterprise workloads."
+    "description": "InclusionAI's reasoning model handles research and document analysis with up to one million tokens of context."
   },
   {
     "name": "Hy4.1 flash",
@@ -28057,11 +28045,11 @@ export const entries: Entry[] = [
     "usage": "Upload a photo and export a transparent PNG.",
     "benchmarks": "",
     "limitations": "Fine hair and glass can need manual touch-ups.",
-    "url": "https://www.remove.bg/",
+    "url": "https://www.remove.bg/api",
     "citations": [
       {
-        "text": "remove.bg official site",
-        "url": "https://www.remove.bg/"
+        "text": "remove.bg — www.remove.bg",
+        "url": "https://www.remove.bg/api"
       }
     ],
     "popular": false,

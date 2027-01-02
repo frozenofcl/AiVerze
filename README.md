@@ -59,7 +59,7 @@ The artificial intelligence landscape moves at breakneck speed. Generic link dir
 | 🗄️ **Catalog Entries** | **1103** AI assets tracked (408 featured) |
 | 🔥 **Top Trending Model** | [JT-35B-Flash](https://artificialanalysis.ai/models/jt-35b-flash) |
 | 📜 **Top Daily Paper** | [Successful, but Lucky: Policy-Free Physical Health...](https://huggingface.co/papers/2612.36489) |
-| 🛡️ **Catalog Links Checked** | **23/25** operational |
+| 🛡️ **Catalog Links Checked** | **1526/1526** operational |
 | 🕒 **Last Synchronized** | `Sat, 02 Jan 2027 02:22:36 GMT` |
 
 *Full intelligence metrics and paper summaries available in [AI_RADAR.md](AI_RADAR.md).*

@@ -1,3 +1,4 @@
+import { checkCatalogLinks } from './checkCatalogLinks.js';
 import { collectEntryPages } from '../src/features/catalog/approvedEntries.mjs';
 import { syncApprovedCatalog } from './syncApprovedCatalog.js';
 import fs from 'fs';
@@ -110,7 +111,7 @@ function updateSeedSql(entries) {
     }
 
     const outPath = path.resolve(rootDir, 'supabase', 'seed_entries.sql');
-    fs.writeFileSync(outPath, sql, 'utf-8');
+    fs.writeFileSync(outPath, sql.replace(/\r\n/g, '\n'), 'utf-8');
     console.log(`[Seed SQL] Updated supabase/seed_entries.sql with ${entries.length} entries.`);
   } catch (err) {
     console.warn('[Seed SQL] Failed to generate seed_entries.sql:', err.message);
@@ -686,7 +687,6 @@ async function getCatalogStats() {
     const byTask = {};
     const byLicense = {};
     let popularCount = 0;
-    const urls = [];
 
     for (const e of entries) {
       byType[e.type] = (byType[e.type] || 0) + 1;
@@ -694,9 +694,6 @@ async function getCatalogStats() {
       const lic = normalizeLicense(e.license, e.type);
       byLicense[lic] = (byLicense[lic] || 0) + 1;
       if (e.popular) popularCount++;
-      if (e.url && typeof e.url === 'string' && e.url.startsWith('http')) {
-        urls.push({ name: e.name, url: e.url });
-      }
     }
 
     // Select deterministic "AI Tool of the Day"
@@ -763,10 +760,10 @@ async function getCatalogStats() {
       tool: toolOfTheDay
     }, null, 2));
     console.log(`[Stats] Catalog analyzed: ${entries.length} entries. Users: ${totalUsers}. Avg Rating: ${averageRating} (${totalRatings} ratings). Tool of the Day: "${toolOfTheDay.name}"`);
-    return { stats, urls, toolOfTheDay, entries };
+    return { stats, toolOfTheDay, entries };
   } catch (err) {
     console.error('[Stats] Error analyzing catalog:', err.message);
-    return { stats: null, urls: [], toolOfTheDay: null, entries: [] };
+    return { stats: null, toolOfTheDay: null, entries: [] };
   }
 }
 
@@ -888,70 +885,7 @@ async function fetchTrendingAI() {
   return result;
 }
 
-// 3. Sample Health Check on Catalog Links
-async function checkLinksHealth(urls, sampleSize = 25) {
-  const result = {
-    timestamp: new Date().toISOString(),
-    checked: 0,
-    healthy: 0,
-    broken: 0,
-    issues: []
-  };
-
-  if (!urls || urls.length === 0) return result;
-
-  const shuffled = [...urls].sort(() => 0.5 - Math.random());
-  const sample = shuffled.slice(0, sampleSize);
-
-  console.log(`[Health] Checking sample of ${sample.length} URLs...`);
-
-  await Promise.all(
-    sample.map(async (item) => {
-      result.checked++;
-      try {
-        const controller = new AbortController();
-        const timeout = setTimeout(() => controller.abort(), 4500);
-
-        let response;
-        try {
-          response = await fetch(item.url, {
-            method: 'HEAD',
-            signal: controller.signal,
-            headers: {
-              'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
-            }
-          });
-        } catch {
-          response = await fetch(item.url, {
-            method: 'GET',
-            signal: controller.signal,
-            headers: {
-              'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
-            }
-          });
-        } finally {
-          clearTimeout(timeout);
-        }
-
-        if (response && response.status < 400) {
-          result.healthy++;
-        } else {
-          result.broken++;
-          result.issues.push({ name: item.name, url: item.url, status: response ? response.status : 'Unknown' });
-        }
-      } catch (err) {
-        result.broken++;
-        result.issues.push({ name: item.name, url: item.url, status: err.name === 'AbortError' ? 'Timeout' : 'Network Error' });
-      }
-    })
-  );
-
-  fs.writeFileSync(path.join(publicDataDir, 'links_health.json'), JSON.stringify(result, null, 2));
-  console.log(`[Health] Finished link checks: ${result.healthy} healthy, ${result.broken} flagged.`);
-  return result;
-}
-
-// 5. Generate Markdown Daily Pulse & Update README
+// Generate Markdown Daily Pulse & Update README
 function generatePulseDocs(stats, trending, health, toolOfTheDay, newlyIngested = []) {
   const today = new Date().toISOString().split('T')[0];
   const timeUtc = new Date().toUTCString();
@@ -1036,7 +970,7 @@ ${papersTable}
 ---
 
 ## 🛡️ System & Ecosystem Health
-- **Sample Link Health Check**: \`${health.healthy}/${health.checked}\` healthy verified (\`${health.broken}\` flagged / timed out)
+- **Catalog Link Health Check**: \`${health.healthy}/${health.checked}\` healthy verified (\`${health.broken}\` flagged / timed out)
 
 ---
 *Generated automatically by GitHub Actions AI Radar & Ecosystem Sync.*
@@ -1108,7 +1042,7 @@ async function run() {
     maxDatasets: 1
   });
 
-  const { stats, urls, toolOfTheDay, entries } = await getCatalogStats();
+  const { stats, toolOfTheDay, entries } = await getCatalogStats();
   
   // Update SQL seed file
   updateSeedSql(entries);
@@ -1119,7 +1053,8 @@ async function run() {
   }
 
   const trending = await fetchTrendingAI();
-  const health = await checkLinksHealth(urls, 25);
+  const health = await checkCatalogLinks(entries);
+  if (health.checked) fs.writeFileSync(path.join(publicDataDir, 'links_health.json'), JSON.stringify(health, null, 2));
   generatePulseDocs(stats, trending, health, toolOfTheDay, newlyIngested);
   console.log('✨ AI Radar sync completed successfully!');
 
@@ -1134,7 +1069,7 @@ async function run() {
     action: 'AI_RADAR_SYNC',
     status: 'success',
     summary: `AI Radar pulse executed: ${stats.totalEntries} entries audited, ${newlyIngested.length} new asset(s) queued`,
-    details: `${ingestedSummary}. Checked health for ${health.checked || 25} links (${health.broken || 0} broken). Trending: ${trending.models?.length || 0} models, ${trending.papers?.length || 0} papers. Duration: ${durationMs}ms.`,
+    details: `${ingestedSummary}. Checked health for ${health.checked} links (${health.broken || 0} flagged). Trending: ${trending.models?.length || 0} models, ${trending.papers?.length || 0} papers. Duration: ${durationMs}ms.`,
     metadata: {
       totalCatalogEntries: stats.totalEntries,
       newlyIngestedCount: newlyIngested.length,

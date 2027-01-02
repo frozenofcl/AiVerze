@@ -823,7 +823,7 @@ const ENTRY_OVERRIDES = {
     "indra ocr": {
         org: "DataLab",
         task: "Computer Vision",
-        summary: "Open-weights optical character recognition and document layout parsing model developed by DataLab."
+        summary: "Converts scanned images and PDFs into Markdown, plain text or JSON with bounding boxes, running on a CPU through ONNX Runtime."
     },
     "unlimited ocr": {
         task: "Computer Vision"

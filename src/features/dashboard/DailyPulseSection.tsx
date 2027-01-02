@@ -543,7 +543,7 @@ export const DailyPulseSection: React.FC<DailyPulseSectionProps> = ({
                   >
                     <div className="flex items-baseline justify-between mb-2">
                       <span className="text-xs font-medium text-neutral-600 dark:text-neutral-300">
-                        Sampled URL Health
+                        Catalog URL Health
                       </span>
                       <span className="text-sm font-bold tabular-nums text-neutral-900 dark:text-white">
                         {linksHealth.healthy} / {linksHealth.checked} operational
@@ -568,12 +568,12 @@ export const DailyPulseSection: React.FC<DailyPulseSectionProps> = ({
                     <div className="space-y-2">
                       <p className="text-[11px] font-semibold text-neutral-600 dark:text-neutral-300 flex items-center gap-1.5">
                         <AlertTriangle size={12} className="text-amber-500" />
-                        Flagged in latest sample ({linksHealth.issues.length})
+                        Flagged in latest check ({linksHealth.issues.length})
                       </p>
                       <div className="space-y-1.5">
                         {linksHealth.issues.slice(0, 4).map((issue) => (
                           <a
-                            key={issue.name}
+                            key={issue.url}
                             href={safeHttpUrl(issue.url) || undefined}
                             target="_blank"
                             rel="noopener noreferrer"
@@ -596,7 +596,7 @@ export const DailyPulseSection: React.FC<DailyPulseSectionProps> = ({
                   ) : (
                     <div className="flex items-center gap-2 text-xs text-emerald-600 dark:text-emerald-400">
                       <CheckCircle2 size={14} />
-                      <span>All sampled URLs healthy.</span>
+                      <span>All checked URLs healthy.</span>
                     </div>
                   )}
                 </>

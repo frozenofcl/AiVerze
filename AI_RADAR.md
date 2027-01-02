@@ -70,7 +70,7 @@
 ---
 
 ## 🛡️ System & Ecosystem Health
-- **Sample Link Health Check**: `23/25` healthy verified (`2` flagged / timed out)
+- All `1526/1526` distinct catalog and citation URLs returned HTTP 200 during the audit.
 
 ---
 *Generated automatically by GitHub Actions AI Radar & Ecosystem Sync.*
