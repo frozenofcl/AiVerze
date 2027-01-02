@@ -1,4 +1,4 @@
-import { chatRequest } from "../lib/chatRequest";
+import { chatRequest } from "../features/chat/chatRequest";
 import { useState } from "react";
 import { Sparkles, Send } from "lucide-react";
 import "./tutor.css";

@@ -112,6 +112,39 @@ The artificial intelligence landscape moves at breakneck speed. Generic link dir
 
 ---
 
+## Finding your way around the project
+
+Explore the [architecture diagrams](docs/architecture.md) or open the [complete Mermaid graph](docs/architecture.mmd).
+
+Start at [src/main.tsx](src/main.tsx) to see how React starts, then open
+[App.tsx](src/App.tsx) to see how the main screens fit together.
+
+| If you're changing… | Start here |
+| --- | --- |
+| Homepage, daily pulse or analytics | [dashboard](src/features/dashboard/) |
+| Entry cards, details, feedback or catalog cleanup | [catalog](src/features/catalog/) |
+| Search, comparison, wizard or playground | [discovery](src/features/discovery/) |
+| Labs and their models | [ecosystems](src/features/ecosystems/) |
+| Rankings | [leaderboard](src/features/leaderboard/) |
+| Sign-in, profiles or onboarding | [account](src/features/account/) |
+| Moderation and user management | [admin](src/features/admin/) |
+| Vox chat | [chat UI](src/features/chat/) and [server endpoint](api/chat.ts) |
+| Lessons inside the main app | [learn](src/features/learn/) |
+| Standalone Academy | [academy/index.html](academy/index.html) and [src/academy](src/academy/) |
+| Privacy policy or terms | [legal](src/features/legal/) |
+
+Keep feature-specific components, styles and helpers together. For code used
+across screens, use [shared/layout](src/shared/layout/) for navigation,
+[shared/ui](src/shared/ui/) for reusable controls and logos, and
+[shared/lib](src/shared/lib/) for utilities and service clients.
+Global styles live in [index.css](src/index.css).
+
+### Data and maintenance
+
+- [src/data.ts](src/data.ts) holds the catalog and [src/data/leaderboardData.ts](src/data/leaderboardData.ts) holds rankings. Check the [sync scripts](scripts/) and [scheduled workflows](.github/workflows/) before editing generated data.
+- [public/](public/) contains files served directly to browsers. [supabase/](supabase/) contains database setup and policy SQL.
+- Add regression tests in [tests/](tests/). Run `npm run check` for linting, the production build and unit tests.
+
 ## 💻 Local Development Quickstart
 
 ### Prerequisites

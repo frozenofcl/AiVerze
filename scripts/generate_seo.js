@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { normalizeOrgName } from '../src/lib/catalogCleanupCore.mjs';
+import { normalizeOrgName } from '../src/features/catalog/catalogCleanupCore.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -78,7 +78,7 @@ function buildSitemapXml(entries, lastmod) {
   addUrl('/privacy', 'monthly', '0.3');
   addUrl('/terms', 'monthly', '0.3');
 
-  // Lab / ecosystem pages matching src/lib/ecosystems.ts slug logic
+  // Lab / ecosystem pages matching src/features/ecosystems/ecosystems.ts slug logic
   const labIds = new Set();
   for (const e of entries) {
     if (!e?.org) continue;

@@ -1,3 +1,4 @@
+import type { Entry } from '../src/types';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 
 export type VercelRequest = IncomingMessage & { body: Record<string, unknown> };
@@ -33,7 +34,7 @@ const getSupabaseClient = () => {
 };
 
 // Curated flagship items for instant fallback if database is unreachable
-const FALLBACK_ENTRIES = [
+const FALLBACK_ENTRIES: CatalogEntry[] = [
   {
     name: "GPT-6 Astra",
     type: "Model",
@@ -279,16 +280,17 @@ const FALLBACK_ENTRIES = [
 ];
 
 // In-memory catalog cache for merged Supabase and static entries
-let cachedEntries: any[] | null = null;
+type CatalogEntry = Pick<Entry, 'name'> & Partial<Entry>;
+let cachedEntries: CatalogEntry[] | null = null;
 let cacheTimestamp = 0;
 const CACHE_TTL_MS = 5 * 60 * 1000;
 
-async function getCatalogEntries(): Promise<any[]> {
+async function getCatalogEntries(): Promise<CatalogEntry[]> {
   if (cachedEntries && Date.now() - cacheTimestamp < CACHE_TTL_MS) {
     return cachedEntries;
   }
 
-  const mergedMap = new Map<string, any>();
+  const mergedMap = new Map<string, CatalogEntry>();
 
   // 1. Seed with verified flagship catalog entries (curated 2026 models and frameworks)
   for (const e of FALLBACK_ENTRIES) {
@@ -332,7 +334,7 @@ async function getCatalogEntries(): Promise<any[]> {
   return cachedEntries;
 }
 
-function getRelevantCatalogContext(query: string, allEntries: any[]): string {
+function getRelevantCatalogContext(query: string, allEntries: CatalogEntry[]): string {
   const queryLower = (query || "").toLowerCase();
   const queryWords = queryLower.split(/[\s,./\\-_+:]+/).filter((w) => w.length >= 2);
 
@@ -579,7 +581,7 @@ CRITICAL INSTRUCTIONS:
 4. **INCLUDE LINKS**: If a URL is available in the catalog, format as [Official Website](URL) or [Documentation](URL).`;
 
     const systemPrompt = {
-      role: 'system',
+      role: 'system' as const,
       content: systemPromptContent,
     };
 
@@ -592,7 +594,7 @@ CRITICAL INSTRUCTIONS:
 
     for (const currentModel of candidates) {
       try {
-        let finalMessages: any[] = [systemPrompt, ...sanitizedMessages];
+        let finalMessages = [systemPrompt, ...sanitizedMessages];
 
         if (currentModel.toLowerCase().includes('deepseek')) {
           const firstUserIndex = sanitizedMessages.findIndex(m => m.role === 'user');
@@ -664,13 +666,13 @@ CRITICAL INSTRUCTIONS:
             break;
           }
         }
-      } catch (err: any) {
-        console.warn(`Groq model ${currentModel} failed:`, err.message);
+      } catch (err) {
+        console.warn(`Groq model ${currentModel} failed:`, err instanceof Error ? err.message : String(err));
         if (streamEstablished) {
           try {
             res.write(`data: ${JSON.stringify({ error: 'Stream interrupted. Please retry.' })}\n\n`);
             res.end();
-          } catch {}
+          } catch { /* The client may already have closed the stream. */ }
           return;
         }
       }

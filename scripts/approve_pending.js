@@ -8,7 +8,7 @@ import {
   normalizeLicense,
   sanitizeAndDeduplicateCatalog,
   sanitizeEntryRecord,
-} from '../src/lib/catalogCleanupCore.mjs';
+} from '../src/features/catalog/catalogCleanupCore.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);

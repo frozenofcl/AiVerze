@@ -1,86 +1,87 @@
-import { Logo } from "./components/Logo";
-import { VoxLauncherLabel } from "./components/VoxLogo";
+import { Logo } from "./shared/ui/Logo";
+import { VoxLauncherLabel } from "./features/chat/VoxLogo";
 import React, { useState, useMemo, useEffect, useCallback, useRef, lazy, Suspense } from "react";
 import { Filter, X, Check, Sparkles, AlertTriangle, Building2, Box, ChevronLeft, ChevronRight, ArrowRight, ShieldAlert, RefreshCw } from "lucide-react";
-import { ThemeContext, useTheme } from "./lib/theme";
-import { useTokens } from "./lib/theme";
-import { Navbar } from "./components/Navbar";
-import { FrontierShowcase } from "./components/FrontierShowcase";
-import { Sidebar } from "./components/Sidebar";
-import { SearchBar } from "./components/SearchBar";
-import { EntryCard } from "./components/EntryCard";
-import { EcosystemsSection } from "./components/EcosystemsSection";
-import { groupEntriesByEcosystem, getNormalizedOrgName } from "./lib/ecosystems";
+import { ThemeContext, useTheme } from "./shared/lib/theme";
+import { useTokens } from "./shared/lib/theme";
+import { Navbar } from "./shared/layout/Navbar";
+import { FrontierShowcase } from "./features/dashboard/FrontierShowcase";
+import { Sidebar } from "./shared/layout/Sidebar";
+import { SearchBar } from "./features/discovery/SearchBar";
+import { EntryCard } from "./features/catalog/EntryCard";
+import { EcosystemsSection } from "./features/ecosystems/EcosystemsSection";
+import { groupEntriesByEcosystem, getNormalizedOrgName } from "./features/ecosystems/ecosystems";
 import {
   sanitizeAndDeduplicateCatalog,
   sanitizeEntryRecord,
   canonicalEntryKey,
   isUnnecessaryOrSpamEntry,
-} from "./lib/catalogCleanup";
-import { WelcomeOnboarding } from "./components/WelcomeOnboarding";
-import { OverviewCards } from "./components/OverviewCards";
-import { DailyPulseSection } from "./components/DailyPulseSection";
-import { DashboardHero } from "./components/DashboardHero";
-import { FeatureRibbon } from "./components/FeatureRibbon";
-import { DashboardAnalyticsBento } from "./components/dashboard/DashboardAnalyticsBento";
-import { DashboardPersonalHub } from "./components/dashboard/DashboardPersonalHub";
-import { DashboardCommandPalette } from "./components/dashboard/DashboardCommandPalette";
-import { loadRecentViewedNames, recordRecentViewedName } from "./lib/dashboard";
-import { PreferencesLoginPrompt } from "./components/PreferencesLoginPrompt";
-import { AuthProvider, useAuth } from "./components/AuthContext";
-import { AuthModal } from "./components/AuthModal";
-import { SiteSecurityBadge } from "./components/SiteSecurityBadge";
-import { useDebouncedValue } from "./lib/useDebouncedValue";
-import { clearLocalBookmarks, loadBookmarks } from "./lib/bookmarks";
+} from "./features/catalog/catalogCleanup";
+import { WelcomeOnboarding } from "./features/account/WelcomeOnboarding";
+import { OverviewCards } from "./features/dashboard/OverviewCards";
+import { DailyPulseSection } from "./features/dashboard/DailyPulseSection";
+import { DashboardHero } from "./features/dashboard/DashboardHero";
+import { FeatureRibbon } from "./features/discovery/FeatureRibbon";
+import { DashboardAnalyticsBento } from "./features/dashboard/DashboardAnalyticsBento";
+import { DashboardPersonalHub } from "./features/dashboard/DashboardPersonalHub";
+import { DashboardCommandPalette } from "./features/dashboard/DashboardCommandPalette";
+import { loadRecentViewedNames, recordRecentViewedName } from "./features/dashboard/dashboard";
+import { PreferencesLoginPrompt } from "./features/account/PreferencesLoginPrompt";
+import { AuthProvider } from "./features/account/AuthProvider";
+import { useAuth } from "./features/account/AuthContext";
+import { AuthModal } from "./features/account/AuthModal";
+import { SiteSecurityBadge } from "./shared/layout/SiteSecurityBadge";
+import { useDebouncedValue } from "./shared/lib/useDebouncedValue";
+import { clearLocalBookmarks, loadBookmarks } from "./shared/lib/bookmarks";
 import {
   bookmarkUserKey,
   fetchUserBookmarks,
   mergeLocalBookmarks,
   toggleUserBookmark,
-} from "./lib/entryBookmarks";
+} from "./features/catalog/entryBookmarks";
 import {
   findEntryBySlug,
   profilePathSlug,
-} from "./lib/entryUrl";
-import { useAppRouter, getRouteSeo } from "./lib/router";
-import { getRelatedEntries, getCompareCandidates } from "./lib/relatedEntries";
+} from "./features/catalog/entryUrl";
+import { useAppRouter, getRouteSeo } from "./shared/lib/router";
+import { getRelatedEntries, getCompareCandidates } from "./features/catalog/relatedEntries";
 
 
 function navigationMotion(): ScrollBehavior {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth";
 }
 
-const Learn = lazy(() => import("./components/Learn"));
+const Learn = lazy(() => import("./features/learn/Learn"));
 const DetailModal = lazy(() =>
-  import("./components/DetailModal").then((m) => ({ default: m.DetailModal })),
+  import("./features/catalog/DetailModal").then((m) => ({ default: m.DetailModal })),
 );
 const AddModal = lazy(() =>
-  import("./components/AddModal").then((m) => ({ default: m.AddModal })),
+  import("./features/catalog/AddModal").then((m) => ({ default: m.AddModal })),
 );
 const ChatWidget = lazy(() =>
-  import("./components/ChatWidget").then((m) => ({ default: m.ChatWidget })),
+  import("./features/chat/ChatWidget").then((m) => ({ default: m.ChatWidget })),
 );
 const PrivacyPolicy = lazy(() =>
-  import("./components/PrivacyPolicy").then((m) => ({ default: m.PrivacyPolicy })),
+  import("./features/legal/PrivacyPolicy").then((m) => ({ default: m.PrivacyPolicy })),
 );
 const TermsOfService = lazy(() =>
-  import("./components/TermsOfService").then((m) => ({ default: m.TermsOfService })),
+  import("./features/legal/TermsOfService").then((m) => ({ default: m.TermsOfService })),
 );
 const FeaturesSuite = lazy(() =>
-  import("./components/FeaturesSuite").then((m) => ({ default: m.FeaturesSuite })),
+  import("./features/discovery/FeaturesSuite").then((m) => ({ default: m.FeaturesSuite })),
 );
 const LeaderboardView = lazy(() =>
-  import("./components/LeaderboardView").then((m) => ({ default: m.LeaderboardView })),
+  import("./features/leaderboard/LeaderboardView").then((m) => ({ default: m.LeaderboardView })),
 );
 const UserProfileView = lazy(() =>
-  import("./components/UserProfileView").then((m) => ({ default: m.UserProfileView })),
+  import("./features/account/UserProfileView").then((m) => ({ default: m.UserProfileView })),
 );
 const AdminDashboard = lazy(() =>
-  import("./components/AdminDashboard").then((m) => ({ default: m.AdminDashboard })),
+  import("./features/admin/AdminDashboard").then((m) => ({ default: m.AdminDashboard })),
 );
 import type { Entry, EntryRatingSummary, Theme, TypeFilter, TaskFilter } from "./types";
-import { fetchRatingSummaries } from "./lib/entryFeedback";
-import { fetchEntries, isAdminUser } from "./lib/supabase";
+import { fetchRatingSummaries } from "./features/catalog/feedbackService";
+import { fetchEntries, isAdminUser } from "./shared/lib/supabase";
 import { typeFilters as staticTypeFilters, taskFilters as staticTaskFilters, entries as staticEntries } from "./data";
 import {
   loadGuestOnboarding,
@@ -91,9 +92,9 @@ import {
   sortByInterestMatch,
   type OnboardingInterest,
   type OnboardingProfile,
-} from "./lib/onboarding";
-import { fetchUserPreferences, supabase } from "./lib/supabase";
-import { fetchSiteAnnouncement } from "./lib/announcements";
+} from "./features/account/onboarding";
+import { fetchUserPreferences, supabase } from "./shared/lib/supabase";
+import { fetchSiteAnnouncement } from "./features/dashboard/announcements";
 
 function checkBlockStatus(profile: OnboardingProfile | null) {
   if (!profile?.referralSource) return null;
@@ -143,7 +144,16 @@ const Inner: React.FC = () => {
   const [catalogDisplayMode, setCatalogDisplayMode] = useState<"assets" | "ecosystems">("assets");
   const [selectedEcosystemId, setSelectedEcosystemId] = useState<string | null>(null);
   const { route, entrySlug, navigate } = useAppRouter();
-  const [selected, setSelected] = useState<Entry | null>(null);
+  const [openedEntry, setOpenedEntry] = useState<Entry | null>(null);
+  const selected = useMemo(
+    () => {
+      if (!entrySlug) return null;
+      // A profile can link to a submission outside the public catalog.
+      return findEntryBySlug(entries, entrySlug) ?? (openedEntry?.name === entrySlug ? openedEntry : null);
+    },
+    [entries, entrySlug, openedEntry],
+  );
+  const [currentPage, setCurrentPage] = useState(1);
 
   const isChat = route.type === "chat";
   const isPrivacy = route.type === "privacy";
@@ -162,39 +172,29 @@ const Inner: React.FC = () => {
   const [openChatOnLoad, setOpenChatOnLoad] = useState(false);
   const [hasChatLoaded, setHasChatLoaded] = useState(false);
 
-  useEffect(() => {
-    if (isChat) {
-      setHasChatLoaded(true);
-      return;
-    }
-    const timer = setTimeout(() => {
-      setHasChatLoaded(true);
-    }, 4500);
-    return () => clearTimeout(timer);
-  }, [isChat]);
+  if (isChat && !hasChatLoaded) setHasChatLoaded(true);
 
-  // Synchronize entries tab with catalog display mode & saved filter
   useEffect(() => {
+    if (hasChatLoaded) return;
+    const timer = setTimeout(() => setHasChatLoaded(true), 4500);
+    return () => clearTimeout(timer);
+  }, [hasChatLoaded]);
+
+  // Reset local filters only when navigation changes the catalog view.
+  const [previousRoute, setPreviousRoute] = useState(route);
+  if (route !== previousRoute) {
+    setPreviousRoute(route);
     if (route.type === "entries") {
-      if (route.tab === "ecosystems") {
-        setCatalogDisplayMode("ecosystems");
-        setSelectedEcosystemId(route.ecosystem || null);
-        setSavedOnly(false);
-      } else if (route.tab === "saved") {
-        setSavedOnly(true);
-        setSelectedEcosystemId(null);
-        setCatalogDisplayMode("assets");
-      } else {
-        setCatalogDisplayMode("assets");
-        setSelectedEcosystemId(null);
-        setSavedOnly(false);
-      }
+      const labs = route.tab === "ecosystems";
+      setCatalogDisplayMode(labs ? "ecosystems" : "assets");
+      setSelectedEcosystemId(labs ? route.ecosystem || null : null);
+      setSavedOnly(route.tab === "saved");
     }
-  }, [route]);
+  }
 
   const handleSelectEntry = useCallback(
     (entry: Entry | null) => {
-      setSelected(entry);
+      setOpenedEntry(entry);
       if (entry) {
         setRecentViewedNames(recordRecentViewedName(entry.name));
         navigate(route, { entry: entry.name });
@@ -228,17 +228,6 @@ const Inner: React.FC = () => {
     [navigate, handleSelectEntry]
   );
 
-  // Synchronize selected entry with URL entrySlug
-  useEffect(() => {
-    if (entrySlug && entries.length) {
-      const entry = findEntryBySlug(entries, entrySlug);
-      if (entry) {
-        setSelected(entry);
-      }
-    } else if (!entrySlug) {
-      setSelected(null);
-    }
-  }, [entrySlug, entries]);
 
   const catalogSectionRef = useRef<HTMLDivElement | null>(null);
   const scrollToCatalog = useCallback(() => {
@@ -248,7 +237,6 @@ const Inner: React.FC = () => {
   }, []);
   const [isAdding, setIsAdding] = useState(false);
   const [showBackendToast, setShowBackendToast] = useState(false);
-  const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(12);
   const [showMobileSidebar, setShowMobileSidebar] = useState(false);
   const [onboardingProfile, setOnboardingProfile] = useState<OnboardingProfile | null>(null);
@@ -267,7 +255,7 @@ const Inner: React.FC = () => {
   const [showLoginForBookmarks, setShowLoginForBookmarks] = useState(false);
   const [prefsToast, setPrefsToast] = useState(false);
   const [authToast, setAuthToast] = useState<{ show: boolean; message: string }>({ show: false, message: "" });
-  const prevUserRef = useRef<string | null>(null);
+  const [previousUserId, setPreviousUserId] = useState<string | null>(null);
   const [ratingSummaries, setRatingSummaries] = useState<
     Record<string, EntryRatingSummary>
   >({});
@@ -310,7 +298,7 @@ const Inner: React.FC = () => {
     };
 
     if (typeof window !== "undefined" && "requestIdleCallback" in window) {
-      idleId = (window as any).requestIdleCallback(syncAnnouncement, { timeout: 2500 });
+      idleId = window.requestIdleCallback(syncAnnouncement, { timeout: 2500 });
     } else {
       timerId = setTimeout(syncAnnouncement, 1500);
     }
@@ -330,13 +318,13 @@ const Inner: React.FC = () => {
           return;
         }
         setAnnouncement(null);
-      } catch {}
+      } catch { /* Keep the current announcement if storage is unavailable. */ }
     };
 
     window.addEventListener("announcement_updated", handleAnnouncementChange);
     return () => {
       if (idleId !== undefined && typeof window !== "undefined" && "cancelIdleCallback" in window) {
-        (window as any).cancelIdleCallback(idleId);
+        window.cancelIdleCallback(idleId);
       }
       if (timerId !== undefined) {
         clearTimeout(timerId);
@@ -497,42 +485,41 @@ const Inner: React.FC = () => {
     };
   }, [user, isLoaded]);
 
-  useEffect(() => {
+  const userId = user?.id ?? null;
+  if (isLoaded && previousUserId !== userId) {
+    setPreviousUserId(userId);
+    setBookmarks([]);
     if (user) {
       setShowLoginForPrefs(false);
       setShowLoginForBookmarks(false);
-
-      if (prevUserRef.current === null && isLoaded) {
-        const name =
-          user.user_metadata?.firstName ||
-          user.user_metadata?.full_name ||
-          user.email?.split("@")[0] ||
-          "there";
-        setAuthToast({ show: true, message: `Signed in as ${name}` });
-        setTimeout(() => setAuthToast({ show: false, message: "" }), 3500);
-      }
-      prevUserRef.current = user.id;
+      const name = user.user_metadata?.firstName || user.user_metadata?.full_name ||
+        user.email?.split("@")[0] || "there";
+      setAuthToast({ show: true, message: `Signed in as ${name}` });
     } else {
-      if (prevUserRef.current !== null && isLoaded) {
-        // User logged out: redirect away from protected / account-specific views
-        if (route.type === "admin" || (route.type === "entries" && route.tab === "saved") || route.type === "profile") {
-          navigate("/dashboard", { replace: true });
-        }
-        setAuthToast({ show: true, message: "Signed out successfully." });
-        setTimeout(() => setAuthToast({ show: false, message: "" }), 3000);
-      }
-      prevUserRef.current = null;
+      setSavedOnly(false);
+      setAuthToast({ show: true, message: "Signed out successfully." });
     }
-  }, [user, isLoaded, route, navigate]);
+  }
 
   useEffect(() => {
-    if (!isLoaded) return;
+    if (!authToast.show) return;
+    const timer = setTimeout(() => setAuthToast({ show: false, message: "" }), userId ? 3500 : 3000);
+    return () => clearTimeout(timer);
+  }, [authToast, userId]);
 
-    if (!user) {
-      setBookmarks([]);
-      setSavedOnly(false);
-      return;
+  const lastAccount = useRef(userId);
+  useEffect(() => {
+    if (!isLoaded) return;
+    const signedOut = lastAccount.current && !userId;
+    lastAccount.current = userId;
+    if (signedOut && (route.type === "admin" || route.type === "profile" ||
+        (route.type === "entries" && route.tab === "saved"))) {
+      navigate("/dashboard", { replace: true });
     }
+  }, [userId, isLoaded, route, navigate]);
+
+  useEffect(() => {
+    if (!isLoaded || !user) return;
 
     let cancelled = false;
     const userKey = bookmarkUserKey(user.id);
@@ -694,8 +681,8 @@ const Inner: React.FC = () => {
     };
 
     if (typeof window !== "undefined" && "requestIdleCallback" in window) {
-      const id = (window as any).requestIdleCallback(syncRemoteCatalog, { timeout: 2000 });
-      return () => (window as any).cancelIdleCallback(id);
+      const id = window.requestIdleCallback(syncRemoteCatalog, { timeout: 2000 });
+      return () => window.cancelIdleCallback(id);
     } else {
       const timer = setTimeout(syncRemoteCatalog, 1200);
       return () => clearTimeout(timer);
@@ -855,9 +842,12 @@ const Inner: React.FC = () => {
     }
   }, [route, selected]);
 
-  useEffect(() => {
+  const filterKey = JSON.stringify([typeFilter, taskFilter, popularOnly, debouncedSearch, savedOnly]);
+  const [previousFilters, setPreviousFilters] = useState(filterKey);
+  if (previousFilters !== filterKey) {
+    setPreviousFilters(filterKey);
     setCurrentPage(1);
-  }, [typeFilter, taskFilter, popularOnly, debouncedSearch, savedOnly]);
+  }
 
   // Global Escape handler (⌘K is routed via Navbar -> Command Palette)
   useEffect(() => {
@@ -943,7 +933,7 @@ const Inner: React.FC = () => {
     ? paginatedEntries.filter((e) => !forYouNames.has(e.name))
     : paginatedEntries;
 
-  const handleAdd = (_partial: Partial<Entry>) => {
+  const handleAdd = () => {
     // We no longer append to the local UI state immediately.
     // The entry goes to Supabase as approved=false and will appear on refresh once an admin approves it.
     setIsAdding(false);
@@ -1472,6 +1462,7 @@ const Inner: React.FC = () => {
         )
       ) : isProfile && profileUsername ? (
         <UserProfileView
+          key={JSON.stringify([profileUsername, user?.id])}
           username={profileUsername}
           onBackToHome={() => {
             if (window.history.length > 1) {
@@ -2146,7 +2137,7 @@ const Inner: React.FC = () => {
       )}
 
       {isLoaded && user && showOnboarding && (
-        <WelcomeOnboarding onComplete={handleProfileComplete} />
+        <WelcomeOnboarding key={user?.id} onComplete={handleProfileComplete} />
       )}
 
       {showLoginForPrefs && (
@@ -2339,7 +2330,7 @@ const App: React.FC = () => {
     try {
       const saved = localStorage.getItem(THEME_KEY) as Theme | null;
       if (saved === "amoled" || saved === "light" || saved === "system") return saved;
-    } catch {}
+    } catch { /* Fall back to the system theme. */ }
     return "amoled";
   });
 
@@ -2395,7 +2386,7 @@ const App: React.FC = () => {
     document.documentElement.classList.add("no-transitions");
     setThemeState(t);
     setResolvedTheme(resolveTheme(t));
-    try { localStorage.setItem(THEME_KEY, t); } catch {}
+    try { localStorage.setItem(THEME_KEY, t); } catch { /* Keep the theme in memory when storage is blocked. */ }
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
         document.documentElement.classList.remove("no-transitions");

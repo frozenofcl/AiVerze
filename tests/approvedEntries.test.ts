@@ -2,7 +2,7 @@ import { expect, it } from 'vitest';
 import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { collectEntryPages } from '../src/lib/approvedEntries.mjs';
+import { collectEntryPages } from '../src/features/catalog/approvedEntries.mjs';
 import { syncApprovedCatalog } from '../scripts/syncApprovedCatalog.js';
 import { entries } from '../src/data';
 

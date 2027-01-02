@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { isAdminUser } from '../src/lib/supabase';
+import { isAdminUser } from '../src/shared/lib/supabase';
 
 describe('Admin Authorization Security (SEC-02)', () => {
   it('approves the owner UUID and rejects email alone', () => {

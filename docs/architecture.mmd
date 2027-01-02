@@ -1,0 +1,159 @@
+flowchart TD
+  subgraph g0["Discovery"]
+    n_shell["Application shell<br/>App.tsx"]:::tone0
+    n_nav["Navigation<br/>Navbar.tsx"]:::tone0
+    n_hero["Catalog search<br/>DashboardHero.tsx"]:::tone0
+    n_details["Entry details<br/>DetailModal.tsx"]:::tone0
+    n_labs["Ecosystems<br/>EcosystemsSection.tsx"]:::tone0
+    n_deep["Lab details<br/>EcosystemDeepDive.tsx"]:::tone0
+    n_frontier["Frontier showcase<br/>FrontierShowcase.tsx"]:::tone0
+    n_rank["Leaderboards<br/>LeaderboardView.tsx"]:::tone0
+    n_palette["Command palette<br/>DashboardCommandPalette.tsx"]:::tone0
+    n_suite["Discovery tools<br/>FeaturesSuite.tsx"]:::tone0
+    n_wizard["Wizard finder<br/>WizardFinder.tsx"]:::tone0
+  end
+  subgraph g1["Accounts"]
+    n_provider["Session provider<br/>AuthProvider.tsx"]:::tone1
+    n_auth["Authentication state<br/>AuthContext.ts"]:::tone1
+    n_login["Sign-in modal<br/>AuthModal.tsx"]:::tone1
+    n_menu["Profile menu<br/>UserProfileMenu.tsx"]:::tone1
+    n_profile["User profile<br/>UserProfileView.tsx"]:::tone1
+    n_welcome["Onboarding<br/>WelcomeOnboarding.tsx"]:::tone1
+    n_prefs["Profile preferences<br/>onboarding.ts"]:::tone1
+    n_deletion["Account deletion<br/>AccountDeletionModal.tsx"]:::tone1
+  end
+  subgraph g2["Chat and speech"]
+    n_vox["Vox chat<br/>ChatWidget.tsx"]:::tone2
+    n_request["Chat request<br/>chatRequest.ts"]:::tone2
+    n_api["Chat API<br/>chat.ts"]:::tone2
+    n_history["Conversation storage<br/>chats.ts"]:::tone2
+    n_speech["Speech preferences<br/>tts.ts"]:::tone2
+  end
+  subgraph g3["Catalog operations"]
+    n_admin["Admin dashboard<br/>AdminDashboard.tsx"]:::tone3
+    n_tools["Directory tools<br/>AdminDirectorySection.tsx"]:::tone3
+    n_modals["Admin dialogs<br/>AdminModals.tsx"]:::tone3
+    n_queue["Review queue<br/>AdminReviewQueueSection.tsx"]:::tone3
+    n_manage["Catalog administration<br/>adminCatalog.ts"]:::tone3
+    n_audit["Audit log<br/>AdminAuditSection.tsx"]:::tone3
+  end
+  subgraph g4["Learning and intelligence"]
+    n_learn["In-app lessons<br/>Learn.tsx"]:::tone4
+    n_academy["Academy entry<br/>main.tsx"]:::tone4
+    n_school["Academy shell<br/>AcademyApp.tsx"]:::tone4
+    n_map["Curriculum map<br/>Map.tsx"]:::tone4
+    n_topics["Academy content<br/>data.ts"]:::tone4
+    n_tutor["Academy tutor<br/>Tutor.tsx"]:::tone4
+    n_pulse["Daily pulse<br/>DailyPulseSection.tsx"]:::tone4
+    n_metrics["Dashboard analytics<br/>DashboardAnalyticsBento.tsx"]:::tone4
+  end
+  subgraph g5["Shared foundation"]
+    n_db["Supabase client<br/>supabase.ts"]:::tone5
+    n_theme["Theme state<br/>theme.tsx"]:::tone5
+    n_router["Routing<br/>router.ts"]:::tone5
+  end
+
+  n_shell --> n_router
+  n_shell --> n_nav
+  n_shell --> n_hero
+  n_shell --> n_details
+  n_shell --> n_palette
+  n_hero -.->|"Select entry"| n_details
+  n_hero -.->|"Open search"| n_palette
+  n_shell --> n_labs
+  n_labs --> n_deep
+  n_shell --> n_frontier
+  n_shell --> n_rank
+  n_shell --> n_suite
+  n_suite --> n_wizard
+  n_shell --> n_pulse
+  n_shell --> n_metrics
+  n_shell --> n_provider
+  n_provider --> n_auth
+  n_provider --> n_db
+  n_shell --> n_login
+  n_login --> n_auth
+  n_login --> n_db
+  n_nav --> n_menu
+  n_menu --> n_deletion
+  n_menu -.->|"View profile"| n_profile
+  n_shell --> n_profile
+  n_shell --> n_welcome
+  n_profile --> n_prefs
+  n_welcome --> n_prefs
+  n_profile --> n_db
+  n_shell --> n_vox
+  n_vox --> n_speech
+  n_vox --> n_history
+  n_history --> n_db
+  n_vox --> n_request
+  n_tutor --> n_request
+  n_request -.->|"POST /api/chat"| n_api
+  n_shell --> n_admin
+  n_admin --> n_manage
+  n_admin --> n_queue
+  n_admin --> n_tools
+  n_admin --> n_modals
+  n_admin --> n_audit
+  n_admin -.->|"Manage chats"| n_history
+  n_admin --> n_db
+  n_queue --> n_theme
+  n_modals --> n_theme
+  n_tools --> n_theme
+  n_shell --> n_learn
+  n_learn -.->|"Open Academy"| n_academy
+  n_academy --> n_school
+  n_school --> n_map
+  n_school --> n_tutor
+  n_learn --> n_tutor
+  n_map --> n_topics
+  n_school --> n_topics
+
+  classDef tone0 fill:#dbeafe,stroke:#2563eb,stroke-width:1.5px,color:#172554
+  classDef tone1 fill:#fef3c7,stroke:#d97706,stroke-width:1.5px,color:#78350f
+  classDef tone2 fill:#ccfbf1,stroke:#0f766e,stroke-width:1.5px,color:#134e4a
+  classDef tone3 fill:#dcfce7,stroke:#16a34a,stroke-width:1.5px,color:#14532d
+  classDef tone4 fill:#ffe4e6,stroke:#e11d48,stroke-width:1.5px,color:#881337
+  classDef tone5 fill:#e0e7ff,stroke:#4f46e5,stroke-width:1.5px,color:#312e81
+
+  click n_shell "https://github.com/frozenofcl/AiVerze/blob/main/src/App.tsx"
+  click n_router "https://github.com/frozenofcl/AiVerze/blob/main/src/shared/lib/router.ts"
+  click n_nav "https://github.com/frozenofcl/AiVerze/blob/main/src/shared/layout/Navbar.tsx"
+  click n_hero "https://github.com/frozenofcl/AiVerze/blob/main/src/features/dashboard/DashboardHero.tsx"
+  click n_details "https://github.com/frozenofcl/AiVerze/blob/main/src/features/catalog/DetailModal.tsx"
+  click n_palette "https://github.com/frozenofcl/AiVerze/blob/main/src/features/dashboard/DashboardCommandPalette.tsx"
+  click n_labs "https://github.com/frozenofcl/AiVerze/blob/main/src/features/ecosystems/EcosystemsSection.tsx"
+  click n_deep "https://github.com/frozenofcl/AiVerze/blob/main/src/features/ecosystems/EcosystemDeepDive.tsx"
+  click n_frontier "https://github.com/frozenofcl/AiVerze/blob/main/src/features/dashboard/FrontierShowcase.tsx"
+  click n_rank "https://github.com/frozenofcl/AiVerze/blob/main/src/features/leaderboard/LeaderboardView.tsx"
+  click n_suite "https://github.com/frozenofcl/AiVerze/blob/main/src/features/discovery/FeaturesSuite.tsx"
+  click n_wizard "https://github.com/frozenofcl/AiVerze/blob/main/src/features/discovery/WizardFinder.tsx"
+  click n_pulse "https://github.com/frozenofcl/AiVerze/blob/main/src/features/dashboard/DailyPulseSection.tsx"
+  click n_metrics "https://github.com/frozenofcl/AiVerze/blob/main/src/features/dashboard/DashboardAnalyticsBento.tsx"
+  click n_provider "https://github.com/frozenofcl/AiVerze/blob/main/src/features/account/AuthProvider.tsx"
+  click n_auth "https://github.com/frozenofcl/AiVerze/blob/main/src/features/account/AuthContext.ts"
+  click n_db "https://github.com/frozenofcl/AiVerze/blob/main/src/shared/lib/supabase.ts"
+  click n_login "https://github.com/frozenofcl/AiVerze/blob/main/src/features/account/AuthModal.tsx"
+  click n_menu "https://github.com/frozenofcl/AiVerze/blob/main/src/features/account/UserProfileMenu.tsx"
+  click n_deletion "https://github.com/frozenofcl/AiVerze/blob/main/src/features/account/AccountDeletionModal.tsx"
+  click n_profile "https://github.com/frozenofcl/AiVerze/blob/main/src/features/account/UserProfileView.tsx"
+  click n_welcome "https://github.com/frozenofcl/AiVerze/blob/main/src/features/account/WelcomeOnboarding.tsx"
+  click n_prefs "https://github.com/frozenofcl/AiVerze/blob/main/src/features/account/onboarding.ts"
+  click n_vox "https://github.com/frozenofcl/AiVerze/blob/main/src/features/chat/ChatWidget.tsx"
+  click n_speech "https://github.com/frozenofcl/AiVerze/blob/main/src/shared/lib/tts.ts"
+  click n_history "https://github.com/frozenofcl/AiVerze/blob/main/src/features/chat/chats.ts"
+  click n_request "https://github.com/frozenofcl/AiVerze/blob/main/src/features/chat/chatRequest.ts"
+  click n_tutor "https://github.com/frozenofcl/AiVerze/blob/main/src/academy/Tutor.tsx"
+  click n_api "https://github.com/frozenofcl/AiVerze/blob/main/api/chat.ts"
+  click n_admin "https://github.com/frozenofcl/AiVerze/blob/main/src/features/admin/AdminDashboard.tsx"
+  click n_manage "https://github.com/frozenofcl/AiVerze/blob/main/src/features/admin/adminCatalog.ts"
+  click n_queue "https://github.com/frozenofcl/AiVerze/blob/main/src/features/admin/AdminReviewQueueSection.tsx"
+  click n_tools "https://github.com/frozenofcl/AiVerze/blob/main/src/features/admin/AdminDirectorySection.tsx"
+  click n_modals "https://github.com/frozenofcl/AiVerze/blob/main/src/features/admin/AdminModals.tsx"
+  click n_audit "https://github.com/frozenofcl/AiVerze/blob/main/src/features/admin/AdminAuditSection.tsx"
+  click n_theme "https://github.com/frozenofcl/AiVerze/blob/main/src/shared/lib/theme.tsx"
+  click n_learn "https://github.com/frozenofcl/AiVerze/blob/main/src/features/learn/Learn.tsx"
+  click n_academy "https://github.com/frozenofcl/AiVerze/blob/main/src/academy/main.tsx"
+  click n_school "https://github.com/frozenofcl/AiVerze/blob/main/src/academy/AcademyApp.tsx"
+  click n_map "https://github.com/frozenofcl/AiVerze/blob/main/src/academy/Map.tsx"
+  click n_topics "https://github.com/frozenofcl/AiVerze/blob/main/src/academy/data.ts"

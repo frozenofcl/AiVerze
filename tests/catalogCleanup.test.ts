@@ -8,10 +8,10 @@ import {
   normalizeOrgName,
   sanitizeAndDeduplicateCatalog,
   stripProviderPrefix,
-} from "../src/lib/catalogCleanup";
+} from "../src/features/catalog/catalogCleanup";
 import { entries as catalogEntries } from "../src/data";
 import { LEADERBOARD_MODELS } from "../src/data/leaderboardData";
-import { groupEntriesByEcosystem } from "../src/lib/ecosystems";
+import { groupEntriesByEcosystem } from "../src/features/ecosystems/ecosystems";
 import type { Entry } from "../src/types";
 
 describe("catalogCleanup utilities", () => {

@@ -3,7 +3,7 @@ import {
   groupEcosystemEntriesIntoFamilies, 
   getCreatorColor, 
   ECOSYSTEM_TIERS 
-} from "../src/lib/ecosystems";
+} from "../src/features/ecosystems/ecosystems";
 import type { Entry } from "../src/types";
 
 describe("Model Ecosystem Organization & Grouping", () => {

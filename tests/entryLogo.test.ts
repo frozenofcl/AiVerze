@@ -2,7 +2,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { readFileSync } from "node:fs";
 import { expect, it } from "vitest";
-import { EntryLogo } from "../src/components/EcosystemLogo";
+import { EntryLogo } from "../src/shared/ui/EcosystemLogo";
 import type { Entry } from "../src/types";
 
 const render = (entry: Pick<Entry, "name" | "org" | "url">) =>

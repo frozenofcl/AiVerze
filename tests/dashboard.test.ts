@@ -10,7 +10,7 @@ import {
   getTopFrontierModels,
   getFeaturedResources,
   searchCatalogQuickMatches,
-} from "../src/lib/dashboard";
+} from "../src/features/dashboard/dashboard";
 import type { Entry } from "../src/types";
 
 const SAMPLE_ENTRIES: Entry[] = [

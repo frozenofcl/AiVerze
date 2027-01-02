@@ -6,7 +6,7 @@ import {
   pickBestVoice,
   rankVoices,
   splitIntoSpeechChunks,
-} from '../src/lib/tts';
+} from '../src/shared/lib/tts';
 
 function makeVoice(overrides: Partial<SpeechSynthesisVoice> & { name: string; lang: string }): SpeechSynthesisVoice {
   return {

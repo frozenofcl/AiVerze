@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import type { Entry } from '../src/types';
-import type { UserProfile } from '../src/components/admin/types';
+import type { UserProfile } from '../src/features/admin/types';
 import {
   createAuditLogId,
   filterAndSortEntries,
@@ -9,7 +9,7 @@ import {
   partitionPendingBatchForSync,
   sanitizeEntryForCatalogDb,
   toErrorMessage,
-} from '../src/lib/adminCatalog';
+} from '../src/features/admin/adminCatalog';
 
 describe('Admin Dashboard Optimistic Invariants', () => {
   it('correctly sanitizes entry payload for Supabase database schema', () => {

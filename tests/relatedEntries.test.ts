@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { getRelatedEntries, getCompareCandidates } from '../src/lib/relatedEntries';
+import { getRelatedEntries, getCompareCandidates } from '../src/features/catalog/relatedEntries';
 import type { Entry } from '../src/types';
 
 const mockEntries: Entry[] = [

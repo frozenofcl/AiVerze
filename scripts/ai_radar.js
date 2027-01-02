@@ -1,4 +1,4 @@
-import { collectEntryPages } from '../src/lib/approvedEntries.mjs';
+import { collectEntryPages } from '../src/features/catalog/approvedEntries.mjs';
 import { syncApprovedCatalog } from './syncApprovedCatalog.js';
 import fs from 'fs';
 import path from 'path';
@@ -12,7 +12,7 @@ import {
   normalizeLicense,
   normalizeOrgName,
   sanitizeEntryRecord,
-} from '../src/lib/catalogCleanupCore.mjs';
+} from '../src/features/catalog/catalogCleanupCore.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);

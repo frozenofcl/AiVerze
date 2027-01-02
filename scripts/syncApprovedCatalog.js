@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { canonicalEntryKey, sanitizeAndDeduplicateCatalog } from '../src/lib/catalogCleanupCore.mjs';
+import { canonicalEntryKey, sanitizeAndDeduplicateCatalog } from '../src/features/catalog/catalogCleanupCore.mjs';
 
 export function syncApprovedCatalog(root, existing, remote) {
   const keys = new Set(existing.map(entry => canonicalEntryKey(entry.name)));

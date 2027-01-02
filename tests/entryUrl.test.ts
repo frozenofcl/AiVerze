@@ -4,7 +4,7 @@ import {
   profilePathSlug,
   profileHandleFromSlug,
   parseProfileFromPathname,
-} from '../src/lib/entryUrl';
+} from '../src/features/catalog/entryUrl';
 
 describe('Entry & Profile URL Utilities (CAT-01, N-03)', () => {
   describe('decodeEntrySlug', () => {
