@@ -20,7 +20,7 @@ export interface HighlightChart {
 
 export type HighlightCategory = "Language Models" | "Image" | "Video" | "Speech";
 
-export const HIGHLIGHT_UPDATED_AT: string = "2027-01-02T11:09:32.684Z";
+export const HIGHLIGHT_UPDATED_AT: string = "2027-01-02T11:17:15.911Z";
 
 export const LANGUAGE_HIGHLIGHTS: { highest: HighlightChart[]; default: HighlightChart[] } = {
   "highest": [
