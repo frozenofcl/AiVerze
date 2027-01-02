@@ -1,39 +1,32 @@
-# ⚡ AiVerse AI Radar (2027-01-01)
+# ⚡ AiVerse AI Radar (2027-01-02)
 
 > Continuous multi-platform intelligence and ecosystem radar syncing top models, platforms, frameworks, research papers, catalog metrics, and repository health across Artificial Analysis, OpenRouter, Hugging Face, and GitHub.
 
-*Last Synchronized: `Fri, 01 Jan 2027 21:07:09 GMT`*
+*Last Synchronized: `Sat, 02 Jan 2027 02:22:36 GMT`*
 
 ---
 
-## 📥 Newly Queued Assets for Review (2)
+## 📥 Newly Queued Assets for Review (1)
 
 > Discovered automatically by Daily Pulse and queued in the Request List for manual administrator verification before public release.
 
-### **River: River-1 Base** (`Model` • *river*)
-> River-1 Base is a pretrained base model, not a chat or instruction-tuned model.
+### **GPT-4o (2024-05-13)** (`Model` • *OpenAI*)
+> GPT-4o ("o" for "omni") is OpenAI's latest AI model, supporting both text and image inputs with text outputs.
 
-- 🏷️ **Domain & License**: `NLP` • `Proprietary` (2027)
-- ⚡ **Metrics**: `Context Window: 1049k Context, Available across global OpenRouter inference nodes.`
-- 🔗 **Resource Link**: [https://openrouter.ai/river/river-1-base](https://openrouter.ai/river/river-1-base)
-
-### **stem-fission** (`Model` • *Meta AI*)
-> Open-weights Audio model developed by Meta AI.
-
-- 🏷️ **Domain & License**: `Audio` • `MIT` (2027)
-- ⚡ **Metrics**: `Hugging Face Likes: 430, Downloads: 54,478`
-- 🔗 **Resource Link**: [https://huggingface.co/facebook/stem-fission](https://huggingface.co/facebook/stem-fission)
+- 🏷️ **Domain & License**: `Multimodal` • `Proprietary` (2027)
+- ⚡ **Metrics**: `Context Window: 128k Context, Available across global OpenRouter inference nodes.`
+- 🔗 **Resource Link**: [https://openrouter.ai/openai/gpt-4o-2024-05-13](https://openrouter.ai/openai/gpt-4o-2024-05-13)
 
 ---
 
 ## 🌟 Featured AI Tool of the Day
-### **Adobe Firefly** (`AI` • *Adobe*)
-> Adobe's generative AI tool for image creation and editing, integrated into Photoshop and other Creative Cloud apps, trained exclusively on licensed content.
+### **Adobe Podcast** (`AI` • *Adobe*)
+> Adobe's AI audio enhancement tool that automatically removes background noise and enhances microphone quality to make any recording sound studio-recorded.
 
-- 🏛️ **Architecture**: Web Application / Creative Suite Integration (Proprietary diffusion model)
+- 🏛️ **Architecture**: Web Application (Proprietary AI speech enhancement model — Project Shasta)
 - ⚡ **Benchmarks**: `N/A`
-- 🏷️ **Domain & License**: `Image Generation` • `Proprietary` (Released: 2023)
-- 🔗 **Resource Link**: [https://firefly.adobe.com](https://firefly.adobe.com)
+- 🏷️ **Domain & License**: `Audio` • `Proprietary` (Released: 2022)
+- 🔗 **Resource Link**: [https://podcast.adobe.com](https://podcast.adobe.com)
 
 ---
 ## 🔥 Multi-Platform AI Model Radar
@@ -47,10 +40,10 @@
 | **River: River-1 Base** | `OpenRouter` | river (Cloud Model API) | ❤️ 120 · 📥 1,048,576 | [View](https://openrouter.ai/river/river-1-base) |
 | **Kimi K3.2 Flash** | `OpenRouter` | Moonshot AI (Cloud Model API) | ❤️ 120 · 📥 1,048,576 | [View](https://openrouter.ai/moonshotai/kimi-k3.2-flash) |
 | **Hy4.1 flash** | `OpenRouter` | Tencent (Cloud Model API) | ❤️ 120 · 📥 1,048,576 | [View](https://openrouter.ai/tencent/hy4.1-flash) |
-| **TelegramMessenger/TinyASR** | `Hugging Face` | TelegramMessenger (automatic-speech-recognition) | ❤️ 4,148 · 📥 284,439 | [View](https://huggingface.co/TelegramMessenger/TinyASR) |
-| **openbmb/MiniCPM-o-5_5** | `Hugging Face` | OpenBMB (any-to-any) | ❤️ 1,051 · 📥 6,204 | [View](https://huggingface.co/openbmb/MiniCPM-o-5_5) |
-| **Qwen/Qwen4-35B-A3B** | `Hugging Face` | Alibaba (Qwen) (image-text-to-text) | ❤️ 12,806 · 📥 657,885 | [View](https://huggingface.co/Qwen/Qwen4-35B-A3B) |
-| **sand-ai/MAGI-2** | `Hugging Face` | Sand AI (text-to-video) | ❤️ 733 · 📥 3,198 | [View](https://huggingface.co/sand-ai/MAGI-2) |
+| **TelegramMessenger/TinyASR** | `Hugging Face` | TelegramMessenger (automatic-speech-recognition) | ❤️ 4,248 · 📥 284,439 | [View](https://huggingface.co/TelegramMessenger/TinyASR) |
+| **openbmb/MiniCPM-o-5_5** | `Hugging Face` | OpenBMB (any-to-any) | ❤️ 1,096 · 📥 6,204 | [View](https://huggingface.co/openbmb/MiniCPM-o-5_5) |
+| **Qwen/Qwen4-35B-A3B** | `Hugging Face` | Alibaba (Qwen) (image-text-to-text) | ❤️ 12,861 · 📥 657,885 | [View](https://huggingface.co/Qwen/Qwen4-35B-A3B) |
+| **sand-ai/MAGI-2** | `Hugging Face` | Sand AI (text-to-video) | ❤️ 760 · 📥 3,198 | [View](https://huggingface.co/sand-ai/MAGI-2) |
 
 
 ---
@@ -60,11 +53,11 @@
 
 | Paper | Upvotes | Summary | Link |
 | :--- | :--- | :--- | :--- |
-| **Remembering Can Cause Forgetting, and Should: Retrieval-Induced Inhibition Against Proactive Interference in LLMs** | 👍 0 | When a fact changes within a text, a language model should give the latest value, but it often gives an old one. The more often the fact has changed, the worse ... | [Read](https://huggingface.co/papers/2612.48018) |
-| **ABForge: Advancing Experimental Reasoning in LLMs from Verification Targets to Controlled Ablation Design** | 👍 4 | Ablation studies test which components of a method are responsible for its results. Designing one requires two decisions: what to test, and how to test it with ... | [Read](https://huggingface.co/papers/2612.49973) |
-| **MetaEnv: Learning to Build an Agent-Native World** | 👍 9 | While much of AI agent research asks how agents can adapt to the real world, the world is not necessarily well-suited to AI agents. We advance an alternative pe... | [Read](https://huggingface.co/papers/2612.39189) |
-| **ReconViaGen-Agent: Enhancing Open-Weight VLMs for Editable Scene Reconstruction** | 👍 1 | A framework improves open-weight vision-language models' indoor scene reconstruction by using a dedicated 3D object model for posed meshes and a coding agent for the remaining scene elements, yielding better rendering and depth accuracy. | [Read](https://huggingface.co/papers/2612.48539) |
-| **ARM-FAT: Adaptive veRtex Mixup Federated Adversarial Training Against Adversarial Attacks** | 👍 2 | The growing concerns regarding data privacy have propelled Federated Learning (FL) as a leading distributed machine learning paradigm, eliminating the need for ... | [Read](https://huggingface.co/papers/2612.51060) |
+| **Successful, but Lucky: Policy-Free Physical Health Checks and Repair for Robot Demonstrations** | 👍 0 | Imitation-learning datasets record whether a demonstration succeeded, not whether that success holds if the object becomes slightly heavier or contact more slip... | [Read](https://huggingface.co/papers/2612.36489) |
+| **MatDuet: Agentic Procedural Material Extraction from Generative Video Models** | 👍 1 | Procedural materials are editable programs that generate surface appearance at arbitrary resolution, but authoring them requires substantial expertise. Generati... | [Read](https://huggingface.co/papers/2612.49288) |
+| **ACGaussian: Atlas-Compressed Object Semantics for 3D Gaussian Splatting** | 👍 0 | Semantic 3D Gaussian Splatting (3DGS) attaches high-dimensional features to Gaussian primitives but also brings critical challenges such as excessive storage ov... | [Read](https://huggingface.co/papers/2612.41929) |
+| **Remembering Can Cause Forgetting, and Should: Retrieval-Induced Inhibition Against Proactive Interference in LLMs** | 👍 1 | When a fact changes within a text, a language model should give the latest value, but it often gives an old one. The more often the fact has changed, the worse ... | [Read](https://huggingface.co/papers/2612.48018) |
+| **ABForge: Advancing Experimental Reasoning in LLMs from Verification Targets to Controlled Ablation Design** | 👍 27 | Ablation studies test which components of a method are responsible for its results. Designing one requires two decisions: what to test, and how to test it with ... | [Read](https://huggingface.co/papers/2612.49973) |
 
 
 ---
@@ -77,7 +70,7 @@
 ---
 
 ## 🛡️ System & Ecosystem Health
-- **Sample Link Health Check**: `22/25` healthy verified (`3` flagged / timed out)
+- **Sample Link Health Check**: `23/25` healthy verified (`2` flagged / timed out)
 
 ---
 *Generated automatically by GitHub Actions AI Radar & Ecosystem Sync.*

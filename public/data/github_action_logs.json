@@ -1,5 +1,37 @@
 [
   {
+    "id": "action_1798856556876_nuipy",
+    "created_at": "2027-01-02T02:22:36.876Z",
+    "timestamp": "2027-01-02T02:22:36.876Z",
+    "workflow": "AI Radar & Ecosystem Sync",
+    "action": "AI_RADAR_SYNC",
+    "status": "success",
+    "actor_email": "github-actions[bot]",
+    "summary": "AI Radar pulse executed: 1103 entries audited, 1 new asset(s) queued",
+    "details": "Ingested 1 asset(s): GPT-4o (2024-05-13). Checked health for 25 links (2 broken). Trending: 10 models, 5 papers. Duration: 5619ms.",
+    "metadata": {
+      "totalCatalogEntries": 1103,
+      "newlyIngestedCount": 1,
+      "newlyIngested": [
+        {
+          "name": "GPT-4o (2024-05-13)",
+          "type": "Model",
+          "org": "OpenAI"
+        }
+      ],
+      "brokenLinks": 2,
+      "trendingModels": 10,
+      "trendingPapers": 5,
+      "trendingCount": 15,
+      "durationMs": 5619,
+      "runId": "53235261014",
+      "runNumber": "252",
+      "sha": "af857fd",
+      "ref": "refs/heads/main",
+      "workflow": "AI Radar & Ecosystem Sync"
+    }
+  },
+  {
     "id": "action_1798837629425_fn8ff",
     "created_at": "2027-01-01T21:07:09.425Z",
     "timestamp": "2027-01-01T21:07:09.425Z",
@@ -3698,54 +3730,6 @@
       "sha": "b48f1a2",
       "ref": "refs/heads/main",
       "workflow": "Leaderboard Sync"
-    }
-  },
-  {
-    "id": "action_1796622218071_v6obd",
-    "created_at": "2026-12-07T05:43:38.071Z",
-    "timestamp": "2026-12-07T05:43:38.071Z",
-    "workflow": "AI Radar & Ecosystem Sync",
-    "action": "AI_RADAR_SYNC",
-    "status": "success",
-    "actor_email": "github-actions[bot]",
-    "summary": "AI Radar pulse executed: 569 entries audited, 4 new asset(s) queued",
-    "details": "Ingested 4 asset(s): LFM2.5-1.2B-Instruct, Claude Mythos 5, Lumine2, LongAlign-10k. Checked health for 25 links (3 broken). Trending: 10 models, 5 papers. Security score: 100%. Duration: 44278ms.",
-    "metadata": {
-      "totalCatalogEntries": 569,
-      "newlyIngestedCount": 4,
-      "newlyIngested": [
-        {
-          "name": "LFM2.5-1.2B-Instruct",
-          "type": "Model",
-          "org": "Liquid AI"
-        },
-        {
-          "name": "Claude Mythos 5",
-          "type": "Model",
-          "org": "Anthropic"
-        },
-        {
-          "name": "Lumine2",
-          "type": "Model",
-          "org": "LumineResearch"
-        },
-        {
-          "name": "LongAlign-10k",
-          "type": "Dataset",
-          "org": "Zhipu AI (THUDM)"
-        }
-      ],
-      "brokenLinks": 3,
-      "trendingModels": 10,
-      "trendingPapers": 5,
-      "trendingCount": 15,
-      "securityScore": 100,
-      "durationMs": 44278,
-      "runId": "47758318792",
-      "runNumber": "178",
-      "sha": "0e7d63e",
-      "ref": "refs/heads/main",
-      "workflow": "AI Radar & Ecosystem Sync"
     }
   }
 ]

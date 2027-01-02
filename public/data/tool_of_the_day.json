@@ -1,27 +1,27 @@
 {
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "tool": {
-    "name": "Adobe Firefly",
+    "name": "Adobe Podcast",
     "org": "Adobe",
     "type": "AI",
-    "task": "Image Generation",
+    "task": "Audio",
     "license": "Proprietary",
-    "year": 2023,
+    "year": 2022,
     "size": "N/A",
-    "summary": "Adobe's generative AI tool for image creation and editing, integrated into Photoshop and other Creative Cloud apps, trained exclusively on licensed content.",
-    "architecture": "Web Application / Creative Suite Integration (Proprietary diffusion model)",
-    "usage": "Visit firefly.adobe.com or use Generative Fill directly inside Adobe Photoshop.",
+    "summary": "Adobe's AI audio enhancement tool that automatically removes background noise and enhances microphone quality to make any recording sound studio-recorded.",
+    "architecture": "Web Application (Proprietary AI speech enhancement model — Project Shasta)",
+    "usage": "Visit podcast.adobe.com, upload an audio file, and use Enhance Speech to clean up the recording.",
     "benchmarks": "N/A",
-    "limitations": "Requires an Adobe account; best features need a Creative Cloud subscription.",
-    "url": "https://firefly.adobe.com",
+    "limitations": "Works best on speech; music or mixed audio may degrade; requires an Adobe account.",
+    "url": "https://podcast.adobe.com",
     "citations": [
       {
-        "url": "https://firefly.adobe.com",
-        "text": "Adobe Firefly"
+        "url": "https://podcast.adobe.com",
+        "text": "Adobe Podcast"
       }
     ],
     "popular": true,
     "approved": true,
-    "description": "Adobe's generative AI tool for image creation and editing, integrated into Photoshop and other Creative Cloud apps, trained exclusively on licensed content."
+    "description": "Adobe's AI audio enhancement tool that automatically removes background noise and enhances microphone quality to make any recording sound studio-recorded."
   }
 }

@@ -1,5 +1,36 @@
 [
   {
+    "date": "2027-01-02",
+    "status": "queued_in_review_list",
+    "assets": [
+      {
+        "name": "GPT-4o (2024-05-13)",
+        "type": "Model",
+        "summary": "GPT-4o (\"o\" for \"omni\") is OpenAI's latest AI model, supporting both text and image inputs with text outputs.",
+        "task": "Multimodal",
+        "license": "Proprietary",
+        "year": 2027,
+        "org": "OpenAI",
+        "size": "128k Context · Available via API",
+        "architecture": "Modern foundation model hosted on OpenRouter with native 128k Context support and structured output generation.",
+        "usage": "import OpenAI from \"openai\";\nconst openai = new OpenAI({\n  baseURL: \"https://openrouter.ai/api/v1\",\n  apiKey: process.env.OPENROUTER_API_KEY\n});\nconst response = await openai.chat.completions.create({\n  model: \"openai/gpt-4o-2024-05-13\",\n  messages: [{ role: \"user\", content: \"Hello!\" }]\n});",
+        "benchmarks": "Context Window: 128k Context, Available across global OpenRouter inference nodes.",
+        "limitations": "Requires OpenRouter API key and token credits.",
+        "popular": false,
+        "approved": false,
+        "submitted_by": "daily-pulse-bot",
+        "url": "https://openrouter.ai/openai/gpt-4o-2024-05-13",
+        "citations": [
+          {
+            "text": "GPT-4o (2024-05-13) on OpenRouter",
+            "url": "https://openrouter.ai/openai/gpt-4o-2024-05-13"
+          }
+        ],
+        "description": "GPT-4o (\"o\" for \"omni\") is OpenAI's latest AI model, supporting both text and image inputs with text outputs."
+      }
+    ]
+  },
+  {
     "date": "2027-01-01",
     "status": "queued_in_review_list",
     "assets": [
@@ -23730,66 +23761,6 @@
         "popular": false,
         "approved": true,
         "description": "RoboWild Homepage · Paper · Slides · Code RoboWild agents use robots to carry out tasks across 38 simulated environments. This dataset contains the OpenUS.",
-        "submitted_by": "daily-pulse-bot"
-      }
-    ]
-  },
-  {
-    "date": "2026-11-25",
-    "status": "approved",
-    "assets": [
-      {
-        "name": "MiniMax-M3",
-        "org": "MiniMax",
-        "type": "Model",
-        "task": "Research",
-        "license": "Open Weights",
-        "year": 2026,
-        "size": "1000k Context · Open Model",
-        "summary": "Frontier Research model by MiniMax benchmarked on Artificial Analysis with an Intelligence Index of 19.0 and a verified 1000k Context window.",
-        "architecture": "Open-weights frontier neural architecture developed by MiniMax, featuring native 1000k Context token window support and optimized reasoning chains.",
-        "usage": "Explore benchmarks and inference providers directly on Artificial Analysis: https://artificialanalysis.ai/models/minimax-m3",
-        "benchmarks": "Context Window: 1000k Context, Intelligence Index: 19.0, Benchmarked on Artificial Analysis Leaderboard",
-        "limitations": "Requires multi-GPU tensor-parallel nodes or local quantization for high-throughput deployment.",
-        "url": "https://artificialanalysis.ai/models/minimax-m3",
-        "citations": [
-          {
-            "url": "https://artificialanalysis.ai/models/minimax-m3",
-            "text": "MiniMax-M3 on Artificial Analysis Benchmark"
-          },
-          {
-            "url": "https://artificialanalysis.ai/models/minimax-m3/providers",
-            "text": "MiniMax-M3 Inference Providers"
-          }
-        ],
-        "popular": false,
-        "approved": true,
-        "description": "Frontier Research model by MiniMax benchmarked on Artificial Analysis with an Intelligence Index of 19.0 and a verified 1000k Context window.",
-        "submitted_by": "daily-pulse-bot"
-      },
-      {
-        "name": "LingSante-MedGuard",
-        "org": "InclusionAI",
-        "type": "Dataset",
-        "task": "Computer Vision",
-        "license": "Open Data",
-        "year": 2026,
-        "size": "10K<n<100K",
-        "summary": "LingSante MedGuardBench English | 中文 Technical Report · PDF · Data Files · Quick Start · Citation LingSante MedGuardBench evaluates medical AI responses for safety, c.",
-        "architecture": "Parquet / Arrow structured tabular & tokenized dataset.",
-        "usage": "from datasets import load_dataset\n\ndataset = load_dataset(\"inclusionAI/LingSante-MedGuard\")",
-        "benchmarks": "Trending Score: 11, Likes: 34, Downloads: 159",
-        "limitations": "Subject to licensing compliance and dataset-specific terms of use.",
-        "url": "https://huggingface.co/datasets/inclusionAI/LingSante-MedGuard",
-        "citations": [
-          {
-            "url": "https://huggingface.co/datasets/inclusionAI/LingSante-MedGuard",
-            "text": "inclusionAI/LingSante-MedGuard on Hugging Face Datasets"
-          }
-        ],
-        "popular": false,
-        "approved": true,
-        "description": "LingSante MedGuardBench English | 中文 Technical Report · PDF · Data Files · Quick Start · Citation LingSante MedGuardBench evaluates medical AI responses for safety, c.",
         "submitted_by": "daily-pulse-bot"
       }
     ]

@@ -1,5 +1,5 @@
 {
-  "timestamp": "2027-01-01T21:07:06.709Z",
+  "timestamp": "2027-01-02T02:22:35.991Z",
   "models": [
     {
       "id": "JT-35B-Flash",
@@ -58,7 +58,7 @@
     {
       "id": "TelegramMessenger/TinyASR",
       "author": "TelegramMessenger",
-      "likes": 4148,
+      "likes": 4248,
       "downloads": 284439,
       "pipeline_tag": "automatic-speech-recognition",
       "url": "https://huggingface.co/TelegramMessenger/TinyASR",
@@ -67,7 +67,7 @@
     {
       "id": "openbmb/MiniCPM-o-5_5",
       "author": "OpenBMB",
-      "likes": 1051,
+      "likes": 1096,
       "downloads": 6204,
       "pipeline_tag": "any-to-any",
       "url": "https://huggingface.co/openbmb/MiniCPM-o-5_5",
@@ -76,7 +76,7 @@
     {
       "id": "Qwen/Qwen4-35B-A3B",
       "author": "Alibaba (Qwen)",
-      "likes": 12806,
+      "likes": 12861,
       "downloads": 657885,
       "pipeline_tag": "image-text-to-text",
       "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
@@ -85,7 +85,7 @@
     {
       "id": "sand-ai/MAGI-2",
       "author": "Sand AI",
-      "likes": 733,
+      "likes": 760,
       "downloads": 3198,
       "pipeline_tag": "text-to-video",
       "url": "https://huggingface.co/sand-ai/MAGI-2",
@@ -94,9 +94,33 @@
   ],
   "papers": [
     {
+      "title": "Successful, but Lucky: Policy-Free Physical Health Checks and Repair for Robot Demonstrations",
+      "summary": "Imitation-learning datasets record whether a demonstration succeeded, not whether that success holds if the object becomes slightly heavier or contact more slip...",
+      "upvotes": 0,
+      "arxiv_id": "2612.36489",
+      "url": "https://huggingface.co/papers/2612.36489",
+      "githubRepo": null
+    },
+    {
+      "title": "MatDuet: Agentic Procedural Material Extraction from Generative Video Models",
+      "summary": "Procedural materials are editable programs that generate surface appearance at arbitrary resolution, but authoring them requires substantial expertise. Generati...",
+      "upvotes": 1,
+      "arxiv_id": "2612.49288",
+      "url": "https://huggingface.co/papers/2612.49288",
+      "githubRepo": "https://github.com/iamNCJ/MatDuet"
+    },
+    {
+      "title": "ACGaussian: Atlas-Compressed Object Semantics for 3D Gaussian Splatting",
+      "summary": "Semantic 3D Gaussian Splatting (3DGS) attaches high-dimensional features to Gaussian primitives but also brings critical challenges such as excessive storage ov...",
+      "upvotes": 0,
+      "arxiv_id": "2612.41929",
+      "url": "https://huggingface.co/papers/2612.41929",
+      "githubRepo": "https://github.com/CCSunrain/ACGaussian"
+    },
+    {
       "title": "Remembering Can Cause Forgetting, and Should: Retrieval-Induced Inhibition Against Proactive Interference in LLMs",
       "summary": "When a fact changes within a text, a language model should give the latest value, but it often gives an old one. The more often the fact has changed, the worse ...",
-      "upvotes": 0,
+      "upvotes": 1,
       "arxiv_id": "2612.48018",
       "url": "https://huggingface.co/papers/2612.48018",
       "githubRepo": null
@@ -104,34 +128,10 @@
     {
       "title": "ABForge: Advancing Experimental Reasoning in LLMs from Verification Targets to Controlled Ablation Design",
       "summary": "Ablation studies test which components of a method are responsible for its results. Designing one requires two decisions: what to test, and how to test it with ...",
-      "upvotes": 4,
+      "upvotes": 27,
       "arxiv_id": "2612.49973",
       "url": "https://huggingface.co/papers/2612.49973",
       "githubRepo": "https://github.com/SlowGuess/Abforge"
-    },
-    {
-      "title": "MetaEnv: Learning to Build an Agent-Native World",
-      "summary": "While much of AI agent research asks how agents can adapt to the real world, the world is not necessarily well-suited to AI agents. We advance an alternative pe...",
-      "upvotes": 9,
-      "arxiv_id": "2612.39189",
-      "url": "https://huggingface.co/papers/2612.39189",
-      "githubRepo": "https://github.com/Violet24K/MetaEnv"
-    },
-    {
-      "title": "ReconViaGen-Agent: Enhancing Open-Weight VLMs for Editable Scene Reconstruction",
-      "summary": "A framework improves open-weight vision-language models' indoor scene reconstruction by using a dedicated 3D object model for posed meshes and a coding agent for the remaining scene elements, yielding better rendering and depth accuracy.",
-      "upvotes": 1,
-      "arxiv_id": "2612.48539",
-      "url": "https://huggingface.co/papers/2612.48539",
-      "githubRepo": null
-    },
-    {
-      "title": "ARM-FAT: Adaptive veRtex Mixup Federated Adversarial Training Against Adversarial Attacks",
-      "summary": "The growing concerns regarding data privacy have propelled Federated Learning (FL) as a leading distributed machine learning paradigm, eliminating the need for ...",
-      "upvotes": 2,
-      "arxiv_id": "2612.51060",
-      "url": "https://huggingface.co/papers/2612.51060",
-      "githubRepo": "https://github.com/Skyress1/ARM-FAT"
     }
   ],
   "sources": [

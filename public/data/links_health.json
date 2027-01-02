@@ -1,23 +1,18 @@
 {
-  "timestamp": "2027-01-01T21:07:06.898Z",
+  "timestamp": "2027-01-02T02:22:36.225Z",
   "checked": 25,
-  "healthy": 22,
-  "broken": 3,
+  "healthy": 23,
+  "broken": 2,
   "issues": [
     {
-      "name": "Perplexity",
-      "url": "https://www.perplexity.ai",
+      "name": "Midjourney v6",
+      "url": "https://www.midjourney.com/",
       "status": 403
     },
     {
-      "name": "Phind",
-      "url": "https://www.phind.com",
+      "name": "Meta AI",
+      "url": "https://www.meta.ai",
       "status": 403
-    },
-    {
-      "name": "UltraFeedback",
-      "url": "https://huggingface.co/datasets/argilla/ultrafeedback",
-      "status": 401
     }
   ]
 }
