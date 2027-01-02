@@ -946,7 +946,7 @@ export const SupabaseConsole: React.FC<SupabaseConsoleProps> = ({
                       value={customBucketInput}
                       onChange={(e) => setCustomBucketInput(e.target.value)}
                       placeholder="e.g. avatars"
-                      className="flex-1 min-w-0 px-2.5 py-1.5 rounded-md border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#121212] text-xs outline-none focus:border-indigo-500"
+                      className="flex-1 min-w-0 px-2.5 py-1.5 rounded-md border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#121212] text-xs outline-none focus:border-neutral-500"
                     />
                     <button
                       type="button"
@@ -989,7 +989,7 @@ export const SupabaseConsole: React.FC<SupabaseConsoleProps> = ({
                       value={filesSearch}
                       onChange={(e) => setFilesSearch(e.target.value)}
                       placeholder="Search files..."
-                      className="w-full pl-8 pr-2.5 py-1.5 rounded-md border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#121212] text-xs outline-none focus:border-indigo-500"
+                      className="w-full pl-8 pr-2.5 py-1.5 rounded-md border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#121212] text-xs outline-none focus:border-neutral-500"
                     />
                   </div>
 
@@ -1154,7 +1154,7 @@ export const SupabaseConsole: React.FC<SupabaseConsoleProps> = ({
                     value={customTableInput}
                     onChange={(e) => setCustomTableInput(e.target.value)}
                     placeholder="custom table..."
-                    className="px-2.5 py-1.5 rounded-md border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#121212] text-xs font-mono outline-none w-36 focus:border-indigo-500"
+                    className="px-2.5 py-1.5 rounded-md border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#121212] text-xs font-mono outline-none w-36 focus:border-neutral-500"
                   />
                   <button
                     type="button"
@@ -1226,7 +1226,7 @@ export const SupabaseConsole: React.FC<SupabaseConsoleProps> = ({
                 value={rowsSearch}
                 onChange={(e) => setRowsSearch(e.target.value)}
                 placeholder={`Filter ${filteredRows.length} loaded records in "${selectedTable}"...`}
-                className="w-full pl-9 pr-3 py-1.5 rounded-md border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#121212] text-xs outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15"
+                className="w-full pl-9 pr-3 py-1.5 rounded-md border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#121212] text-xs outline-none focus:border-neutral-500 focus:ring-2 focus:ring-neutral-500/15"
               />
             </div>
           </div>
@@ -1679,7 +1679,7 @@ export const SupabaseConsole: React.FC<SupabaseConsoleProps> = ({
                   value={newBucketName}
                   onChange={(e) => setNewBucketName(e.target.value)}
                   placeholder="e.g. avatars, catalog-assets"
-                  className="w-full px-3 py-2 rounded-md border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#121212] text-xs font-mono outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15"
+                  className="w-full px-3 py-2 rounded-md border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#121212] text-xs font-mono outline-none focus:border-neutral-500 focus:ring-2 focus:ring-neutral-500/15"
                 />
               </div>
 

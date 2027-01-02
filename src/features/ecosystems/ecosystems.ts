@@ -52,9 +52,9 @@ const KNOWN_LABS: Record<string, LabMetadata> = {
     domain: "Native Multimodal · Open Weights · Bio AI",
     website: "https://deepmind.google",
     colorScheme: {
-      badge: "bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20",
-      accent: "text-blue-500",
-      tagBg: "bg-blue-500/5",
+      badge: "bg-neutral-500/10 text-neutral-600 dark:text-neutral-400 border-neutral-500/20",
+      accent: "text-neutral-500",
+      tagBg: "bg-neutral-500/5",
     },
   },
   "Anthropic": {
@@ -72,9 +72,9 @@ const KNOWN_LABS: Record<string, LabMetadata> = {
     domain: "Open Weights LLMs · Computer Vision · Speech",
     website: "https://ai.meta.com",
     colorScheme: {
-      badge: "bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border-indigo-500/20",
-      accent: "text-indigo-500",
-      tagBg: "bg-indigo-500/5",
+      badge: "bg-neutral-500/10 text-neutral-600 dark:text-neutral-400 border-neutral-500/20",
+      accent: "text-neutral-500",
+      tagBg: "bg-neutral-500/5",
     },
   },
   "DeepSeek AI": {
@@ -82,9 +82,9 @@ const KNOWN_LABS: Record<string, LabMetadata> = {
     domain: "Open Reasoning · Multi-head Latent Attention · MoE",
     website: "https://deepseek.com",
     colorScheme: {
-      badge: "bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border-cyan-500/20",
-      accent: "text-cyan-500",
-      tagBg: "bg-cyan-500/5",
+      badge: "bg-neutral-500/10 text-neutral-600 dark:text-neutral-400 border-neutral-500/20",
+      accent: "text-neutral-500",
+      tagBg: "bg-neutral-500/5",
     },
   },
   "Mistral AI": {
@@ -102,9 +102,9 @@ const KNOWN_LABS: Record<string, LabMetadata> = {
     domain: "Small Language Models · SLMs · Enterprise",
     website: "https://microsoft.com/ai",
     colorScheme: {
-      badge: "bg-sky-500/10 text-sky-600 dark:text-sky-400 border-sky-500/20",
-      accent: "text-sky-500",
-      tagBg: "bg-sky-500/5",
+      badge: "bg-neutral-500/10 text-neutral-600 dark:text-neutral-400 border-neutral-500/20",
+      accent: "text-neutral-500",
+      tagBg: "bg-neutral-500/5",
     },
   },
   "Alibaba (Qwen)": {
@@ -172,9 +172,9 @@ const KNOWN_LABS: Record<string, LabMetadata> = {
     domain: "Photorealism · Creative Direction · V6",
     website: "https://midjourney.com",
     colorScheme: {
-      badge: "bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20",
-      accent: "text-blue-500",
-      tagBg: "bg-blue-500/5",
+      badge: "bg-neutral-500/10 text-neutral-600 dark:text-neutral-400 border-neutral-500/20",
+      accent: "text-neutral-500",
+      tagBg: "bg-neutral-500/5",
     },
   },
   "Perplexity": {
@@ -232,9 +232,9 @@ const KNOWN_LABS: Record<string, LabMetadata> = {
     domain: "Fast Inference · Cloud Clusters · Open Weights",
     website: "https://together.ai",
     colorScheme: {
-      badge: "bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20",
-      accent: "text-blue-500",
-      tagBg: "bg-blue-500/5",
+      badge: "bg-neutral-500/10 text-neutral-600 dark:text-neutral-400 border-neutral-500/20",
+      accent: "text-neutral-500",
+      tagBg: "bg-neutral-500/5",
     },
   },
   "Apple": {
@@ -282,9 +282,9 @@ const KNOWN_LABS: Record<string, LabMetadata> = {
     domain: "Edge LLMs · MiniCPM · Multimodal",
     website: "https://openbmb.cn",
     colorScheme: {
-      badge: "bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20",
-      accent: "text-blue-500",
-      tagBg: "bg-blue-500/5",
+      badge: "bg-neutral-500/10 text-neutral-600 dark:text-neutral-400 border-neutral-500/20",
+      accent: "text-neutral-500",
+      tagBg: "bg-neutral-500/5",
     },
   },
   "LangChain": {
@@ -302,9 +302,9 @@ const KNOWN_LABS: Record<string, LabMetadata> = {
     domain: "GLM Architecture · Video Diffusion · Tsinghua",
     website: "https://zhipuai.cn",
     colorScheme: {
-      badge: "bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border-indigo-500/20",
-      accent: "text-indigo-500",
-      tagBg: "bg-indigo-500/5",
+      badge: "bg-neutral-500/10 text-neutral-600 dark:text-neutral-400 border-neutral-500/20",
+      accent: "text-neutral-500",
+      tagBg: "bg-neutral-500/5",
     },
   },
   "Tencent": {
@@ -312,9 +312,9 @@ const KNOWN_LABS: Record<string, LabMetadata> = {
     domain: "Generative Video · Hunyuan · Enterprise",
     website: "https://tencent.com",
     colorScheme: {
-      badge: "bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20",
-      accent: "text-blue-500",
-      tagBg: "bg-blue-500/5",
+      badge: "bg-neutral-500/10 text-neutral-600 dark:text-neutral-400 border-neutral-500/20",
+      accent: "text-neutral-500",
+      tagBg: "bg-neutral-500/5",
     },
   },
   "ByteDance": {
@@ -322,9 +322,9 @@ const KNOWN_LABS: Record<string, LabMetadata> = {
     domain: "Recommendation AI · Multimodal · Video",
     website: "https://bytedance.com",
     colorScheme: {
-      badge: "bg-sky-500/10 text-sky-600 dark:text-sky-400 border-sky-500/20",
-      accent: "text-sky-500",
-      tagBg: "bg-sky-500/5",
+      badge: "bg-neutral-500/10 text-neutral-600 dark:text-neutral-400 border-neutral-500/20",
+      accent: "text-neutral-500",
+      tagBg: "bg-neutral-500/5",
     },
   },
   "Baidu": {
@@ -332,9 +332,9 @@ const KNOWN_LABS: Record<string, LabMetadata> = {
     domain: "ERNIE Series · PaddlePaddle · Search AI",
     website: "https://baidu.com",
     colorScheme: {
-      badge: "bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20",
-      accent: "text-blue-500",
-      tagBg: "bg-blue-500/5",
+      badge: "bg-neutral-500/10 text-neutral-600 dark:text-neutral-400 border-neutral-500/20",
+      accent: "text-neutral-500",
+      tagBg: "bg-neutral-500/5",
     },
   },
   "Stanford AI": {
@@ -372,9 +372,9 @@ const KNOWN_LABS: Record<string, LabMetadata> = {
     domain: "Multi-Agent Systems · Role-Playing Orchestration",
     website: "https://crewai.com",
     colorScheme: {
-      badge: "bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border-indigo-500/20",
-      accent: "text-indigo-500",
-      tagBg: "bg-indigo-500/5",
+      badge: "bg-neutral-500/10 text-neutral-600 dark:text-neutral-400 border-neutral-500/20",
+      accent: "text-neutral-500",
+      tagBg: "bg-neutral-500/5",
     },
   },
   "Unsloth AI": {
@@ -392,9 +392,9 @@ const KNOWN_LABS: Record<string, LabMetadata> = {
     domain: "Long Context · Kimi · Reasoning",
     website: "https://moonshot.cn",
     colorScheme: {
-      badge: "bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20",
-      accent: "text-blue-500",
-      tagBg: "bg-blue-500/5",
+      badge: "bg-neutral-500/10 text-neutral-600 dark:text-neutral-400 border-neutral-500/20",
+      accent: "text-neutral-500",
+      tagBg: "bg-neutral-500/5",
     },
   },
   "Cognition AI": {
@@ -442,9 +442,9 @@ const KNOWN_LABS: Record<string, LabMetadata> = {
     domain: "Open Science · Dolma · OLMo · NLP",
     website: "https://allenai.org",
     colorScheme: {
-      badge: "bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border-cyan-500/20",
-      accent: "text-cyan-500",
-      tagBg: "bg-cyan-500/5",
+      badge: "bg-neutral-500/10 text-neutral-600 dark:text-neutral-400 border-neutral-500/20",
+      accent: "text-neutral-500",
+      tagBg: "bg-neutral-500/5",
     },
   },
   "Technology Innovation Institute (TII)": {
@@ -452,9 +452,9 @@ const KNOWN_LABS: Record<string, LabMetadata> = {
     domain: "Falcon Foundation Models · High Compute",
     website: "https://tii.ae",
     colorScheme: {
-      badge: "bg-sky-500/10 text-sky-600 dark:text-sky-400 border-sky-500/20",
-      accent: "text-sky-500",
-      tagBg: "bg-sky-500/5",
+      badge: "bg-neutral-500/10 text-neutral-600 dark:text-neutral-400 border-neutral-500/20",
+      accent: "text-neutral-500",
+      tagBg: "bg-neutral-500/5",
     },
   },
   "Cloudflare": {
@@ -512,9 +512,9 @@ const KNOWN_LABS: Record<string, LabMetadata> = {
     domain: "Multi-Step Reasoning · Step 5 Preview · Multi-modal",
     website: "https://stepfun.com",
     colorScheme: {
-      badge: "bg-violet-500/10 text-violet-600 dark:text-violet-400 border-violet-500/20",
-      accent: "text-violet-500",
-      tagBg: "bg-violet-500/5",
+      badge: "bg-neutral-500/10 text-neutral-600 dark:text-neutral-400 border-neutral-500/20",
+      accent: "text-neutral-500",
+      tagBg: "bg-neutral-500/5",
     },
   },
   "InclusionAI": {
@@ -532,9 +532,9 @@ const KNOWN_LABS: Record<string, LabMetadata> = {
     domain: "Liquid Neural Networks · LFM · Edge AI",
     website: "https://liquid.ai",
     colorScheme: {
-      badge: "bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border-cyan-500/20",
-      accent: "text-cyan-500",
-      tagBg: "bg-cyan-500/5",
+      badge: "bg-neutral-500/10 text-neutral-600 dark:text-neutral-400 border-neutral-500/20",
+      accent: "text-neutral-500",
+      tagBg: "bg-neutral-500/5",
     },
   },
   "Thinking Machines": {
@@ -542,9 +542,9 @@ const KNOWN_LABS: Record<string, LabMetadata> = {
     domain: "Frontier Research · Foundation Models",
     website: "https://thinkingmachines.ai",
     colorScheme: {
-      badge: "bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border-indigo-500/20",
-      accent: "text-indigo-500",
-      tagBg: "bg-indigo-500/5",
+      badge: "bg-neutral-500/10 text-neutral-600 dark:text-neutral-400 border-neutral-500/20",
+      accent: "text-neutral-500",
+      tagBg: "bg-neutral-500/5",
     },
   },
   "Upstage": {
@@ -552,9 +552,9 @@ const KNOWN_LABS: Record<string, LabMetadata> = {
     domain: "Solar LLMs · Document AI · Enterprise",
     website: "https://upstage.ai",
     colorScheme: {
-      badge: "bg-violet-500/10 text-violet-600 dark:text-violet-400 border-violet-500/20",
-      accent: "text-violet-500",
-      tagBg: "bg-violet-500/5",
+      badge: "bg-neutral-500/10 text-neutral-600 dark:text-neutral-400 border-neutral-500/20",
+      accent: "text-neutral-500",
+      tagBg: "bg-neutral-500/5",
     },
   },
   "Nous Research": {
@@ -572,9 +572,9 @@ const KNOWN_LABS: Record<string, LabMetadata> = {
     domain: "Granite Series · Enterprise AI · Open Weights",
     website: "https://ibm.com/granite",
     colorScheme: {
-      badge: "bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20",
-      accent: "text-blue-500",
-      tagBg: "bg-blue-500/5",
+      badge: "bg-neutral-500/10 text-neutral-600 dark:text-neutral-400 border-neutral-500/20",
+      accent: "text-neutral-500",
+      tagBg: "bg-neutral-500/5",
     },
   },
   "LG AI Research": {
@@ -612,9 +612,9 @@ const KNOWN_LABS: Record<string, LabMetadata> = {
     domain: "Agentic Reasoning · Open Weights · Nex-N2",
     website: "https://github.com/nex-agi",
     colorScheme: {
-      badge: "bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border-indigo-500/20",
-      accent: "text-indigo-500",
-      tagBg: "bg-indigo-500/5",
+      badge: "bg-neutral-500/10 text-neutral-600 dark:text-neutral-400 border-neutral-500/20",
+      accent: "text-neutral-500",
+      tagBg: "bg-neutral-500/5",
     },
   },
   "RadixArk": {
@@ -622,9 +622,9 @@ const KNOWN_LABS: Record<string, LabMetadata> = {
     domain: "Quantized Inference · RL · Open Weights",
     website: "https://huggingface.co/RadixArk",
     colorScheme: {
-      badge: "bg-sky-500/10 text-sky-600 dark:text-sky-400 border-sky-500/20",
-      accent: "text-sky-500",
-      tagBg: "bg-sky-500/5",
+      badge: "bg-neutral-500/10 text-neutral-600 dark:text-neutral-400 border-neutral-500/20",
+      accent: "text-neutral-500",
+      tagBg: "bg-neutral-500/5",
     },
   },
   "KT": {
@@ -712,9 +712,9 @@ const KNOWN_LABS: Record<string, LabMetadata> = {
     domain: "RAG Frameworks · Document Agents",
     website: "https://llamaindex.ai",
     colorScheme: {
-      badge: "bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border-indigo-500/20",
-      accent: "text-indigo-500",
-      tagBg: "bg-indigo-500/5",
+      badge: "bg-neutral-500/10 text-neutral-600 dark:text-neutral-400 border-neutral-500/20",
+      accent: "text-neutral-500",
+      tagBg: "bg-neutral-500/5",
     },
   },
   "EleutherAI": {
@@ -722,9 +722,9 @@ const KNOWN_LABS: Record<string, LabMetadata> = {
     domain: "Open Science · Evals · Pretraining",
     website: "https://eleuther.ai",
     colorScheme: {
-      badge: "bg-sky-500/10 text-sky-600 dark:text-sky-400 border-sky-500/20",
-      accent: "text-sky-500",
-      tagBg: "bg-sky-500/5",
+      badge: "bg-neutral-500/10 text-neutral-600 dark:text-neutral-400 border-neutral-500/20",
+      accent: "text-neutral-500",
+      tagBg: "bg-neutral-500/5",
     },
   },
   "LAION": {
@@ -732,9 +732,9 @@ const KNOWN_LABS: Record<string, LabMetadata> = {
     domain: "Open Datasets · Multimodal Research",
     website: "https://laion.ai",
     colorScheme: {
-      badge: "bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20",
-      accent: "text-blue-500",
-      tagBg: "bg-blue-500/5",
+      badge: "bg-neutral-500/10 text-neutral-600 dark:text-neutral-400 border-neutral-500/20",
+      accent: "text-neutral-500",
+      tagBg: "bg-neutral-500/5",
     },
   },
   "Aleph Alpha": {
@@ -742,9 +742,9 @@ const KNOWN_LABS: Record<string, LabMetadata> = {
     domain: "Sovereign Enterprise AI · Explainability",
     website: "https://aleph-alpha.com",
     colorScheme: {
-      badge: "bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border-cyan-500/20",
-      accent: "text-cyan-500",
-      tagBg: "bg-cyan-500/5",
+      badge: "bg-neutral-500/10 text-neutral-600 dark:text-neutral-400 border-neutral-500/20",
+      accent: "text-neutral-500",
+      tagBg: "bg-neutral-500/5",
     },
   },
   "Multiverse Computing": {
@@ -752,9 +752,9 @@ const KNOWN_LABS: Record<string, LabMetadata> = {
     domain: "Model Compression · CompactifAI",
     website: "https://multiversecomputing.com",
     colorScheme: {
-      badge: "bg-violet-500/10 text-violet-600 dark:text-violet-400 border-violet-500/20",
-      accent: "text-violet-500",
-      tagBg: "bg-violet-500/5",
+      badge: "bg-neutral-500/10 text-neutral-600 dark:text-neutral-400 border-neutral-500/20",
+      accent: "text-neutral-500",
+      tagBg: "bg-neutral-500/5",
     },
   },
   "Zyphra": {
@@ -841,9 +841,9 @@ export function groupEntriesByEcosystem(entries: Entry[]): EcosystemGroup[] {
       domain: known?.domain || `${primaryEntry?.task || "AI Research"} · ${countParts.join(" · ") || "1 Asset"}`,
       website: known?.website || primaryEntry?.url,
       colorScheme: known?.colorScheme || {
-        badge: "bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20",
-        accent: "text-blue-500",
-        tagBg: "bg-blue-500/5",
+        badge: "bg-neutral-500/10 text-neutral-600 dark:text-neutral-400 border-neutral-500/20",
+        accent: "text-neutral-500",
+        tagBg: "bg-neutral-500/5",
       },
       totalCount: sorted.length,
       modelsCount,

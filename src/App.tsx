@@ -1277,8 +1277,8 @@ const Inner: React.FC = () => {
             : announcement.type === "success"
             ? "bg-emerald-500/15 border-emerald-500/30 text-emerald-300"
             : announcement.type === "special"
-            ? "bg-gradient-to-r from-violet-600/20 via-fuchsia-600/20 to-amber-500/20 border-violet-500/30 text-white"
-            : "bg-sky-500/15 border-sky-500/30 text-sky-300"
+            ? "bg-gradient-to-r from-neutral-600/20 via-fuchsia-600/20 to-amber-500/20 border-neutral-500/30 text-white"
+            : "bg-neutral-500/15 border-neutral-500/30 text-neutral-300"
         }`}>
           <div className="flex items-center gap-2 max-w-5xl mx-auto w-full justify-center">
             <Sparkles size={14} className="shrink-0" />
@@ -1330,7 +1330,7 @@ const Inner: React.FC = () => {
         <Suspense
           fallback={
             <div className="flex-1 min-h-[60vh] flex items-center justify-center p-12">
-              <RefreshCw className="animate-spin text-indigo-600 dark:text-indigo-400" size={28} />
+              <RefreshCw className="animate-spin text-neutral-600 dark:text-neutral-400" size={28} />
             </div>
           }
         >

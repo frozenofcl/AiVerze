@@ -146,7 +146,7 @@ export const AdminDirectorySection: React.FC<AdminDirectorySectionProps> = ({
               value={directorySearch}
               onChange={(e) => onSearchChange(e.target.value)}
               placeholder="Search active catalog by name, org, or task..."
-              className="w-full pl-9 pr-3 py-1.5 rounded-md border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#121212] text-xs text-neutral-950 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-neutral-500 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15"
+              className="w-full pl-9 pr-3 py-1.5 rounded-md border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#121212] text-xs text-neutral-950 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-neutral-500 outline-none focus:border-neutral-500 focus:ring-2 focus:ring-neutral-500/15"
             />
           </div>
 
@@ -154,7 +154,7 @@ export const AdminDirectorySection: React.FC<AdminDirectorySectionProps> = ({
             <select
               value={directoryTaskFilter}
               onChange={(e) => onTaskFilterChange(e.target.value)}
-              className="px-3 py-1.5 rounded-md border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#191919] text-xs font-medium text-neutral-800 dark:text-neutral-200 outline-none focus:border-indigo-500 cursor-pointer hover:border-neutral-400 dark:hover:border-white/25 transition-colors"
+              className="px-3 py-1.5 rounded-md border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#191919] text-xs font-medium text-neutral-800 dark:text-neutral-200 outline-none focus:border-neutral-500 cursor-pointer hover:border-neutral-400 dark:hover:border-white/25 transition-colors"
             >
               <option value="All Tasks">All tasks</option>
               {taskCounts.map(([taskName]) => (
@@ -167,7 +167,7 @@ export const AdminDirectorySection: React.FC<AdminDirectorySectionProps> = ({
             <select
               value={directorySortBy}
               onChange={(e) => onSortByChange(e.target.value as CatalogSortBy)}
-              className="px-3 py-1.5 rounded-md border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#191919] text-xs font-medium text-neutral-800 dark:text-neutral-200 outline-none focus:border-indigo-500 cursor-pointer hover:border-neutral-400 dark:hover:border-white/25 transition-colors"
+              className="px-3 py-1.5 rounded-md border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#191919] text-xs font-medium text-neutral-800 dark:text-neutral-200 outline-none focus:border-neutral-500 cursor-pointer hover:border-neutral-400 dark:hover:border-white/25 transition-colors"
             >
               <option value="recent">Sort: Default</option>
               <option value="name">Sort: Name A–Z</option>

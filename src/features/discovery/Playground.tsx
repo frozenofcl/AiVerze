@@ -319,7 +319,7 @@ export const Playground: React.FC = () => {
                 onChange={(e) => setPrompt(e.target.value)}
                 placeholder="Enter a prompt to test across selected models..."
                 rows={5}
-                className="w-full px-3 py-2.5 rounded-md border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#191919] text-neutral-950 dark:text-white placeholder:text-neutral-400 text-xs leading-relaxed resize-none outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15 transition-colors"
+                className="w-full px-3 py-2.5 rounded-md border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#191919] text-neutral-950 dark:text-white placeholder:text-neutral-400 text-xs leading-relaxed resize-none outline-none focus:border-neutral-500 focus:ring-2 focus:ring-neutral-500/15 transition-colors"
               />
             </div>
 
@@ -347,7 +347,7 @@ export const Playground: React.FC = () => {
                     onChange={(e) => setSystemInstruction(e.target.value)}
                     placeholder="Describe how the model should answer…"
                     rows={3}
-                    className="w-full px-3 py-2 rounded-md border border-neutral-200 dark:border-white/10 bg-white dark:bg-[#121212] text-neutral-950 dark:text-white placeholder:text-neutral-400 text-xs leading-relaxed resize-none outline-none focus:border-indigo-500"
+                    className="w-full px-3 py-2 rounded-md border border-neutral-200 dark:border-white/10 bg-white dark:bg-[#121212] text-neutral-950 dark:text-white placeholder:text-neutral-400 text-xs leading-relaxed resize-none outline-none focus:border-neutral-500"
                   />
                   <div className="flex items-start gap-1.5">
                     <Info size={11} className="mt-0.5 shrink-0 text-neutral-400" />

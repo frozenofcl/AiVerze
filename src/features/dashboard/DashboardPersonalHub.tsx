@@ -130,12 +130,12 @@ export const DashboardPersonalHub: React.FC<DashboardPersonalHubProps> = ({
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-neutral-200/70 dark:border-white/[0.06]">
         <div>
           <div className="flex flex-wrap items-center gap-2 mb-1">
-            <Sparkles size={14} className="text-indigo-500" />
+            <Sparkles size={14} className="text-neutral-500" />
             <span className="text-[11px] font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
               Personal Workspace
             </span>
             {onboardingProfile?.role && (
-              <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 border border-indigo-500/20">
+              <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-neutral-500/10 text-neutral-600 dark:text-neutral-300 border border-neutral-500/20">
                 {roleLabel(onboardingProfile.role)}
               </span>
             )}
@@ -165,8 +165,8 @@ export const DashboardPersonalHub: React.FC<DashboardPersonalHubProps> = ({
               className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                 activeTab === "for_you"
                   ? isAmoled
-                    ? "bg-indigo-500/20 text-indigo-300 border border-indigo-500/30"
-                    : "bg-white text-indigo-600 shadow-2xs"
+                    ? "bg-neutral-500/20 text-neutral-300 border border-neutral-500/30"
+                    : "bg-white text-neutral-600 shadow-2xs"
                   : "text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white border border-transparent"
               }`}
             >
@@ -181,8 +181,8 @@ export const DashboardPersonalHub: React.FC<DashboardPersonalHubProps> = ({
               className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                 activeTab === "saved"
                   ? isAmoled
-                    ? "bg-indigo-500/20 text-indigo-300 border border-indigo-500/30"
-                    : "bg-white text-indigo-600 shadow-2xs"
+                    ? "bg-neutral-500/20 text-neutral-300 border border-neutral-500/30"
+                    : "bg-white text-neutral-600 shadow-2xs"
                   : "text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white border border-transparent"
               }`}
             >
@@ -198,8 +198,8 @@ export const DashboardPersonalHub: React.FC<DashboardPersonalHubProps> = ({
               className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                 activeTab === "recent"
                   ? isAmoled
-                    ? "bg-indigo-500/20 text-indigo-300 border border-indigo-500/30"
-                    : "bg-white text-indigo-600 shadow-2xs"
+                    ? "bg-neutral-500/20 text-neutral-300 border border-neutral-500/30"
+                    : "bg-white text-neutral-600 shadow-2xs"
                   : "text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white border border-transparent"
               }`}
             >
@@ -214,11 +214,11 @@ export const DashboardPersonalHub: React.FC<DashboardPersonalHubProps> = ({
             onClick={onOpenWizard}
             className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${
               isAmoled
-                ? "border-white/10 bg-[#191919] text-neutral-200 hover:border-indigo-500/40"
+                ? "border-white/10 bg-[#191919] text-neutral-200 hover:border-neutral-500/40"
                 : "border-neutral-200 bg-neutral-50 text-neutral-700 hover:bg-neutral-100"
             }`}
           >
-            <SlidersHorizontal size={12} className="text-indigo-500" />
+            <SlidersHorizontal size={12} className="text-neutral-500" />
             <span>Tool finder</span>
           </button>
         </div>
@@ -240,7 +240,7 @@ export const DashboardPersonalHub: React.FC<DashboardPersonalHubProps> = ({
                 onClick={() => toggleInterest(chip.id)}
                 className={`px-2.5 py-1 rounded-full text-[11px] font-semibold border transition-all cursor-pointer ${
                   selected
-                    ? "bg-indigo-600 text-white border-indigo-600 shadow-2xs"
+                    ? "bg-neutral-600 text-white border-neutral-600 shadow-2xs"
                     : isAmoled
                     ? "border-white/[0.08] bg-[#191919] text-neutral-300 hover:border-white/20 hover:text-white"
                     : "border-neutral-200 bg-neutral-50 text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900"
@@ -282,7 +282,7 @@ export const DashboardPersonalHub: React.FC<DashboardPersonalHubProps> = ({
           <button
             type="button"
             onClick={() => onOpenAuth("signin")}
-            className="px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white shadow-xs cursor-pointer shrink-0 self-start sm:self-auto"
+            className="px-4 py-2 rounded-xl text-xs font-semibold bg-neutral-950 text-white hover:bg-neutral-800 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200 shadow-xs cursor-pointer shrink-0 self-start sm:self-auto"
           >
             Sign In to Sync Bookmarks
           </button>
@@ -314,8 +314,8 @@ export const DashboardPersonalHub: React.FC<DashboardPersonalHubProps> = ({
                 onClick={() => onSelectEntry(entry)}
                 className={`group p-4 rounded-2xl border flex flex-col justify-between gap-3 cursor-pointer transition-all hover:-translate-y-0.5 ${
                   isAmoled
-                    ? "bg-[#191919] border-white/[0.07] hover:border-indigo-500/35 hover:bg-[#222222]"
-                    : "bg-neutral-50/75 border-neutral-200/80 hover:bg-white hover:border-indigo-300 shadow-2xs"
+                    ? "bg-[#191919] border-white/[0.07] hover:border-neutral-500/35 hover:bg-[#222222]"
+                    : "bg-neutral-50/75 border-neutral-200/80 hover:bg-white hover:border-neutral-300 shadow-2xs"
                 }`}
               >
                 <div>
@@ -336,7 +336,7 @@ export const DashboardPersonalHub: React.FC<DashboardPersonalHubProps> = ({
                       aria-label={isBookmarked ? "Remove bookmark" : "Bookmark resource"}
                       className={`p-1 rounded-lg transition-colors cursor-pointer ${
                         isBookmarked
-                          ? "text-indigo-500 bg-indigo-500/15"
+                          ? "text-neutral-500 bg-neutral-500/15"
                           : "text-neutral-400 hover:text-neutral-700 dark:hover:text-white"
                       }`}
                     >
@@ -344,7 +344,7 @@ export const DashboardPersonalHub: React.FC<DashboardPersonalHubProps> = ({
                     </button>
                   </div>
 
-                  <h4 className="text-sm font-semibold text-neutral-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors truncate">
+                  <h4 className="text-sm font-semibold text-neutral-900 dark:text-white group-hover:text-neutral-600 dark:group-hover:text-neutral-400 transition-colors truncate">
                     {entry.name}
                   </h4>
                   <p className="text-xs text-neutral-500 dark:text-neutral-400 line-clamp-2 mt-1 leading-relaxed">
@@ -358,7 +358,7 @@ export const DashboardPersonalHub: React.FC<DashboardPersonalHubProps> = ({
                       {entry.task}
                     </span>
                     {matchCount > 0 && activeInterests.length > 0 && (
-                      <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 shrink-0">
+                      <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-neutral-500/10 text-neutral-600 dark:text-neutral-300 shrink-0">
                         {interestLabels.get(activeInterests[0]) ? "Matched" : "Fit"}
                       </span>
                     )}
@@ -371,7 +371,7 @@ export const DashboardPersonalHub: React.FC<DashboardPersonalHubProps> = ({
                   </div>
                   <ArrowRight
                     size={12}
-                    className="text-indigo-500 opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all shrink-0"
+                    className="text-neutral-500 opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all shrink-0"
                   />
                 </div>
               </div>
@@ -385,7 +385,7 @@ export const DashboardPersonalHub: React.FC<DashboardPersonalHubProps> = ({
           <button
             type="button"
             onClick={onViewSaved}
-            className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline inline-flex items-center gap-1 cursor-pointer"
+            className="text-xs font-semibold text-neutral-600 dark:text-neutral-400 hover:underline inline-flex items-center gap-1 cursor-pointer"
           >
             <span>Open all {bookmarks.length} saved resources</span>
             <ArrowRight size={12} />

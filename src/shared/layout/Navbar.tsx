@@ -413,7 +413,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               >
                 <Bookmark
                   size={16}
-                  className={bookmarksCount > 0 ? "fill-current text-indigo-600 dark:text-indigo-400" : ""}
+                  className={bookmarksCount > 0 ? "fill-current text-neutral-600 dark:text-neutral-400" : ""}
                 />
                 {bookmarksCount > 0 && (
                   <span className="text-[11px] font-mono tabular-nums">{bookmarksCount}</span>
@@ -426,12 +426,12 @@ export const Navbar: React.FC<NavbarProps> = ({
               onClick={onAddEntry}
               className={`hidden sm:inline-flex items-center gap-1 h-9 px-3 rounded-full text-xs font-semibold border transition-colors cursor-pointer shrink-0 whitespace-nowrap ${
                 isAmoled
-                  ? "border-white/12 bg-[#191919] text-neutral-200 hover:bg-white/[0.06] hover:border-indigo-500/40"
-                  : "border-neutral-200/90 bg-white text-neutral-700 hover:bg-neutral-100 hover:border-indigo-300"
+                  ? "border-white/12 bg-[#191919] text-neutral-200 hover:bg-white/[0.06] hover:border-neutral-500/40"
+                  : "border-neutral-200/90 bg-white text-neutral-700 hover:bg-neutral-100 hover:border-neutral-300"
               }`}
               title="Submit a new AI model or tool"
             >
-              <Plus size={15} className="text-indigo-600 dark:text-indigo-400" />
+              <Plus size={15} className="text-neutral-600 dark:text-neutral-400" />
               <span>Submit</span>
             </button>
           </SignedIn>
@@ -459,22 +459,19 @@ export const Navbar: React.FC<NavbarProps> = ({
                 aria-controls={isAppsOpen ? "tools-panel" : undefined}
                 aria-label="Tools"
                 title="Tools"
-                className={`flex items-center justify-center gap-1 px-2 h-9 rounded-lg text-sm font-medium transition-colors cursor-pointer ${
+                className={`flex h-9 cursor-pointer items-center gap-1.5 rounded-lg px-3 text-sm font-medium transition-colors ${
                   isAppsOpen || isFeaturesActive
-                    ? isAmoled
-                      ? "bg-indigo-500/20 text-indigo-300"
-                      : "bg-indigo-50 text-indigo-600"
-                    : isAmoled
-                    ? "text-neutral-300 hover:text-white hover:bg-white/[0.06]"
-                    : "text-neutral-600 hover:text-neutral-950 hover:bg-neutral-100"
+                    ? "bg-neutral-100 text-neutral-950 ring-1 ring-inset ring-neutral-200 dark:bg-white/10 dark:text-white dark:ring-white/15"
+                    : "text-neutral-600 hover:bg-neutral-100 hover:text-neutral-950 dark:text-neutral-300 dark:hover:bg-white/10 dark:hover:text-white"
                 }`}
               >
-                Tools <ChevronDown size={14} className={isAppsOpen ? "rotate-180" : ""} />
+                Tools
+                <ChevronDown size={14} className={`transition-transform motion-reduce:transition-none ${isAppsOpen ? "rotate-180" : ""}`} />
               </button>
 
               {isAppsOpen && (
-                <div id="tools-panel" className="absolute right-0 top-full z-50 w-56 pt-2">
-                  <div className="max-h-[calc(100dvh-5rem)] overflow-y-auto rounded-xl border border-neutral-200 bg-white p-1.5 text-sm text-neutral-800 shadow-lg dark:border-white/10 dark:bg-[#121212] dark:text-neutral-100">
+                <div id="tools-panel" className="absolute right-0 top-full z-50 w-64 pt-2">
+                  <div className="max-h-[calc(100dvh-5rem)] overflow-y-auto rounded-xl border border-neutral-200 bg-white p-2 text-sm font-medium text-neutral-800 shadow-xl shadow-black/10 dark:border-white/10 dark:bg-[#121212] dark:text-neutral-100">
                     {([
                       [Terminal, "Playground", () => onViewFeatures("playground")],
                       [Swords, "Compare models", () => onViewFeatures("compare")],
@@ -487,9 +484,13 @@ export const Navbar: React.FC<NavbarProps> = ({
                       if (!action) return null;
                       return (
                         <div key={label} className={compactOnly ? "lg:hidden" : "last:mt-1 last:border-t last:border-neutral-200 last:pt-1 dark:last:border-white/10"}>
-                          <button type="button" className="flex w-full items-center gap-3 rounded-md px-3 py-2.5 text-left hover:bg-neutral-100 dark:hover:bg-white/10"
+                          <button type="button" className="group flex w-full items-center gap-3 rounded-lg px-2 py-2 text-left hover:bg-neutral-100 focus-visible:bg-neutral-100 dark:hover:bg-white/10 dark:focus-visible:bg-white/10"
                             onClick={() => { setIsAppsOpen(false); action(); }}>
-                            <Icon size={16} />{label}
+                            <span className="grid size-8 place-items-center rounded-lg border border-neutral-200 bg-white dark:border-white/10 dark:bg-neutral-900">
+                              <Icon size={16} />
+                            </span>
+                            {label}
+                            <ArrowRight size={14} aria-hidden="true" className="ml-auto mr-1 opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100" />
                           </button>
                         </div>
                       );
@@ -633,7 +634,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <div className="flex items-center justify-between pb-3.5 border-b border-neutral-200/80 dark:border-white/[0.08]">
                   <div className="flex items-center gap-2">
                     <span className="font-bold text-lg text-neutral-900 dark:text-white">AiVerze</span>
-                    <span className="inline-flex items-center gap-1.5 text-[10.5px] font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-600 border border-indigo-200/70 dark:bg-indigo-500/15 dark:text-indigo-300 dark:border-indigo-500/30">
+                    <span className="inline-flex items-center gap-1.5 text-[10.5px] font-semibold px-2.5 py-0.5 rounded-full bg-neutral-50 text-neutral-600 border border-neutral-200/70 dark:bg-neutral-500/15 dark:text-neutral-300 dark:border-neutral-500/30">
                       <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                       {entryCount} resources
                     </span>
@@ -702,11 +703,11 @@ export const Navbar: React.FC<NavbarProps> = ({
                       }`}
                     >
                       <div className="flex items-center gap-3">
-                        <Building2 size={17} className={isEcosystemsActive ? "" : "text-sky-500"} />
+                        <Building2 size={17} className={isEcosystemsActive ? "" : "text-neutral-500"} />
                         <span>AI labs</span>
                       </div>
                       {ecosystemsCount && (
-                        <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 tabular-nums">
+                        <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-neutral-50 dark:bg-neutral-500/15 text-neutral-600 dark:text-neutral-300 tabular-nums">
                           {ecosystemsCount}
                         </span>
                       )}
@@ -744,7 +745,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                       }`}
                     >
                       <div className="flex items-center gap-3">
-                        <LearnIcon size={17} className={isLearnActive ? "" : "text-indigo-500"} />
+                        <LearnIcon size={17} className={isLearnActive ? "" : "text-neutral-500"} />
                         <span>Learn</span>
                       </div>
                     </button>
@@ -869,7 +870,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                         <span>Saved Bookmarks</span>
                       </div>
                       {bookmarksCount > 0 && (
-                        <span className="text-xs font-mono font-semibold px-2 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-300">
+                        <span className="text-xs font-mono font-semibold px-2 py-0.5 rounded-full bg-neutral-50 dark:bg-neutral-500/15 text-neutral-600 dark:text-neutral-300">
                           {bookmarksCount}
                         </span>
                       )}
@@ -888,7 +889,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                         setIsMobileMenuOpen(false);
                         openAuthModal("signup");
                       }}
-                      className="w-full py-2.5 rounded-full text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white shadow-sm shadow-indigo-500/20 text-center cursor-pointer"
+                      className="w-full py-2.5 rounded-full text-xs font-semibold bg-neutral-950 text-white hover:bg-neutral-800 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200 shadow-sm text-center cursor-pointer"
                     >
                       Get started free
                     </button>
@@ -913,7 +914,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                         setIsMobileMenuOpen(false);
                         onAddEntry();
                       }}
-                      className="w-full flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-full text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white shadow-sm shadow-indigo-500/20 cursor-pointer"
+                      className="w-full flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-full text-xs font-semibold bg-neutral-950 text-white hover:bg-neutral-800 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200 shadow-sm cursor-pointer"
                     >
                       <Plus size={14} />
                       <span>Submit a resource</span>

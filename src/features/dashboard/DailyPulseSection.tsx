@@ -172,8 +172,8 @@ export const DailyPulseSection: React.FC<DailyPulseSectionProps> = ({
                 className={`px-3 sm:px-3.5 py-1.5 rounded-xl text-xs font-medium transition-all flex items-center gap-1.5 cursor-pointer shrink-0 whitespace-nowrap ${
                   isActive
                     ? isAmoled
-                      ? "bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 shadow-xs font-semibold"
-                      : "bg-white text-indigo-600 shadow-xs font-semibold"
+                      ? "bg-neutral-500/15 text-neutral-300 border border-neutral-500/30 shadow-xs font-semibold"
+                      : "bg-white text-neutral-600 shadow-xs font-semibold"
                     : "text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white border border-transparent"
                 }`}
               >
@@ -200,8 +200,8 @@ export const DailyPulseSection: React.FC<DailyPulseSectionProps> = ({
                 <span
                   className={`px-2.5 py-0.5 rounded-full text-[11px] font-medium border flex items-center gap-1 ${
                     isAmoled
-                      ? "bg-indigo-500/15 text-indigo-300 border-indigo-500/30"
-                      : "bg-indigo-50 text-indigo-600 border-indigo-200/80 shadow-xs"
+                      ? "bg-neutral-500/15 text-neutral-300 border-neutral-500/30"
+                      : "bg-neutral-50 text-neutral-600 border-neutral-200/80 shadow-xs"
                   }`}
                 >
                   <Sparkles size={11} /> Spotlight of the Day
@@ -250,7 +250,7 @@ export const DailyPulseSection: React.FC<DailyPulseSectionProps> = ({
                         : "bg-neutral-50/80 border-neutral-200/80 shadow-xs"
                     }`}
                   >
-                    <Cpu size={16} className="text-indigo-500 dark:text-indigo-400 shrink-0 mt-0.5" />
+                    <Cpu size={16} className="text-neutral-500 dark:text-neutral-400 shrink-0 mt-0.5" />
                     <div>
                       <span className="block text-[10px] uppercase font-semibold tracking-wider text-neutral-500 dark:text-neutral-400">
                         Architecture Specs
@@ -269,7 +269,7 @@ export const DailyPulseSection: React.FC<DailyPulseSectionProps> = ({
                         : "bg-neutral-50/80 border-neutral-200/80 shadow-xs"
                     }`}
                   >
-                    <Layers size={16} className="text-cyan-600 dark:text-cyan-400 shrink-0 mt-0.5" />
+                    <Layers size={16} className="text-neutral-600 dark:text-neutral-400 shrink-0 mt-0.5" />
                     <div>
                       <span className="block text-[10px] uppercase font-semibold tracking-wider text-neutral-500 dark:text-neutral-400">
                         Verified Benchmarks
@@ -289,7 +289,7 @@ export const DailyPulseSection: React.FC<DailyPulseSectionProps> = ({
                 <button
                   type="button"
                   onClick={() => onSelectEntry(spotlight)}
-                  className="px-5 py-2.5 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white shadow-sm shadow-indigo-500/20 transition-all flex items-center justify-center gap-2 cursor-pointer"
+                  className="px-5 py-2.5 rounded-xl text-xs font-semibold bg-neutral-950 text-white hover:bg-neutral-800 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200 shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
                 >
                   Inspect Details <ArrowRight size={13} />
                 </button>
@@ -325,8 +325,8 @@ export const DailyPulseSection: React.FC<DailyPulseSectionProps> = ({
                 rel="noopener noreferrer"
                 className={`group p-5 rounded-2xl border transition-all duration-200 flex flex-col justify-between cursor-pointer ${
                   isAmoled
-                    ? "bg-[#121212] border-white/[0.08] hover:border-indigo-500/35 hover:bg-[#121212]"
-                    : "bg-white border-neutral-200/80 hover:border-indigo-300 shadow-2xs hover:shadow-xs"
+                    ? "bg-[#121212] border-white/[0.08] hover:border-neutral-500/35 hover:bg-[#121212]"
+                    : "bg-white border-neutral-200/80 hover:border-neutral-300 shadow-2xs hover:shadow-xs"
                 } hover:-translate-y-0.5`}
               >
                 <div>
@@ -334,8 +334,8 @@ export const DailyPulseSection: React.FC<DailyPulseSectionProps> = ({
                     <span
                       className={`text-[10px] px-2 py-0.5 rounded-full font-medium uppercase tracking-wider border ${
                         isAmoled
-                          ? "bg-indigo-500/10 text-indigo-300 border-indigo-500/20"
-                          : "bg-indigo-50 text-indigo-700 border-indigo-200/80"
+                          ? "bg-neutral-500/10 text-neutral-300 border-neutral-500/20"
+                          : "bg-neutral-50 text-neutral-700 border-neutral-200/80"
                       }`}
                     >
                       {m.pipeline_tag}
@@ -344,7 +344,7 @@ export const DailyPulseSection: React.FC<DailyPulseSectionProps> = ({
                       by <span className="text-neutral-700 dark:text-neutral-300">{m.author}</span>
                     </span>
                   </div>
-                  <h4 className="text-sm font-semibold mb-2 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors text-neutral-900 dark:text-white break-all">
+                  <h4 className="text-sm font-semibold mb-2 group-hover:text-neutral-600 dark:group-hover:text-neutral-400 transition-colors text-neutral-900 dark:text-white break-all">
                     {m.id}
                   </h4>
                 </div>
@@ -359,7 +359,7 @@ export const DailyPulseSection: React.FC<DailyPulseSectionProps> = ({
                       {m.downloads.toLocaleString()}
                     </span>
                   </div>
-                  <span className="flex items-center gap-1 font-medium text-indigo-600 dark:text-indigo-400 group-hover:gap-1.5 transition-all">
+                  <span className="flex items-center gap-1 font-medium text-neutral-600 dark:text-neutral-400 group-hover:gap-1.5 transition-all">
                     {m.source || "Hugging Face"} <ExternalLink size={11} />
                   </span>
                 </div>
@@ -389,8 +389,8 @@ export const DailyPulseSection: React.FC<DailyPulseSectionProps> = ({
                 rel="noopener noreferrer"
                 className={`group p-5 rounded-2xl border transition-all duration-200 flex flex-col justify-between cursor-pointer ${
                   isAmoled
-                    ? "bg-[#121212] border-white/[0.08] hover:border-indigo-500/35 hover:bg-[#121212]"
-                    : "bg-white border-neutral-200/80 hover:border-indigo-300 shadow-2xs hover:shadow-xs"
+                    ? "bg-[#121212] border-white/[0.08] hover:border-neutral-500/35 hover:bg-[#121212]"
+                    : "bg-white border-neutral-200/80 hover:border-neutral-300 shadow-2xs hover:shadow-xs"
                 } hover:-translate-y-0.5`}
               >
                 <div>
@@ -398,8 +398,8 @@ export const DailyPulseSection: React.FC<DailyPulseSectionProps> = ({
                     <span
                       className={`text-[10px] px-2.5 py-0.5 rounded-full font-medium uppercase tracking-wider border flex items-center gap-1 ${
                         isAmoled
-                          ? "bg-indigo-500/10 text-indigo-300 border-indigo-500/20"
-                          : "bg-indigo-50 text-indigo-700 border-indigo-200/80"
+                          ? "bg-neutral-500/10 text-neutral-300 border-neutral-500/20"
+                          : "bg-neutral-50 text-neutral-700 border-neutral-200/80"
                       }`}
                     >
                       <FileText size={10} /> Research Paper
@@ -408,14 +408,14 @@ export const DailyPulseSection: React.FC<DailyPulseSectionProps> = ({
                       <ThumbsUp size={11} /> {p.upvotes}
                     </span>
                   </div>
-                  <h4 className="text-sm font-semibold mb-2 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors text-neutral-900 dark:text-white line-clamp-2">
+                  <h4 className="text-sm font-semibold mb-2 group-hover:text-neutral-600 dark:group-hover:text-neutral-400 transition-colors text-neutral-900 dark:text-white line-clamp-2">
                     {p.title}
                   </h4>
                   <p className="text-xs leading-relaxed text-neutral-500 dark:text-neutral-400 line-clamp-3 mb-4 font-normal">
                     {p.summary}
                   </p>
                 </div>
-                <div className="pt-3 border-t border-neutral-100 dark:border-white/[0.06] flex items-center justify-between text-xs text-indigo-600 dark:text-indigo-400 font-medium">
+                <div className="pt-3 border-t border-neutral-100 dark:border-white/[0.06] flex items-center justify-between text-xs text-neutral-600 dark:text-neutral-400 font-medium">
                   <span>Read on ArXiv / HF Papers</span>
                   <ExternalLink size={11} className="group-hover:translate-x-0.5 transition-transform" />
                 </div>
@@ -473,20 +473,20 @@ export const DailyPulseSection: React.FC<DailyPulseSectionProps> = ({
                     rel="noopener noreferrer"
                     className={`group p-3.5 rounded-xl border transition-all flex flex-col justify-between gap-2 ${
                       isAmoled
-                        ? "bg-[#191919] border-white/[0.07] hover:border-indigo-500/35"
-                        : "bg-neutral-50/70 border-neutral-200/80 hover:bg-white hover:border-indigo-300"
+                        ? "bg-[#191919] border-white/[0.07] hover:border-neutral-500/35"
+                        : "bg-neutral-50/70 border-neutral-200/80 hover:bg-white hover:border-neutral-300"
                     }`}
                   >
                     <div className="space-y-1.5">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 border border-indigo-500/20">
+                        <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-neutral-500/10 text-neutral-600 dark:text-neutral-300 border border-neutral-500/20">
                           {asset.type} · {asset.task}
                         </span>
                         <span className="text-[10px] font-mono text-neutral-400 truncate">
                           {asset.org}
                         </span>
                       </div>
-                      <h5 className="text-xs sm:text-sm font-semibold text-neutral-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors truncate">
+                      <h5 className="text-xs sm:text-sm font-semibold text-neutral-900 dark:text-white group-hover:text-neutral-600 dark:group-hover:text-neutral-400 transition-colors truncate">
                         <EntryLogo entry={asset} size={20} /> {asset.name}
                       </h5>
                       <p className="text-[11px] text-neutral-500 dark:text-neutral-400 line-clamp-2 leading-relaxed">
@@ -495,7 +495,7 @@ export const DailyPulseSection: React.FC<DailyPulseSectionProps> = ({
                     </div>
                     <div className="flex items-center justify-between text-[10px] pt-2 border-t border-neutral-200/60 dark:border-white/[0.06] text-neutral-500 dark:text-neutral-400">
                       <span>{asset.license}</span>
-                      <span className="inline-flex items-center gap-1 font-semibold text-indigo-600 dark:text-indigo-400">
+                      <span className="inline-flex items-center gap-1 font-semibold text-neutral-600 dark:text-neutral-400">
                         Source <ExternalLink size={10} />
                       </span>
                     </div>

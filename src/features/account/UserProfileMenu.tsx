@@ -210,7 +210,7 @@ export const UserProfileMenu: React.FC<UserProfileMenuProps> = ({
     `relative flex items-center rounded-md border transition-colors w-full ${
       readOnly
         ? "bg-neutral-50 dark:bg-white/[0.03] border-neutral-200 dark:border-white/[0.08] opacity-75"
-        : "bg-white dark:bg-[#121212] border-neutral-300 dark:border-white/15 hover:border-neutral-400 dark:hover:border-white/25 focus-within:border-indigo-500 focus-within:ring-2 focus-within:ring-indigo-500/15"
+        : "bg-white dark:bg-[#121212] border-neutral-300 dark:border-white/15 hover:border-neutral-400 dark:hover:border-white/25 focus-within:border-neutral-500 focus-within:ring-2 focus-within:ring-neutral-500/15"
     }`;
 
   const dividerCls = "border-r border-neutral-200 dark:border-white/[0.08] text-neutral-500 dark:text-neutral-400";
@@ -555,7 +555,7 @@ export const UserProfileMenu: React.FC<UserProfileMenuProps> = ({
                           </a>
                         )}
                       </div>
-                      <div className="flex items-center gap-2 rounded-md border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#121212] px-2 py-1.5 focus-within:border-indigo-500 focus-within:ring-2 focus-within:ring-indigo-500/15 transition-colors">
+                      <div className="flex items-center gap-2 rounded-md border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#121212] px-2 py-1.5 focus-within:border-neutral-500 focus-within:ring-2 focus-within:ring-neutral-500/15 transition-colors">
                         <div className="w-5 h-5 rounded border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-[#191919] text-neutral-700 dark:text-neutral-300 flex items-center justify-center shrink-0">
                           <Icon className="w-3 h-3" />
                         </div>

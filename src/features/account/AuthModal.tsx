@@ -396,7 +396,7 @@ export const AuthModal: React.FC = () => {
 
             {forgotEmailSent ? (
               <div className="text-center py-6 space-y-4">
-                <div className="w-12 h-12 rounded-2xl mx-auto flex items-center justify-center bg-indigo-500/10 text-indigo-500 dark:text-indigo-400 border border-indigo-500/20">
+                <div className="w-12 h-12 rounded-2xl mx-auto flex items-center justify-center bg-neutral-500/10 text-neutral-500 dark:text-neutral-400 border border-neutral-500/20">
                   <CheckCircle2 size={24} />
                 </div>
                 <div>

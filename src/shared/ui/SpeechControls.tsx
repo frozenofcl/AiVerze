@@ -68,14 +68,14 @@ export const SpeechSettingsPopover: React.FC<SpeechSettingsPopoverProps> = ({
     >
       <div className="flex items-center justify-between mb-3">
         <div className="flex items-center gap-1.5 text-xs font-semibold text-neutral-900 dark:text-white">
-          <SlidersHorizontal size={13} className="text-indigo-500" />
+          <SlidersHorizontal size={13} className="text-neutral-500" />
           <span>Voice Reading</span>
         </div>
         {supported && (
           <button
             type="button"
             onClick={onPreview}
-            className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-medium bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-500/25 transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-medium bg-neutral-50 dark:bg-neutral-500/15 text-neutral-600 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-500/25 transition-colors cursor-pointer"
           >
             <Volume2 size={11} />
             <span>Preview</span>
@@ -113,7 +113,7 @@ export const SpeechSettingsPopover: React.FC<SpeechSettingsPopoverProps> = ({
               }}
               className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full border transition-colors cursor-pointer ${
                 prefs.autoRead
-                  ? 'bg-indigo-600 border-indigo-500'
+                  ? 'bg-neutral-600 border-neutral-500'
                   : 'bg-neutral-300 dark:bg-neutral-700 border-neutral-300 dark:border-neutral-600'
               }`}
             >
@@ -137,7 +137,7 @@ export const SpeechSettingsPopover: React.FC<SpeechSettingsPopoverProps> = ({
               id="vox-voice-select"
               value={prefs.voiceURI ?? ''}
               onChange={(e) => onUpdatePrefs({ voiceURI: e.target.value || null })}
-              className="w-full px-2.5 py-1.5 rounded-xl border border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#191919] text-xs text-neutral-900 dark:text-white outline-none focus:border-indigo-500"
+              className="w-full px-2.5 py-1.5 rounded-xl border border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#191919] text-xs text-neutral-900 dark:text-white outline-none focus:border-neutral-500"
             >
               <option value="">
                 Auto{autoVoice ? ` · ${autoVoice.label} (${autoVoice.quality})` : ''}
@@ -166,8 +166,8 @@ export const SpeechSettingsPopover: React.FC<SpeechSettingsPopoverProps> = ({
                     onClick={() => onUpdatePrefs({ rate })}
                     className={`py-1 rounded-lg text-[11px] font-mono transition-colors cursor-pointer border ${
                       active
-                        ? 'bg-indigo-600 text-white border-indigo-600 font-semibold'
-                        : 'bg-neutral-50 dark:bg-[#191919] text-neutral-600 dark:text-neutral-300 border-neutral-200/80 dark:border-white/[0.08] hover:border-indigo-400'
+                        ? 'bg-neutral-600 text-white border-neutral-600 font-semibold'
+                        : 'bg-neutral-50 dark:bg-[#191919] text-neutral-600 dark:text-neutral-300 border-neutral-200/80 dark:border-white/[0.08] hover:border-neutral-400'
                     }`}
                   >
                     {rate}x
@@ -213,14 +213,14 @@ export const LiveReadingBar: React.FC<LiveReadingBarProps> = ({
 
   return (
     <div
-      className={`mt-2.5 rounded-xl border border-indigo-200/80 dark:border-indigo-500/30 bg-indigo-50/70 dark:bg-indigo-500/10 ${
+      className={`mt-2.5 rounded-xl border border-neutral-200/80 dark:border-neutral-500/30 bg-neutral-50/70 dark:bg-neutral-500/10 ${
         compact ? 'px-2.5 py-1.5' : 'px-3 py-2'
       } flex flex-col gap-1.5`}
       aria-live="off"
     >
       <div className="flex items-center gap-2 min-w-0">
         <span
-          className={`shrink-0 inline-flex items-center gap-1 font-semibold text-indigo-700 dark:text-indigo-300 ${
+          className={`shrink-0 inline-flex items-center gap-1 font-semibold text-neutral-700 dark:text-neutral-300 ${
             compact ? 'text-[10px]' : 'text-[11px]'
           }`}
         >
@@ -253,7 +253,7 @@ export const LiveReadingBar: React.FC<LiveReadingBarProps> = ({
           <button
             type="button"
             onClick={isPaused ? onResume : onPause}
-            className="p-1 rounded-md text-indigo-700 dark:text-indigo-200 hover:bg-indigo-200/60 dark:hover:bg-indigo-500/20 transition-colors cursor-pointer"
+            className="p-1 rounded-md text-neutral-700 dark:text-neutral-200 hover:bg-neutral-200/60 dark:hover:bg-neutral-500/20 transition-colors cursor-pointer"
             title={isPaused ? 'Resume reading' : 'Pause reading'}
             aria-label={isPaused ? 'Resume reading' : 'Pause reading'}
           >
@@ -262,7 +262,7 @@ export const LiveReadingBar: React.FC<LiveReadingBarProps> = ({
           <button
             type="button"
             onClick={onStop}
-            className="p-1 rounded-md text-indigo-700 dark:text-indigo-200 hover:bg-indigo-200/60 dark:hover:bg-indigo-500/20 transition-colors cursor-pointer"
+            className="p-1 rounded-md text-neutral-700 dark:text-neutral-200 hover:bg-neutral-200/60 dark:hover:bg-neutral-500/20 transition-colors cursor-pointer"
             title="Stop reading"
             aria-label="Stop reading"
           >
@@ -271,9 +271,9 @@ export const LiveReadingBar: React.FC<LiveReadingBarProps> = ({
         </div>
       </div>
 
-      <div className="h-1 w-full rounded-full bg-indigo-200/60 dark:bg-white/[0.08] overflow-hidden">
+      <div className="h-1 w-full rounded-full bg-neutral-200/60 dark:bg-white/[0.08] overflow-hidden">
         <div
-          className={`h-full rounded-full bg-indigo-600 dark:bg-indigo-400 transition-all duration-300 ${
+          className={`h-full rounded-full bg-neutral-600 dark:bg-neutral-400 transition-all duration-300 ${
             state.waitingForStream ? 'animate-pulse' : ''
           }`}
           style={{ width: `${state.waitingForStream ? 100 : progressPct}%` }}

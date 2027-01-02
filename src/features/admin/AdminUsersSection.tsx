@@ -118,7 +118,7 @@ export const AdminUsersSection: React.FC<AdminUsersSectionProps> = ({
               value={usersSearch}
               onChange={(e) => onUsersSearchChange(e.target.value)}
               placeholder="Search by display name, @handle, role, or email..."
-              className="w-full pl-9 pr-3 py-1.5 rounded-md border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#121212] text-xs text-neutral-950 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-neutral-500 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15 transition-colors"
+              className="w-full pl-9 pr-3 py-1.5 rounded-md border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#121212] text-xs text-neutral-950 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-neutral-500 outline-none focus:border-neutral-500 focus:ring-2 focus:ring-neutral-500/15 transition-colors"
             />
           </div>
 
@@ -126,7 +126,7 @@ export const AdminUsersSection: React.FC<AdminUsersSectionProps> = ({
             <select
               value={usersRoleFilter}
               onChange={(e) => onUsersRoleFilterChange(e.target.value)}
-              className="px-3 py-1.5 rounded-md border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#191919] text-xs font-medium text-neutral-800 dark:text-neutral-200 outline-none focus:border-indigo-500 cursor-pointer hover:border-neutral-400 dark:hover:border-white/25 transition-colors"
+              className="px-3 py-1.5 rounded-md border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#191919] text-xs font-medium text-neutral-800 dark:text-neutral-200 outline-none focus:border-neutral-500 cursor-pointer hover:border-neutral-400 dark:hover:border-white/25 transition-colors"
             >
               <option value="all">All roles ({users.length})</option>
               <option value="developer">Developers</option>
@@ -140,7 +140,7 @@ export const AdminUsersSection: React.FC<AdminUsersSectionProps> = ({
             <select
               value={usersSortBy}
               onChange={(e) => onUsersSortByChange(e.target.value as UserSortBy)}
-              className="px-3 py-1.5 rounded-md border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#191919] text-xs font-medium text-neutral-800 dark:text-neutral-200 outline-none focus:border-indigo-500 cursor-pointer hover:border-neutral-400 dark:hover:border-white/25 transition-colors"
+              className="px-3 py-1.5 rounded-md border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#191919] text-xs font-medium text-neutral-800 dark:text-neutral-200 outline-none focus:border-neutral-500 cursor-pointer hover:border-neutral-400 dark:hover:border-white/25 transition-colors"
             >
               <option value="recent">Sort: Last active</option>
               <option value="name">Sort: Name A–Z</option>

@@ -293,7 +293,7 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
   };
 
   const selectClass =
-    "appearance-none pl-3 pr-7 py-1.5 rounded-md text-xs font-medium border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#191919] text-neutral-800 dark:text-neutral-200 focus:outline-none focus:border-indigo-500 cursor-pointer hover:border-neutral-400 dark:hover:border-white/25 transition-colors";
+    "appearance-none pl-3 pr-7 py-1.5 rounded-md text-xs font-medium border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#191919] text-neutral-800 dark:text-neutral-200 focus:outline-none focus:border-neutral-500 cursor-pointer hover:border-neutral-400 dark:hover:border-white/25 transition-colors";
 
   return (
     <div className="w-full bg-white text-neutral-950 dark:bg-neutral-950 dark:text-neutral-50 min-h-[calc(100vh-4rem)]">
@@ -494,7 +494,7 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Filter models, labs..."
-                className="w-full pl-9 pr-8 py-2 rounded-md text-xs border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#121212] text-neutral-950 dark:text-white placeholder:text-neutral-400 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15 transition-colors"
+                className="w-full pl-9 pr-8 py-2 rounded-md text-xs border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#121212] text-neutral-950 dark:text-white placeholder:text-neutral-400 focus:outline-none focus:border-neutral-500 focus:ring-2 focus:ring-neutral-500/15 transition-colors"
               />
               {searchQuery && (
                 <button

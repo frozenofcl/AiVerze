@@ -117,7 +117,7 @@ function CompareSelect({
               }}
               className={`w-full px-3.5 py-2 text-left text-xs transition-colors cursor-pointer ${
                 !value
-                  ? "bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 font-semibold"
+                  ? "bg-neutral-50 dark:bg-neutral-500/15 text-neutral-600 dark:text-neutral-300 font-semibold"
                   : "text-neutral-500 dark:text-neutral-400 hover:bg-neutral-100 dark:hover:bg-white/[0.06]"
               }`}
             >
@@ -136,7 +136,7 @@ function CompareSelect({
                 }}
                 className={`w-full px-3.5 py-2 text-left text-xs transition-colors cursor-pointer ${
                   c.name === value
-                    ? "bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 font-semibold"
+                    ? "bg-neutral-50 dark:bg-neutral-500/15 text-neutral-600 dark:text-neutral-300 font-semibold"
                     : "text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-white/[0.06]"
                 }`}
               >
@@ -475,7 +475,7 @@ export const DetailModal: React.FC<DetailModalProps> = ({
 
   const codeSnippets = useMemo(() => generateCodeSnippets(entry), [entry]);
   const selectCls =
-    "w-full px-3.5 py-2.5 rounded-lg text-sm border border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#191919] text-neutral-900 dark:text-white focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all";
+    "w-full px-3.5 py-2.5 rounded-lg text-sm border border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#191919] text-neutral-900 dark:text-white focus:outline-none focus:border-neutral-500 focus:ring-2 focus:ring-neutral-500/20 transition-all";
 
   // Keyboard shortcut: Escape to close
   useEffect(() => {
@@ -539,7 +539,7 @@ export const DetailModal: React.FC<DetailModalProps> = ({
             </h1>
 
             {isNew && (
-              <span className="inline-flex items-center text-[9px] font-black uppercase px-2.5 py-0.5 rounded-full bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 border border-indigo-500/25 animate-pulse">
+              <span className="inline-flex items-center text-[9px] font-black uppercase px-2.5 py-0.5 rounded-full bg-neutral-500/15 text-neutral-600 dark:text-neutral-300 border border-neutral-500/25 animate-pulse">
                 NEW
               </span>
             )}
@@ -585,7 +585,7 @@ export const DetailModal: React.FC<DetailModalProps> = ({
               aria-label={linkCopied ? "Link copied" : "Share link"}
               className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-medium border transition-all cursor-pointer ${
                 linkCopied
-                  ? "bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 border-indigo-200 dark:border-indigo-500/30"
+                  ? "bg-neutral-50 dark:bg-neutral-500/15 text-neutral-600 dark:text-neutral-300 border-neutral-200 dark:border-neutral-500/30"
                   : "border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#191919] text-neutral-600 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-50 dark:hover:bg-white/[0.06]"
               }`}
             >
@@ -651,11 +651,11 @@ export const DetailModal: React.FC<DetailModalProps> = ({
                   onClick={() => setActiveTab(id as TabType)}
                   className={`flex items-center gap-1.5 px-3.5 py-3 text-xs sm:text-[13px] font-medium border-b-2 transition-all cursor-pointer whitespace-nowrap ${
                     isActive
-                      ? "border-indigo-600 dark:border-indigo-400 text-indigo-600 dark:text-indigo-400 font-semibold"
+                      ? "border-neutral-600 dark:border-neutral-400 text-neutral-600 dark:text-neutral-400 font-semibold"
                       : "border-transparent text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white hover:border-neutral-300 dark:hover:border-white/20"
                   }`}
                 >
-                  <TabIcon size={14} className={isActive ? "text-indigo-600 dark:text-indigo-400" : "opacity-60"} />
+                  <TabIcon size={14} className={isActive ? "text-neutral-600 dark:text-neutral-400" : "opacity-60"} />
                   <span>{label}</span>
                 </button>
               );
@@ -675,7 +675,7 @@ export const DetailModal: React.FC<DetailModalProps> = ({
                   {/* Architecture & Engineering Card */}
                   <section className="p-5 sm:p-6 rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#121212]">
                     <div className="flex items-center gap-2 mb-3">
-                      <Cpu size={16} className="text-indigo-600 dark:text-indigo-400" />
+                      <Cpu size={16} className="text-neutral-600 dark:text-neutral-400" />
                       <h2 className="text-sm font-bold text-neutral-900 dark:text-white">
                         How it works
                       </h2>
@@ -727,11 +727,11 @@ export const DetailModal: React.FC<DetailModalProps> = ({
                             href={safeHttpUrl(c.url)}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl border border-neutral-200/70 dark:border-white/[0.07] bg-neutral-50/80 dark:bg-[#191919] hover:bg-neutral-100 dark:hover:bg-[#222222] hover:border-indigo-300 dark:hover:border-indigo-500/30 transition-colors group"
+                            className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl border border-neutral-200/70 dark:border-white/[0.07] bg-neutral-50/80 dark:bg-[#191919] hover:bg-neutral-100 dark:hover:bg-[#222222] hover:border-neutral-300 dark:hover:border-neutral-500/30 transition-colors group"
                           >
-                            <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 shrink-0" />
+                            <span className="w-1.5 h-1.5 rounded-full bg-neutral-500 shrink-0" />
                             <span className="flex-1 text-xs text-neutral-700 dark:text-neutral-300">{c.text}</span>
-                            <ExternalLink size={12} className="opacity-0 group-hover:opacity-100 transition-opacity text-indigo-600 dark:text-indigo-400 shrink-0" />
+                            <ExternalLink size={12} className="opacity-0 group-hover:opacity-100 transition-opacity text-neutral-600 dark:text-neutral-400 shrink-0" />
                           </a>
                         ))}
                       </div>
@@ -791,7 +791,7 @@ export const DetailModal: React.FC<DetailModalProps> = ({
                     <div className="flex items-center justify-between gap-3">
                       <div>
                         <h2 className="text-sm font-bold text-neutral-900 dark:text-white flex items-center gap-1.5">
-                          <Terminal size={15} className="text-indigo-600 dark:text-indigo-400" />
+                          <Terminal size={15} className="text-neutral-600 dark:text-neutral-400" />
                           Example code
                         </h2>
                       </div>
@@ -806,7 +806,7 @@ export const DetailModal: React.FC<DetailModalProps> = ({
                               onClick={() => setActiveCodeLang(lang)}
                               className={`px-3 py-1 rounded-lg font-medium capitalize transition-all cursor-pointer ${
                                 isLangActive
-                                  ? "bg-white dark:bg-[#121212] text-indigo-600 dark:text-indigo-400 font-semibold shadow-xs"
+                                  ? "bg-white dark:bg-[#121212] text-neutral-600 dark:text-neutral-400 font-semibold shadow-xs"
                                   : "text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white"
                               }`}
                             >
@@ -840,7 +840,7 @@ export const DetailModal: React.FC<DetailModalProps> = ({
                           onClick={handleCopyCode}
                           className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border border-white/[0.1] bg-[#121212] text-xs font-medium text-neutral-300 hover:text-white transition-all cursor-pointer"
                         >
-                          {copied ? <Check size={12} className="text-indigo-400" /> : <Copy size={12} />}
+                          {copied ? <Check size={12} className="text-neutral-400" /> : <Copy size={12} />}
                           <span>{copied ? "Copied" : "Copy Code"}</span>
                         </button>
                       </div>
@@ -882,7 +882,7 @@ export const DetailModal: React.FC<DetailModalProps> = ({
                         {[related.org, related.task !== entry.task && related.task].filter(Boolean).join(" · ")}
                       </span>
                     </span>
-                    <ArrowRight size={15} className="text-neutral-500 group-hover:text-indigo-400" />
+                    <ArrowRight size={15} className="text-neutral-500 group-hover:text-neutral-400" />
                   </button>
                 ))}
               </div>

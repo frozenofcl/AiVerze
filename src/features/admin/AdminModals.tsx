@@ -102,9 +102,9 @@ const MODAL_OVERLAY =
 const MODAL_CARD =
   "relative w-full rounded-xl border border-neutral-200 dark:border-white/10 bg-white dark:bg-[#121212] text-neutral-950 dark:text-neutral-50 shadow-2xl";
 const INPUT_CLS =
-  "w-full p-2.5 rounded-md border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#121212] text-xs text-neutral-950 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-neutral-500 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15 disabled:opacity-60";
+  "w-full p-2.5 rounded-md border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#121212] text-xs text-neutral-950 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-neutral-500 outline-none focus:border-neutral-500 focus:ring-2 focus:ring-neutral-500/15 disabled:opacity-60";
 const SELECT_CLS =
-  "w-full p-2.5 rounded-md border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#191919] text-xs text-neutral-950 dark:text-white outline-none focus:border-indigo-500 cursor-pointer";
+  "w-full p-2.5 rounded-md border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#191919] text-xs text-neutral-950 dark:text-white outline-none focus:border-neutral-500 cursor-pointer";
 const LABEL_CLS =
   "block text-[11px] font-medium text-neutral-600 dark:text-neutral-400 mb-1";
 const CLOSE_BTN_CLS =

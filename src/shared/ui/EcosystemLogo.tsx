@@ -215,7 +215,7 @@ export const EcosystemLogo: React.FC<EcosystemLogoProps> = ({
     return (
       <span
         style={{ width: size, height: size }}
-        className={`shrink-0 rounded-xl bg-blue-500/10 dark:bg-blue-600/15 border border-blue-500/30 flex items-center justify-center p-2.5 shadow-xs transition-transform duration-200 group-hover:scale-105 ${className}`}
+        className={`shrink-0 rounded-xl bg-neutral-500/10 dark:bg-neutral-600/15 border border-neutral-500/30 flex items-center justify-center p-2.5 shadow-xs transition-transform duration-200 group-hover:scale-105 ${className}`}
         title="Meta AI"
       >
         <svg viewBox="0 0 24 24" fill="#0081FB" className="w-full h-full">
@@ -230,7 +230,7 @@ export const EcosystemLogo: React.FC<EcosystemLogoProps> = ({
     return (
       <span
         style={{ width: size, height: size }}
-        className={`shrink-0 rounded-xl bg-blue-500/10 dark:bg-blue-600/20 border border-blue-500/30 flex items-center justify-center p-2 shadow-xs transition-transform duration-200 group-hover:scale-105 ${className}`}
+        className={`shrink-0 rounded-xl bg-neutral-500/10 dark:bg-neutral-600/20 border border-neutral-500/30 flex items-center justify-center p-2 shadow-xs transition-transform duration-200 group-hover:scale-105 ${className}`}
         title="DeepSeek AI"
       >
         <svg viewBox="0 0 24 24" fill="none" className="w-full h-full">
@@ -405,7 +405,7 @@ export const EcosystemLogo: React.FC<EcosystemLogoProps> = ({
     return (
       <span
         style={{ width: size, height: size }}
-        className={`shrink-0 rounded-xl bg-[#0e1628] border border-blue-500/30 text-white flex items-center justify-center p-2 shadow-xs transition-transform duration-200 group-hover:scale-105 ${className}`}
+        className={`shrink-0 rounded-xl bg-[#0e1628] border border-neutral-500/30 text-white flex items-center justify-center p-2 shadow-xs transition-transform duration-200 group-hover:scale-105 ${className}`}
         title="Midjourney"
       >
         <svg viewBox="0 0 24 24" fill="none" className="w-full h-full">
@@ -501,7 +501,7 @@ export const EcosystemLogo: React.FC<EcosystemLogoProps> = ({
     return (
       <span
         style={{ width: size, height: size }}
-        className={`shrink-0 rounded-xl bg-blue-500/10 dark:bg-blue-600/20 border border-blue-500/30 flex items-center justify-center p-2 shadow-xs transition-transform duration-200 group-hover:scale-105 ${className}`}
+        className={`shrink-0 rounded-xl bg-neutral-500/10 dark:bg-neutral-600/20 border border-neutral-500/30 flex items-center justify-center p-2 shadow-xs transition-transform duration-200 group-hover:scale-105 ${className}`}
         title="Together AI"
       >
         <svg viewBox="0 0 24 24" fill="none" className="w-full h-full">
@@ -580,7 +580,7 @@ export const EcosystemLogo: React.FC<EcosystemLogoProps> = ({
     return (
       <span
         style={{ width: size, height: size }}
-        className={`shrink-0 rounded-xl bg-blue-500/10 dark:bg-blue-600/20 border border-blue-500/30 text-[#0052D9] flex items-center justify-center p-2.5 shadow-xs transition-transform duration-200 group-hover:scale-105 ${className}`}
+        className={`shrink-0 rounded-xl bg-neutral-500/10 dark:bg-neutral-600/20 border border-neutral-500/30 text-[#0052D9] flex items-center justify-center p-2.5 shadow-xs transition-transform duration-200 group-hover:scale-105 ${className}`}
         title="Tencent"
       >
         <svg viewBox="0 0 24 24" fill="currentColor" className="w-full h-full">
@@ -595,7 +595,7 @@ export const EcosystemLogo: React.FC<EcosystemLogoProps> = ({
     return (
       <span
         style={{ width: size, height: size }}
-        className={`shrink-0 rounded-xl bg-blue-600/10 dark:bg-blue-600/20 border border-blue-600/30 text-[#2932E1] flex items-center justify-center p-2.5 shadow-xs transition-transform duration-200 group-hover:scale-105 ${className}`}
+        className={`shrink-0 rounded-xl bg-neutral-600/10 dark:bg-neutral-600/20 border border-neutral-600/30 text-[#2932E1] flex items-center justify-center p-2.5 shadow-xs transition-transform duration-200 group-hover:scale-105 ${className}`}
         title="Baidu"
       >
         <svg viewBox="0 0 24 24" fill="currentColor" className="w-full h-full">
@@ -610,7 +610,7 @@ export const EcosystemLogo: React.FC<EcosystemLogoProps> = ({
     return (
       <span
         style={{ width: size, height: size }}
-        className={`shrink-0 rounded-xl bg-sky-500/10 dark:bg-sky-600/20 border border-sky-500/30 flex items-center justify-center p-2.5 shadow-xs transition-transform duration-200 group-hover:scale-105 ${className}`}
+        className={`shrink-0 rounded-xl bg-neutral-500/10 dark:bg-neutral-600/20 border border-neutral-500/30 flex items-center justify-center p-2.5 shadow-xs transition-transform duration-200 group-hover:scale-105 ${className}`}
         title="ByteDance"
       >
         <svg viewBox="0 0 24 24" fill="none" className="w-full h-full">
@@ -739,7 +739,7 @@ export const EcosystemLogo: React.FC<EcosystemLogoProps> = ({
     return (
       <span
         style={{ width: size, height: size }}
-        className={`shrink-0 rounded-xl bg-indigo-500/10 dark:bg-indigo-600/20 border border-indigo-500/30 text-indigo-500 flex items-center justify-center p-2 shadow-xs transition-transform duration-200 group-hover:scale-105 ${className}`}
+        className={`shrink-0 rounded-xl bg-neutral-500/10 dark:bg-neutral-600/20 border border-neutral-500/30 text-indigo-500 flex items-center justify-center p-2 shadow-xs transition-transform duration-200 group-hover:scale-105 ${className}`}
         title="CrewAI"
       >
         <svg viewBox="0 0 24 24" fill="none" className="w-full h-full">

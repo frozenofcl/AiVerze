@@ -364,7 +364,7 @@ export const FrontierShowcase: React.FC<FrontierShowcaseProps> = ({
           <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-neutral-900 dark:text-white">
             {searchResults ? (
               <span>
-                Search: <span className="text-indigo-600 dark:text-indigo-400">&ldquo;{searchQuery}&rdquo;</span>
+                Search: <span className="text-neutral-600 dark:text-neutral-400">&ldquo;{searchQuery}&rdquo;</span>
               </span>
             ) : (
               currentConfig.title
@@ -398,8 +398,8 @@ export const FrontierShowcase: React.FC<FrontierShowcaseProps> = ({
                     className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium transition-all duration-150 cursor-pointer whitespace-nowrap border ${
                       isActive
                         ? isAmoled
-                          ? "bg-indigo-500/15 text-indigo-300 border-indigo-500/30 font-semibold shadow-xs"
-                          : "bg-white text-indigo-600 border-neutral-200/80 font-semibold shadow-xs"
+                          ? "bg-neutral-500/15 text-neutral-300 border-neutral-500/30 font-semibold shadow-xs"
+                          : "bg-white text-neutral-600 border-neutral-200/80 font-semibold shadow-xs"
                         : "border-transparent text-neutral-600 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-200/50 dark:hover:bg-white/[0.06]"
                     }`}
                   >
@@ -414,7 +414,7 @@ export const FrontierShowcase: React.FC<FrontierShowcaseProps> = ({
           <button
             type="button"
             onClick={() => onViewAll(currentCategory)}
-            className="px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white shadow-sm shadow-indigo-500/20 transition-all cursor-pointer flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 w-full sm:w-auto"
+            className="px-4 py-2 rounded-xl text-xs font-semibold bg-neutral-950 text-white hover:bg-neutral-800 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200 shadow-sm transition-all cursor-pointer flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 w-full sm:w-auto"
             title={`Open complete ${currentConfig.label} directory`}
           >
             <span>
@@ -468,14 +468,14 @@ export const FrontierShowcase: React.FC<FrontierShowcaseProps> = ({
                   : "bg-white border-neutral-200/85 text-neutral-700 shadow-2xs"
               }`}
             >
-              <ArrowLeftRight size={13} className="text-indigo-500 shrink-0" />
+              <ArrowLeftRight size={13} className="text-neutral-500 shrink-0" />
               {compareSelection.length === 0 ? (
                 <span className="text-[11px] text-neutral-500 dark:text-neutral-400">
                   Click <span className="font-semibold">⇄</span> on 2 cards to compare
                 </span>
               ) : compareSelection.length === 1 ? (
                 <div className="flex items-center gap-2">
-                  <span className="text-[11px] font-semibold text-indigo-600 dark:text-indigo-300 truncate max-w-[140px]">
+                  <span className="text-[11px] font-semibold text-neutral-600 dark:text-neutral-300 truncate max-w-[140px]">
                     {compareSelection[0]}
                   </span>
                   <span className="text-[11px] text-neutral-400">· pick 1 more</span>
@@ -496,7 +496,7 @@ export const FrontierShowcase: React.FC<FrontierShowcaseProps> = ({
                   <button
                     type="button"
                     onClick={() => onLaunchCompare(compareSelection[0], compareSelection[1])}
-                    className="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-indigo-600 hover:bg-indigo-500 text-white cursor-pointer whitespace-nowrap shrink-0"
+                    className="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-neutral-950 text-white hover:bg-neutral-800 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200 cursor-pointer whitespace-nowrap shrink-0"
                   >
                     Compare →
                   </button>
@@ -532,7 +532,7 @@ export const FrontierShowcase: React.FC<FrontierShowcaseProps> = ({
             <button
               type="button"
               onClick={() => onViewAll("All")}
-              className="px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white cursor-pointer shadow-sm shadow-indigo-500/20"
+              className="px-4 py-2 rounded-xl text-xs font-semibold bg-neutral-950 text-white hover:bg-neutral-800 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200 cursor-pointer shadow-sm"
             >
               Browse Complete Directory
             </button>
@@ -565,8 +565,8 @@ export const FrontierShowcase: React.FC<FrontierShowcaseProps> = ({
               onClick={() => onViewEcosystem(eco.name)}
               className={`group flex flex-col justify-between p-5 rounded-2xl border text-left transition-all duration-200 cursor-pointer ${
                 isAmoled
-                  ? "bg-[#121212] border-white/[0.08] hover:border-indigo-500/35 hover:bg-[#121212]"
-                  : "bg-white border-neutral-200/80 hover:border-indigo-300 shadow-2xs hover:shadow-xs"
+                  ? "bg-[#121212] border-white/[0.08] hover:border-neutral-500/35 hover:bg-[#121212]"
+                  : "bg-white border-neutral-200/80 hover:border-neutral-300 shadow-2xs hover:shadow-xs"
               } hover:-translate-y-0.5`}
             >
               <div>
@@ -574,7 +574,7 @@ export const FrontierShowcase: React.FC<FrontierShowcaseProps> = ({
                   <div className="flex items-center gap-3">
                     <EcosystemLogo name={eco.name} website={eco.website} size={40} />
                     <div>
-                      <h3 className="font-bold text-sm sm:text-base text-neutral-900 dark:text-white tracking-tight group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                      <h3 className="font-bold text-sm sm:text-base text-neutral-900 dark:text-white tracking-tight group-hover:text-neutral-600 dark:group-hover:text-neutral-400 transition-colors">
                         {eco.name}
                       </h3>
                       <p className="text-[11px] font-medium text-neutral-500 dark:text-neutral-400">
@@ -607,7 +607,7 @@ export const FrontierShowcase: React.FC<FrontierShowcaseProps> = ({
                 </div>
               </div>
 
-              <div className="mt-4 pt-3 border-t border-neutral-100 dark:border-white/[0.06] flex items-center justify-between text-xs font-semibold text-neutral-500 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+              <div className="mt-4 pt-3 border-t border-neutral-100 dark:border-white/[0.06] flex items-center justify-between text-xs font-semibold text-neutral-500 group-hover:text-neutral-600 dark:group-hover:text-neutral-400 transition-colors">
                 <span>View lab</span>
                 <ArrowRight size={12} className="group-hover:translate-x-1 transition-transform" />
               </div>
@@ -638,16 +638,16 @@ export const FrontierShowcase: React.FC<FrontierShowcaseProps> = ({
       <div
         className={`p-6 sm:p-8 rounded-2xl border flex flex-col md:flex-row md:items-center justify-between gap-5 transition-all ${
           isAmoled
-            ? "bg-gradient-to-r from-indigo-950/30 via-[#121212] to-violet-950/20 border-white/[0.08]"
-            : "bg-gradient-to-r from-indigo-50/70 via-white to-violet-50/60 border-indigo-200/70 shadow-2xs"
+            ? "bg-gradient-to-r from-neutral-950/30 via-[#121212] to-neutral-950/20 border-white/[0.08]"
+            : "bg-gradient-to-r from-neutral-50/70 via-white to-neutral-50/60 border-neutral-200/70 shadow-2xs"
         }`}
       >
         <div className="flex items-start sm:items-center gap-4">
           <div
             className={`w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 border ${
               isAmoled
-                ? "bg-indigo-500/15 border-indigo-500/30 text-indigo-400"
-                : "bg-indigo-50 border-indigo-200 text-indigo-600 shadow-2xs"
+                ? "bg-neutral-500/15 border-neutral-500/30 text-neutral-400"
+                : "bg-neutral-50 border-neutral-200 text-neutral-600 shadow-2xs"
             }`}
           >
             <Layers size={20} />
@@ -669,7 +669,7 @@ export const FrontierShowcase: React.FC<FrontierShowcaseProps> = ({
         <button
           type="button"
           onClick={() => onViewAll(currentCategory)}
-          className="px-5 py-2.5 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white shadow-sm shadow-indigo-500/20 transition-all cursor-pointer flex items-center gap-2 shrink-0 self-start sm:self-auto"
+          className="px-5 py-2.5 rounded-xl text-xs font-semibold bg-neutral-950 text-white hover:bg-neutral-800 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200 shadow-sm transition-all cursor-pointer flex items-center gap-2 shrink-0 self-start sm:self-auto"
         >
           <span>
             {currentCategory === "Ecosystems"

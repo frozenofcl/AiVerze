@@ -17,13 +17,13 @@ const BANNER_VARIANTS: Array<{
     id: "special",
     label: "Special Gradient",
     previewClass:
-      "bg-gradient-to-r from-violet-600/20 via-fuchsia-600/20 to-amber-500/20 border-violet-500/35 text-violet-900 dark:text-white",
+      "bg-gradient-to-r from-neutral-600/20 via-fuchsia-600/20 to-amber-500/20 border-neutral-500/35 text-neutral-900 dark:text-white",
   },
   {
     id: "info",
     label: "Info Notice",
     previewClass:
-      "bg-sky-500/12 border-sky-500/30 text-sky-800 dark:text-sky-200",
+      "bg-neutral-500/12 border-neutral-500/30 text-neutral-800 dark:text-neutral-200",
   },
   {
     id: "success",
@@ -166,7 +166,7 @@ export const AdminBroadcastSection: React.FC<AdminBroadcastSectionProps> = ({
             }
             rows={2}
             maxLength={180}
-            className="w-full p-2.5 rounded-md border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#121212] text-xs text-neutral-950 dark:text-white outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15"
+            className="w-full p-2.5 rounded-md border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#121212] text-xs text-neutral-950 dark:text-white outline-none focus:border-neutral-500 focus:ring-2 focus:ring-neutral-500/15"
           />
         </div>
 
@@ -183,7 +183,7 @@ export const AdminBroadcastSection: React.FC<AdminBroadcastSectionProps> = ({
                 onChange((prev) => ({ ...prev, linkText: e.target.value }))
               }
               placeholder="e.g. Explore Models"
-              className="w-full px-3 py-2 rounded-md border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#121212] text-xs text-neutral-950 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-neutral-500 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15"
+              className="w-full px-3 py-2 rounded-md border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#121212] text-xs text-neutral-950 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-neutral-500 outline-none focus:border-neutral-500 focus:ring-2 focus:ring-neutral-500/15"
             />
           </div>
           <div className="space-y-1.5">
@@ -197,7 +197,7 @@ export const AdminBroadcastSection: React.FC<AdminBroadcastSectionProps> = ({
                 onChange((prev) => ({ ...prev, linkUrl: e.target.value }))
               }
               placeholder="e.g. /entries or https://..."
-              className="w-full px-3 py-2 rounded-md border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#121212] text-xs font-mono text-neutral-950 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-neutral-500 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15"
+              className="w-full px-3 py-2 rounded-md border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#121212] text-xs font-mono text-neutral-950 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-neutral-500 outline-none focus:border-neutral-500 focus:ring-2 focus:ring-neutral-500/15"
             />
           </div>
         </div>

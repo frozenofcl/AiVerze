@@ -181,7 +181,7 @@ export const CompareArena: React.FC<CompareArenaProps> = ({
                 setOpenA(!openA);
                 setOpenB(false);
               }}
-              className="w-full px-3.5 py-2.5 rounded-md border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#191919] text-xs font-semibold text-neutral-950 dark:text-white text-left focus:outline-none focus:border-indigo-500 flex items-center justify-between transition-colors cursor-pointer"
+              className="w-full px-3.5 py-2.5 rounded-md border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#191919] text-xs font-semibold text-neutral-950 dark:text-white text-left focus:outline-none focus:border-neutral-500 flex items-center justify-between transition-colors cursor-pointer"
             >
               <div className="flex items-center gap-2.5 truncate">
                 {entryA && <EntryLogo entry={entryA} size={20} />}
@@ -205,7 +205,7 @@ export const CompareArena: React.FC<CompareArenaProps> = ({
                     placeholder="Search model or framework..."
                     value={searchA}
                     onChange={(e) => setSearchA(e.target.value)}
-                    className="w-full pl-8 pr-3 py-1.5 rounded-md border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-[#191919] text-xs text-neutral-950 dark:text-white outline-none focus:border-indigo-500"
+                    className="w-full pl-8 pr-3 py-1.5 rounded-md border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-[#191919] text-xs text-neutral-950 dark:text-white outline-none focus:border-neutral-500"
                     autoFocus
                   />
                 </div>
@@ -279,7 +279,7 @@ export const CompareArena: React.FC<CompareArenaProps> = ({
                 setOpenB(!openB);
                 setOpenA(false);
               }}
-              className="w-full px-3.5 py-2.5 rounded-md border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#191919] text-xs font-semibold text-neutral-950 dark:text-white text-left focus:outline-none focus:border-indigo-500 flex items-center justify-between transition-colors cursor-pointer"
+              className="w-full px-3.5 py-2.5 rounded-md border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#191919] text-xs font-semibold text-neutral-950 dark:text-white text-left focus:outline-none focus:border-neutral-500 flex items-center justify-between transition-colors cursor-pointer"
             >
               <div className="flex items-center gap-2.5 truncate">
                 {entryB && <EntryLogo entry={entryB} size={20} />}
@@ -303,7 +303,7 @@ export const CompareArena: React.FC<CompareArenaProps> = ({
                     placeholder="Search model or framework..."
                     value={searchB}
                     onChange={(e) => setSearchB(e.target.value)}
-                    className="w-full pl-8 pr-3 py-1.5 rounded-md border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-[#191919] text-xs text-neutral-950 dark:text-white outline-none focus:border-indigo-500"
+                    className="w-full pl-8 pr-3 py-1.5 rounded-md border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-[#191919] text-xs text-neutral-950 dark:text-white outline-none focus:border-neutral-500"
                     autoFocus
                   />
                 </div>

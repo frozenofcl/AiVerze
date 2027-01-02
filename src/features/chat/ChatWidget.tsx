@@ -811,7 +811,7 @@ export const ChatWidget: React.FC<ChatWidgetProps> = ({
         <p className="mb-3.5 last:mb-0 leading-relaxed text-neutral-800 dark:text-[#d1d5db] text-xs sm:text-[14.5px]" {...props} />
       ),
       ul: (props) => (
-        <ul className="list-disc pl-5 mb-3.5 space-y-1.5 marker:text-indigo-500/70 dark:marker:text-indigo-400/70 text-xs sm:text-[14.5px] text-neutral-800 dark:text-[#d1d5db]" {...props} />
+        <ul className="list-disc pl-5 mb-3.5 space-y-1.5 marker:text-neutral-500/70 dark:marker:text-neutral-400/70 text-xs sm:text-[14.5px] text-neutral-800 dark:text-[#d1d5db]" {...props} />
       ),
       ol: (props) => (
         <ol className="list-decimal pl-5 mb-3.5 space-y-1.5 marker:text-neutral-500 font-normal text-xs sm:text-[14.5px] text-neutral-800 dark:text-[#d1d5db]" {...props} />
@@ -820,7 +820,7 @@ export const ChatWidget: React.FC<ChatWidgetProps> = ({
         <li className="leading-relaxed [&>p]:mb-1.5 [&>p:last-child]:mb-0" {...props} />
       ),
       blockquote: ({ children }) => (
-        <blockquote className="my-3.5 border-l-3 border-indigo-500 dark:border-indigo-400 pl-3.5 py-1.5 italic text-neutral-600 dark:text-neutral-400 bg-neutral-100/50 dark:bg-white/[0.02] rounded-r-lg text-xs sm:text-[14px]">
+        <blockquote className="my-3.5 border-l-3 border-neutral-500 dark:border-neutral-400 pl-3.5 py-1.5 italic text-neutral-600 dark:text-neutral-400 bg-neutral-100/50 dark:bg-white/[0.02] rounded-r-lg text-xs sm:text-[14px]">
           {children}
         </blockquote>
       ),
@@ -843,7 +843,7 @@ export const ChatWidget: React.FC<ChatWidgetProps> = ({
             <button
               type="button"
               onClick={() => onEntrySelect(match.name)}
-              className="inline-flex items-center gap-0.5 font-semibold text-indigo-600 dark:text-indigo-400 hover:underline underline-offset-2 decoration-indigo-500/50 cursor-pointer"
+              className="inline-flex items-center gap-0.5 font-semibold text-neutral-600 dark:text-neutral-400 hover:underline underline-offset-2 decoration-neutral-500/50 cursor-pointer"
               title={`Inspect ${match.name} in AiVerze`}
             >
               <span>{children}</span>
@@ -864,7 +864,7 @@ export const ChatWidget: React.FC<ChatWidgetProps> = ({
           <div className="my-3.5 rounded-xl overflow-hidden border border-neutral-800 dark:border-white/[0.08] bg-[#0a0a0a] text-neutral-100 shadow-sm not-prose">
             <div className="flex items-center justify-between px-3.5 py-2 border-b border-white/[0.08] bg-[#191919] text-[11px] font-mono text-neutral-400">
               <span className="uppercase font-semibold tracking-wider text-neutral-300 flex items-center gap-1.5">
-                <Code size={12} className="text-indigo-400" />
+                <Code size={12} className="text-neutral-400" />
                 <span>{lang}</span>
               </span>
               <button
@@ -878,8 +878,8 @@ export const ChatWidget: React.FC<ChatWidgetProps> = ({
               >
                 {copiedCodeText === codeString ? (
                   <>
-                    <Check size={12} className="text-indigo-400" />
-                    <span className="text-indigo-400">Copied!</span>
+                    <Check size={12} className="text-neutral-400" />
+                    <span className="text-neutral-400">Copied!</span>
                   </>
                 ) : (
                   <>
@@ -889,7 +889,7 @@ export const ChatWidget: React.FC<ChatWidgetProps> = ({
                 )}
               </button>
             </div>
-            <pre className="p-4 overflow-x-auto font-mono text-xs sm:text-[13px] leading-relaxed text-neutral-200 no-scrollbar selection:bg-indigo-500/30">
+            <pre className="p-4 overflow-x-auto font-mono text-xs sm:text-[13px] leading-relaxed text-neutral-200 no-scrollbar selection:bg-neutral-500/30">
               <code>{codeString}</code>
             </pre>
           </div>
@@ -903,7 +903,7 @@ export const ChatWidget: React.FC<ChatWidgetProps> = ({
             <div className="my-3.5 rounded-xl overflow-hidden border border-neutral-800 dark:border-white/[0.08] bg-[#0a0a0a] text-neutral-100 shadow-sm not-prose">
               <div className="flex items-center justify-between px-3.5 py-2 border-b border-white/[0.08] bg-[#191919] text-[11px] font-mono text-neutral-400">
                 <span className="uppercase font-semibold tracking-wider text-neutral-300 flex items-center gap-1.5">
-                  <Code size={12} className="text-indigo-400" />
+                  <Code size={12} className="text-neutral-400" />
                   <span>{lang}</span>
                 </span>
                 <button
@@ -917,8 +917,8 @@ export const ChatWidget: React.FC<ChatWidgetProps> = ({
                 >
                   {copiedCodeText === codeString ? (
                     <>
-                      <Check size={12} className="text-indigo-400" />
-                      <span className="text-indigo-400">Copied!</span>
+                      <Check size={12} className="text-neutral-400" />
+                      <span className="text-neutral-400">Copied!</span>
                     </>
                   ) : (
                     <>
@@ -937,7 +937,7 @@ export const ChatWidget: React.FC<ChatWidgetProps> = ({
 
         return (
           <code
-            className="bg-neutral-100 dark:bg-white/[0.08] text-indigo-600 dark:text-indigo-300 px-1.5 py-0.5 rounded-md font-mono text-[12px] sm:text-[12.5px] border border-neutral-200/60 dark:border-white/[0.08] font-medium"
+            className="bg-neutral-100 dark:bg-white/[0.08] text-neutral-600 dark:text-neutral-300 px-1.5 py-0.5 rounded-md font-mono text-[12px] sm:text-[12.5px] border border-neutral-200/60 dark:border-white/[0.08] font-medium"
             {...props}
           >
             {children}
@@ -979,7 +979,7 @@ export const ChatWidget: React.FC<ChatWidgetProps> = ({
       a: ({ children, href, ...props }) => (
         <a
           href={href}
-          className="inline-flex items-center gap-0.5 text-indigo-600 dark:text-indigo-400 underline underline-offset-2 hover:opacity-80 font-medium"
+          className="inline-flex items-center gap-0.5 text-neutral-600 dark:text-neutral-400 underline underline-offset-2 hover:opacity-80 font-medium"
           target="_blank"
           rel="noopener noreferrer"
           {...props}
@@ -995,7 +995,7 @@ export const ChatWidget: React.FC<ChatWidgetProps> = ({
               type="checkbox"
               checked={Boolean(checked)}
               readOnly
-              className="mr-2 rounded border-neutral-300 dark:border-neutral-700 text-indigo-600 focus:ring-0 cursor-default align-middle"
+              className="mr-2 rounded border-neutral-300 dark:border-neutral-700 text-neutral-600 focus:ring-0 cursor-default align-middle"
               {...props}
             />
           );
@@ -1284,7 +1284,7 @@ export const ChatWidget: React.FC<ChatWidgetProps> = ({
               }}
               className="w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-neutral-200 dark:border-white/[0.1] bg-neutral-50 dark:bg-[#191919] hover:bg-neutral-100 dark:hover:bg-white/[0.06] text-xs font-semibold text-neutral-800 dark:text-neutral-200 shadow-xs transition-all cursor-pointer"
             >
-              <Plus size={15} className="text-indigo-600 dark:text-indigo-400" />
+              <Plus size={15} className="text-neutral-600 dark:text-neutral-400" />
               <span>New chat</span>
             </button>
           </div>
@@ -1330,7 +1330,7 @@ export const ChatWidget: React.FC<ChatWidgetProps> = ({
                   }}
                   className={`group relative flex items-center justify-between px-3 py-2 rounded-xl text-xs transition-all cursor-pointer border ${
                     isActive
-                      ? 'bg-indigo-50 dark:bg-indigo-500/15 border-indigo-200/80 dark:border-indigo-500/30 text-indigo-700 dark:text-indigo-200 font-semibold shadow-2xs'
+                      ? 'bg-neutral-50 dark:bg-neutral-500/15 border-neutral-200/80 dark:border-neutral-500/30 text-neutral-700 dark:text-neutral-200 font-semibold shadow-2xs'
                       : 'border-transparent text-neutral-600 dark:text-neutral-400 hover:bg-neutral-100 dark:hover:bg-white/[0.04] hover:text-neutral-900 dark:hover:text-white'
                   }`}
                 >
@@ -1368,7 +1368,7 @@ export const ChatWidget: React.FC<ChatWidgetProps> = ({
                   <span className="text-[11px] text-neutral-400">Device storage</span>
                 )}
               </div>
-              <span className="text-[10px] px-1.5 py-0.5 rounded bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 font-semibold border border-indigo-500/20">
+              <span className="text-[10px] px-1.5 py-0.5 rounded bg-neutral-500/10 text-neutral-600 dark:text-neutral-400 font-semibold border border-neutral-500/20">
                 PRO
               </span>
             </div>
@@ -1419,18 +1419,18 @@ export const ChatWidget: React.FC<ChatWidgetProps> = ({
                           }}
                           className={`w-full flex items-center gap-3 p-2.5 rounded-xl text-left transition-all cursor-pointer ${
                             isSelected
-                              ? 'bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-white font-semibold'
+                              ? 'bg-neutral-50 dark:bg-neutral-500/15 text-neutral-700 dark:text-white font-semibold'
                               : 'text-neutral-600 dark:text-neutral-300 hover:bg-neutral-50 dark:hover:bg-white/[0.04]'
                           }`}
                         >
                           <div className="w-7 h-7 rounded-lg bg-neutral-100 dark:bg-[#191919] flex items-center justify-center shrink-0">
-                            <Icon size={14} className={isSelected ? 'text-indigo-600 dark:text-indigo-400' : 'opacity-70'} />
+                            <Icon size={14} className={isSelected ? 'text-neutral-600 dark:text-neutral-400' : 'opacity-70'} />
                           </div>
                           <div className="min-w-0 flex-1">
                             <p className="text-xs font-semibold leading-tight">{mode.name}</p>
                             <p className="text-xs text-neutral-500 dark:text-neutral-400 line-clamp-1 mt-0.5">{mode.tagline}</p>
                           </div>
-                          {isSelected && <Check size={14} className="text-indigo-600 dark:text-indigo-400 shrink-0" />}
+                          {isSelected && <Check size={14} className="text-neutral-600 dark:text-neutral-400 shrink-0" />}
                         </button>
                       );
                     })}
@@ -1467,7 +1467,7 @@ export const ChatWidget: React.FC<ChatWidgetProps> = ({
                   onClick={() => setShowSpeechSettings((prev) => !prev)}
                   className={`p-2 rounded-lg transition-colors cursor-pointer ${
                     speechPrefs.autoRead || speechState.status === 'speaking'
-                      ? 'bg-indigo-500/15 text-indigo-600 dark:text-indigo-400'
+                      ? 'bg-neutral-500/15 text-neutral-600 dark:text-neutral-400'
                       : 'hover:bg-neutral-100 dark:hover:bg-white/[0.08] hover:text-neutral-900 dark:hover:text-white'
                   }`}
                   title={speechPrefs.autoRead ? 'Voice reading (Auto-read on)' : 'Voice reading settings'}
@@ -1554,7 +1554,7 @@ export const ChatWidget: React.FC<ChatWidgetProps> = ({
                     >
                       <item.icon size={19} className="vox-topic" />
                       <ChevronRight size={15} className="vox-next" />
-                      <h4 className="text-sm font-semibold text-neutral-900 dark:text-neutral-200 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                      <h4 className="text-sm font-semibold text-neutral-900 dark:text-neutral-200 group-hover:text-neutral-600 dark:group-hover:text-neutral-400 transition-colors">
                         {item.title}
                       </h4>
                       <p className="text-xs text-neutral-500 dark:text-neutral-400 line-clamp-1 mt-1">
@@ -1583,7 +1583,7 @@ export const ChatWidget: React.FC<ChatWidgetProps> = ({
                       className={`flex w-full ${isUser ? 'justify-end' : 'justify-start items-start gap-4'}`}
                     >
                       {!isUser && (
-                        <div className="w-8 h-8 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-sm shadow-indigo-500/20 mt-1">
+                        <div className="w-8 h-8 rounded-xl bg-neutral-600 text-white flex items-center justify-center shrink-0 shadow-sm mt-1">
                           <VoxLogo size="85%" variant="current" />
                         </div>
                       )}
@@ -1615,7 +1615,7 @@ export const ChatWidget: React.FC<ChatWidgetProps> = ({
                                   className="w-full flex items-center justify-between px-3.5 py-2 text-xs font-semibold text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white cursor-pointer"
                                 >
                                   <span className="flex items-center gap-1.5">
-                                    <Brain size={13} className={`text-violet-500 ${isReasoningThinking ? 'animate-pulse' : ''}`} />
+                                    <Brain size={13} className={`text-neutral-500 ${isReasoningThinking ? 'animate-pulse' : ''}`} />
                                     <span>{isReasoningThinking ? 'Thinking in progress...' : 'Thought for a few seconds'}</span>
                                   </span>
                                   {isReasoningExpanded ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
@@ -1634,7 +1634,7 @@ export const ChatWidget: React.FC<ChatWidgetProps> = ({
                                 {displayContent || (msg.isStreaming ? (displayReasoning ? '' : 'Thinking...') : '')}
                               </ReactMarkdown>
                               {msg.isStreaming && (!displayReasoning || displayContent) && (
-                                <span className="inline-block w-2 h-4 bg-indigo-600 dark:bg-indigo-400 ml-1 animate-pulse align-middle" />
+                                <span className="inline-block w-2 h-4 bg-neutral-600 dark:bg-neutral-400 ml-1 animate-pulse align-middle" />
                               )}
                             </div>
 
@@ -1652,7 +1652,7 @@ export const ChatWidget: React.FC<ChatWidgetProps> = ({
                                 <button
                                   type="button"
                                   onClick={() => speakMessage(displayContent, idx, true)}
-                                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#121212] hover:text-indigo-600 dark:hover:text-indigo-400 hover:border-indigo-400/50 transition-colors cursor-pointer"
+                                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#121212] hover:text-neutral-600 dark:hover:text-neutral-400 hover:border-neutral-400/50 transition-colors cursor-pointer"
                                   title="Read aloud live while streaming"
                                 >
                                   <Volume2 size={13} />
@@ -1671,7 +1671,7 @@ export const ChatWidget: React.FC<ChatWidgetProps> = ({
                                   <button
                                     key={item.name}
                                     onClick={() => onEntrySelect?.(item.name)}
-                                    className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#121212] text-xs font-semibold text-neutral-800 dark:text-neutral-200 hover:border-indigo-400 dark:hover:border-indigo-500/40 hover:text-indigo-600 dark:hover:text-indigo-400 transition-all cursor-pointer shadow-xs"
+                                    className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#121212] text-xs font-semibold text-neutral-800 dark:text-neutral-200 hover:border-neutral-400 dark:hover:border-neutral-500/40 hover:text-neutral-600 dark:hover:text-neutral-400 transition-all cursor-pointer shadow-xs"
                                   >
                                     <EntryLogo entry={item} size={18} />
                                     <span>{item.name}</span>
@@ -1693,13 +1693,13 @@ export const ChatWidget: React.FC<ChatWidgetProps> = ({
                                   className="p-1.5 rounded-lg hover:bg-neutral-100 dark:hover:bg-white/[0.08] hover:text-neutral-900 dark:hover:text-white transition-colors cursor-pointer"
                                   title="Copy response"
                                 >
-                                  {copiedIndex === idx ? <Check size={14} className="text-indigo-600 dark:text-indigo-400" /> : <Copy size={14} />}
+                                  {copiedIndex === idx ? <Check size={14} className="text-neutral-600 dark:text-neutral-400" /> : <Copy size={14} />}
                                 </button>
 
                                 <button
                                   onClick={() => speakMessage(displayContent || msg.content, idx, false)}
                                   className={`p-1.5 rounded-lg hover:bg-neutral-100 dark:hover:bg-white/[0.08] transition-colors cursor-pointer ${
-                                    currentlySpeakingIdx === idx ? 'text-indigo-600 dark:text-indigo-400' : 'hover:text-neutral-900 dark:hover:text-white'
+                                    currentlySpeakingIdx === idx ? 'text-neutral-600 dark:text-neutral-400' : 'hover:text-neutral-900 dark:hover:text-white'
                                   }`}
                                   title={currentlySpeakingIdx === idx ? 'Stop reading' : 'Read aloud'}
                                 >
@@ -1709,7 +1709,7 @@ export const ChatWidget: React.FC<ChatWidgetProps> = ({
                                 <button
                                   onClick={() => setFeedbackState((p) => ({ ...p, [idx]: 'up' }))}
                                   className={`p-1.5 rounded-lg hover:bg-neutral-100 dark:hover:bg-white/[0.08] transition-colors cursor-pointer ${
-                                    feedbackState[idx] === 'up' ? 'text-indigo-600 dark:text-indigo-400' : 'hover:text-neutral-900 dark:hover:text-white'
+                                    feedbackState[idx] === 'up' ? 'text-neutral-600 dark:text-neutral-400' : 'hover:text-neutral-900 dark:hover:text-white'
                                   }`}
                                   title="Good response"
                                 >
@@ -1806,7 +1806,7 @@ export const ChatWidget: React.FC<ChatWidgetProps> = ({
                       disabled={!input.trim()}
                       className={`w-8 h-8 rounded-xl flex items-center justify-center transition-all cursor-pointer shadow-sm ${
                         input.trim()
-                          ? 'bg-indigo-600 hover:bg-indigo-500 text-white shadow-indigo-500/20'
+                          ? 'bg-neutral-950 text-white hover:bg-neutral-800 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200'
                           : 'bg-neutral-200 dark:bg-white/[0.06] text-neutral-400 cursor-not-allowed opacity-40'
                       }`}
                       title="Send message"
@@ -1876,7 +1876,7 @@ export const ChatWidget: React.FC<ChatWidgetProps> = ({
                 onClick={() => setShowSpeechSettings((prev) => !prev)}
                 className={`p-1 rounded-md transition-colors cursor-pointer ${
                   speechPrefs.autoRead || speechState.status === 'speaking'
-                    ? 'bg-indigo-500/15 text-indigo-600 dark:text-indigo-400'
+                    ? 'bg-neutral-500/15 text-neutral-600 dark:text-neutral-400'
                     : 'hover:bg-neutral-200/60 dark:hover:bg-white/10 hover:text-neutral-900 dark:hover:text-white'
                 }`}
                 title={speechPrefs.autoRead ? 'Voice reading (Auto-read on)' : 'Voice reading settings'}
@@ -1979,7 +1979,7 @@ export const ChatWidget: React.FC<ChatWidgetProps> = ({
                   className={`flex ${isUser ? 'justify-end' : 'justify-start items-start gap-2'}`}
                 >
                   {!isUser && (
-                    <div className="w-5 h-5 rounded-md bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-xs mt-0.5">
+                    <div className="w-5 h-5 rounded-md bg-neutral-600 text-white flex items-center justify-center shrink-0 shadow-xs mt-0.5">
                       <VoxLogo size="85%" variant="current" />
                     </div>
                   )}
@@ -1987,7 +1987,7 @@ export const ChatWidget: React.FC<ChatWidgetProps> = ({
                   <div
                     className={`group relative text-[12.5px] leading-relaxed ${
                       isUser
-                        ? 'max-w-[85%] bg-indigo-600 text-white rounded-2xl rounded-tr-xs px-3.5 py-2 font-medium shadow-xs'
+                        ? 'max-w-[85%] bg-neutral-600 text-white rounded-2xl rounded-tr-xs px-3.5 py-2 font-medium shadow-xs'
                         : isError
                         ? 'w-full border border-rose-200 dark:border-rose-500/25 bg-rose-50 dark:bg-rose-500/10 text-rose-700 dark:text-rose-300 rounded-xl p-2.5'
                         : 'flex-1 min-w-0 text-neutral-800 dark:text-neutral-200'
@@ -2010,7 +2010,7 @@ export const ChatWidget: React.FC<ChatWidgetProps> = ({
                               className="w-full flex items-center justify-between px-2.5 py-1.5 text-[10.5px] font-semibold text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white cursor-pointer"
                             >
                               <span className="flex items-center gap-1.5">
-                                <Brain size={11} className={`text-violet-500 ${isReasoningThinking ? 'animate-pulse' : ''}`} />
+                                <Brain size={11} className={`text-neutral-500 ${isReasoningThinking ? 'animate-pulse' : ''}`} />
                                 <span>{isReasoningThinking ? 'Thinking...' : 'Reasoning thought trace'}</span>
                               </span>
                               {isReasoningExpanded ? <ChevronUp size={11} /> : <ChevronDown size={11} />}
@@ -2028,7 +2028,7 @@ export const ChatWidget: React.FC<ChatWidgetProps> = ({
                             {displayContent || (msg.isStreaming ? (displayReasoning ? '' : 'Thinking...') : '')}
                           </ReactMarkdown>
                           {msg.isStreaming && (!displayReasoning || displayContent) && (
-                            <span className="inline-block w-1.5 h-3.5 bg-indigo-600 dark:bg-indigo-400 ml-0.5 animate-pulse align-middle" />
+                            <span className="inline-block w-1.5 h-3.5 bg-neutral-600 dark:bg-neutral-400 ml-0.5 animate-pulse align-middle" />
                           )}
                         </div>
 
@@ -2047,7 +2047,7 @@ export const ChatWidget: React.FC<ChatWidgetProps> = ({
                             <button
                               type="button"
                               onClick={() => speakMessage(displayContent, idx, true)}
-                              className="p-1 rounded hover:bg-neutral-100 dark:hover:bg-white/10 transition-colors cursor-pointer flex items-center gap-1 hover:text-indigo-600 dark:hover:text-indigo-400"
+                              className="p-1 rounded hover:bg-neutral-100 dark:hover:bg-white/10 transition-colors cursor-pointer flex items-center gap-1 hover:text-neutral-600 dark:hover:text-neutral-400"
                               title="Read aloud live while streaming"
                             >
                               <Volume2 size={10} />
@@ -2066,7 +2066,7 @@ export const ChatWidget: React.FC<ChatWidgetProps> = ({
                               <button
                                 key={item.name}
                                 onClick={() => onEntrySelect?.(item.name)}
-                                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md border border-neutral-200/80 dark:border-white/[0.08] bg-neutral-50 dark:bg-[#121212] text-[10.5px] font-medium text-neutral-700 dark:text-neutral-300 hover:border-indigo-400 dark:hover:border-indigo-500/40 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors cursor-pointer"
+                                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md border border-neutral-200/80 dark:border-white/[0.08] bg-neutral-50 dark:bg-[#121212] text-[10.5px] font-medium text-neutral-700 dark:text-neutral-300 hover:border-neutral-400 dark:hover:border-neutral-500/40 hover:text-neutral-600 dark:hover:text-neutral-400 transition-colors cursor-pointer"
                               >
                                 <EntryLogo entry={item} size={18} />
                                 <span>{item.name}</span>
@@ -2089,14 +2089,14 @@ export const ChatWidget: React.FC<ChatWidgetProps> = ({
                                 className="p-1 rounded hover:bg-neutral-100 dark:hover:bg-white/10 transition-colors cursor-pointer flex items-center gap-0.5"
                                 title="Copy"
                               >
-                                {copiedIndex === idx ? <Check size={10} className="text-indigo-600 dark:text-indigo-400" /> : <Copy size={10} />}
+                                {copiedIndex === idx ? <Check size={10} className="text-neutral-600 dark:text-neutral-400" /> : <Copy size={10} />}
                                 <span>{copiedIndex === idx ? 'Copied' : 'Copy'}</span>
                               </button>
 
                               <button
                                 onClick={() => speakMessage(displayContent || msg.content, idx, false)}
                                 className={`p-1 rounded transition-colors cursor-pointer flex items-center gap-0.5 ${
-                                  currentlySpeakingIdx === idx ? 'text-indigo-600 dark:text-indigo-400' : 'hover:bg-neutral-100 dark:hover:bg-white/10'
+                                  currentlySpeakingIdx === idx ? 'text-neutral-600 dark:text-neutral-400' : 'hover:bg-neutral-100 dark:hover:bg-white/10'
                                 }`}
                               >
                                 {currentlySpeakingIdx === idx ? <VolumeX size={10} /> : <Volume2 size={10} />}

@@ -49,7 +49,7 @@ const GithubLogo = () => (
 );
 
 const LinkedinLogo = () => (
-  <svg className="w-5 h-5 text-gray-400 group-focus-within:text-[#0a66c2] transition-colors" viewBox="0 0 24 24" fill="currentColor">
+  <svg className="w-5 h-5 text-gray-400 group-focus-within:text-[#404040] transition-colors" viewBox="0 0 24 24" fill="currentColor">
     <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
   </svg>
 );
@@ -406,7 +406,7 @@ export const WelcomeOnboarding: React.FC<WelcomeOnboardingProps> = ({
           {isEdit ? (
             <header className="mb-5 pr-10 text-left">
               <div className="flex items-center gap-3 mb-2">
-                <Logo className="h-4 w-auto shrink-0 text-indigo-600 dark:text-indigo-400" />
+                <Logo className="h-4 w-auto shrink-0 text-neutral-600 dark:text-neutral-400" />
                 <div className="min-w-0">
                   <p className="text-[11px] font-medium text-neutral-500 dark:text-neutral-400">
                     Preferences & Profile
@@ -448,7 +448,7 @@ export const WelcomeOnboarding: React.FC<WelcomeOnboardingProps> = ({
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Jane Doe"
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-neutral-200 dark:border-white/[0.1] text-sm font-normal text-neutral-900 dark:text-white bg-white dark:bg-[#191919] outline-hidden focus:border-indigo-500/60 focus:ring-2 focus:ring-indigo-500/20 transition-all placeholder:text-neutral-400"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-neutral-200 dark:border-white/[0.1] text-sm font-normal text-neutral-900 dark:text-white bg-white dark:bg-[#191919] outline-hidden focus:border-neutral-500/60 focus:ring-2 focus:ring-neutral-500/20 transition-all placeholder:text-neutral-400"
                   autoFocus
                   maxLength={50}
                   onKeyDown={(e) => e.key === "Enter" && canContinue() && handlePrimary()}
@@ -469,7 +469,7 @@ export const WelcomeOnboarding: React.FC<WelcomeOnboardingProps> = ({
                         ? "border-rose-400 focus:ring-2 focus:ring-rose-400/20 text-rose-600 dark:text-rose-400 bg-rose-50/30 dark:bg-rose-500/10" 
                         : usernameStatus === "available"
                         ? "border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 text-neutral-900 dark:text-white bg-emerald-50/20 dark:bg-emerald-500/10"
-                        : "border-neutral-200 dark:border-white/[0.1] text-neutral-900 dark:text-white bg-white dark:bg-[#191919] focus:border-indigo-500/60 focus:ring-2 focus:ring-indigo-500/20"
+                        : "border-neutral-200 dark:border-white/[0.1] text-neutral-900 dark:text-white bg-white dark:bg-[#191919] focus:border-neutral-500/60 focus:ring-2 focus:ring-neutral-500/20"
                     }`}
                     maxLength={30}
                     onKeyDown={(e) => e.key === "Enter" && canContinue() && handlePrimary()}
@@ -477,7 +477,7 @@ export const WelcomeOnboarding: React.FC<WelcomeOnboardingProps> = ({
                   {/* Status indicator */}
                   <div className="absolute right-3 top-1/2 -translate-y-1/2">
                     {usernameStatus === "checking" && (
-                      <div className="w-4 h-4 border-2 border-neutral-300 border-t-indigo-500 rounded-full animate-spin" />
+                      <div className="w-4 h-4 border-2 border-neutral-300 border-t-neutral-500 rounded-full animate-spin" />
                     )}
                     {usernameStatus === "available" && (
                       <Check size={16} className="text-emerald-500" />
@@ -524,7 +524,7 @@ export const WelcomeOnboarding: React.FC<WelcomeOnboardingProps> = ({
                   placeholder="Tell us a little about yourself"
                   rows={2}
                   maxLength={160}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-neutral-200 dark:border-white/[0.1] text-xs font-normal text-neutral-900 dark:text-white bg-white dark:bg-[#191919] outline-hidden focus:border-indigo-500/60 focus:ring-2 focus:ring-indigo-500/20 transition-all resize-none placeholder:text-neutral-400"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-neutral-200 dark:border-white/[0.1] text-xs font-normal text-neutral-900 dark:text-white bg-white dark:bg-[#191919] outline-hidden focus:border-neutral-500/60 focus:ring-2 focus:ring-neutral-500/20 transition-all resize-none placeholder:text-neutral-400"
                 />
               </div>
 
@@ -534,7 +534,7 @@ export const WelcomeOnboarding: React.FC<WelcomeOnboardingProps> = ({
                 </label>
                 <div className={treeNested}>
                   {/* GitHub */}
-                  <div className="group flex items-center gap-2.5 px-3 py-2 rounded-lg border border-neutral-200/80 dark:border-white/[0.1] bg-white dark:bg-[#191919] focus-within:border-indigo-500/60 focus-within:ring-2 focus-within:ring-indigo-500/20 transition-all">
+                  <div className="group flex items-center gap-2.5 px-3 py-2 rounded-lg border border-neutral-200/80 dark:border-white/[0.1] bg-white dark:bg-[#191919] focus-within:border-neutral-500/60 focus-within:ring-2 focus-within:ring-neutral-500/20 transition-all">
                     <GithubLogo />
                     <input
                       type="url"
@@ -546,7 +546,7 @@ export const WelcomeOnboarding: React.FC<WelcomeOnboardingProps> = ({
                   </div>
 
                   {/* LinkedIn */}
-                  <div className="group flex items-center gap-2.5 px-3 py-2 rounded-lg border border-neutral-200/80 dark:border-white/[0.1] bg-white dark:bg-[#191919] focus-within:border-[#0a66c2] focus-within:ring-2 focus-within:ring-[#0a66c2]/20 transition-all">
+                  <div className="group flex items-center gap-2.5 px-3 py-2 rounded-lg border border-neutral-200/80 dark:border-white/[0.1] bg-white dark:bg-[#191919] focus-within:border-[#404040] focus-within:ring-2 focus-within:ring-[#404040]/20 transition-all">
                     <LinkedinLogo />
                     <input
                       type="url"
@@ -558,7 +558,7 @@ export const WelcomeOnboarding: React.FC<WelcomeOnboardingProps> = ({
                   </div>
 
                   {/* Medium */}
-                  <div className="group flex items-center gap-2.5 px-3 py-2 rounded-lg border border-neutral-200/80 dark:border-white/[0.1] bg-white dark:bg-[#191919] focus-within:border-indigo-500/60 focus-within:ring-2 focus-within:ring-indigo-500/20 transition-all">
+                  <div className="group flex items-center gap-2.5 px-3 py-2 rounded-lg border border-neutral-200/80 dark:border-white/[0.1] bg-white dark:bg-[#191919] focus-within:border-neutral-500/60 focus-within:ring-2 focus-within:ring-neutral-500/20 transition-all">
                     <MediumLogo />
                     <input
                       type="url"
@@ -570,7 +570,7 @@ export const WelcomeOnboarding: React.FC<WelcomeOnboardingProps> = ({
                   </div>
 
                   {/* Dev.to */}
-                  <div className="group flex items-center gap-2.5 px-3 py-2 rounded-lg border border-neutral-200/80 dark:border-white/[0.1] bg-white dark:bg-[#191919] focus-within:border-indigo-500/60 focus-within:ring-2 focus-within:ring-indigo-500/20 transition-all">
+                  <div className="group flex items-center gap-2.5 px-3 py-2 rounded-lg border border-neutral-200/80 dark:border-white/[0.1] bg-white dark:bg-[#191919] focus-within:border-neutral-500/60 focus-within:ring-2 focus-within:ring-neutral-500/20 transition-all">
                     <DevToLogo />
                     <input
                       type="url"
@@ -582,7 +582,7 @@ export const WelcomeOnboarding: React.FC<WelcomeOnboardingProps> = ({
                   </div>
 
                   {/* Portfolio */}
-                  <div className="group flex items-center gap-2.5 px-3 py-2 rounded-lg border border-neutral-200/80 dark:border-white/[0.1] bg-white dark:bg-[#191919] focus-within:border-indigo-500/60 focus-within:ring-2 focus-within:ring-indigo-500/20 transition-all">
+                  <div className="group flex items-center gap-2.5 px-3 py-2 rounded-lg border border-neutral-200/80 dark:border-white/[0.1] bg-white dark:bg-[#191919] focus-within:border-neutral-500/60 focus-within:ring-2 focus-within:ring-neutral-500/20 transition-all">
                     <PortfolioLogo />
                     <input
                       type="url"
@@ -644,7 +644,7 @@ export const WelcomeOnboarding: React.FC<WelcomeOnboardingProps> = ({
                         </span>
                       )}
                     </div>
-                    <p className={`text-[11px] mt-0.5 ${selected ? "text-indigo-600/80 dark:text-indigo-300/80" : "text-neutral-500 dark:text-neutral-400"}`}>
+                    <p className={`text-[11px] mt-0.5 ${selected ? "text-neutral-600/80 dark:text-neutral-300/80" : "text-neutral-500 dark:text-neutral-400"}`}>
                       {item.description}
                     </p>
                   </button>

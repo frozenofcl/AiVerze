@@ -46,7 +46,7 @@ export function PreferencesLoginPrompt({
         </button>
 
         {/* Sparkle Badge */}
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 border border-indigo-500/20 text-[11px] font-semibold tracking-wide mb-3">
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-neutral-500/10 text-neutral-600 dark:text-neutral-300 border border-neutral-500/20 text-[11px] font-semibold tracking-wide mb-3">
           <Sparkles size={12} />
           <span>{label}</span>
         </div>
@@ -62,19 +62,19 @@ export function PreferencesLoginPrompt({
         {/* Benefit Highlights */}
         <div className="space-y-2 mb-6 p-3.5 rounded-xl bg-neutral-50/80 dark:bg-[#191919] border border-neutral-200/80 dark:border-white/[0.08] text-xs text-neutral-700 dark:text-neutral-300">
           <div className="flex items-center gap-2.5">
-            <div className="w-5 h-5 rounded-full bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+            <div className="w-5 h-5 rounded-full bg-neutral-500/15 text-neutral-600 dark:text-neutral-400 flex items-center justify-center shrink-0">
               <Check size={11} className="stroke-[2.5]" />
             </div>
             <span>Sync preferences & bookmarks across all devices</span>
           </div>
           <div className="flex items-center gap-2.5">
-            <div className="w-5 h-5 rounded-full bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+            <div className="w-5 h-5 rounded-full bg-neutral-500/15 text-neutral-600 dark:text-neutral-400 flex items-center justify-center shrink-0">
               <Check size={11} className="stroke-[2.5]" />
             </div>
             <span>Personalized AI model catalog recommendations</span>
           </div>
           <div className="flex items-center gap-2.5">
-            <div className="w-5 h-5 rounded-full bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+            <div className="w-5 h-5 rounded-full bg-neutral-500/15 text-neutral-600 dark:text-neutral-400 flex items-center justify-center shrink-0">
               <Check size={11} className="stroke-[2.5]" />
             </div>
             <span>Test and compare models</span>
@@ -99,7 +99,7 @@ export function PreferencesLoginPrompt({
               onClose();
               openAuthModal("signup");
             }}
-            className="flex-1 py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs sm:text-sm transition-all shadow-sm shadow-indigo-500/20 active:scale-[0.98] cursor-pointer text-center"
+            className="flex-1 py-2.5 px-4 rounded-xl bg-neutral-950 text-white hover:bg-neutral-800 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200 font-semibold text-xs sm:text-sm transition-all shadow-sm active:scale-[0.98] cursor-pointer text-center"
           >
             Create free account
           </button>

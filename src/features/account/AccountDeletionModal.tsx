@@ -286,11 +286,11 @@ export const AccountDeletionModal: React.FC<AccountDeletionModalProps> = ({
           className={`p-3.5 rounded-2xl border text-xs space-y-1.5 ${
             isDark
               ? "bg-[#191919] border-white/[0.08] text-neutral-300"
-              : "bg-indigo-50/70 border-indigo-200/80 text-indigo-950"
+              : "bg-neutral-50/70 border-neutral-200/80 text-neutral-950"
           }`}
         >
           <div className="flex items-center gap-2 font-semibold">
-            <Shield size={14} className={isDark ? "text-indigo-400" : "text-indigo-600"} />
+            <Shield size={14} className={isDark ? "text-neutral-400" : "text-neutral-600"} />
             <span>Account deletion policy</span>
           </div>
           <p className="text-[11.5px] leading-relaxed opacity-90 font-light">
@@ -306,7 +306,7 @@ export const AccountDeletionModal: React.FC<AccountDeletionModalProps> = ({
                 ? "bg-emerald-500/10 border-emerald-500/20 text-emerald-600 dark:text-emerald-400"
                 : feedback.type === "error"
                 ? "bg-rose-500/10 border-rose-500/20 text-rose-600 dark:text-rose-400"
-                : "bg-indigo-500/10 border-indigo-500/20 text-indigo-600 dark:text-indigo-300"
+                : "bg-neutral-500/10 border-neutral-500/20 text-neutral-600 dark:text-neutral-300"
             }`}
           >
             {feedback.type === "success" ? (
@@ -383,8 +383,8 @@ export const AccountDeletionModal: React.FC<AccountDeletionModalProps> = ({
                 placeholder="Tell the administrator why you are requesting account deletion..."
                 className={`w-full p-3 rounded-xl border text-xs resize-none outline-none transition-all ${
                   isDark
-                    ? "bg-[#191919] border-white/[0.1] text-white placeholder:text-neutral-500 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20"
-                    : "bg-white border-neutral-200 text-neutral-900 placeholder:text-neutral-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20"
+                    ? "bg-[#191919] border-white/[0.1] text-white placeholder:text-neutral-500 focus:border-neutral-500 focus:ring-2 focus:ring-neutral-500/20"
+                    : "bg-white border-neutral-200 text-neutral-900 placeholder:text-neutral-400 focus:border-neutral-500 focus:ring-2 focus:ring-neutral-500/20"
                 }`}
               />
             </div>
@@ -402,7 +402,7 @@ export const AccountDeletionModal: React.FC<AccountDeletionModalProps> = ({
                 type="button"
                 disabled={isSubmitting}
                 onClick={handleRequestDeletion}
-                className="px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white transition-colors cursor-pointer disabled:opacity-50 shadow-sm shadow-indigo-500/20"
+                className="px-4 py-2 rounded-xl text-xs font-semibold bg-neutral-950 text-white hover:bg-neutral-800 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200 transition-colors cursor-pointer disabled:opacity-50 shadow-sm"
               >
                 {isSubmitting ? "Submitting..." : "Submit Deletion Request"}
               </button>

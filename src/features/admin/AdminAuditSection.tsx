@@ -154,7 +154,7 @@ export const AdminAuditSection: React.FC<AdminAuditSectionProps> = ({
             value={auditSearchQuery}
             onChange={(e) => onAuditSearchQueryChange(e.target.value)}
             placeholder="Search action, details, or actor..."
-            className="w-full pl-9 pr-8 py-1.5 text-xs rounded-md border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#121212] text-neutral-950 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-neutral-500 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15"
+            className="w-full pl-9 pr-8 py-1.5 text-xs rounded-md border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#121212] text-neutral-950 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-neutral-500 outline-none focus:border-neutral-500 focus:ring-2 focus:ring-neutral-500/15"
           />
           {auditSearchQuery && (
             <button

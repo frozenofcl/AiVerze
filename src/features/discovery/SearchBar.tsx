@@ -90,7 +90,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
 
   return (
     <div className="relative w-full">
-      <div className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-lg border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#121212] focus-within:border-indigo-500 focus-within:ring-2 focus-within:ring-indigo-500/15 transition-colors">
+      <div className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-lg border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#121212] focus-within:border-neutral-500 focus-within:ring-2 focus-within:ring-neutral-500/15 transition-colors">
         <Search size={15} className="text-neutral-400 shrink-0" />
         <input
           ref={inputRef}

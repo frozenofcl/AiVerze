@@ -8,20 +8,12 @@ import {
   ExternalLink,
   Bookmark,
   LayoutGrid,
-  Code2,
-  Rocket,
   Globe,
-  ShieldCheck,
   CheckCircle2,
   Edit3,
   Loader2,
-  BookOpen,
-  Sparkles,
   Compass,
-  Calendar,
   AlertCircle,
-  FolderGit2,
-  Award,
   X,
   User,
   Lock,
@@ -34,7 +26,6 @@ import {
   type UserRole,
 } from "./onboarding";
 import type { Entry } from "../../types";
-import { useTheme } from "../../shared/lib/theme";
 import { useAuth } from "./AuthContext";
 import { shareUrlForProfile } from "../catalog/entryUrl";
 
@@ -49,61 +40,6 @@ export interface UserProfileViewProps {
 }
 
 type TabId = "submissions" | "bookmarks" | "about";
-
-// Role-specific styles and icons
-const getRoleConfig = (role: string, isDark: boolean) => {
-  const r = (role || "").toLowerCase();
-
-  if (r === "researcher") {
-    return {
-      label: "AI Researcher",
-      icon: <BookOpen size={12} className="stroke-[2.5px]" />,
-      badgeCls: isDark
-        ? "text-violet-400 bg-violet-500/10 border-violet-500/30"
-        : "text-violet-700 bg-violet-50 border-violet-200",
-      accentBg: "from-violet-600/20 via-purple-600/10 to-indigo-600/20",
-    };
-  }
-  if (r === "designer" || r === "product") {
-    return {
-      label: "AI Product Designer",
-      icon: <Sparkles size={12} className="stroke-[2.5px]" />,
-      badgeCls: isDark
-        ? "text-pink-400 bg-pink-500/10 border-pink-500/30"
-        : "text-pink-700 bg-pink-50 border-pink-200",
-      accentBg: "from-pink-600/20 via-rose-600/10 to-amber-600/20",
-    };
-  }
-  if (r === "entrepreneur") {
-    return {
-      label: "AI Founder & Entrepreneur",
-      icon: <Rocket size={12} className="stroke-[2.5px]" />,
-      badgeCls: isDark
-        ? "text-amber-400 bg-amber-500/10 border-amber-500/30"
-        : "text-amber-700 bg-amber-50 border-amber-200",
-      accentBg: "from-amber-600/20 via-orange-600/10 to-red-600/20",
-    };
-  }
-  if (r === "enthusiast" || r === "hobbyist") {
-    return {
-      label: "AI Enthusiast",
-      icon: <Globe size={12} className="stroke-[2.5px]" />,
-      badgeCls: isDark
-        ? "text-emerald-400 bg-emerald-500/10 border-emerald-500/30"
-        : "text-emerald-700 bg-emerald-50 border-emerald-200",
-      accentBg: "from-emerald-600/20 via-teal-600/10 to-cyan-600/20",
-    };
-  }
-
-  return {
-    label: "AI Systems Engineer",
-    icon: <Code2 size={12} className="stroke-[2.5px]" />,
-    badgeCls: isDark
-      ? "text-sky-400 bg-sky-500/10 border-sky-500/30"
-      : "text-sky-700 bg-sky-50 border-sky-200",
-    accentBg: "from-indigo-600/20 via-violet-600/10 to-cyan-600/20",
-  };
-};
 
 const ROLE_OPTIONS: { id: UserRole; label: string }[] = [
   { id: "developer", label: "Software Developer / Engineer" },
@@ -160,8 +96,6 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
   onExploreCatalog,
   onProfileUpdated,
 }) => {
-  const { resolvedTheme } = useTheme();
-  const isDark = resolvedTheme === "amoled";
   const { user } = useAuth();
 
   const [loading, setLoading] = useState(true);
@@ -171,11 +105,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
   const [copiedLink, setCopiedLink] = useState(false);
   const [copiedHandle, setCopiedHandle] = useState(false);
   const [avatarFailed, setAvatarFailed] = useState(false);
-  const ownsBookmarks = !!profile && !!user && (profile.userKey === user.id || profile.userKey === `supabase_${user.id}`);
-  const savedEntries = ownsBookmarks ? catalog.filter(entry => bookmarks.includes(entry.name)) : [];
   const [submitHistory, setSubmitHistory] = useState<Entry[]>([]);
-  const [loadingEntryId, setLoadingEntryId] = useState<string | null>(null);
-
   // Profile Edit Modal States
   const [isEditing, setIsEditing] = useState(false);
   const [editName, setEditName] = useState("");
@@ -315,16 +245,6 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
     setTimeout(() => setCopiedHandle(false), 2000);
   };
 
-  const handleSelectEntry = async (entry: Entry) => {
-    if (!onViewEntry) return;
-    setLoadingEntryId(entry.name);
-    try {
-      onViewEntry(entry);
-    } finally {
-      setLoadingEntryId(null);
-    }
-  };
-
   const openEditModal = () => {
     if (!profile) return;
     setEditName(profile.displayName || "");
@@ -403,626 +323,151 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
     }
   };
 
-  const socialLinks: { name: string; url: string; icon: React.ComponentType<{ className?: string }>; colorCls: string }[] = [
-    ...(profile?.github ? [{ name: "GitHub", url: profile.github, icon: GithubLogo, colorCls: isDark ? "text-white bg-white/10" : "text-neutral-900 bg-neutral-100" }] : []),
-    ...(profile?.linkedin ? [{ name: "LinkedIn", url: profile.linkedin, icon: LinkedinLogo, colorCls: "text-[#0a66c2] bg-[#0a66c2]/10" }] : []),
-    ...(profile?.medium ? [{ name: "Medium", url: profile.medium, icon: MediumLogo, colorCls: isDark ? "text-neutral-200 bg-white/10" : "text-neutral-900 bg-neutral-100" }] : []),
-    ...(profile?.devto ? [{ name: "Dev.to", url: profile.devto, icon: DevToLogo, colorCls: isDark ? "text-neutral-200 bg-white/10" : "text-neutral-900 bg-neutral-100" }] : []),
-    ...(profile?.portfolio ? [{ name: "Portfolio", url: profile.portfolio, icon: Globe, colorCls: "text-indigo-500 bg-indigo-500/10" }] : []),
+  const socialLinks: { name: string; url: string; icon: React.ComponentType<{ className?: string }> }[] = [
+    ...(profile?.github ? [{ name: "GitHub", url: profile.github, icon: GithubLogo }] : []),
+    ...(profile?.linkedin ? [{ name: "LinkedIn", url: profile.linkedin, icon: LinkedinLogo }] : []),
+    ...(profile?.medium ? [{ name: "Medium", url: profile.medium, icon: MediumLogo }] : []),
+    ...(profile?.devto ? [{ name: "Dev.to", url: profile.devto, icon: DevToLogo }] : []),
+    ...(profile?.portfolio ? [{ name: "Portfolio", url: profile.portfolio, icon: Globe }] : []),
   ];
 
-  const roleStyle = profile ? getRoleConfig(profile.role, isDark) : getRoleConfig("developer", isDark);
+
+  // A matching handle alone does not establish ownership.
+  const ownsBookmarks = !!profile && !!user && (profile.userKey === user.id || profile.userKey === `supabase_${user.id}`);
+  const savedEntries = ownsBookmarks ? catalog.filter(entry => bookmarks.includes(entry.name)) : [];
+  const tabs = [
+    { id: "submissions", label: "Submissions", entries: submitHistory },
+    ...(ownsBookmarks ? [{ id: "bookmarks" as const, label: "Bookmarks", entries: savedEntries }] : []),
+    { id: "about", label: "About", entries: null },
+  ] as const;
+  const submissions = activeTab === "submissions";
+  const entries = submissions ? submitHistory : savedEntries;
+  const EmptyIcon = submissions ? LayoutGrid : Bookmark;
+  const role = ROLE_OPTIONS.find(option => option.id === profile?.role)?.label ?? profile?.role;
+  const primary = "inline-flex items-center justify-center gap-2 rounded-lg bg-neutral-950 px-4 py-2 text-sm font-medium text-white hover:bg-neutral-800 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200 cursor-pointer";
+  const secondary = "inline-flex items-center gap-2 rounded-lg border border-neutral-300 dark:border-neutral-700 px-3 py-2 text-sm font-medium hover:bg-neutral-100 dark:hover:bg-neutral-900 cursor-pointer";
 
   return (
-    <div className="w-full flex-1 flex flex-col bg-neutral-50 dark:bg-[#0a0a0a] text-neutral-900 dark:text-neutral-100 transition-colors min-h-[calc(100vh-60px)] animate-fade-in relative">
-      {/* Success Toast */}
+    <div className="min-h-[calc(100vh-60px)] w-full flex-1 bg-white text-neutral-950 dark:bg-neutral-950 dark:text-neutral-50">
       {saveSuccessToast && (
-        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2 px-4 py-3 rounded-2xl bg-emerald-600 text-white shadow-xl text-xs font-semibold animate-fade-in">
-          <CheckCircle2 size={16} />
-          <span>Profile updated successfully!</span>
+        <div role="status" className="fixed bottom-6 right-6 z-50 flex items-center gap-2 rounded-lg bg-neutral-900 px-4 py-3 text-sm text-white shadow-lg dark:bg-white dark:text-black">
+          <CheckCircle2 size={16} /> Profile updated
         </div>
       )}
-
-      {/* ── 1. Top Breadcrumbs Sub-Header ─────────────────────────────── */}
-      <header className="sticky top-14 sm:top-15 z-20 px-4 sm:px-6 xl:px-12 h-14 border-b border-neutral-200/80 dark:border-white/[0.08] bg-white/90 dark:bg-[#0a0a0a]/90 backdrop-blur-xl flex items-center justify-between gap-3">
-        <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-          <button
-            onClick={onBackToHome}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#191919] text-indigo-600 dark:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-500/15 hover:border-indigo-500/30 transition-colors cursor-pointer shrink-0 shadow-2xs"
-            title="Return to Directory (Esc)"
-          >
-            <ArrowLeft size={14} />
-            <span className="hidden sm:inline">Back to Directory</span>
-            <span className="sm:hidden">Back</span>
+      <main className="mx-auto max-w-7xl px-5 pb-16 sm:px-8">
+        <header className="flex flex-wrap items-center justify-between gap-2 border-b border-neutral-200 py-5 dark:border-white/10">
+          <button onClick={onBackToHome} className="flex cursor-pointer items-center gap-2 py-2 text-sm text-neutral-600 hover:underline dark:text-neutral-400">
+            <ArrowLeft size={16} /> Back<span className="hidden sm:inline">to directory</span>
           </button>
-
-          <div className="h-4 w-px bg-neutral-200 dark:bg-white/[0.08] hidden sm:block" />
-
-          <nav aria-label="Breadcrumb" className="hidden sm:flex items-center gap-1.5 text-xs text-neutral-500 dark:text-neutral-400 font-medium truncate">
-            <span className="text-neutral-600 dark:text-neutral-300">AiVerze Builders</span>
-            <span className="opacity-40">/</span>
-            <span className="font-semibold text-neutral-900 dark:text-white truncate">
-              {profile?.displayName || username}
-            </span>
-          </nav>
-        </div>
-
-        {/* Right Action Buttons */}
-        <div className="flex items-center gap-2 shrink-0">
-          <button
-            onClick={handleShare}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer shadow-2xs ${
-              copiedLink
-                ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-600 dark:text-emerald-400"
-                : "border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#191919] text-neutral-700 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-white/[0.06]"
-            }`}
-            title="Share profile link"
-          >
-            {copiedLink ? <Check size={13} className="text-emerald-500" /> : <Share2 size={13} />}
-            <span>{copiedLink ? "Link Copied!" : "Share Profile"}</span>
-          </button>
-
-          {isOwnProfile && (
-            <button
-              onClick={openEditModal}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white transition-all cursor-pointer shadow-sm shadow-indigo-500/20"
-              title="Edit Profile Details"
-            >
-              <Edit3 size={13} />
-              <span>Edit Profile</span>
-            </button>
-          )}
-        </div>
-      </header>
-
-      {/* ── 2. Main Page Container ────────────────────────────────────── */}
-      <main className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1 flex flex-col gap-8">
-        {/* Loading Skeleton */}
-        {loading && (
-          <div className="w-full space-y-6 animate-pulse">
-            <div className="h-48 sm:h-56 rounded-2xl bg-neutral-200/80 dark:bg-[#121212] border border-neutral-200/60 dark:border-white/[0.06]" />
-            <div className="flex items-center gap-4 px-4">
-              <div className="w-24 h-24 rounded-2xl bg-neutral-300 dark:bg-[#191919]" />
-              <div className="space-y-2 flex-1">
-                <div className="h-6 w-48 rounded-lg bg-neutral-300 dark:bg-[#191919]" />
-                <div className="h-4 w-32 rounded-lg bg-neutral-200 dark:bg-[#121212]" />
-              </div>
-            </div>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-              {[...Array(4)].map((_, i) => (
-                <div key={i} className="h-24 rounded-2xl bg-neutral-200/80 dark:bg-[#121212] border border-neutral-200/60 dark:border-white/[0.06]" />
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* Error / Not Found */}
-        {!loading && (error || !profile) && (
-          <div className="flex-1 flex flex-col items-center justify-center py-20 px-6 text-center">
-            <div className="w-16 h-16 rounded-2xl flex items-center justify-center bg-rose-500/10 text-rose-500 border border-rose-500/20 mb-4 shadow-sm">
-              <AlertCircle size={28} />
-            </div>
-            <h2 className="text-2xl font-bold text-neutral-900 dark:text-white">Profile Not Found</h2>
-            <p className="text-sm text-neutral-500 dark:text-neutral-400 mt-2 max-w-md">
-              {error || `The user @${username.replace(/^@/, "")} could not be located in the AiVerze directory.`}
-            </p>
-            <div className="flex items-center gap-3 mt-6">
-              <button
-                onClick={onBackToHome}
-                className="px-5 py-2.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-500 transition-all cursor-pointer shadow-sm shadow-indigo-500/20"
-              >
-                Return to Directory
+          {profile && !loading && (
+            <div className="flex gap-2">
+              <button className={secondary} onClick={handleShare} aria-live="polite">
+                {copiedLink ? <Check size={15} /> : <Share2 size={15} />}
+                {copiedLink ? "Copied" : "Share"}
               </button>
-              {onExploreCatalog && (
-                <button
-                  onClick={onExploreCatalog}
-                  className="px-5 py-2.5 rounded-xl text-xs font-semibold border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#191919] text-neutral-700 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-white/[0.06] transition-all cursor-pointer"
-                >
-                  Explore Catalog
+              {isOwnProfile && (
+                <button className={primary} onClick={openEditModal}>
+                  <Edit3 size={15} /> Edit profile
                 </button>
               )}
             </div>
+          )}
+        </header>
+        {loading ? (
+          <div role="status" className="flex items-center justify-center gap-3 py-24 text-sm">
+            <Loader2 size={18} className="animate-spin" /> Loading profile…
           </div>
-        )}
-
-        {/* Profile Content */}
-        {!loading && profile && (
-          <>
-            {/* ── Hero Banner & Identity Card ────────────────────────── */}
-            <div className="w-full rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#121212] shadow-sm overflow-hidden transition-all">
-              {/* Cover Gradient Mesh */}
-              <div className="h-44 sm:h-52 w-full relative overflow-hidden bg-linear-to-br from-indigo-600/15 via-violet-600/10 to-cyan-600/15 dark:from-indigo-600/20 dark:via-violet-600/15 dark:to-cyan-500/15 border-b border-neutral-200/60 dark:border-white/[0.06]">
-                <div className="absolute inset-0 bg-[radial-gradient(#6366f1_1px,transparent_1px)] [background-size:16px_16px] opacity-25" />
-                <div className="absolute top-4 right-4 sm:top-6 sm:right-6 flex items-center gap-2">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-white/85 dark:bg-[#0a0a0a]/85 backdrop-blur-md text-neutral-800 dark:text-neutral-200 border border-black/5 dark:border-white/[0.1] shadow-2xs">
-                    <ShieldCheck size={13} className="text-indigo-600 dark:text-indigo-400" />
-                    Verified Builder Directory
-                  </span>
+        ) : error || !profile ? (
+          <div role="alert" className="py-24 text-center">
+            <AlertCircle className="mx-auto mb-4" />
+            <h1 className="text-2xl font-semibold tracking-tight">Profile unavailable</h1>
+            <p className="mt-2 mb-6 text-sm text-neutral-500">{error}</p>
+            {onExploreCatalog && <button className={primary} onClick={onExploreCatalog}>Explore directory</button>}
+          </div>
+        ) : (
+          <div className="grid gap-9 py-8 lg:grid-cols-[18rem_minmax(0,1fr)] lg:gap-16 lg:py-12">
+            <section className="min-w-0 [overflow-wrap:anywhere]">
+              <div className="flex items-center gap-5 lg:flex-col lg:items-start">
+                <div className="grid size-20 shrink-0 place-items-center overflow-hidden rounded-full bg-neutral-100 text-3xl font-semibold tracking-tight ring-1 ring-neutral-950/10 lg:size-32 lg:text-5xl dark:bg-neutral-900 dark:ring-white/10">
+                  {profile.avatarUrl && !avatarFailed ? (
+                    <img src={profile.avatarUrl} alt="" onError={() => setAvatarFailed(true)} className="size-full object-cover" />
+                  ) : initials}
+                </div>
+                <div className="min-w-0">
+                  <h1 className="text-3xl font-semibold tracking-[-0.045em] sm:text-4xl">{profile.displayName || cleanTargetHandle}</h1>
+                  <button onClick={handleCopyHandle} title="Copy username" className="mt-2 flex max-w-full cursor-pointer items-center gap-2 font-mono text-sm text-neutral-500 hover:underline dark:text-neutral-400">
+                    <span className="truncate">@{(profile.username || username).replace(/^@/, "")}</span>
+                    {copiedHandle ? <Check size={14} /> : <Copy size={14} />}
+                  </button>
                 </div>
               </div>
-
-              {/* Profile Details Container */}
-              <div className="px-6 sm:px-8 pb-8 pt-0">
-                <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 -mt-14 sm:-mt-16 mb-6">
-                  {/* Left: Avatar & Primary Info */}
-                  <div className="flex flex-col sm:flex-row sm:items-end gap-5">
-                    {/* Big Avatar with robust onError fallback */}
-                    <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl ring-4 ring-white dark:ring-[#121212] shadow-xl overflow-hidden shrink-0 bg-[#191919] relative z-10 flex items-center justify-center">
-                      {profile.avatarUrl && !avatarFailed ? (
-                        <img
-                          src={profile.avatarUrl}
-                          alt={profile.displayName}
-                          onError={() => setAvatarFailed(true)}
-                          className="w-full h-full object-cover"
-                        />
-                      ) : (
-                        <div className="w-full h-full flex items-center justify-center bg-linear-to-br from-indigo-500 via-violet-500 to-cyan-500 text-white font-black text-2xl sm:text-3xl tracking-wider select-none shadow-inner">
-                          {initials}
-                        </div>
-                      )}
-                    </div>
-
-                    {/* Name & Handle */}
-                    <div className="space-y-1 sm:mb-1">
-                      <div className="flex items-center gap-2.5 flex-wrap">
-                        <h1 className="text-2xl sm:text-3xl font-extrabold text-neutral-900 dark:text-white tracking-tight">
-                          {profile.displayName}
-                        </h1>
-                        <span className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold border ${roleStyle.badgeCls}`}>
-                          {roleStyle.icon}
-                          {roleStyle.label}
-                        </span>
-                        {isOwnProfile && (
-                          <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
-                            You
-                          </span>
-                        )}
-                      </div>
-
-                      <div className="flex items-center gap-2 text-xs text-neutral-500 dark:text-neutral-400">
-                        <button
-                          onClick={handleCopyHandle}
-                          className="font-mono font-medium hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors flex items-center gap-1 cursor-pointer"
-                          title="Click to copy handle"
-                        >
-                          <span>{profile.username?.startsWith("@") ? profile.username : `@${profile.username}`}</span>
-                          {copiedHandle ? <Check size={11} className="text-emerald-500" /> : <Copy size={11} className="opacity-60" />}
-                        </button>
-                        <span>•</span>
-                        <span className="flex items-center gap-1">
-                          <Calendar size={12} />
-                          Active Member
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Right: Quick Social Pills */}
-                  {socialLinks.length > 0 && (
-                    <div className="flex items-center gap-2 flex-wrap">
-                      {socialLinks.map((link) => {
-                        const Icon = link.icon;
-                        return (
-                          <a
-                            key={link.name}
-                            href={link.url.startsWith("http") ? link.url : `https://${link.url}`}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className={`p-2.5 rounded-xl border border-neutral-200/80 dark:border-white/[0.08] hover:border-indigo-500/40 hover:scale-105 transition-all cursor-pointer shadow-2xs ${link.colorCls}`}
-                            title={`Open ${link.name}`}
-                          >
-                            <Icon className="w-4 h-4" />
-                          </a>
-                        );
-                      })}
-                    </div>
-                  )}
-                </div>
-
-                {/* Bio */}
-                <div className="max-w-3xl pt-2">
-                  <p className="text-sm sm:text-base text-neutral-700 dark:text-neutral-300 leading-relaxed font-normal">
-                    {profile.description || "AiVerze community builder and contributor. Creating, evaluating, and sharing frontier AI intelligence models and frameworks."}
-                  </p>
-                </div>
-
-                {/* Interest Tags */}
-                {profile.interests && profile.interests.length > 0 && (
-                  <div className="flex flex-wrap items-center gap-1.5 mt-4 pt-4 border-t border-neutral-100 dark:border-white/[0.06]">
-                    <span className="text-[11px] font-semibold text-neutral-400 uppercase tracking-wider mr-1">
-                      Focus Areas:
-                    </span>
-                    {profile.interests.map((interest) => (
-                      <span
-                        key={interest}
-                        className="text-xs font-medium px-3 py-1 rounded-full bg-neutral-100 dark:bg-[#191919] text-neutral-700 dark:text-neutral-300 border border-neutral-200/80 dark:border-white/[0.08] hover:border-indigo-500/30 transition-colors"
-                      >
-                        #{interest}
+              {role && <p className="mt-6 text-sm font-medium">{role}</p>}
+              {profile.description && <p className="mt-2 text-sm leading-6 text-neutral-600 dark:text-neutral-400">{profile.description}</p>}
+              {!!socialLinks.length && (
+                <nav aria-label="Profile links" className="mt-6 flex flex-wrap gap-x-5 gap-y-3 border-t border-neutral-200 pt-5 lg:flex-col dark:border-white/10">
+                  {socialLinks.map(({ name, url, icon: Icon }) => (
+                    <a key={name} href={url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-sm hover:underline">
+                      <Icon className="size-4" /> {name} <ExternalLink size={13} className="text-neutral-500 lg:ml-auto" />
+                    </a>
+                  ))}
+                </nav>
+              )}
+            </section>
+            <section className="min-w-0">
+              <nav aria-label="Profile sections" className="flex gap-4 overflow-x-auto border-b border-neutral-200 sm:gap-7 dark:border-white/10">
+                {tabs.map(tab => (
+                  <button key={tab.id} onClick={() => setActiveTab(tab.id)} aria-pressed={activeTab === tab.id}
+                    className="flex cursor-pointer items-center gap-1.5 border-b-2 border-transparent pb-3 text-xs font-medium text-neutral-500 hover:text-neutral-900 aria-pressed:border-current aria-pressed:text-neutral-950 sm:text-sm dark:text-neutral-400 dark:hover:text-white dark:aria-pressed:text-white">
+                    {tab.label}
+                    {tab.entries && <span className="rounded-md bg-neutral-100 px-1.5 py-0.5 font-mono text-xs dark:bg-neutral-800">{tab.entries.length}</span>}
+                  </button>
+                ))}
+              </nav>
+              {activeTab === "about" ? (
+                <div className="space-y-5 py-7 [overflow-wrap:anywhere]">
+                  <h2 className="text-xl font-semibold tracking-tight">About {profile.displayName}</h2>
+                  <p className="text-sm leading-6 text-neutral-600 dark:text-neutral-400">{profile.description || "No bio yet."}</p>
+                  <h3 className="text-sm font-semibold">Focus areas</h3>
+                  <div className="flex flex-wrap gap-2">
+                    {profile.interests?.length ? profile.interests.map(tag => (
+                      <span key={tag} className="rounded-lg bg-neutral-100 px-3 py-2 text-xs dark:bg-neutral-900">
+                        {INTEREST_OPTIONS.find(option => option.id === tag)?.label ?? tag}
                       </span>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </div>
-
-            {/* ── 3. Proportional Stats Grid ─────────────────────────── */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-              <div className="p-4 sm:p-5 rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#121212] shadow-2xs flex flex-col justify-between">
-                <div className="flex items-center justify-between text-neutral-400">
-                  <span className="text-xs font-semibold">Submissions</span>
-                  <LayoutGrid size={16} className="text-indigo-500 dark:text-indigo-400" />
-                </div>
-                <div className="mt-3">
-                  <div className="text-2xl sm:text-3xl font-extrabold text-neutral-900 dark:text-white tabular-nums">
-                    {submitHistory.length}
-                  </div>
-                  <span className="text-[11px] text-neutral-500 dark:text-neutral-400">Models & Tools</span>
-                </div>
-              </div>
-
-              {ownsBookmarks && (<div className="p-4 sm:p-5 rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#121212] shadow-2xs flex flex-col justify-between">
-                <div className="flex items-center justify-between text-neutral-400">
-                  <span className="text-xs font-semibold">Saved Library</span>
-                  <Bookmark size={16} className="text-amber-500" />
-                </div>
-                <div className="mt-3">
-                  <div className="text-2xl sm:text-3xl font-extrabold text-neutral-900 dark:text-white tabular-nums">
-                    {savedEntries.length}
-                  </div>
-                  <span className="text-[11px] text-neutral-500 dark:text-neutral-400">Bookmarked Items</span>
-                </div>
-              </div>)}
-
-              <div className="p-4 sm:p-5 rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#121212] shadow-2xs flex flex-col justify-between">
-                <div className="flex items-center justify-between text-neutral-400">
-                  <span className="text-xs font-semibold">Linked accounts</span>
-                  <Globe size={16} className="text-emerald-500" />
-                </div>
-                <div className="mt-3">
-                  <div className="text-2xl sm:text-3xl font-extrabold text-neutral-900 dark:text-white tabular-nums">
-                    {socialLinks.length}
-                  </div>
-                  <span className="text-[11px] text-neutral-500 dark:text-neutral-400">Verified Profiles</span>
-                </div>
-              </div>
-
-              <div className="p-4 sm:p-5 rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#121212] shadow-2xs flex flex-col justify-between">
-                <div className="flex items-center justify-between text-neutral-400">
-                  <span className="text-xs font-semibold">Builder Status</span>
-                  <div className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
-                </div>
-                <div className="mt-3">
-                  <div className="text-lg sm:text-xl font-bold text-neutral-900 dark:text-white truncate">
-                    Verified
-                  </div>
-                  <span className="text-[11px] text-emerald-600 dark:text-emerald-400 font-medium">AiVerze Contributor</span>
-                </div>
-              </div>
-            </div>
-
-            {/* ── 4. Main 2-Column Content Layout ────────────────────── */}
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
-              {/* Left Sidebar: About & Web Connections */}
-              <div className="space-y-6 lg:col-span-1">
-                {/* Connected Accounts Card */}
-                <div className="p-5 rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#121212] shadow-2xs space-y-4">
-                  <div className="flex items-center justify-between">
-                    <h3 className="text-sm font-bold text-neutral-900 dark:text-white flex items-center gap-2">
-                      <Globe size={15} className="text-indigo-500 dark:text-indigo-400" />
-                      Connected Profiles
-                    </h3>
-                    <span className="text-[11px] text-neutral-400 font-medium">
-                      {socialLinks.length} linked
-                    </span>
-                  </div>
-
-                  {socialLinks.length > 0 ? (
-                    <div className="space-y-2.5">
-                      {socialLinks.map((link) => {
-                        const Icon = link.icon;
-                        const cleanUrl = link.url.replace(/^https?:\/\/(www\.)?/, "");
-                        return (
-                          <a
-                            key={link.name}
-                            href={link.url.startsWith("http") ? link.url : `https://${link.url}`}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="p-3 rounded-xl border border-neutral-200/70 dark:border-white/[0.06] bg-neutral-50/70 dark:bg-[#191919] hover:border-indigo-500/40 hover:bg-white dark:hover:bg-[#222222] transition-all flex items-center justify-between group cursor-pointer"
-                          >
-                            <div className="flex items-center gap-3 min-w-0 pr-2">
-                              <div className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${link.colorCls}`}>
-                                <Icon className="w-4 h-4" />
-                              </div>
-                              <div className="min-w-0">
-                                <span className="text-xs font-semibold text-neutral-900 dark:text-white block group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors truncate">
-                                  {link.name}
-                                </span>
-                                <span className="text-[11px] text-neutral-500 dark:text-neutral-400 block truncate">
-                                  {cleanUrl}
-                                </span>
-                              </div>
-                            </div>
-                            <ExternalLink size={13} className="text-neutral-400 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 shrink-0 transition-colors" />
-                          </a>
-                        );
-                      })}
-                    </div>
-                  ) : (
-                    <div className="py-6 text-center rounded-xl border border-dashed border-neutral-200 dark:border-white/[0.08] p-4">
-                      <p className="text-xs font-medium text-neutral-600 dark:text-neutral-400">No public accounts linked yet</p>
-                      {isOwnProfile && (
-                        <button
-                          onClick={openEditModal}
-                          className="mt-3 text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer"
-                        >
-                          + Link GitHub or LinkedIn
-                        </button>
-                      )}
-                    </div>
-                  )}
-                </div>
-
-                {/* AiVerze Credentials & Recognition Card */}
-                <div className="p-5 rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#121212] shadow-2xs space-y-4">
-                  <h3 className="text-sm font-bold text-neutral-900 dark:text-white flex items-center gap-2">
-                    <Award size={15} className="text-amber-500" />
-                    Builder Credentials
-                  </h3>
-
-                  <div className="space-y-3">
-                    <div className="flex items-center gap-3 p-3 rounded-xl border border-neutral-100 dark:border-white/[0.06] bg-neutral-50/60 dark:bg-[#191919]">
-                      <div className="w-8 h-8 rounded-lg bg-indigo-500/10 text-indigo-500 dark:text-indigo-400 flex items-center justify-center shrink-0">
-                        <CheckCircle2 size={16} />
-                      </div>
-                      <div>
-                        <div className="text-xs font-semibold text-neutral-900 dark:text-white">Directory Contributor</div>
-                        <div className="text-[11px] text-neutral-500">Verified identity & permissions</div>
-                      </div>
-                    </div>
-
-                    <div className="flex items-center gap-3 p-3 rounded-xl border border-neutral-100 dark:border-white/[0.06] bg-neutral-50/60 dark:bg-[#191919]">
-                      <div className="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-500 flex items-center justify-center shrink-0">
-                        <FolderGit2 size={16} />
-                      </div>
-                      <div>
-                        <div className="text-xs font-semibold text-neutral-900 dark:text-white">Open Source Advocate</div>
-                        <div className="text-[11px] text-neutral-500">Supports transparent AI weights</div>
-                      </div>
-                    </div>
+                    )) : <span className="text-sm text-neutral-500">No interests listed.</span>}
                   </div>
                 </div>
-              </div>
-
-              {/* Right Content Column: Tabs & Cards */}
-              <div className="space-y-6 lg:col-span-2">
-                {/* Segmented Tab Bar */}
-                <div className="p-1.5 rounded-2xl flex gap-1 border border-neutral-200/80 dark:border-white/[0.08] bg-neutral-200/60 dark:bg-[#191919]">
-                  <button
-                    onClick={() => setActiveTab("submissions")}
-                    className={`flex-1 flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs font-semibold transition-all cursor-pointer border ${
-                      activeTab === "submissions"
-                        ? "bg-white dark:bg-[#121212] text-indigo-600 dark:text-indigo-300 border-neutral-200/80 dark:border-white/[0.08] shadow-xs"
-                        : "border-transparent text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white"
-                    }`}
-                  >
-                    <LayoutGrid size={14} />
-                    <span>Submissions</span>
-                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-neutral-100 dark:bg-white/[0.08] font-bold">
-                      {submitHistory.length}
-                    </span>
-                  </button>
-
-                  {ownsBookmarks && (<button
-                    onClick={() => setActiveTab("bookmarks")}
-                    className={`flex-1 flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs font-semibold transition-all cursor-pointer border ${
-                      activeTab === "bookmarks"
-                        ? "bg-white dark:bg-[#121212] text-indigo-600 dark:text-indigo-300 border-neutral-200/80 dark:border-white/[0.08] shadow-xs"
-                        : "border-transparent text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white"
-                    }`}
-                  >
-                    <Bookmark size={14} />
-                    <span>Saved Library</span>
-                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-neutral-100 dark:bg-white/[0.08] font-bold">
-                      {savedEntries.length}
-                    </span>
-                  </button>)}
-
-                  <button
-                    onClick={() => setActiveTab("about")}
-                    className={`flex-1 flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs font-semibold transition-all cursor-pointer border ${
-                      activeTab === "about"
-                        ? "bg-white dark:bg-[#121212] text-indigo-600 dark:text-indigo-300 border-neutral-200/80 dark:border-white/[0.08] shadow-xs"
-                        : "border-transparent text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white"
-                    }`}
-                  >
-                    <Sparkles size={14} />
-                    <span>Overview & Bio</span>
-                  </button>
+              ) : entries.length ? (
+                <div className="grid gap-4 pt-6 sm:grid-cols-2">
+                  {entries.map(entry => (
+                    <button key={entry.name} onClick={() => onViewEntry?.(entry)}
+                      className="group flex min-w-0 cursor-pointer flex-col gap-3 rounded-xl border border-neutral-200 p-5 text-left transition-colors hover:border-neutral-400 dark:border-white/10 dark:hover:border-neutral-500">
+                      <span className="flex w-full items-center justify-between gap-2 text-xs text-neutral-600 dark:text-neutral-400">
+                        {entry.type}
+                        {submissions ? (entry.approved ? "Approved" : "Under review") : <Bookmark size={14} fill="currentColor" />}
+                      </span>
+                      <span className="flex w-full items-center gap-2 font-semibold tracking-tight">
+                        <EntryLogo entry={entry} size={22} /> <span className="truncate">{entry.name}</span>
+                      </span>
+                      <span className="line-clamp-3 text-sm leading-6 text-neutral-600 dark:text-neutral-400">{entry.description || entry.summary}</span>
+                      <span className="mt-auto flex w-full items-center justify-between gap-2 border-t border-neutral-200 pt-3 text-xs dark:border-white/10">
+                        <span className="truncate">{entry.org || "Community"}</span>
+                        <ArrowLeft size={15} className="rotate-180 transition-transform group-hover:translate-x-1" />
+                      </span>
+                    </button>
+                  ))}
                 </div>
-
-                {/* Tab 1: Submissions */}
-                {activeTab === "submissions" && (
-                  <div className="space-y-4">
-                    {submitHistory.length > 0 ? (
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        {submitHistory.map((entry) => {
-                          const isLoading = loadingEntryId === entry.name;
-                          return (
-                            <div
-                              key={entry.name}
-                              onClick={() => !isLoading && handleSelectEntry(entry)}
-                              className="p-5 rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#121212] hover:border-indigo-500/40 hover:shadow-md transition-all flex flex-col justify-between group cursor-pointer"
-                            >
-                              <div>
-                                <div className="flex items-center justify-between gap-2 mb-2">
-                                  <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
-                                    {entry.type}
-                                  </span>
-                                  {entry.approved ? (
-                                    <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
-                                      Approved
-                                    </span>
-                                  ) : (
-                                    <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
-                                      Under Review
-                                    </span>
-                                  )}
-                                </div>
-                                <h4 className="text-base font-bold text-neutral-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
-                                  <EntryLogo entry={entry} size={20} /> {entry.name}
-                                </h4>
-                                <p className="text-xs text-neutral-600 dark:text-neutral-400 line-clamp-2 sm:line-clamp-3 mt-1.5 leading-relaxed">
-                                  {entry.description || entry.summary}
-                                </p>
-                              </div>
-
-                              <div className="flex items-center justify-between pt-4 mt-4 border-t border-neutral-100 dark:border-white/[0.06] text-xs text-neutral-500">
-                                <span className="font-medium">{entry.task}</span>
-                                <div className="flex items-center gap-1 text-indigo-600 dark:text-indigo-400 font-semibold group-hover:translate-x-0.5 transition-transform">
-                                  {isLoading ? <Loader2 size={13} className="animate-spin" /> : <span>View details →</span>}
-                                </div>
-                              </div>
-                            </div>
-                          );
-                        })}
-                      </div>
-                    ) : (
-                      /* Expansive Empty State */
-                      <div className="py-16 px-6 text-center rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#121212] shadow-2xs">
-                        <div className="w-16 h-16 rounded-2xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mx-auto mb-4 border border-indigo-500/20 shadow-xs">
-                          <Rocket size={28} />
-                        </div>
-                        <h3 className="text-lg font-bold text-neutral-900 dark:text-white">
-                          No Public Submissions Yet
-                        </h3>
-                        <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 mt-2 max-w-md mx-auto leading-relaxed">
-                          This builder hasn't published any tools, foundational models, or benchmarks to the AiVerze directory yet.
-                        </p>
-
-                        {onExploreCatalog && (
-                          <div className="flex items-center justify-center gap-3 mt-6">
-                            <button
-                              onClick={onExploreCatalog}
-                              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-500 transition-all cursor-pointer shadow-sm shadow-indigo-500/20"
-                            >
-                              <Compass size={14} />
-                              <span>Explore Directory Models</span>
-                            </button>
-                          </div>
-                        )}
-                      </div>
-                    )}
-                  </div>
-                )}
-
-                {/* Tab 2: Bookmarks */}
-                {activeTab === "bookmarks" && (
-                  <div className="space-y-4">
-                    {savedEntries.length > 0 ? (
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        {savedEntries.map((entry) => {
-                          const isLoading = loadingEntryId === entry.name;
-                          return (
-                            <div
-                              key={entry.name}
-                              onClick={() => !isLoading && handleSelectEntry(entry)}
-                              className="p-5 rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#121212] hover:border-indigo-500/40 hover:shadow-md transition-all flex flex-col justify-between group cursor-pointer"
-                            >
-                              <div>
-                                <div className="flex items-center justify-between gap-2 mb-2">
-                                  <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-neutral-100 dark:bg-[#191919] text-neutral-700 dark:text-neutral-300 border border-neutral-200/80 dark:border-white/[0.08]">
-                                    {entry.type}
-                                  </span>
-                                  <Bookmark size={14} className="text-amber-500 fill-amber-500" />
-                                </div>
-                                <h4 className="text-base font-bold text-neutral-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
-                                  <EntryLogo entry={entry} size={20} /> {entry.name}
-                                </h4>
-                                <p className="text-xs text-neutral-600 dark:text-neutral-400 line-clamp-2 sm:line-clamp-3 mt-1.5 leading-relaxed">
-                                  {entry.description || entry.summary}
-                                </p>
-                              </div>
-
-                              <div className="flex items-center justify-between pt-4 mt-4 border-t border-neutral-100 dark:border-white/[0.06] text-xs text-neutral-500">
-                                <span className="font-medium">{entry.org || "Community"}</span>
-                                <div className="flex items-center gap-1 text-indigo-600 dark:text-indigo-400 font-semibold group-hover:translate-x-0.5 transition-transform">
-                                  {isLoading ? <Loader2 size={13} className="animate-spin" /> : <span>Open Tool →</span>}
-                                </div>
-                              </div>
-                            </div>
-                          );
-                        })}
-                      </div>
-                    ) : (
-                      <div className="py-16 px-6 text-center rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#121212] shadow-2xs">
-                        <div className="w-16 h-16 rounded-2xl bg-amber-500/10 text-amber-500 flex items-center justify-center mx-auto mb-4 border border-amber-500/20 shadow-xs">
-                          <Bookmark size={28} />
-                        </div>
-                        <h3 className="text-lg font-bold text-neutral-900 dark:text-white">
-                          No Saved Bookmarks
-                        </h3>
-                        <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 mt-2 max-w-md mx-auto leading-relaxed">
-                          Tools and models saved by this user will be curated here for quick technical inspection.
-                        </p>
-                        {onExploreCatalog && (
-                          <button
-                            onClick={onExploreCatalog}
-                            className="mt-6 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-500 transition-all cursor-pointer shadow-sm shadow-indigo-500/20"
-                          >
-                            <Compass size={14} />
-                            <span>Browse Models to Save</span>
-                          </button>
-                        )}
-                      </div>
-                    )}
-                  </div>
-                )}
-
-                {/* Tab 3: About & Focus Areas */}
-                {activeTab === "about" && (
-                  <div className="p-6 sm:p-8 rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#121212] shadow-2xs space-y-6">
-                    <div>
-                      <h3 className="text-base font-bold text-neutral-900 dark:text-white mb-2">
-                        About {profile.displayName}
-                      </h3>
-                      <p className="text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed font-normal">
-                        {profile.description || "Active community contributor participating in open benchmark comparisons, model evaluations, and open-source tooling on the AiVerze index."}
-                      </p>
-                    </div>
-
-                    <div className="pt-6 border-t border-neutral-100 dark:border-white/[0.06] space-y-3">
-                      <h4 className="text-xs font-bold text-neutral-400 uppercase tracking-wider">
-                        Technical Focus & Architecture Interests
-                      </h4>
-                      <div className="flex flex-wrap gap-2">
-                        {profile.interests && profile.interests.length > 0 ? (
-                          profile.interests.map((tag) => (
-                            <span
-                              key={tag}
-                              className="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-neutral-100 dark:bg-[#191919] text-neutral-800 dark:text-neutral-200 border border-neutral-200/80 dark:border-white/[0.08]"
-                            >
-                              {tag}
-                            </span>
-                          ))
-                        ) : (
-                          <span className="text-xs text-neutral-500">General AI Intelligence & Models</span>
-                        )}
-                      </div>
-                    </div>
-
-                    <div className="pt-6 border-t border-neutral-100 dark:border-white/[0.06] flex items-center justify-between text-xs text-neutral-400">
-                      <span>AiVerze Builder Network</span>
-                      <span>Verified Profile</span>
-                    </div>
-                  </div>
-                )}
-              </div>
-            </div>
-          </>
+              ) : (
+                <div className="py-16 text-center lg:py-24">
+                  <EmptyIcon className="mx-auto mb-4 text-neutral-500" size={28} />
+                  <h2 className="mb-5 text-xl font-semibold tracking-tight">{submissions ? "No submissions yet" : "No bookmarks yet"}</h2>
+                  {onExploreCatalog && <button onClick={onExploreCatalog} className={primary}><Compass size={16} /> Explore directory</button>}
+                </div>
+              )}
+            </section>
+          </div>
         )}
       </main>
 
-      {/* ── 5. Dedicated In-Profile Edit Profile Modal ────────────────────────── */}
       {isEditing && (
         <div
           className="fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto animate-fade-in"
@@ -1034,7 +479,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
             {/* Modal Header */}
             <div className="px-6 py-4 border-b border-neutral-200/80 dark:border-white/[0.08] bg-neutral-50/90 dark:bg-[#0a0a0a] flex items-center justify-between">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20 flex items-center justify-center">
+                <div className="w-8 h-8 rounded-lg bg-neutral-500/10 text-neutral-600 dark:text-neutral-400 border border-neutral-500/20 flex items-center justify-center">
                   <Edit3 size={15} />
                 </div>
                 <div>
@@ -1050,7 +495,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
               <button
                 type="button"
                 onClick={() => setIsEditing(false)}
-                className="w-8 h-8 rounded-xl flex items-center justify-center hover:bg-neutral-200/70 dark:hover:bg-white/10 text-neutral-500 hover:text-neutral-800 dark:hover:text-white transition-colors cursor-pointer"
+                className="w-8 h-8 rounded-lg flex items-center justify-center hover:bg-neutral-200/70 dark:hover:bg-white/10 text-neutral-500 hover:text-neutral-800 dark:hover:text-white transition-colors cursor-pointer"
                 aria-label="Close modal"
               >
                 <X size={16} />
@@ -1075,7 +520,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                     onChange={(e) => setEditName(e.target.value)}
                     maxLength={50}
                     placeholder="Your name or organization"
-                    className="w-full pl-9 pr-3.5 py-2.5 rounded-xl text-xs border border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#191919] text-neutral-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500/50 transition-all"
+                    className="w-full pl-9 pr-3.5 py-2.5 rounded-lg text-xs border border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#191919] text-neutral-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-neutral-500/30 focus:border-neutral-500/50 transition-all"
                   />
                 </div>
               </div>
@@ -1094,7 +539,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                     disabled
                     readOnly
                     value={profile?.username || username}
-                    className="w-full pl-9 pr-3.5 py-2.5 rounded-xl text-xs border border-neutral-200 dark:border-white/[0.06] bg-neutral-100 dark:bg-[#191919]/60 text-neutral-500 dark:text-neutral-400 cursor-not-allowed opacity-80"
+                    className="w-full pl-9 pr-3.5 py-2.5 rounded-lg text-xs border border-neutral-200 dark:border-white/[0.06] bg-neutral-100 dark:bg-[#191919]/60 text-neutral-500 dark:text-neutral-400 cursor-not-allowed opacity-80"
                   />
                 </div>
                 <p className="text-[10px] text-neutral-400">Handle is verified and tied to your account</p>
@@ -1108,7 +553,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                 <select
                   value={editRole}
                   onChange={(e) => setEditRole(e.target.value as UserRole)}
-                  className="w-full px-3.5 py-2.5 rounded-xl text-xs border border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#191919] text-neutral-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500/50 transition-all"
+                  className="w-full px-3.5 py-2.5 rounded-lg text-xs border border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#191919] text-neutral-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-neutral-500/30 focus:border-neutral-500/50 transition-all"
                 >
                   {ROLE_OPTIONS.map((r) => (
                     <option key={r.id} value={r.id}>
@@ -1134,7 +579,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                   onChange={(e) => setEditBio(e.target.value)}
                   maxLength={160}
                   placeholder="Tell other builders about your background, models you train, or frameworks you build..."
-                  className="w-full px-3.5 py-2.5 rounded-xl text-xs border border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#191919] text-neutral-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500/50 resize-none transition-all"
+                  className="w-full px-3.5 py-2.5 rounded-lg text-xs border border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#191919] text-neutral-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-neutral-500/30 focus:border-neutral-500/50 resize-none transition-all"
                 />
               </div>
 
@@ -1150,11 +595,12 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                       <button
                         type="button"
                         key={opt.id}
+                        aria-pressed={isSelected}
                         onClick={() => toggleEditInterest(opt.id)}
-                        className={`px-3 py-1.5 rounded-xl text-xs font-medium border transition-all cursor-pointer ${
+                        className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-all cursor-pointer ${
                           isSelected
-                            ? "bg-indigo-600 text-white border-indigo-500 shadow-sm shadow-indigo-500/20 font-semibold"
-                            : "border-neutral-200/80 dark:border-white/[0.08] bg-neutral-50 dark:bg-[#191919] text-neutral-700 dark:text-neutral-300 hover:border-indigo-500/40"
+                            ? "bg-neutral-950 text-white border-neutral-950 dark:bg-white dark:text-black font-semibold"
+                            : "border-neutral-200/80 dark:border-white/[0.08] bg-neutral-50 dark:bg-[#191919] text-neutral-700 dark:text-neutral-300 hover:border-neutral-500/40"
                         }`}
                       >
                         {opt.label}
@@ -1164,10 +610,10 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                 </div>
               </div>
 
-              {/* Linked accounts Profiles */}
+              {/* Profile links */}
               <div className="space-y-2.5 pt-2 border-t border-neutral-200/80 dark:border-white/[0.08]">
                 <span className="block text-xs font-bold text-neutral-700 dark:text-neutral-300">
-                  Linked accounts Profiles
+                  Profile links
                 </span>
 
                 {/* GitHub */}
@@ -1180,13 +626,13 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                     value={editGithub}
                     onChange={(e) => setEditGithub(e.target.value)}
                     placeholder="https://github.com/your-username"
-                    className="flex-1 px-3 py-2 rounded-xl text-xs border border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#191919] text-neutral-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500/50 transition-all"
+                    className="min-w-0 flex-1 px-3 py-2 rounded-lg text-xs border border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#191919] text-neutral-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-neutral-500/30 focus:border-neutral-500/50 transition-all"
                   />
                 </div>
 
                 {/* LinkedIn */}
                 <div className="flex items-center gap-2">
-                  <div className="w-8 h-8 rounded-lg bg-[#0a66c2] text-white flex items-center justify-center shrink-0">
+                  <div className="w-8 h-8 rounded-lg bg-[#404040] text-white flex items-center justify-center shrink-0">
                     <LinkedinLogo className="w-4 h-4" />
                   </div>
                   <input
@@ -1194,13 +640,13 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                     value={editLinkedin}
                     onChange={(e) => setEditLinkedin(e.target.value)}
                     placeholder="https://linkedin.com/in/your-profile"
-                    className="flex-1 px-3 py-2 rounded-xl text-xs border border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#191919] text-neutral-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500/50 transition-all"
+                    className="min-w-0 flex-1 px-3 py-2 rounded-lg text-xs border border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#191919] text-neutral-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-neutral-500/30 focus:border-neutral-500/50 transition-all"
                   />
                 </div>
 
                 {/* Portfolio Website */}
                 <div className="flex items-center gap-2">
-                  <div className="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center shrink-0">
+                  <div className="w-8 h-8 rounded-lg bg-neutral-600 text-white flex items-center justify-center shrink-0">
                     <Globe size={15} />
                   </div>
                   <input
@@ -1208,7 +654,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                     value={editPortfolio}
                     onChange={(e) => setEditPortfolio(e.target.value)}
                     placeholder="https://yourportfolio.dev"
-                    className="flex-1 px-3 py-2 rounded-xl text-xs border border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#191919] text-neutral-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500/50 transition-all"
+                    className="min-w-0 flex-1 px-3 py-2 rounded-lg text-xs border border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#191919] text-neutral-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-neutral-500/30 focus:border-neutral-500/50 transition-all"
                   />
                 </div>
 
@@ -1222,7 +668,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                     value={editDevto}
                     onChange={(e) => setEditDevto(e.target.value)}
                     placeholder="https://dev.to/your-username"
-                    className="flex-1 px-3 py-2 rounded-xl text-xs border border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#191919] text-neutral-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500/50 transition-all"
+                    className="min-w-0 flex-1 px-3 py-2 rounded-lg text-xs border border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#191919] text-neutral-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-neutral-500/30 focus:border-neutral-500/50 transition-all"
                   />
                 </div>
 
@@ -1236,7 +682,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                     value={editMedium}
                     onChange={(e) => setEditMedium(e.target.value)}
                     placeholder="https://medium.com/@your-username"
-                    className="flex-1 px-3 py-2 rounded-xl text-xs border border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#191919] text-neutral-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500/50 transition-all"
+                    className="min-w-0 flex-1 px-3 py-2 rounded-lg text-xs border border-neutral-200 dark:border-white/[0.1] bg-white dark:bg-[#191919] text-neutral-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-neutral-500/30 focus:border-neutral-500/50 transition-all"
                   />
                 </div>
               </div>
@@ -1246,14 +692,14 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsEditing(false)}
-                  className="px-4 py-2 rounded-xl text-xs font-semibold border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#191919] hover:bg-neutral-100 dark:hover:bg-white/[0.06] text-neutral-700 dark:text-neutral-300 transition-colors cursor-pointer"
+                  className="px-4 py-2 rounded-lg text-xs font-semibold border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#191919] hover:bg-neutral-100 dark:hover:bg-white/[0.06] text-neutral-700 dark:text-neutral-300 transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isSaving || !editName.trim()}
-                  className="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white transition-all cursor-pointer shadow-sm shadow-indigo-500/20"
+                  className="inline-flex items-center gap-1.5 px-5 py-2 rounded-lg text-xs font-semibold bg-neutral-950 hover:bg-neutral-800 dark:bg-white dark:text-black disabled:opacity-50 text-white transition-all cursor-pointer"
                 >
                   {isSaving ? <Loader2 size={13} className="animate-spin" /> : <Check size={13} />}
                   <span>{isSaving ? "Saving..." : "Save Changes"}</span>

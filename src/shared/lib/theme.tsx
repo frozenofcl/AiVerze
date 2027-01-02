@@ -27,7 +27,7 @@ const darkTokens: TokenMap = {
   border: "border-white/[0.08]",
   borderHover: "hover:border-white/20",
   // Input
-  input: "bg-[#121212] border border-white/10 text-white placeholder:text-neutral-500 focus:border-indigo-500/60 focus:ring-2 focus:ring-indigo-500/15",
+  input: "bg-[#121212] border border-white/10 text-white placeholder:text-neutral-500 focus:border-neutral-500/60 focus:ring-2 focus:ring-neutral-500/15",
   // Buttons
   btnPrimary: "bg-white hover:bg-neutral-200 text-neutral-950 font-semibold",
   btnSecondary: "border border-white/10 text-neutral-300 hover:text-white hover:border-white/25 hover:bg-white/[0.05]",
@@ -36,7 +36,7 @@ const darkTokens: TokenMap = {
   pillActive: "bg-white text-neutral-950 border border-white font-semibold",
   pillInactive: "border border-white/10 text-neutral-400 hover:border-white/25 hover:text-white",
   // Card
-  card: "transition-[background-color,border-color,box-shadow,transform] duration-200 ease-out bg-[#121212] border border-white/[0.08] hover:border-indigo-400/35 hover:bg-[#11131a]",
+  card: "transition-[background-color,border-color,box-shadow,transform] duration-200 ease-out bg-[#121212] border border-white/[0.08] hover:border-neutral-400/35 hover:bg-[#191919]",
   // Modal
   modal: "bg-[#121212] border border-white/10 shadow-2xl",
   modalOverlay: "fixed inset-0 z-50 flex items-center justify-center p-4 md:p-6 bg-black/70 backdrop-blur-md animate-[fadeIn_0.15s_ease-out]",
@@ -54,34 +54,34 @@ const darkTokens: TokenMap = {
   badgeModel: "bg-purple-500/10 text-purple-400 border border-purple-500/20",
   badgeFramework: "bg-amber-500/10 text-amber-400 border border-amber-500/20",
   badgeDataset: "bg-emerald-500/10 text-emerald-400 border border-emerald-500/20",
-  badgePlatform: "bg-sky-500/10 text-sky-400 border border-sky-500/20",
+  badgePlatform: "bg-neutral-500/10 text-neutral-400 border border-neutral-500/20",
   badgeAI: "bg-rose-500/10 text-rose-400 border border-rose-500/20",
   // Badge task
   badgeNLP: "bg-teal-500/10 text-teal-400 border border-teal-500/20",
   badgeCV: "bg-rose-500/10 text-rose-400 border border-rose-500/20",
   badgeMLOps: "bg-fuchsia-500/10 text-fuchsia-400 border border-fuchsia-500/20",
   badgeAudio: "bg-yellow-500/10 text-yellow-400 border border-yellow-500/20",
-  badgeMultimodal: "bg-violet-500/10 text-violet-400 border border-violet-500/20",
-  badgeAICoding: "bg-cyan-500/10 text-cyan-400 border border-cyan-500/20",
+  badgeMultimodal: "bg-neutral-500/10 text-neutral-400 border border-neutral-500/20",
+  badgeAICoding: "bg-neutral-500/10 text-neutral-400 border border-neutral-500/20",
   badgeImageGen: "bg-pink-500/10 text-pink-400 border border-pink-500/20",
   badgeVideoGen: "bg-orange-500/10 text-orange-400 border border-orange-500/20",
   badgeProductivity: "bg-emerald-500/10 text-emerald-400 border border-emerald-500/20",
   badgeEducation: "bg-amber-500/10 text-amber-400 border border-amber-500/20",
-  badgeResearch: "bg-indigo-500/10 text-indigo-400 border border-indigo-500/20",
+  badgeResearch: "bg-neutral-500/10 text-neutral-400 border border-neutral-500/20",
   // Popular
   popular: "bg-amber-500/10 text-amber-300 border border-amber-500/20",
   // Typography Colors
   textModel: "text-purple-400 font-bold",
   textFramework: "text-amber-400 font-bold",
   textDataset: "text-emerald-400 font-bold",
-  textPlatform: "text-sky-400 font-bold",
+  textPlatform: "text-neutral-400 font-bold",
   textAI: "text-rose-400 font-bold",
   textPopular: "text-amber-400 font-bold",
   // Icon Colors
   iconModel: "text-purple-400 bg-purple-500/10 border border-purple-500/20",
   iconFramework: "text-amber-400 bg-amber-500/10 border border-amber-500/20",
   iconDataset: "text-emerald-400 bg-emerald-500/10 border border-emerald-500/20",
-  iconPlatform: "text-sky-400 bg-sky-500/10 border border-sky-500/20",
+  iconPlatform: "text-neutral-400 bg-neutral-500/10 border border-neutral-500/20",
   iconAI: "text-rose-400 bg-rose-500/10 border border-rose-500/20",
   // Sidebar
   sidebarItem: "text-white/40 hover:text-white/80 hover:bg-white/4",
@@ -113,7 +113,7 @@ const light: TokenMap = {
   border: "border-neutral-200/80",
   borderHover: "hover:border-neutral-300",
   // Input
-  input: "bg-neutral-50/70 border border-neutral-200 text-neutral-900 placeholder:text-neutral-400 focus:bg-white focus:border-indigo-500/60 focus:ring-2 focus:ring-indigo-500/15",
+  input: "bg-neutral-50/70 border border-neutral-200 text-neutral-900 placeholder:text-neutral-400 focus:bg-white focus:border-neutral-500/60 focus:ring-2 focus:ring-neutral-500/15",
   // Buttons
   btnPrimary: "bg-neutral-900 hover:bg-neutral-800 text-white font-semibold",
   btnSecondary: "border border-neutral-200 text-neutral-600 hover:text-neutral-900 hover:border-neutral-300 hover:bg-neutral-50",
@@ -140,34 +140,34 @@ const light: TokenMap = {
   badgeModel: "bg-purple-50 text-purple-700 border border-purple-200",
   badgeFramework: "bg-amber-50 text-amber-700 border border-amber-200",
   badgeDataset: "bg-emerald-50 text-emerald-700 border border-emerald-200",
-  badgePlatform: "bg-sky-50 text-sky-700 border border-sky-200",
+  badgePlatform: "bg-neutral-50 text-neutral-700 border border-neutral-200",
   badgeAI: "bg-rose-50 text-rose-700 border border-rose-200",
   // Badge task
   badgeNLP: "bg-teal-50 text-teal-700 border border-teal-200",
   badgeCV: "bg-rose-50 text-rose-700 border border-rose-200",
   badgeMLOps: "bg-fuchsia-50 text-fuchsia-700 border border-fuchsia-200",
   badgeAudio: "bg-yellow-50 text-yellow-700 border border-yellow-200",
-  badgeMultimodal: "bg-violet-50 text-violet-700 border border-violet-200",
-  badgeAICoding: "bg-cyan-50 text-cyan-700 border border-cyan-200",
+  badgeMultimodal: "bg-neutral-50 text-neutral-700 border border-neutral-200",
+  badgeAICoding: "bg-neutral-50 text-neutral-700 border border-neutral-200",
   badgeImageGen: "bg-pink-50 text-pink-700 border border-pink-200",
   badgeVideoGen: "bg-orange-50 text-orange-700 border border-orange-200",
   badgeProductivity: "bg-emerald-50 text-emerald-700 border border-emerald-200",
   badgeEducation: "bg-amber-50 text-amber-700 border border-amber-200",
-  badgeResearch: "bg-indigo-50 text-indigo-700 border border-indigo-200",
+  badgeResearch: "bg-neutral-50 text-neutral-700 border border-neutral-200",
   // Popular
   popular: "bg-amber-50 text-amber-700 border border-amber-200",
   // Typography Colors
   textModel: "text-purple-600 font-bold",
   textFramework: "text-amber-600 font-bold",
   textDataset: "text-emerald-600 font-bold",
-  textPlatform: "text-sky-600 font-bold",
+  textPlatform: "text-neutral-600 font-bold",
   textAI: "text-rose-600 font-bold",
   textPopular: "text-amber-600 font-bold",
   // Icon Colors
   iconModel: "text-purple-600 bg-purple-50 border border-purple-200",
   iconFramework: "text-amber-600 bg-amber-50 border border-amber-200",
   iconDataset: "text-emerald-600 bg-emerald-50 border border-emerald-200",
-  iconPlatform: "text-sky-600 bg-sky-50 border border-sky-200",
+  iconPlatform: "text-neutral-600 bg-neutral-50 border border-neutral-200",
   iconAI: "text-rose-600 bg-rose-50 border border-rose-200",
   // Sidebar
   sidebarItem: "text-neutral-500 hover:text-neutral-900 hover:bg-neutral-100",
@@ -237,7 +237,7 @@ export function typeColorClass(type: string) {
     Model: "text-purple-500 dark:text-purple-400",
     Framework: "text-amber-500 dark:text-amber-400",
     Dataset: "text-emerald-500 dark:text-emerald-400",
-    Platform: "text-sky-500 dark:text-sky-400",
+    Platform: "text-neutral-500 dark:text-neutral-400",
   }[type] ?? "text-neutral-400");
 }
 
@@ -248,13 +248,13 @@ export function taskColor(task: string) {
     "Computer Vision": "bg-rose-500",
     MLOps: "bg-fuchsia-500",
     Audio: "bg-yellow-500",
-    Multimodal: "bg-violet-500",
-    "AI Coding": "bg-cyan-500",
+    Multimodal: "bg-neutral-500",
+    "AI Coding": "bg-neutral-500",
     "Image Generation": "bg-pink-500",
     "Video Generation": "bg-orange-500",
     Productivity: "bg-emerald-500",
     Education: "bg-amber-500",
-    Research: "bg-indigo-500",
+    Research: "bg-neutral-500",
   }[task] ?? "bg-neutral-500");
 }
 

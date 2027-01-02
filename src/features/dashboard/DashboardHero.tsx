@@ -115,7 +115,7 @@ export const DashboardHero: React.FC<DashboardHeroProps> = ({
             {models.length} models · {tools.length} tools · {datasets.length} datasets · {ecosystemsCount} labs
           </p>
           <div className="relative z-30 mt-6">
-            <div className="flex items-center gap-3 rounded-lg border border-neutral-300 px-4 py-3 focus-within:border-indigo-500 focus-within:ring-2 focus-within:ring-indigo-500/15 dark:border-neutral-700">
+            <div className="flex items-center gap-3 rounded-lg border border-neutral-300 px-4 py-3 focus-within:border-neutral-500 focus-within:ring-2 focus-within:ring-neutral-500/15 dark:border-neutral-700">
             <Search size={16} className="text-neutral-400 shrink-0" />
             <input
               ref={searchInputRef}
@@ -183,7 +183,7 @@ export const DashboardHero: React.FC<DashboardHeroProps> = ({
                         e.preventDefault();
                         onNavigateDirectory(heroQuery.trim());
                       }}
-                      className="font-semibold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer"
+                      className="font-semibold text-neutral-600 dark:text-neutral-400 hover:underline cursor-pointer"
                     >
                       Search full directory →
                     </button>
@@ -207,8 +207,8 @@ export const DashboardHero: React.FC<DashboardHeroProps> = ({
                         } ${
                           isActive
                             ? isAmoled
-                              ? "bg-indigo-500/15"
-                              : "bg-indigo-50/90"
+                              ? "bg-neutral-500/15"
+                              : "bg-neutral-50/90"
                             : isAmoled
                             ? "hover:bg-white/[0.04]"
                             : "hover:bg-neutral-50"
@@ -252,8 +252,8 @@ export const DashboardHero: React.FC<DashboardHeroProps> = ({
                       }}
                       className={`w-full flex items-center justify-between px-4 py-2.5 text-xs font-semibold transition-colors cursor-pointer ${
                         isAmoled
-                          ? "bg-[#191919] text-indigo-300 hover:bg-indigo-500/15"
-                          : "bg-neutral-50 text-indigo-600 hover:bg-indigo-50"
+                          ? "bg-[#191919] text-neutral-300 hover:bg-neutral-500/15"
+                          : "bg-neutral-50 text-neutral-600 hover:bg-neutral-50"
                       }`}
                     >
                       <span>Search &ldquo;{heroQuery.trim()}&rdquo; in the directory</span>
@@ -311,7 +311,7 @@ export const DashboardHero: React.FC<DashboardHeroProps> = ({
               <a href="/leaderboard" target="_blank" rel="noreferrer" className="underline underline-offset-2">Leaderboard data from Artificial Analysis</a>
               <span className="block">Admins review community submissions before publication.</span>
             </div>
-            {onSignup && <button type="button" onClick={onSignup} className="cursor-pointer py-2 font-semibold text-indigo-700 hover:underline dark:text-indigo-300">
+            {onSignup && <button type="button" onClick={onSignup} className="cursor-pointer py-2 font-semibold text-neutral-700 hover:underline dark:text-neutral-300">
               Sign up to sync bookmarks across devices →
             </button>}
 

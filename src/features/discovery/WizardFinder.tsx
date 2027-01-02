@@ -388,7 +388,7 @@ export const WizardFinder: React.FC<WizardFinderProps> = ({
                     placeholder="e.g. Graph neural networks, biomedical RAG, Rust dev tools..."
                     value={wizardCustomGoal}
                     onChange={(e) => setWizardCustomGoal(e.target.value)}
-                    className="flex-1 px-3.5 py-2 rounded-md text-xs border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#121212] text-neutral-900 dark:text-white placeholder:text-neutral-400 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15"
+                    className="flex-1 px-3.5 py-2 rounded-md text-xs border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#121212] text-neutral-900 dark:text-white placeholder:text-neutral-400 focus:outline-none focus:border-neutral-500 focus:ring-2 focus:ring-neutral-500/15"
                     onKeyDown={(e) => {
                       if (e.key === "Enter" && wizardCustomGoal.trim()) {
                         setWizardStep(2);
@@ -571,7 +571,7 @@ export const WizardFinder: React.FC<WizardFinderProps> = ({
                     placeholder="e.g. GPL-3.0, Llama 3.3 Community, Creative Commons..."
                     value={wizardCustomLicense}
                     onChange={(e) => setWizardCustomLicense(e.target.value)}
-                    className="flex-1 px-3.5 py-2 rounded-md text-xs border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#121212] text-neutral-900 dark:text-white placeholder:text-neutral-400 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15"
+                    className="flex-1 px-3.5 py-2 rounded-md text-xs border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#121212] text-neutral-900 dark:text-white placeholder:text-neutral-400 focus:outline-none focus:border-neutral-500 focus:ring-2 focus:ring-neutral-500/15"
                     onKeyDown={(e) => {
                       if (e.key === "Enter") {
                         setWizardStep(4);

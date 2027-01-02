@@ -86,8 +86,11 @@
 }
 
 :root {
+  accent-color: #404040;
   --primary: 255, 255, 255;
 }
+
+.dark { accent-color: #e5e5e5; }
 
 /* Custom utility class to hide scrollbar but keep scrolling functionality */
 .no-scrollbar::-webkit-scrollbar {
@@ -172,7 +175,7 @@ article, main, p, span, h1, h2, h3, h4, h5, h6, pre, code, blockquote, li, table
 
 
 :where(button, a, [role="button"], [role="tab"], select):focus-visible {
-  outline: 2px solid #6366f1;
+  outline: 2px solid #808080;
   outline-offset: 3px;
 }
 
@@ -204,8 +207,8 @@ h1, h2 { text-wrap: balance; }
   border-color: rgb(255 255 255 / 12%);
 }
 .glass-search:focus-within, .dark .glass-search:focus-within {
-  border-color: #818cf8;
-  box-shadow: 0 0 0 3px rgb(99 102 241 / 15%);
+  border-color: #808080;
+  box-shadow: 0 0 0 3px rgb(128 128 128 / 15%);
 }
 
 @media (pointer: coarse) {
