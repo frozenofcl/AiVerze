@@ -27994,6 +27994,438 @@
       "popular": false,
       "approved": true,
       "description": "Real-time AI interview assistant that listens to live interview questions and drafts suggested answers grounded in your resume, target role, and notes across Mac, Windows, iPhone, and web."
+    },
+    {
+      "name": "Pixelcut",
+      "org": "Pixelcut",
+      "type": "Platform",
+      "task": "Image Generation",
+      "license": "Proprietary",
+      "year": 2020,
+      "size": "Hosted service",
+      "summary": "AI photo editor for product photography, background removal, image upscaling and generative fill.",
+      "architecture": "Generative photo editing",
+      "usage": "Select a product photo and generate a new background for a storefront listing.",
+      "benchmarks": "",
+      "limitations": "Check shadows and labels against the original product.",
+      "url": "https://www.pixelcut.ai/",
+      "citations": [
+        {
+          "text": "Pixelcut official site",
+          "url": "https://www.pixelcut.ai/"
+        }
+      ],
+      "popular": false,
+      "approved": true,
+      "description": "AI photo editor for product photography, background removal, image upscaling and generative fill."
+    },
+    {
+      "name": "Photoroom",
+      "org": "Photoroom",
+      "type": "Platform",
+      "task": "Image Generation",
+      "license": "Proprietary",
+      "year": 2019,
+      "size": "Hosted service",
+      "summary": "Creates consistent product photos for online stores with background replacement and batch editing.",
+      "architecture": "Product segmentation and scene generation",
+      "usage": "Apply one scene to a batch of catalog images.",
+      "benchmarks": "",
+      "limitations": "Inspect transparent packaging and reflective surfaces.",
+      "url": "https://www.photoroom.com/",
+      "citations": [
+        {
+          "text": "Photoroom official site",
+          "url": "https://www.photoroom.com/"
+        }
+      ],
+      "popular": false,
+      "approved": true,
+      "description": "Creates consistent product photos for online stores with background replacement and batch editing."
+    },
+    {
+      "name": "remove.bg",
+      "org": "remove.bg",
+      "type": "Platform",
+      "task": "Computer Vision",
+      "license": "Proprietary",
+      "year": 2018,
+      "size": "Hosted service",
+      "summary": "Automatic background remover for portraits, logos and product images.",
+      "architecture": "Foreground segmentation",
+      "usage": "Upload a photo and export a transparent PNG.",
+      "benchmarks": "",
+      "limitations": "Fine hair and glass can need manual touch-ups.",
+      "url": "https://www.remove.bg/",
+      "citations": [
+        {
+          "text": "remove.bg official site",
+          "url": "https://www.remove.bg/"
+        }
+      ],
+      "popular": false,
+      "approved": true,
+      "description": "Automatic background remover for portraits, logos and product images."
+    },
+    {
+      "name": "Cleanup.pictures",
+      "org": "Cleanup.pictures",
+      "type": "Platform",
+      "task": "Computer Vision",
+      "license": "Proprietary",
+      "year": 2021,
+      "size": "Hosted service",
+      "summary": "Remove unwanted objects, people or text from photos with a brush.",
+      "architecture": "Image inpainting",
+      "usage": "Paint over a distraction and inspect the reconstructed area.",
+      "benchmarks": "",
+      "limitations": "Large selections can distort repeating patterns.",
+      "url": "https://cleanup.pictures/",
+      "citations": [
+        {
+          "text": "Cleanup.pictures official site",
+          "url": "https://cleanup.pictures/"
+        }
+      ],
+      "popular": false,
+      "approved": true,
+      "description": "Remove unwanted objects, people or text from photos with a brush."
+    },
+    {
+      "name": "Clipdrop",
+      "org": "Clipdrop",
+      "type": "Platform",
+      "task": "Image Generation",
+      "license": "Proprietary",
+      "year": 2020,
+      "size": "Hosted service",
+      "summary": "Relight portraits, replace backgrounds and expand the frame of a photo.",
+      "architecture": "Image relighting and outpainting",
+      "usage": "Adjust the direction of light on a portrait before export.",
+      "benchmarks": "",
+      "limitations": "Generated lighting may disagree with existing reflections.",
+      "url": "https://clipdrop.co/",
+      "citations": [
+        {
+          "text": "Clipdrop official site",
+          "url": "https://clipdrop.co/"
+        }
+      ],
+      "popular": false,
+      "approved": true,
+      "description": "Relight portraits, replace backgrounds and expand the frame of a photo."
+    },
+    {
+      "name": "Upscale.media",
+      "org": "Upscale.media",
+      "type": "Platform",
+      "task": "Computer Vision",
+      "license": "Proprietary",
+      "year": 2022,
+      "size": "Hosted service",
+      "summary": "AI image upscaler for enlarging low-resolution photos and enhancing detail.",
+      "architecture": "Image super-resolution",
+      "usage": "Compare an enlarged photo with the original at full zoom.",
+      "benchmarks": "",
+      "limitations": "New detail can change small lettering.",
+      "url": "https://www.upscale.media/",
+      "citations": [
+        {
+          "text": "Upscale.media official site",
+          "url": "https://www.upscale.media/"
+        }
+      ],
+      "popular": false,
+      "approved": true,
+      "description": "AI image upscaler for enlarging low-resolution photos and enhancing detail."
+    },
+    {
+      "name": "Auphonic",
+      "org": "Auphonic",
+      "type": "Platform",
+      "task": "Audio",
+      "license": "Proprietary",
+      "year": 2012,
+      "size": "Hosted service",
+      "summary": "Podcast audio cleanup with automatic volume leveling, noise reduction and loudness normalization.",
+      "architecture": "Adaptive audio processing",
+      "usage": "Process an interview and compare the volume of both speakers.",
+      "benchmarks": "",
+      "limitations": "Heavy filtering can remove quiet speech.",
+      "url": "https://auphonic.com/",
+      "citations": [
+        {
+          "text": "Auphonic official site",
+          "url": "https://auphonic.com/"
+        }
+      ],
+      "popular": false,
+      "approved": true,
+      "description": "Podcast audio cleanup with automatic volume leveling, noise reduction and loudness normalization."
+    },
+    {
+      "name": "Krisp",
+      "org": "Krisp",
+      "type": "Platform",
+      "task": "Audio",
+      "license": "Proprietary",
+      "year": 2018,
+      "size": "Hosted service",
+      "summary": "Real-time noise cancellation for voice calls with meeting transcription and notes.",
+      "architecture": "Speech enhancement and transcription",
+      "usage": "Choose Krisp as the microphone in a meeting app.",
+      "benchmarks": "",
+      "limitations": "Noise suppression can filter out music.",
+      "url": "https://krisp.ai/",
+      "citations": [
+        {
+          "text": "Krisp official site",
+          "url": "https://krisp.ai/"
+        }
+      ],
+      "popular": false,
+      "approved": true,
+      "description": "Real-time noise cancellation for voice calls with meeting transcription and notes."
+    },
+    {
+      "name": "Moises",
+      "org": "Moises",
+      "type": "Platform",
+      "task": "Audio",
+      "license": "Proprietary",
+      "year": 2019,
+      "size": "Hosted service",
+      "summary": "Separate vocals and instruments, detect chords and slow down songs for music practice.",
+      "architecture": "Music source separation",
+      "usage": "Mute the guitar track and rehearse with the remaining stems.",
+      "benchmarks": "",
+      "limitations": "Isolated tracks may contain sound from other instruments.",
+      "url": "https://moises.ai/",
+      "citations": [
+        {
+          "text": "Moises official site",
+          "url": "https://moises.ai/"
+        }
+      ],
+      "popular": false,
+      "approved": true,
+      "description": "Separate vocals and instruments, detect chords and slow down songs for music practice."
+    },
+    {
+      "name": "OpusClip",
+      "org": "OpusClip",
+      "type": "Platform",
+      "task": "Video Generation",
+      "license": "Proprietary",
+      "year": 2023,
+      "size": "Hosted service",
+      "summary": "Turns long videos and podcasts into short clips with captions and automatic reframing.",
+      "architecture": "Highlight detection and video reframing",
+      "usage": "Import an interview and review suggested highlights for vertical video.",
+      "benchmarks": "",
+      "limitations": "Check that clips retain the context of each answer.",
+      "url": "https://www.opus.pro/",
+      "citations": [
+        {
+          "text": "OpusClip official site",
+          "url": "https://www.opus.pro/"
+        }
+      ],
+      "popular": false,
+      "approved": true,
+      "description": "Turns long videos and podcasts into short clips with captions and automatic reframing."
+    },
+    {
+      "name": "VEED",
+      "org": "VEED",
+      "type": "Platform",
+      "task": "Video Generation",
+      "license": "Proprietary",
+      "year": 2018,
+      "size": "Hosted service",
+      "summary": "Browser video editor for generating videos, adding subtitles and translating speech.",
+      "architecture": "Video synthesis and speech recognition",
+      "usage": "Generate subtitles and correct names before publishing.",
+      "benchmarks": "",
+      "limitations": "Overlapping voices can cause transcription errors.",
+      "url": "https://www.veed.io/",
+      "citations": [
+        {
+          "text": "VEED official site",
+          "url": "https://www.veed.io/"
+        }
+      ],
+      "popular": false,
+      "approved": true,
+      "description": "Browser video editor for generating videos, adding subtitles and translating speech."
+    },
+    {
+      "name": "Kapwing",
+      "org": "Kapwing",
+      "type": "Platform",
+      "task": "Video Generation",
+      "license": "Proprietary",
+      "year": 2017,
+      "size": "Hosted service",
+      "summary": "Collaborative video editing with automatic captions, speaker framing and resizing for social media.",
+      "architecture": "Speaker tracking and speech recognition",
+      "usage": "Reframe a landscape interview for a vertical screen.",
+      "benchmarks": "",
+      "limitations": "Automatic crops can cut off slides or on-screen text.",
+      "url": "https://www.kapwing.com/",
+      "citations": [
+        {
+          "text": "Kapwing official site",
+          "url": "https://www.kapwing.com/"
+        }
+      ],
+      "popular": false,
+      "approved": true,
+      "description": "Collaborative video editing with automatic captions, speaker framing and resizing for social media."
+    },
+    {
+      "name": "DeepL",
+      "org": "DeepL",
+      "type": "Platform",
+      "task": "NLP",
+      "license": "Proprietary",
+      "year": 2017,
+      "size": "Hosted service",
+      "summary": "Translate text and documents between languages and refine wording with writing assistance.",
+      "architecture": "Neural machine translation",
+      "usage": "Translate a document and compare recurring terms across sections.",
+      "benchmarks": "",
+      "limitations": "Idioms and specialized terms need a fluent reviewer.",
+      "url": "https://www.deepl.com/",
+      "citations": [
+        {
+          "text": "DeepL official site",
+          "url": "https://www.deepl.com/"
+        }
+      ],
+      "popular": false,
+      "approved": true,
+      "description": "Translate text and documents between languages and refine wording with writing assistance."
+    },
+    {
+      "name": "Scite",
+      "org": "Scite",
+      "type": "Platform",
+      "task": "Research",
+      "license": "Proprietary",
+      "year": 2018,
+      "size": "Hosted service",
+      "summary": "Shows how research papers cite a study, including supporting and contrasting evidence.",
+      "architecture": "Citation context classification",
+      "usage": "Search for a paper and read the passages that cite it.",
+      "benchmarks": "",
+      "limitations": "Citation labels alone cannot establish study quality.",
+      "url": "https://scite.ai/",
+      "citations": [
+        {
+          "text": "Scite official site",
+          "url": "https://scite.ai/"
+        }
+      ],
+      "popular": false,
+      "approved": true,
+      "description": "Shows how research papers cite a study, including supporting and contrasting evidence."
+    },
+    {
+      "name": "ResearchRabbit",
+      "org": "ResearchRabbit",
+      "type": "Platform",
+      "task": "Research",
+      "license": "Proprietary",
+      "year": 2021,
+      "size": "Hosted service",
+      "summary": "Maps related papers and authors for literature reviews through citation networks.",
+      "architecture": "Citation graph recommendations",
+      "usage": "Start with a few relevant papers and explore connected studies.",
+      "benchmarks": "",
+      "limitations": "Starting with a narrow collection can hide other research communities.",
+      "url": "https://www.researchrabbit.ai/",
+      "citations": [
+        {
+          "text": "ResearchRabbit official site",
+          "url": "https://www.researchrabbit.ai/"
+        }
+      ],
+      "popular": false,
+      "approved": true,
+      "description": "Maps related papers and authors for literature reviews through citation networks."
+    },
+    {
+      "name": "Goblin Tools",
+      "org": "Goblin Tools",
+      "type": "Platform",
+      "task": "Productivity",
+      "license": "Proprietary",
+      "year": 2023,
+      "size": "Hosted service",
+      "summary": "Break overwhelming tasks into smaller steps with Magic ToDo or rewrite messages in a different tone.",
+      "architecture": "Language-based task decomposition and rewriting",
+      "usage": "Enter a task and expand the first step until it feels manageable.",
+      "benchmarks": "",
+      "limitations": "Suggested steps may overlook personal constraints.",
+      "url": "https://goblin.tools/",
+      "citations": [
+        {
+          "text": "Goblin Tools official site",
+          "url": "https://goblin.tools/"
+        }
+      ],
+      "popular": false,
+      "approved": true,
+      "description": "Break overwhelming tasks into smaller steps with Magic ToDo or rewrite messages in a different tone."
+    },
+    {
+      "name": "Napkin AI",
+      "org": "Napkin AI",
+      "type": "Platform",
+      "task": "Productivity",
+      "license": "Proprietary",
+      "year": 2024,
+      "size": "Hosted service",
+      "summary": "Turns written notes into diagrams, flowcharts and mind maps for presentations.",
+      "architecture": "Text-to-diagram generation",
+      "usage": "Highlight a paragraph and edit the resulting visual.",
+      "benchmarks": "",
+      "limitations": "Check that arrows and groupings reflect the intended relationships.",
+      "url": "https://www.napkin.ai/",
+      "citations": [
+        {
+          "text": "Napkin AI official site",
+          "url": "https://www.napkin.ai/"
+        }
+      ],
+      "popular": false,
+      "approved": true,
+      "description": "Turns written notes into diagrams, flowcharts and mind maps for presentations."
+    },
+    {
+      "name": "Recraft",
+      "org": "Recraft",
+      "type": "Platform",
+      "task": "Image Generation",
+      "license": "Proprietary",
+      "year": 2023,
+      "size": "Hosted service",
+      "summary": "Generate vector graphics, icons and illustrations with consistent visual styles.",
+      "architecture": "Raster and vector image generation",
+      "usage": "Describe an icon set and refine the colors before exporting as SVG.",
+      "benchmarks": "",
+      "limitations": "Inspect paths and small details before printing.",
+      "url": "https://www.recraft.ai/",
+      "citations": [
+        {
+          "text": "Recraft official site",
+          "url": "https://www.recraft.ai/"
+        }
+      ],
+      "popular": false,
+      "approved": true,
+      "description": "Generate vector graphics, icons and illustrations with consistent visual styles."
     }
   ],
   "typeFilters": [

@@ -137,13 +137,13 @@ const Inner: React.FC = () => {
   });
   const debouncedSearch = useDebouncedValue(searchInput, 220);
   const [bookmarks, setBookmarks] = useState<string[]>([]);
-  const [savedOnly, setSavedOnly] = useState(false);
+  const { route, entrySlug, navigate } = useAppRouter();
+  const [savedOnly, setSavedOnly] = useState(route.type === "entries" && route.tab === "saved");
   const [typeFilter, setTypeFilter] = useState<TypeFilter>("All");
   const [taskFilter, setTaskFilter] = useState<TaskFilter>("All Tasks");
   const [popularOnly, setPopularOnly] = useState(false);
   const [catalogDisplayMode, setCatalogDisplayMode] = useState<"assets" | "ecosystems">("assets");
   const [selectedEcosystemId, setSelectedEcosystemId] = useState<string | null>(null);
-  const { route, entrySlug, navigate } = useAppRouter();
   const [openedEntry, setOpenedEntry] = useState<Entry | null>(null);
   const selected = useMemo(
     () => {
@@ -189,6 +189,12 @@ const Inner: React.FC = () => {
       setCatalogDisplayMode(labs ? "ecosystems" : "assets");
       setSelectedEcosystemId(labs ? route.ecosystem || null : null);
       setSavedOnly(route.tab === "saved");
+      if (route.tab === "saved" && (previousRoute.type !== "entries" || previousRoute.tab !== "saved")) {
+        setTypeFilter("All");
+        setTaskFilter("All Tasks");
+        setPopularOnly(false);
+        setSearchInput("");
+      }
     }
   }
 
@@ -1464,6 +1470,8 @@ const Inner: React.FC = () => {
         <UserProfileView
           key={JSON.stringify([profileUsername, user?.id])}
           username={profileUsername}
+          catalog={entries}
+          bookmarks={bookmarks}
           onBackToHome={() => {
             if (window.history.length > 1) {
               window.history.back();

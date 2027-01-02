@@ -27,7 +27,6 @@ import {
   Lock,
 } from "lucide-react";
 import { supabase, fetchProfileByUsername, getOAuthAvatarUrl, type PublicBuilderProfile } from "../../shared/lib/supabase";
-import { fetchUserBookmarks } from "../catalog/entryBookmarks";
 import {
   persistOnboardingProfile,
   type OnboardingProfile,
@@ -41,6 +40,8 @@ import { shareUrlForProfile } from "../catalog/entryUrl";
 
 export interface UserProfileViewProps {
   username: string;
+  catalog: Entry[];
+  bookmarks: string[];
   onBackToHome: () => void;
   onViewEntry?: (entry: Entry) => void;
   onExploreCatalog?: () => void;
@@ -152,6 +153,8 @@ const DevToLogo = ({ className }: { className?: string }) => (
 
 export const UserProfileView: React.FC<UserProfileViewProps> = ({
   username,
+  catalog,
+  bookmarks,
   onBackToHome,
   onViewEntry,
   onExploreCatalog,
@@ -168,7 +171,8 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
   const [copiedLink, setCopiedLink] = useState(false);
   const [copiedHandle, setCopiedHandle] = useState(false);
   const [avatarFailed, setAvatarFailed] = useState(false);
-  const [savedEntries, setSavedEntries] = useState<Entry[]>([]);
+  const ownsBookmarks = !!profile && !!user && (profile.userKey === user.id || profile.userKey === `supabase_${user.id}`);
+  const savedEntries = ownsBookmarks ? catalog.filter(entry => bookmarks.includes(entry.name)) : [];
   const [submitHistory, setSubmitHistory] = useState<Entry[]>([]);
   const [loadingEntryId, setLoadingEntryId] = useState<string | null>(null);
 
@@ -215,7 +219,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [onBackToHome, isEditing]);
 
-  // Load profile and bookmarks
+  // Load profile and submissions
   useEffect(() => {
     let active = true;
 
@@ -258,24 +262,6 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
 
       if (resolvedProfile && active) {
         setProfile(resolvedProfile);
-
-        // Load Bookmarks
-        try {
-          const bmarkNames = await fetchUserBookmarks(resolvedProfile.userKey);
-          if (bmarkNames.length > 0) {
-            const { data: bmarkEntries } = await supabase
-              .from("entries")
-              .select("*")
-              .in("name", bmarkNames);
-            if (bmarkEntries && active) {
-              setSavedEntries(bmarkEntries as Entry[]);
-            }
-          } else {
-            setSavedEntries([]);
-          }
-        } catch (err) {
-          console.error("Failed to load bookmarks:", err);
-        }
 
         // Load Submissions
         try {
@@ -674,7 +660,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                 </div>
               </div>
 
-              <div className="p-4 sm:p-5 rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#121212] shadow-2xs flex flex-col justify-between">
+              {ownsBookmarks && (<div className="p-4 sm:p-5 rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#121212] shadow-2xs flex flex-col justify-between">
                 <div className="flex items-center justify-between text-neutral-400">
                   <span className="text-xs font-semibold">Saved Library</span>
                   <Bookmark size={16} className="text-amber-500" />
@@ -685,7 +671,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                   </div>
                   <span className="text-[11px] text-neutral-500 dark:text-neutral-400">Bookmarked Items</span>
                 </div>
-              </div>
+              </div>)}
 
               <div className="p-4 sm:p-5 rounded-2xl border border-neutral-200/80 dark:border-white/[0.08] bg-white dark:bg-[#121212] shadow-2xs flex flex-col justify-between">
                 <div className="flex items-center justify-between text-neutral-400">
@@ -826,7 +812,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                     </span>
                   </button>
 
-                  <button
+                  {ownsBookmarks && (<button
                     onClick={() => setActiveTab("bookmarks")}
                     className={`flex-1 flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs font-semibold transition-all cursor-pointer border ${
                       activeTab === "bookmarks"
@@ -839,7 +825,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                     <span className="text-[10px] px-2 py-0.5 rounded-full bg-neutral-100 dark:bg-white/[0.08] font-bold">
                       {savedEntries.length}
                     </span>
-                  </button>
+                  </button>)}
 
                   <button
                     onClick={() => setActiveTab("about")}

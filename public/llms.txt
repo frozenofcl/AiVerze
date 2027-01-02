@@ -1,11 +1,11 @@
 # AiVerze
 
-> The citation-backed AI Knowledge Encyclopedia. An authoritative directory of 1,103 verified foundation models, machine learning frameworks, open datasets, and AI platforms.
+> The citation-backed AI Knowledge Encyclopedia. An authoritative directory of 1,121 verified foundation models, machine learning frameworks, open datasets, and AI platforms.
 
 ## Core Resources
 
 - [Dashboard](https://aiverze.dev/): Live ecosystem telemetry, trending foundation models, and tool of the day.
-- [AI Asset Catalog](https://aiverze.dev/entries): Comprehensive database of 1,103 verified artificial intelligence models, benchmarks, and licenses.
+- [AI Asset Catalog](https://aiverze.dev/entries): Comprehensive database of 1,121 verified artificial intelligence models, benchmarks, and licenses.
 - [AI Ecosystems & Labs](https://aiverze.dev/labs): Curated family trees and provenances across leading labs (OpenAI, Anthropic, Google DeepMind, Meta AI, Mistral AI, Alibaba Qwen, and more).
 - [Leaderboard](https://aiverze.dev/leaderboard): Independent evaluations and benchmark matrices including Intelligence Index, pricing, throughput, and latency.
 - [Compare Arena](https://aiverze.dev/features/compare): Side-by-side technical comparison of reasoning models and coding architectures.
@@ -13,7 +13,7 @@
 - [Model Playground](https://aiverze.dev/features/playground): Interactive testing and token streaming sandbox.
 - [Learn AI](https://aiverze.dev/learn): Interactive lessons explaining how LLMs work and how to train a small model.
 - [AiVerze Academy](https://aiverze.dev/academy): Guided AI paths, short lessons, and hands-on experiments.
-- [Vox AI Assistant](https://aiverze.dev/chat): Technical research assistant covering 1,103 verified AI entries.
+- [Vox AI Assistant](https://aiverze.dev/chat): Technical research assistant covering 1,121 verified AI entries.
 
 ## Data Feeds & Discovery
 

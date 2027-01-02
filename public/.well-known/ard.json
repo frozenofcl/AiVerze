@@ -13,7 +13,7 @@
       "displayName": "AI Asset Directory",
       "type": "text/html",
       "url": "https://aiverze.dev/entries",
-      "description": "Index of 1,103 verified foundation models, AI tools, datasets, frameworks, and platforms.",
+      "description": "Index of 1,121 verified foundation models, AI tools, datasets, frameworks, and platforms.",
       "tags": [
         "ai",
         "models",
@@ -61,7 +61,7 @@
       "displayName": "Catalog JSON Feed",
       "type": "application/json",
       "url": "https://aiverze.dev/data.json",
-      "description": "Structured JSON database of 1,103 verified AI entries with benchmark metrics and citations.",
+      "description": "Structured JSON database of 1,121 verified AI entries with benchmark metrics and citations.",
       "tags": [
         "api",
         "json",
